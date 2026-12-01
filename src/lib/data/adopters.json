@@ -198,6 +198,15 @@
 		"avatar": "/users/avatars/auth0.png"
 	},
 	{
+		"name": "Avoid AI Writing",
+		"category": "AI & machine learning",
+		"context": "Ships its catalog of AI-writing patterns as a Vale style, attached to every release of the skill.",
+		"url": "https://github.com/conorbronsdon/avoid-ai-writing/tree/main/vale/AvoidAIWriting",
+		"github": "conorbronsdon",
+		"repo": "github.com/conorbronsdon/avoid-ai-writing",
+		"avatar": "/users/avatars/conorbronsdon.png"
+	},
+	{
 		"name": "AWS Deadline Cloud",
 		"category": "Cloud & infrastructure",
 		"context": "Lints its sample job documentation with Vale.",
@@ -3191,6 +3200,15 @@
 		"github": "wasmCloud",
 		"repo": "github.com/wasmCloud/wasmcloud.com",
 		"avatar": "/users/avatars/wasmCloud.png"
+	},
+	{
+		"name": "Watchtower",
+		"category": "Cloud & infrastructure",
+		"context": "Checks its docs and Go comments in CI with Google, write-good, proselint, and ai-tells, plus a project vocabulary.",
+		"url": "https://github.com/nicholas-fedor/watchtower/blob/main/.vale.ini",
+		"github": "nicholas-fedor",
+		"repo": "github.com/nicholas-fedor/watchtower",
+		"avatar": "/users/avatars/nicholas-fedor.png"
 	},
 	{
 		"name": "webpack",
