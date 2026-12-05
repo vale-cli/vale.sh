@@ -9,6 +9,9 @@
 	import Integrations from '$lib/components/landing/Integrations.svelte';
 	import Browser from '$lib/components/landing/Browser.svelte';
 	import Agents from '$lib/components/landing/Agents.svelte';
+	import WritingGuides from '$lib/components/landing/WritingGuides.svelte';
+	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
+	import Quotes from '$lib/components/landing/Quotes.svelte';
 	import { MetaTags } from 'svelte-meta-tags';
 
 	let { data }: { data: PageData } = $props();
@@ -71,17 +74,25 @@
 	The page makes its case and then stops. Everything a visitor might want
 	*after* being convinced lives on its own page: the adopter explorer on
 	/adopters, recognition and infrastructure on /sponsor, events and press in
-	the library, and the agent toolchain's detail on /agents. AdopterConfigs
-	stays because the proof is the argument, the sponsor band stays because
-	that visibility is what a sponsorship buys, the agent section stays as a
-	summary of its page, and Getting started stays because the hero's button
-	lands there. The blog is in the header.
+	the library, and the agent toolchain's detail on /agents.
+
+	The order is the argument. The hero says what Vale is and who runs it,
+	and the video shows it. Then the ways in: a guide per kind of writing.
+	Then the proof, in three parts: the configs teams publish, the style
+	guides those configs come from, and what the teams wrote about it. The
+	sponsor band follows the proof, since that visibility is what a
+	sponsorship buys. The product sections come after, and Getting started
+	closes the page because the hero's button lands there. The blog is in
+	the header.
 -->
 <main>
-	<Overview stats={data.stats} adopters={data.band.total} styleGuides={data.styleGuides} />
+	<Overview stats={data.stats} adopters={data.band.total} marks={data.band.marks} />
 	<Promo />
-	<SponsorSpotlight editorial />
+	<WritingGuides />
 	<AdopterConfigs band={data.band} editorial />
+	<StyleGuides explorer={data.explorer} />
+	<Quotes />
+	<SponsorSpotlight editorial />
 	<FeatureIndex />
 	<Integrations />
 	<Browser />

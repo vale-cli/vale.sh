@@ -1,8 +1,35 @@
 import { highlightAll } from '$lib/server/highlight';
 import { getStats } from '$lib/server/stats';
 import { adopterBand } from '$lib/server/adopter-band';
-import { guides } from '$lib/server/guides';
+import { guides, splits, totals } from '$lib/server/guides';
+import type { ExplorerBand } from '$lib/types/explorer-band';
 import type { PageServerLoad } from './$types';
+
+/**
+ * The style guide explorer's section: its totals, and the disagreement the
+ * most guides take a side on, as the wording each side asks for.
+ */
+function explorerBand(): ExplorerBand {
+	const all = splits();
+	const name = Object.fromEntries(guides.map((g) => [g.id, g.name]));
+	const sides = (s: (typeof all)[number]) => s.prefer.length + s.avoid.length;
+	const widest = [...all].sort((a, b) => sides(b) - sides(a))[0];
+	const names = (ids: string[]) => ids.map((id) => name[id] ?? id).sort();
+	const t = totals();
+	return {
+		guides: t.guides,
+		rules: t.rules,
+		terms: t.distinct,
+		opposed: all.reduce((n, s) => n + s.pairs.length, 0),
+		// `prefer` writes the pair's second wording; `avoid` writes its first.
+		split: widest
+			? [
+					{ write: widest.pairs[0].b, guides: names(widest.prefer) },
+					{ write: widest.pairs[0].a, guides: names(widest.avoid) }
+				]
+			: []
+	};
+}
 
 // The page is prerendered, so this runs once per build.
 export const load: PageServerLoad = async ({ fetch }) => {
@@ -29,5 +56,5 @@ swap:
 			commands: { code: '$ vale sync\n$ vale docs/', lang: 'console' }
 		})
 	]);
-	return { stats, snippets, band: adopterBand(), styleGuides: guides.length };
+	return { stats, snippets, band: adopterBand(), explorer: explorerBand() };
 };
