@@ -52,7 +52,9 @@ When this article was [originally written in 2019](https://medium.com/valelint/v
 
 A _View_ is a virtual, filtered perspective of a structured file. It defines a series of transformation steps that extract specific, named content from a file, effectively changing how the file is represented for linting purposes. This means Vale can lint exactly the fields you care about — and nothing else — with accurate file locations reported for any errors found.
 
-Views support two engines. [Dasel](https://github.com/TomWright/dasel) queries structured data (JSON, YAML, and TOML), and [tree-sitter](https://tree-sitter.github.io/tree-sitter/) does the same for source code — see the [documentation](https://docs.vale.sh/topics/views) for the full picture. An OpenAPI document is structured data, so we'll be using Dasel here.
+Views support two engines: [Dasel](https://github.com/TomWright/dasel) queries structured data (JSON, YAML, and TOML), and [tree-sitter](https://tree-sitter.github.io/tree-sitter/) does the same for source code (see the [documentation](https://docs.vale.sh/topics/views) for the full picture).
+
+An OpenAPI document is structured data, so we'll be using Dasel here.
 
 Views are stored in `<StylesPath>/config/views` as YAML files and referenced in your `.vale.ini` under any syntax-specific section. One useful pattern is to attach a View to a specific named file rather than an extension glob, which lets you apply different Views to different documents even if they share the same file extension:
 
@@ -115,7 +117,7 @@ tokens:
   - '^[a-z]'
 ```
 
-The `scope: title` line is the connection. The View names the values it extracts, and the rule opts into exactly one of them — descriptions and summaries are never checked against it.
+The `scope: title` line is the connection. The View gives a name to each value it extracts, and the rule opts into exactly one of them — descriptions and summaries are never checked against it.
 
 ## Running Vale
 
@@ -131,7 +133,9 @@ API.yml:15:70:Vale.Spelling:Did you really mean 'serrver'?
 exit=1
 ```
 
-That's real output, and it shows the two halves working together. The `title` rule fired exactly once, on the title. Every location points into the original YAML file — including line 13, where the misspelling sits inside a multiline (`|`) block scalar. Nothing outside the View's three scopes was checked at all: no false positives from URLs, keys, or status codes.
+That's real output, and it shows the two halves working together. The `title` rule reported exactly once, on the title.
+
+Every location points into the original YAML file — including line 13, where the misspelling is inside a multiline (`|`) block scalar. Nothing outside the View's three scopes was checked at all: no false positives from URLs, keys, or status codes.
 
 ## Conclusion
 

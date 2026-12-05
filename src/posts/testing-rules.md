@@ -5,18 +5,22 @@ date: '2026-10-01'
 draft: false
 tags: ['tutorials']
 motif: 'test'
-imageAlt: 'A failing vale test case: the expected alert at line 9 against the actual one at line 7.'
+imageAlt: 'A failing vale test case, with the expected alert at line 9 against the actual one at line 7.'
 ---
 
-A Vale rule is a small program, and it fails in an unusual way: when it matches nothing, it loads, runs, and reports success. While writing [Voices](/blog/voices), I found three rules that had never fired. One used a `raw` list that joins its entries instead of alternating them, one had a formula that named a variable that didn't exist, and one had tokens written in the infinitive that never matched the past tense. Every run was clean, because none of them could find anything.
+A Vale rule is a small program, and it fails in an unusual way: when it matches nothing, it loads, runs, and reports success.
 
-Until now, the only defense was a harness of your own: a directory of fixtures, a script that ran `vale` on each one, and golden files to diff against. Voices has one. So do most of the styles I maintain, and each works a little differently.
+While writing [Voices](/blog/voices), I found three rules that had never fired. The first used a `raw` list that joins its entries instead of alternating them. The second had a formula that referred to a variable that didn't exist, and the third had tokens written in the infinitive that never matched the past tense.
+
+Every run was clean, because none of them could find anything.
+
+Until now, the only defense was a harness of your own: a directory of fixtures, a script that ran `vale` on each one, and golden files to diff against. Voices has one, as do most of the styles I maintain, and each of them works a little differently.
 
 Vale v3.24.0 adds `vale test`, which runs test cases you keep beside your rules.
 
 ## Cases beside the rule
 
-A rule can carry its own cases under `tests`. Each case has a `name`, an `input` document, and the alerts linting it should produce:
+A rule can include its own cases under the `tests` key. Each case has a `name`, an `input` document, and the alerts linting it should produce:
 
 ```yaml
 # styles/House/Hedging.yml
@@ -56,11 +60,17 @@ When a case fails, `vale test` shows what it expected against what came back:
     - expected   + actual
 ```
 
-The `input` is the document itself, written in the case. A YAML block, `|`, keeps its line breaks, and the line and column in `want` count from its first line. Quote a one-line input that contains `: `, or YAML will read it as a key.
+The `input` is the document itself, written in the case. A YAML block, `|`, keeps its line breaks, and the line and column in `want` count from its first line.
+
+Quote a one-line input that contains `: `, or YAML will read it as a key.
 
 ## Three ways to assert
 
-`want` pins the exact output, one `line:column:Check:message` per line, and an empty `want` asserts that there are no alerts at all. That's often more than you mean to pin, though: a case about which text a rule matches shouldn't break when you reword its message. `contains` checks for an excerpt of the output, or a list of them, and `absent` checks that something isn't there. A case needs at least one of the three; one that asserts nothing would pass whatever the rule does, so `vale test` refuses to run it.
+`want` pins the exact output, one `line:column:Check:message` per line, and an empty `want` asserts that there are no alerts at all.
+
+That's often more than you mean to pin, though: a case about which text a rule matches shouldn't break when you reword its message. `contains` checks for an excerpt of the output, or a list of them, and `absent` checks that something isn't there.
+
+A case needs at least one of the three; one that asserts nothing would pass whatever the rule does, so `vale test` refuses to run it.
 
 Cases can also live in a separate file ending in `.test.yml`, as a list. This one uses the rest of the keys:
 
@@ -91,17 +101,25 @@ Cases can also live in a separate file ending in `.test.yml`, as a list. This on
   absent: House.Hedging
 ````
 
-`about` is a note for whoever reads the case next: why it exists, or the issue it came from. It's never checked. `format` reads the input as another format, here reStructuredText, which is parsed the way a `.rst` file would be. That means it needs `rst2html`, just as a lint run does.
+`about` is a note for whoever reads the case next (why it exists, or the issue it came from), and Vale never checks it.
+
+`format` reads the input as another format, here reStructuredText, which is parsed the way a `.rst` file would be. That means it needs `rst2html`, just as a lint run does.
 
 ## One rule, or the whole project
 
-A case under a rule's `tests` is _isolated_: it runs that rule and nothing else, not the rest of the style and not your `.vale.ini`. A `.test.yml` case is isolated when it names a `rule`, a path relative to the test file. An isolated case answers the question "what does this rule match?"
+A case under a rule's `tests` is _isolated_: it runs that rule and nothing else, not the rest of the style and not your `.vale.ini`. A `.test.yml` case is isolated when it sets `rule` to a path relative to the test file.
 
-A `.test.yml` case that doesn't name a rule, like the last one above, runs through your project's configuration instead, with its sections, scopes, and `MinAlertLevel`. That answers a different question: "does this rule reach real documents?" A rule can pass every isolated case and still never run, because a section turns it off or a `SkippedScopes` entry hides the text it's looking for. You want both kinds.
+An isolated case answers the question "what does this rule match?"
+
+A `.test.yml` case that leaves `rule` out, like the last one above, runs through your project's configuration instead, with its sections, scopes, and `MinAlertLevel`. That answers a different question: "does this rule run on real documents?"
+
+A rule can pass every isolated case and still never run, because a section turns it off or a `SkippedScopes` entry hides the text it's looking for. This is why you want both kinds of case.
 
 ## Rules scoped to a View
 
-The last key is `view`. A [View](https://docs.vale.sh/topics/views) names the pieces of a file that has no markup, such as the subject and body of a commit message, and a rule can be scoped to one of them. An isolated case loads nothing from the project, including its Views, so a rule scoped to `subject` would see nothing. `view` names the View to read the input through:
+The last key is `view`. A [View](https://docs.vale.sh/topics/views) defines the pieces of a file that has no markup, such as the subject and body of a commit message, and a rule can be scoped to one of them.
+
+The problem is that an isolated case loads nothing from the project, including its Views, so a rule scoped to `subject` would see nothing. `view` sets the View to read the input through:
 
 ```yaml
 # styles/House/SubjectPeriod.yml
@@ -126,7 +144,9 @@ tests:
 
 ## Testing script rules
 
-[`script`](https://docs.vale.sh/checks/script) rules are where tests matter most, since they're the rules with the most logic in them. [Issue #83](https://github.com/vale-cli/vale.sh/issues/83) asked how to test them, and suggested keeping the Tengo files outside the style so a separate runner could load them. With `vale test`, you don't need that. A case runs the rule's real script, whether it's inline or in `config/scripts`:
+[`script`](https://docs.vale.sh/checks/script) rules are where tests matter most, since they're the rules with the most logic in them.
+
+[Issue #83](https://github.com/vale-cli/vale.sh/issues/83) asked how to test them, and suggested keeping the Tengo files outside the style so a separate runner could load them. With `vale test`, you don't need that. A case runs the rule's real script, whether it's inline or in `config/scripts`:
 
 ```yaml
 # styles/House/Sections.yml
@@ -174,7 +194,7 @@ Add a case each time you handle a new edge case, and a later change that breaks 
 
 ## Rules no case touches
 
-A passing run says nothing about rules that have no cases. `--coverage` requires every rule under the given paths to produce an alert in at least one case, which is exactly the check that would have caught those three Voices rules:
+A passing run says nothing about rules that have no cases. `--coverage` requires every rule under the given paths to produce an alert in at least one case. It would have caught those three Voices rules:
 
 ```console
 $ vale test --coverage
@@ -188,9 +208,9 @@ $ vale test --coverage
 
 ## Packages that build on packages
 
-A package whose rules extend another one, such as Voices and Journals, which both build on [Std](/blog/std), lists that package in its own `.vale.ini`. `vale test` installs it into a temporary `StylesPath` for the run, so the cases resolve without a synced project or a staging script.
+A package whose rules extend another one, such as Voices and Journals, which both build on [Std](/blog/std), lists that package in its own `.vale.ini`. `vale test` installs it into a temporary `StylesPath` for the run. This means the cases resolve, and you don't need a synced project or a staging script.
 
-The styles I maintain now carry about 1,280 cases between them: Std, Voices, Journals, Diataxis, Commits, Readability, and Fiction. All of them pass with a plain `vale test`.
+The styles I maintain now have about 1,280 cases between them: Std, Voices, Journals, Diataxis, Commits, Readability, and Fiction. All of them pass with a plain `vale test`.
 
 ## In CI
 

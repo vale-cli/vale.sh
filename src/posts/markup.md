@@ -16,7 +16,9 @@ draft: false
 
 The v3.30.0 release of Vale includes a significant, long-requested feature: the ability to lint a page's markup, and not just its prose.
 
-Vale has always read markup in order to skip it. It finds the prose in a Markdown page, a reStructuredText file, or a Go comment and checks that. The problem is that a lot of what a style guide cares about isn't prose at all: whether the headings skip a level, whether a list is indented by two spaces or four, whether a code block names its language. Up to this point, those questions had to go to a second tool.
+Vale has always read markup in order to skip it. It finds the prose in a Markdown page, a reStructuredText file, or a Go comment and checks that.
+
+The problem is that a lot of what a style guide cares about isn't prose at all: whether the headings skip a level, whether a list is indented by two spaces or four, whether a code block states its language. Up to this point, those questions had to go to a second tool.
 
 With v3.30.0, a rule can read a page exactly as it's written, one block at a time. There's no new extension point to learn, either — the ones you already know (`existence`, `metric`, `consistency`, and `script`) do the work, and nearly everything new in this release is a scope.
 
@@ -26,7 +28,7 @@ People have been asking for this since 2018. In 2020, a writer on GitLab's docum
 
 > I'm of the belief that a well-implemented linter for Markdown (or another such format) shouldn't rely on regex for its understanding of the format.
 
-That request eventually became `scope: raw`, which gives a rule the entire file as a single string. This works well enough for simple patterns, but it has the exact problem I was worried about: a rule on `raw` has to figure out for itself where a code block ends and whether or not a `#` is a heading.
+That request eventually became `scope: raw`, which gives a rule the entire file as a single string. This works well enough for simple patterns, but the problem I was worried about is still there. A rule on `raw` has to figure out for itself where a code block ends and whether or not a `#` is a heading.
 
 I still think that answer was the right one. The difference now is that a rule doesn't have to understand the format — Vale's parser already does, and it can tell a rule where everything is.
 
@@ -42,7 +44,9 @@ scope: 'raw & doc(pre.fenced)'
 formula: blank_after < 1 && last == 0
 ```
 
-The new part is the scope. `raw & doc(...)` gives the rule each block that the selector matches, with its markers and indentation, exactly as it appears in the file. The selector itself is CSS over the page's structure (the same one you'd use in a `doc(...)` scope for prose).
+The new part is the scope. `raw & doc(...)` gives the rule each block that the selector matches, with its markers and indentation, exactly as it appears in the file.
+
+The selector itself is CSS over the page's structure (the same one you'd use in a `doc(...)` scope for prose).
 
 The `raw` half is what makes this a rule about markup. On its own, `doc(pre.fenced)` is a prose scope: it gives a rule the text inside an element with the markup removed, and a code block has no prose to give. Adding `raw` asks for the same blocks as they're written instead:
 
@@ -176,7 +180,7 @@ Some rules need to look at more than one thing at a time (a table's columns, for
 
 ## The proof: markdownlint as a style
 
-Of course, a design like this is only useful if real rules actually fit into it. To find out, I wrote all 53 markdownlint rules as a Vale style, which is now available as the [Markdown](https://github.com/vale-cli/Markdown) package:
+A design like this is only useful if real rules actually fit into it. To find out, I wrote all 53 markdownlint rules as a Vale style, which is now available as the [Markdown](https://github.com/vale-cli/Markdown) package:
 
 ```ini
 StylesPath = styles
@@ -201,10 +205,12 @@ I used markdownlint as the reference. To check the style against it, I ran both 
 That's 199,545 alerts that the style reports on the same lines, with none missed and none extra.
 
 <Callout kind="aside" title="Our numbers">
-Both tools ran with their default rules and with inline configuration off. Pages that switch Vale off with a comment were left out. `NoBlanksBlockquote` and `NoMultipleBlanksAtEnd` report one line away from where markdownlint does, and the comparison allows for that. Of markdownlint's 91 option values, 85 have a setting in the style.
+Both tools ran with their default rules and with inline configuration off. Pages that switch Vale off with a comment were left out. `NoBlanksBlockquote` and `NoMultipleBlanksAtEnd` report one line away from where markdownlint does, and the comparison allows for that. Of the 91 option values that markdownlint has, 85 have a setting in the style.
 </Callout>
 
-None of this is a reason to switch. If Markdown is all you lint, markdownlint is the right tool, and it's the reference that every rule in the package is tested against. The package is for teams that already run Vale and want their markup rules in the same pass.
+None of this is a reason to switch. If Markdown is all you lint, markdownlint is the right tool, and it's the reference that every rule in the package is tested against.
+
+The package is for teams that already run Vale and want their markup rules in the same pass.
 
 ## Conclusion
 
