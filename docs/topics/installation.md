@@ -85,10 +85,10 @@ If your project already installs its tools through the package manager for its l
 {% tabs %}
 {% tab title="npm" %}
 ```bash
-$ npm install --save-dev @vvago/vale
+$ npm install --save-dev @vale-cli/vale
 ```
 
-Adds [`@vvago/vale`](https://www.npmjs.com/package/@vvago/vale) to `devDependencies`. Run it with `npx vale`.
+Adds [`@vale-cli/vale`](https://www.npmjs.com/package/@vale-cli/vale) to `devDependencies`, with the prebuilt binary for your platform. Run it with `npx vale`. The package version is the Vale release it installs.
 {% endtab %}
 
 {% tab title="PyPI" %}

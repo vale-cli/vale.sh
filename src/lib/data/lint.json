@@ -1,5 +1,5 @@
 {
-	"vale": "master",
+	"vale": "v3.29.0",
 	"generated": "2026-12-05",
 	"posts": {
 		"case-study-epic-lore": {
@@ -14,7 +14,7 @@
 			"smog": 10.6,
 			"complex": 8,
 			"minutes": 5,
-			"ms": 164
+			"ms": 195
 		},
 		"case-study-gov-uk": {
 			"errors": 8,
@@ -28,7 +28,7 @@
 			"smog": 10.4,
 			"complex": 8,
 			"minutes": 5,
-			"ms": 147
+			"ms": 204
 		},
 		"case-study-pnpm": {
 			"errors": 22,
@@ -42,7 +42,7 @@
 			"smog": 9,
 			"complex": 5,
 			"minutes": 9,
-			"ms": 189
+			"ms": 217
 		},
 		"case-study-rubin-observatory": {
 			"errors": 19,
@@ -56,7 +56,7 @@
 			"smog": 10,
 			"complex": 7,
 			"minutes": 8,
-			"ms": 172
+			"ms": 181
 		},
 		"commits": {
 			"errors": 18,
@@ -70,7 +70,7 @@
 			"smog": 9.5,
 			"complex": 5,
 			"minutes": 6,
-			"ms": 162
+			"ms": 195
 		},
 		"diataxis": {
 			"errors": 11,
@@ -84,7 +84,7 @@
 			"smog": 11,
 			"complex": 8,
 			"minutes": 6,
-			"ms": 151
+			"ms": 157
 		},
 		"journals": {
 			"errors": 10,
@@ -98,7 +98,7 @@
 			"smog": 11.1,
 			"complex": 10,
 			"minutes": 7,
-			"ms": 171
+			"ms": 178
 		},
 		"markup": {
 			"errors": 4,
@@ -112,7 +112,7 @@
 			"smog": 9,
 			"complex": 6,
 			"minutes": 7,
-			"ms": 160
+			"ms": 163
 		},
 		"onboard": {
 			"errors": 24,
@@ -126,7 +126,7 @@
 			"smog": 9.5,
 			"complex": 6,
 			"minutes": 11,
-			"ms": 271
+			"ms": 215
 		},
 		"openapi": {
 			"errors": 3,
@@ -140,7 +140,7 @@
 			"smog": 12.1,
 			"complex": 11,
 			"minutes": 3,
-			"ms": 141
+			"ms": 131
 		},
 		"quality-gate": {
 			"errors": 20,
@@ -154,7 +154,7 @@
 			"smog": 10.1,
 			"complex": 6,
 			"minutes": 8,
-			"ms": 190
+			"ms": 189
 		},
 		"spelling": {
 			"errors": 13,
@@ -168,7 +168,7 @@
 			"smog": 10.8,
 			"complex": 9,
 			"minutes": 7,
-			"ms": 164
+			"ms": 165
 		},
 		"std": {
 			"errors": 14,
@@ -182,7 +182,7 @@
 			"smog": 9.7,
 			"complex": 6,
 			"minutes": 5,
-			"ms": 153
+			"ms": 155
 		},
 		"testing-rules": {
 			"errors": 12,
@@ -210,7 +210,7 @@
 			"smog": 9.3,
 			"complex": 7,
 			"minutes": 9,
-			"ms": 210
+			"ms": 184
 		}
 	}
 }

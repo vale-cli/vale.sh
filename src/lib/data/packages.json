@@ -10391,6 +10391,1041 @@
     "valeVersion": ""
   },
   {
+    "name": "Markdown",
+    "description": "Markdown linters as Vale styles: the rules of markdownlint and rumdl, named as each tool names them.",
+    "homepage": "https://github.com/vale-cli/Markdown",
+    "url": "https://github.com/vale-cli/Markdown/releases/latest/download/Markdown.zip",
+    "logo": "https://github.com/vale-cli.png",
+    "tags": [
+      "style",
+      "markup"
+    ],
+    "host": "github",
+    "site": "vale-cli/Markdown",
+    "repo": "vale-cli/Markdown",
+    "rules": [
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundFencesAbove",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(pre.fenced)",
+        "message": "Put a blank line before a code block.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md031.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundFencesBelow",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(pre.fenced)",
+        "message": "Put a blank line after a code block.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md031.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundHeadingsAbove",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Put a blank line before a heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundHeadingsBelow",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Put a blank line after a heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundListsAbove",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ul, ol)",
+        "message": "Put a blank line before a list.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundListsBelow",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ul, ol)",
+        "message": "Put a blank line after a list.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundTablesAbove",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(table)",
+        "message": "Put a blank line before a table.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "BlanksAroundTablesBelow",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(table)",
+        "message": "Put a blank line after a table.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "CodeBlockStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(pre)",
+        "message": "Write code blocks one way on a page: fenced, or indented.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md046.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "CodeFenceStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(pre)",
+        "message": "Fence code one way on a page: with backticks, or tildes.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md048.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "CommandsShowOutput",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw & doc(pre)",
+        "message": "Leave the '$' off commands shown without their output.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md014.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "DescriptiveLinkText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & ~code & ~math",
+        "message": "Say where the link goes instead of '%s'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md059.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "EmphasisStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & emphasis & ~emphasis.intraword",
+        "message": "Write emphasis one way on a page: '*' or '_'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md049.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "FencedCodeLanguage",
+        "extends": "occurrence",
+        "level": "warning",
+        "scope": "meta.class.language",
+        "message": "Say what language the code block is in.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md040.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "FirstLineHeading",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:first-block:not(h${title_level})::first-line)",
+        "message": "Start the page with a top-level heading, or give it a title in the front matter.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "FirstLineHeadingHtml",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Start the page with a top-level heading, or give it a title in the front matter.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingIncrement",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Don't skip a heading level.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md001.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingIncrementFrontMatter",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Don't skip a heading level: the front matter gives the title.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md001.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStartLeft",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading) & ~doc(li)",
+        "message": "Start a heading at the margin.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md023.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Write headings one way on a page: with '#', or underlined.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyleAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Write a heading with '#'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyleAtxClosed",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Close a heading with '#'s.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyleSetext",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Write a heading by underlining it.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyleSetextWithAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Underline a heading of the first two levels, and write a deeper one with '#'s.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HeadingStyleSetextWithAtxClosed",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Underline a heading of the first two levels, and close a deeper one with '#'s.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md003.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HrStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Write a horizontal rule one way on a page.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md035.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HrStyleAsterisks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Write a horizontal rule as '***'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md035.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HrStyleDashes",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Write a horizontal rule as '---'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md035.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "HrStyleUnderscores",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Write a horizontal rule as '___'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md035.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LineLength",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(p, li, dd, dt, blockquote) & ~doc(pre, table, li[id^=\"fn\"], li[id^=\"fn\"] *), raw & ~doc(body)",
+        "message": "Break this line: it runs past the limit.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LineLengthCode",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(pre) & ~doc(li[id^=\"fn\"] *)",
+        "message": "Break this line of code: it runs past the limit.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LineLengthHeading",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading:not(:has(a, img)))",
+        "message": "Shorten this heading: it runs past the limit.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LineLengthTable",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(table) & ~doc(li[id^=\"fn\"] *) & ~code & ~math",
+        "message": "Shorten this row: it runs past the limit.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LineLengthTableLabel",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw & doc(table) & ~doc(li[id^=\"fn\"] *)",
+        "message": "Shorten this row: it runs past the limit.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md013.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkFragments",
+        "extends": "conditional",
+        "level": "warning",
+        "scope": "meta.class.url",
+        "message": "No heading on this page is '%s'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md051.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageReferenceDefinitions",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & link.definition.unused",
+        "message": "Nothing links to the definition '%s'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md053.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageReferenceDefinitionsDuplicate",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & link.definition.duplicate",
+        "message": "This label is already defined on the page.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md053.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoAutolink",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & link.autolink",
+        "message": "Write this link another way: not as an address in angle brackets.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoCollapsed",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & link.collapsed.defined",
+        "message": "Write this link another way: not with empty brackets after its text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoFull",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & link.full.defined",
+        "message": "Write this link another way: not with a label beside its text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoInline",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & link.inline",
+        "message": "Write this link another way: not with its address beside its text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoShortcut",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & link.shortcut.defined",
+        "message": "Write this link another way: not as a label on its own.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "LinkImageStyleNoUrlInline",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & link.inline",
+        "message": "Write this address in angle brackets: its text is the address itself.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md054.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "ListIndent",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(li::first-line)",
+        "message": "Start a list at the margin.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md005.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "ListMarkerSpace",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(ul, ol) & ~doc(pre)",
+        "message": "Put one space after a list marker.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md030.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoAltText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre) & ~code & ~math",
+        "message": "Give the image alternative text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md045.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoBareUrls",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & ~code & ~comment & ~link & ~html & ~math",
+        "message": "Put '%s' in angle brackets, or make it a link.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md034.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoBlanksBlockquote",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(blockquote + blockquote::first-line)",
+        "message": "Join the two quotations, or put something between them.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md028.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoDuplicateHeading",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Another heading on the page has the same text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoDuplicateHeadingSiblings",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Two headings side by side have the same text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md024.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoEmphasisAsHeading",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p:has(> em:only-child:not(:has(*))), p:has(> strong:only-child:not(:has(*))))",
+        "message": "Make '%s' a heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md036.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoEmptyLinks",
+        "extends": "occurrence",
+        "level": "warning",
+        "scope": "meta.class.url",
+        "message": "Give the link somewhere to go.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md042.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoHardTabs",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Use spaces, not a tab.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md010.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoHardTabsOutsideCode",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Indent with spaces, not a tab.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md010.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoInlineHtml",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(body) & ~doc(pre) & ~code & ~url & ~comment & ~math",
+        "message": "Write '%s' in Markdown instead of HTML.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoInlineHtmlBlock",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw & ~doc(body)",
+        "message": "Write this in Markdown instead of HTML.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md033.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMissingSpaceAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p)",
+        "message": "Put a space after the '#' of a heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md018.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMissingSpaceClosedAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, :heading)",
+        "message": "Put a space between a heading's text and its hashes.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md020.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleBlanks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Leave one blank line, not several.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleBlanksAtEnd",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Don't end the file with a blank line.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md012.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleSpaceAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Put one space after the '#' of a heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md019.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleSpaceBlockquote",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(blockquote :is(p, :heading, table)) & ~doc(blockquote li, pre)",
+        "message": "Put one space after '>'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md027.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleSpaceBlockquoteList",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(blockquote li:not(blockquote li li)::first-line) & ~doc(pre)",
+        "message": "Put one space after '>'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md027.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoMultipleSpaceClosedAtx",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Put one space between a heading's text and its hashes.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md021.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoReversedLinks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & ~code & ~math",
+        "message": "Write a link as '[text](url)'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md011.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoSpaceInCode",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & code",
+        "message": "Take the space out from inside the code span.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md038.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoSpaceInEmphasis",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, dd, dt, blockquote, table, :heading) & ~doc(pre) & delimiter",
+        "message": "Take the space out from inside the emphasis markers.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md037.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoSpaceInLinks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & ~math",
+        "message": "Take the space out from just inside the link's text.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md039.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoTrailingPunctuation",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Don't end a heading with punctuation.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md026.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoTrailingSpaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre) & ~comment",
+        "message": "Remove the trailing space.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md009.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "NoTrailingSpacesBlank",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Remove the spaces from this empty line.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md009.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "OlPrefix",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ol > li::first-line) & ~doc(pre)",
+        "message": "Number an ordered list '1.' throughout, or count its items.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md029.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "OlPrefixOne",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ol > li::first-line) & ~doc(pre)",
+        "message": "Number every item of an ordered list '1.'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md029.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "OlPrefixOrdered",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ol > li::first-line) & ~doc(pre)",
+        "message": "Count the items of an ordered list: 1, 2, 3.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md029.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "ProperNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "raw & ~frontmatter & ~url & ~label & ~info",
+        "message": "Use '%s' instead of '%s'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md044.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "ReferenceLinksImages",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & link.full.undefined, raw & link.collapsed.undefined",
+        "message": "No definition on this page has the label this link uses.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md052.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "RequiredHeadings",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "This isn't the heading the page's outline calls for here.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md043.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "SingleTitle",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(section:has(> h1:first-block) ~ section > h1)",
+        "message": "A page has one top-level heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "SingleTitleFrontMatter",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(h1)",
+        "message": "The front matter gives the title: don't add a top-level heading.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md025.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "SingleTrailingNewline",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "End the file with a newline.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md047.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "StrongStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & strong",
+        "message": "Write bold one way on a page: '**' or '__'.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md050.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "TableColumnCount",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(table)",
+        "message": "This row doesn't have as many cells as the table's header.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md056.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "TableColumnStyle",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw & doc(table)",
+        "message": "Line up this row's pipes with the header's, or space every pipe the same way.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md060.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "TableColumnStyleAligned",
+        "extends": "markdownlint.TableColumnStyle",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Line up this row's pipes with the header's.",
+        "link": ""
+      },
+      {
+        "style": "markdownlint",
+        "name": "TableColumnStyleCompact",
+        "extends": "markdownlint.TableColumnStyle",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Put one space either side of each pipe.",
+        "link": ""
+      },
+      {
+        "style": "markdownlint",
+        "name": "TableColumnStyleTight",
+        "extends": "markdownlint.TableColumnStyle",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Take the space out from around each pipe.",
+        "link": ""
+      },
+      {
+        "style": "markdownlint",
+        "name": "TablePipeStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(table)",
+        "message": "Open and close every row of a table with a pipe, or none.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md055.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "UlIndent",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(ul > li::first-line) & ~doc(ol, li[id^=\"fn\"] *)",
+        "message": "Start a list at the margin.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md007.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "UlIndentSameLine",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(body > ul > li > ul > li::first-line, section:not(li section) > ul > li > ul > li::first-line)",
+        "message": "Indent a nested list by two spaces.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md007.md"
+      },
+      {
+        "style": "markdownlint",
+        "name": "UlStyle",
+        "extends": "consistency",
+        "level": "warning",
+        "scope": "raw & doc(ul) & ~doc(pre)",
+        "message": "Use one marker for lists on a page.",
+        "link": "https://github.com/DavidAnson/markdownlint/blob/main/doc/md004.md"
+      },
+      {
+        "style": "rumdl",
+        "name": "BlankLineAfterFrontmatter",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & frontmatter",
+        "message": "Put a blank line after the front matter.",
+        "link": "https://rumdl.dev/md071/"
+      },
+      {
+        "style": "rumdl",
+        "name": "BlanksAroundHorizontalRulesAbove",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Put a blank line above this rule.",
+        "link": "https://rumdl.dev/md065/"
+      },
+      {
+        "style": "rumdl",
+        "name": "BlanksAroundHorizontalRulesBelow",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(hr)",
+        "message": "Put a blank line below this rule.",
+        "link": "https://rumdl.dev/md065/"
+      },
+      {
+        "style": "rumdl",
+        "name": "EmptyFootnoteDefinition",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & footnote.definition",
+        "message": "Give the footnote some text.",
+        "link": "https://rumdl.dev/md068/"
+      },
+      {
+        "style": "rumdl",
+        "name": "FootnoteOrder",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Define the footnotes in the order the page refers to them.",
+        "link": "https://rumdl.dev/md067/"
+      },
+      {
+        "style": "rumdl",
+        "name": "FootnoteValidation",
+        "extends": "conditional",
+        "level": "warning",
+        "scope": "meta.class.footnote-reference",
+        "message": "The footnote '%s' is never defined.",
+        "link": "https://rumdl.dev/md066/"
+      },
+      {
+        "style": "rumdl",
+        "name": "FootnoteValidationUnused",
+        "extends": "conditional",
+        "level": "warning",
+        "scope": "meta.class.footnote",
+        "message": "Nothing refers to the footnote '%s'.",
+        "link": "https://rumdl.dev/md066/"
+      },
+      {
+        "style": "rumdl",
+        "name": "LinkDestinationWhitespace",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & url",
+        "message": "Take the space out from around the link's destination.",
+        "link": "https://rumdl.dev/md062/"
+      },
+      {
+        "style": "rumdl",
+        "name": "ListContinuationIndent",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Line this up with the text of the list item it belongs to.",
+        "link": "https://rumdl.dev/md077/"
+      },
+      {
+        "style": "rumdl",
+        "name": "ListItemSpacing",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(li::first-line)",
+        "message": "Put a blank line above this item, as the rest of its list has.",
+        "link": "https://rumdl.dev/md076/"
+      },
+      {
+        "style": "rumdl",
+        "name": "ListItemSpacingBlank",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(li::first-line)",
+        "message": "Take out the blank line above this item, as the rest of its list has none.",
+        "link": "https://rumdl.dev/md076/"
+      },
+      {
+        "style": "rumdl",
+        "name": "MergeConflict",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Resolve the merge conflict.",
+        "link": "https://rumdl.dev/md092/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NestedCodeFence",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(pre)",
+        "message": "Fence this block with more backticks than the fence inside it.",
+        "link": "https://rumdl.dev/md070/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoDuplicateListMarkers",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(ul) & ~doc(pre)",
+        "message": "Write one list marker, not two.",
+        "link": "https://rumdl.dev/md069/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoEmptySections",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading:is(:only-child, :has(+ section)))",
+        "message": "Put something under this heading before the next one.",
+        "link": "https://rumdl.dev/md082/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoFormattingInHeadings",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading:has(em, strong, code, del))",
+        "message": "Take the formatting out of this heading.",
+        "link": "https://rumdl.dev/md093/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoHrBeforeHeading",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(hr:has(+ section))",
+        "message": "Leave out the rule: the heading under it divides the page.",
+        "link": "https://rumdl.dev/md090/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoMultipleConsecutiveSpaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, dd, dt, blockquote, :heading) & ~doc(pre, table) & ~code",
+        "message": "Use one space, not several.",
+        "link": "https://rumdl.dev/md064/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoMultipleConsecutiveSpacesList",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Use one space, not several.",
+        "link": "https://rumdl.dev/md064/"
+      },
+      {
+        "style": "rumdl",
+        "name": "NoUnclosedComments",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Close this comment with '-->'.",
+        "link": "https://rumdl.dev/md086/"
+      },
+      {
+        "style": "rumdl",
+        "name": "OrphanedTableRows",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p) & ~doc(table)",
+        "message": "This row isn't part of a table: it has no header above it.",
+        "link": "https://rumdl.dev/md075/"
+      },
+      {
+        "style": "rumdl",
+        "name": "ParagraphContinuationIndent",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p) & ~doc(li, blockquote, pre)",
+        "message": "Start this line of the paragraph at the margin.",
+        "link": "https://rumdl.dev/md085/"
+      },
+      {
+        "style": "rumdl",
+        "name": "QuotesDashes",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, table, dd, dt, blockquote, :heading) & ~doc(pre) & ~code",
+        "message": "Use an ASCII quote instead of '%s'.",
+        "link": "https://rumdl.dev/md088/"
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.30.0"
+  },
+  {
     "name": "Microcopy",
     "description": "UI text: sentence-case labels, specific button verbs, error messages that blame or say nothing, filler, and confirmations, with a View for i18n locale files.",
     "homepage": "https://github.com/jdkato/microcopy",
