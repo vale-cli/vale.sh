@@ -1,12 +1,12 @@
 {
 	"v3.30.0": {
 		"highlights": [
-			"**Markup linting.** A rule can read a page as it is written. `raw & doc(...)` selects a page's blocks with their markers and indentation, and a `metric` formula reads counts such as a block's indentation, the blank lines around it, and a heading's level. Blocks are read in Markdown, AsciiDoc, reStructuredText, Org, HTML, and Typst.",
-			"**Scopes inside a block.** In Markdown, code spans, emphasis, links and their labels, URLs, footnotes, and front matter are scopes of their own beside `raw`. `:heading` and `:first-block` join the `doc(...)` selectors.",
-			"**Rule parameters.** Any rule can declare `params`, and a `.vale.ini` sets them with `Style.Rule[name] = value`.",
-			"**Links and anchors.** A page's link targets, image sources, anchors, and fence languages are `meta` scopes, so a rule can report an empty link or a fragment with no anchor.",
-			"**`--cache`.** Vale keeps each file's alerts and lints only the files that changed.",
-			"**`sync --if-needed`.** `vale sync` skips the sync when nothing has changed since the last one."
+			"**[Markup linting](https://docs.vale.sh/topics/markup).** A rule can read a page as it is written. `raw & doc(...)` selects a page's blocks with their markers and indentation, and a `metric` formula reads counts such as a block's indentation, the blank lines around it, and a heading's level. Blocks are read in Markdown, AsciiDoc, reStructuredText, Org, HTML, and Typst.",
+			"**[Scopes inside a block](https://docs.vale.sh/topics/markup#inside-a-block).** In Markdown, code spans, emphasis, links and their labels, URLs, footnotes, and front matter are scopes of their own beside `raw`. `:heading` and `:first-block` join the `doc(...)` selectors.",
+			"**[Rule parameters](https://docs.vale.sh/topics/styles#parameters).** Any rule can declare `params`, and a `.vale.ini` sets them with `Style.Rule[name] = value`.",
+			"**[Links and anchors](https://docs.vale.sh/topics/markup#a-pages-data).** A page's link targets, image sources, anchors, and fence languages are `meta` scopes, so a rule can report an empty link or a fragment with no anchor.",
+			"**[`--cache`](https://docs.vale.sh/topics/cli#options).** Vale keeps each file's alerts and lints only the files that changed.",
+			"**[`sync --if-needed`](https://docs.vale.sh/keys/packages).** `vale sync` skips the sync when nothing has changed since the last one."
 		],
 		"packages": [
 			{
