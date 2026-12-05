@@ -31,15 +31,15 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 	const slug = file.replace(/\.md$/, '');
 	const path = `src/posts/${file}`;
 
+	// The report shows errors only, so the run asks for nothing else.
 	// --no-exit: error-level alerts are data here, not a failed run. The timer
 	// wraps the whole CLI invocation, so the figure is wall-clock time for one
 	// `vale` run on this file -- startup included -- not parse time alone.
 	const started = process.hrtime.bigint();
-	const output = run('--output=JSON', '--no-exit', '--no-global', path);
+	const output = run('--output=JSON', '--no-exit', '--no-global', '--minAlertLevel=error', path);
 	const ms = Number((process.hrtime.bigint() - started) / 1000000n);
 
-	const alerts = Object.values(JSON.parse(output || '{}')).flat();
-	const count = (sev) => alerts.filter((a) => a.Severity === sev).length;
+	const errors = Object.values(JSON.parse(output || '{}')).flat().length;
 
 	const scratch = mkdtempSync(join(tmpdir(), 'lint-posts-'));
 	const prose = join(scratch, file);
@@ -49,9 +49,7 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 	const round = (n) => Math.round(n * 10) / 10;
 
 	posts[slug] = {
-		errors: count('error'),
-		warnings: count('warning'),
-		suggestions: count('suggestion'),
+		errors,
 		words: m.words,
 		sentences: m.sentences,
 		paragraphs: m.paragraphs,

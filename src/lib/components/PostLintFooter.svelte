@@ -13,7 +13,6 @@
 	let { slug }: { slug: string } = $props();
 
 	const post = (report.posts as Record<string, (typeof report.posts)['voices']>)[slug];
-	const alerts = $derived(post ? post.errors + post.warnings + post.suggestions : 0);
 
 	const stats = $derived(
 		post
@@ -35,17 +34,17 @@
 	<footer class="not-prose mt-14 border-t border-border pt-5">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm">
 			<span class="flex items-center gap-1.5">
-				{#if alerts === 0}
+				{#if post.errors === 0}
 					<Check class="h-3.5 w-3.5 text-lime-500" />
 					<span
 						>Linted by <a class="font-medium hover:underline" href="https://vale.sh">Vale</a>
-						{report.vale} in {post.ms}&hairsp;ms — no alerts</span
+						{report.vale} in {post.ms}&hairsp;ms — no errors</span
 					>
 				{:else}
 					<span
 						>Linted by <a class="font-medium hover:underline" href="https://vale.sh">Vale</a>
-						{report.vale} in {post.ms}&hairsp;ms — {post.errors} errors, {post.warnings} warnings,
-						{post.suggestions} suggestions</span
+						{report.vale} in {post.ms}&hairsp;ms — {post.errors}
+						{post.errors === 1 ? 'error' : 'errors'}</span
 					>
 				{/if}
 			</span>

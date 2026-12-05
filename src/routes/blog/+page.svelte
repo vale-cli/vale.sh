@@ -29,7 +29,7 @@
 			.filter(Boolean) as Stats[];
 		return {
 			words: rows.reduce((n, r) => n + r.words, 0),
-			alerts: rows.reduce((n, r) => n + r.errors + r.warnings + r.suggestions, 0)
+			errors: rows.reduce((n, r) => n + r.errors, 0)
 		};
 	});
 
@@ -83,10 +83,12 @@
 			<span class="ml-auto normal-case tracking-normal">
 				{data.posts.length}
 				{data.posts.length === 1 ? 'post' : 'posts'} · {totals.words.toLocaleString('en-US')} words ·
-				{#if totals.alerts === 0}
-					<span class="text-lime-600 dark:text-lime-400">0 alerts</span>
+				{#if totals.errors === 0}
+					<span class="text-lime-600 dark:text-lime-400">0 errors</span>
 				{:else}
-					<span class="text-rose-400">{totals.alerts} alerts</span>
+					<span class="text-rose-400"
+						>{totals.errors} {totals.errors === 1 ? 'error' : 'errors'}</span
+					>
 				{/if}
 			</span>
 		</div>
@@ -123,12 +125,12 @@
 			<p
 				class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular-nums text-muted-foreground"
 			>
-				{#if s.errors + s.warnings + s.suggestions === 0}
+				{#if s.errors === 0}
 					<span class="flex items-center gap-1 text-lime-600 dark:text-lime-400">
-						<Check class="h-3 w-3" /> 0 alerts
+						<Check class="h-3 w-3" /> 0 errors
 					</span>
 				{:else}
-					<span class="text-rose-400">{s.errors + s.warnings + s.suggestions} alerts</span>
+					<span class="text-rose-400">{s.errors} {s.errors === 1 ? 'error' : 'errors'}</span>
 				{/if}
 				<span>grade {s.grade}</span>
 				<span>{s.words.toLocaleString('en-US')} words</span>

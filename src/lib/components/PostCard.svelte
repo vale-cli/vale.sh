@@ -65,13 +65,12 @@
 			<p
 				class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular-nums text-muted-foreground"
 			>
-				{#if stats.errors + stats.warnings + stats.suggestions === 0}
+				{#if stats.errors === 0}
 					<span class="flex items-center gap-1 text-lime-600 dark:text-lime-400">
-						<Check class="h-3 w-3" /> 0 alerts
+						<Check class="h-3 w-3" /> 0 errors
 					</span>
 				{:else}
-					<span class="text-rose-400"
-						>{stats.errors + stats.warnings + stats.suggestions} alerts</span
+					<span class="text-rose-400">{stats.errors} {stats.errors === 1 ? 'error' : 'errors'}</span
 					>
 				{/if}
 				<span>grade {stats.grade}</span>
