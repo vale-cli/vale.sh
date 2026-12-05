@@ -1,12 +1,12 @@
 ---
 title: 'Vale lints markup now'
 description: 'The v3.30.0 release of Vale can lint a page''s markup as well as its prose, and a new package reproduces markdownlint rule for rule.'
-date: '2026-12-01'
+date: '2026-12-05'
 tags: ['formats', 'releases']
 release: 'v3.30.0'
 motif: 'markup'
 imageAlt: 'A Markdown page sketched as four outlined blocks, a heading, a list, a table, and a code block, with their markers lit and one alert on a list marker.'
-draft: true
+draft: false
 ---
 
 <script>
