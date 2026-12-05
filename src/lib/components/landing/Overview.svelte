@@ -5,19 +5,24 @@
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import type { Stats } from '$lib/types/stats';
 	import { assistants } from '$lib/assistants';
-	import { fields } from '$lib/data/fields';
+	import type { AdopterBand } from '$lib/types/adopter-band';
+	import BrandIcon from './BrandIcon.svelte';
 
 	let {
 		stats,
 		adopters,
-		styleGuides
+		marks
 	}: {
 		stats: Stats;
 		/** How many teams the adopter list holds. */
 		adopters: number;
-		/** How many guides the style guide explorer compares. */
-		styleGuides: number;
+		/** The adopter band's marks; the hero shows the first few. */
+		marks: AdopterBand['marks'];
 	} = $props();
+
+	// One row on a wide screen. The whole band, with its receipts, is the
+	// configs section the row links to.
+	const logos = $derived(marks.slice(0, 6));
 
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 	// Three figures beside the headline. Each is a fact with a page behind it.
@@ -126,30 +131,21 @@
 		</div>
 
 		<!--
-			One card per kind of writing, each opening its guide: the packages,
-			a starting config checked against Vale, and the teams who run it.
-			The entries live in $lib/data/fields, which the guides read too.
+			Who runs it, before anything else is argued. Marks only: the
+			stories and the receipts are in the configs section this opens.
 		-->
-		<nav class="guides" aria-labelledby="guides-title">
-			<p class="guides-title" id="guides-title">Find the guide for what you write</p>
-			<ul>
-				{#each fields as f (f.id)}
-					<li>
-						<a href="/for/{f.id}">
-							<span class="guide-icon"><f.icon aria-hidden="true" /></span>
-							<span class="guide-name">{f.label}</span>
-							<span class="guide-summary">{f.summary}</span>
-							<span class="guide-more" aria-hidden="true">Read the guide →</span>
-						</a>
-					</li>
+		<a class="logos" href="#configs">
+			<span class="logos-title">In production at</span>
+			<span class="logos-row">
+				{#each logos as mark (mark.name)}
+					<span class="logo">
+						<BrandIcon name={mark.name} slug={mark.slug} avatar={mark.avatar} size="h-6 w-6" />
+						{mark.name}
+					</span>
 				{/each}
-			</ul>
-			<p class="guides-explorer">
-				Comparing house styles? <a href="/guides"
-					>Browse {styleGuides} open style guides side by side →</a
-				>
-			</p>
-		</nav>
+			</span>
+			<span class="logos-more">All {adopters} <span aria-hidden="true">→</span></span>
+		</a>
 	</div>
 </section>
 
@@ -202,7 +198,7 @@
 	}
 	.hero-grid {
 		position: relative;
-		padding-block: 64px 48px;
+		padding-block: 96px 32px;
 	}
 	.hero-copy {
 		display: grid;
@@ -341,13 +337,24 @@
 		outline-offset: 4px;
 	}
 	/*
-		Six cards, three across on a wide screen, two on a tablet, one on a
-		phone. Each is a whole link: icon, name, a line on what it covers.
+		A band across the foot of the hero, ruled off from the copy: a label,
+		the marks, and the count that links on.
 	*/
-	.guides {
-		margin-top: 48px;
+	.logos {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px 32px;
+		margin-top: 64px;
+		padding-top: 24px;
+		border-top: 1px solid hsl(var(--border));
+		color: hsl(var(--foreground));
 	}
-	.guides-title {
+	.logos:hover {
+		text-decoration: none;
+	}
+	.logos-title,
+	.logos-more {
 		font:
 			500 11px/1.6 ui-monospace,
 			monospace;
@@ -355,87 +362,24 @@
 		text-transform: uppercase;
 		color: hsl(var(--muted-foreground));
 	}
-	.guides ul {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 12px;
-		margin: 16px 0 0;
-		padding: 0;
-		list-style: none;
-	}
-	.guides a {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		grid-template-rows: auto 1fr auto;
-		gap: 4px 14px;
-		height: 100%;
-		padding: 18px 20px;
-		border: 1px solid hsl(var(--border));
-		border-radius: 12px;
-		background: hsl(var(--card));
-		box-shadow: var(--shadow-sm);
-		color: hsl(var(--foreground));
-		transition: border-color 0.15s;
-	}
-	.guides a:hover {
-		text-decoration: none;
-		border-color: hsl(var(--primary) / 0.5);
-	}
-	.guide-icon {
-		grid-row: 1 / -1;
+	.logos-row {
 		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
-		width: 36px;
-		height: 36px;
-		border: 1px solid hsl(var(--primary) / 0.2);
-		border-radius: 9px;
-		background: hsl(var(--primary) / 0.08);
-		color: hsl(var(--primary));
+		justify-content: space-between;
+		gap: 14px 28px;
 	}
-	.guide-icon :global(svg) {
-		width: 17px;
-		height: 17px;
-	}
-	.guide-name {
-		font-size: 15px;
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 14px;
 		font-weight: 500;
+		white-space: nowrap;
 	}
-	.guide-summary {
-		font-size: 13px;
-		line-height: 1.55;
-		color: hsl(var(--muted-foreground));
-	}
-	.guide-more {
-		margin-top: 8px;
-		font-size: 12px;
-		font-weight: 500;
+	.logos:hover .logos-more {
 		color: hsl(var(--primary));
-	}
-	.guides-explorer {
-		margin-top: 16px;
-		font:
-			12px/1.8 ui-monospace,
-			monospace;
-		color: hsl(var(--muted-foreground));
-	}
-	.guides .guides-explorer a {
-		display: inline;
-		padding: 0;
-		border: 0;
-		background: none;
-		box-shadow: none;
-		color: hsl(var(--foreground));
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		text-decoration-color: hsl(var(--border));
-	}
-	.guides .guides-explorer a:hover {
-		text-decoration-color: currentColor;
-	}
-	.guides a:hover .guide-more {
-		text-decoration: underline;
-		text-underline-offset: 3px;
 	}
 	.agent-strip {
 		display: flex;
@@ -462,9 +406,6 @@
 		font-size: 10px;
 	}
 	@media (max-width: 1000px) {
-		.guides ul {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 		/* Two columns this narrow leave a hole under the headline, and one
 		   column leaves the right half empty. So the headline takes the full
 		   width, and under it the paragraph and the buttons share a row. */
@@ -545,11 +486,11 @@
 		.intro {
 			font-size: 16px;
 		}
-		.guides {
-			margin-top: 32px;
+		.logos {
+			margin-top: 40px;
 		}
-		.guides ul {
-			grid-template-columns: minmax(0, 1fr);
+		.logos-row {
+			justify-content: flex-start;
 		}
 	}
 	@media (max-width: 400px) {
