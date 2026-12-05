@@ -438,6 +438,59 @@ function savings() {
 	return out;
 }
 
+/** A page's blocks outlined and named, as PostBanner's 'markup' motif draws them. */
+function markup() {
+	const cell = (lit) => [
+		[2, 1],
+		[26, lit],
+		[2, 1],
+		[26, lit],
+		[2, 1],
+		[26, lit],
+		[2, 1]
+	];
+	const blocks = [
+		{ name: ':heading', rows: [[0, [[12, 1], [58]]], [0, [[86]]], [0, [[62]]]] },
+		{
+			name: 'ul',
+			rows: [
+				[0, [[5, 1], [66]]],
+				[0, [[5, 2], [44]], '6:1'],
+				[0, [[5, 1], [58]]],
+				[1, [[5, 1], [40]]]
+			]
+		},
+		{ name: 'table', rows: [[0, cell()], [0, cell(1)], [0, cell()], [0, cell()]] },
+		{ name: 'pre.fenced', rows: [[0, [[34, 1]]], [0, [[72]]], [1, [[50]]], [0, [[34, 1]]]] }
+	];
+	const gap = 24;
+	const pad = 18;
+	const colW = (PANE.w - 3 * gap) / 4;
+	const top = PANE.y - 12;
+	const boxH = PANE.h + 24;
+	const rowH = (boxH - 44) / 4;
+	let out = '';
+	blocks.forEach((block, c) => {
+		const x0 = PANE.x + c * (colW + gap);
+		out += `<rect x="${x0}" y="${top}" width="${colW}" height="${boxH}" rx="10" fill="none" stroke="${C.lime}" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="7 6"/>`;
+		out += `<text x="${x0 + pad}" y="${top + 28}" font-family="${MONO}" font-size="17" fill="${C.muted}">${block.name}</text>`;
+		const inner = colW - 2 * pad - 50;
+		block.rows.forEach(([indent, parts, alert], i) => {
+			const y = top + 40 + i * rowH + (rowH - 14) / 2;
+			let x = x0 + pad + indent * 20;
+			parts.forEach(([w, tone]) => {
+				const width = (inner * w) / 100;
+				out += `<rect x="${x}" y="${y}" width="${width}" height="14" rx="3" fill="${tone === 2 ? C.rose : tone ? C.lime : C.faint}"/>`;
+				x += width + 5;
+			});
+			if (alert) {
+				out += `<text x="${x + 6}" y="${y + 13}" font-family="${MONO}" font-size="16" fill="${C.rose}">${alert}</text>`;
+			}
+		});
+	});
+	return out;
+}
+
 // Rough two-line wrap for the title; 44 characters fits at 46px.
 function wrap(title) {
 	if (title.length <= 46) return [title];
@@ -472,7 +525,7 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 								? 'vale docs/'
 								: meta.motif === 'onboard'
 									? '/vale:onboard'
-									: meta.motif === 'spelling'
+									: meta.motif === 'spelling' || meta.motif === 'markup'
 										? 'vale docs/'
 										: `vale ${slug}.md`;
 	const art =
@@ -496,6 +549,8 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 											? onboard()
 											: meta.motif === 'spelling'
 												? spelling()
+												: meta.motif === 'markup'
+												? markup()
 												: sketch(slug);
 
 	const lines = wrap(meta.title);

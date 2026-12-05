@@ -1,0 +1,35 @@
+{
+	"extraKnownMarketplaces": {
+		"agent-tools": {
+			"source": {
+				"source": "github",
+				"repo": "vale-cli/agent-tools"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"vale@agent-tools": true
+	},
+	"env": {
+		"VALE_HOOK_LEVEL": "warning"
+	},
+	"permissions": {
+		"allow": [
+			"Bash(vale *)",
+			"Bash(pnpm test*)",
+			"Bash(pnpm run check)",
+			"Bash(pnpm run lint)",
+			"Bash(pnpm run validate)",
+			"Bash(node --test *)",
+			"Bash(npx prettier --check *)"
+		],
+		"deny": [
+			"Read(./.env)",
+			"Read(./.env.*)",
+			"Bash(pnpm run dev*)",
+			"Bash(pnpm dev*)",
+			"Bash(pnpm run preview*)",
+			"Bash(pnpm preview*)"
+		]
+	}
+}

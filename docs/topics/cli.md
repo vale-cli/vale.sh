@@ -35,6 +35,7 @@ The environment variables `ls-vars` reports are all Vale reads:
 | `VALE_MODELS_URL`    | Where `sync` downloads [language models](../keys/lang.md) from: a URL or a directory that contains one archive per language.       |
 | `VALE_GRAMMARS_URL`  | Where `sync` downloads [grammars](../keys/grammars.md) from: a URL or a directory that contains one archive per grammar.             |
 | `VALE_GRAMMARS_PATH` | A directory of grammar modules, read when the `StylesPath` has none.                                                                 |
+| `VALE_CACHE_DIR`     | Where [`--cache`](cli.md#options) keeps its results, in place of the user's cache folder.                                            |
 
 ## [Commands](cli.md#commands)
 
@@ -64,6 +65,7 @@ VALE_STYLES_PATH   | Specify the location of the default StylesPath.            
 VALE_MODELS_URL    | Where `vale sync` downloads language models from: a URL or a directory holding one archive per language.        | ✗
 VALE_GRAMMARS_URL  | Where `vale sync` downloads grammars from: a URL or a directory holding one archive per grammar.                 | ✗
 VALE_GRAMMARS_PATH | A directory of tree-sitter grammar modules, read when the StylesPath has none.                                   | ✗
+VALE_CACHE_DIR     | Where `--cache` keeps its results, in place of the user's cache folder.                                          | ✗
 ```
 
 ## [Options](cli.md#options)
@@ -78,6 +80,7 @@ VALE_GRAMMARS_PATH | A directory of tree-sitter grammar modules, read when the S
 | `--ext`            | <p>The format to read stdin as, by file extension.<br><code>$ echo "_This_ is Markdown" &#124; vale --ext=.md</code></p>                                                                                                                                         |
 | `--path`           | <p>The file stdin stands for, so its configuration section and format apply and its path appears in the report.<br><code>$ cat draft.md &#124; vale --path=docs/draft.md</code></p>                                                                              |
 | `--ignore-syntax`  | <p>Read every file as plain text, line by line, with no markup parsing.<br><code>$ vale --ignore-syntax README.md</code></p>                                                                                                                                     |
+| `--cache`          | <p>Keep each file's alerts and lint only the files that changed since. The results are kept in the user's cache folder, or in <code>VALE_CACHE_DIR</code>, and a change to the binary, the configuration, a style, or a <code>VALE_</code> variable starts them over. Results unread for a month are removed.<br><code>$ vale --cache docs/</code></p> |
 | `--no-exit`        | <p>Exit 0 even when errors were found.<br><code>$ vale --no-exit README.md</code></p>                                                                                                                                                                            |
 | `--no-wrap`        | <p>Do not wrap long messages in the <code>CLI</code> format.<br><code>$ vale --no-wrap README.md</code></p>                                                                                                                                                      |
 | `--no-color`       | <p>Do not color the <code>CLI</code> format.<br><code>$ vale --no-color README.md</code></p>                                                                                                                                                                     |

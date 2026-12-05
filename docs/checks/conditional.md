@@ -9,7 +9,7 @@ Learn about the conditional extension point.
 | `second`     | `string` | The consequent of the statement.                                          |
 | `vocab`      | `bool`   | If false, disables all active vocabularies for this rule (default: true). |
 | `exceptions` | `array`  | An array of strings to be ignored.                                        |
-| `in`         | `string` | The [View](../topics/views.md) scope `second` is looked for in. Without it, `second` is looked for in the same scope as `first`. |
+| `in`         | `string` | The [View](../topics/views.md) or [`meta`](../topics/markup.md#a-pages-data) scope `second` is looked for in. Without it, `second` is looked for in the same scope as `first`. |
 
 ```yaml
 extends: conditional
@@ -128,3 +128,21 @@ in: trailer
 ```
 
 The alert is reported on the subject's `!`. The reverse, a footer that needs the `!`, is the same rule with `scope` and `in` swapped. An `in` that no View defines is an error when the rule loads.
+
+## [Across a page's data](conditional.md#across-a-pages-data)
+
+{% hint style="info" %}
+Requires Vale v3.30.0 or later.
+{% endhint %}
+
+`in` reads a document's [`meta` scopes](../topics/markup.md#a-pages-data) the same way. A link to a fragment needs a heading on the page with that id:
+
+```yaml
+extends: conditional
+message: "No heading on this page is '%s'."
+level: error
+scope: meta.class.url
+first: '(?<=^#).+$'
+second: '^(.+)$'
+in: meta.class.anchor
+```

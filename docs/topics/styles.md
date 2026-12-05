@@ -52,6 +52,7 @@ Each rule opens with the same fields, followed by the arguments its check takes:
 | `action`      | No       |              | <p>The fix. See <a href="actions.md">Actions</a>.<br><code>action: { name: replace }</code></p>                                                                                    |
 | `limit`       | No       |              | <p>The most times the rule may fire in one file.<br><code>limit: 3</code></p>                                                                                                      |
 | `matchcase`   | No       | `false`      | <p>Adapt a suggested replacement to the case of the text it replaces.<br><code>matchcase: true</code></p>                                                                          |
+| `params`      | No       |              | <p>Values a project can set from its configuration. See <a href="styles.md#parameters">Parameters</a>.<br><code>params: { max: 3 }</code></p> |
 
 ### [The checks](styles.md#the-checks)
 
@@ -120,6 +121,43 @@ Std.SentenceLength[max] = 30
 A rule named on its own, `House.Hedging = YES`, loads even when its style is not in `BasedOnStyles`: every segment after the style is a path, and Vale reads that one file.
 
 The bracket key takes a scalar (a number, a boolean, or a level). It refuses the keys that make a rule what it is, `message`, `link`, `tokens`, `swap`, `exceptions`, and the rest, because changing those is authoring. For that, extend the rule.
+
+## [Parameters](styles.md#parameters)
+
+{% hint style="info" %}
+Requires Vale v3.30.0 or later.
+{% endhint %}
+
+A rule can name the values a project is likely to want its own way, so that changing one is a line of configuration and not a copy of the rule. `params` lists them with their defaults, and the rule writes each where it says `${name}`:
+
+```yaml
+# House/HeadingPunctuation.yml
+extends: existence
+message: "Don't end a heading with '%s' (${guide})."
+nonword: true
+scope: heading
+params:
+  marks: ['.', '!']
+  guide: house style
+tokens:
+  - '[a-z](?:${marks})$'
+```
+
+A project sets one with a bracket key in its [`.vale.ini`](.vale.ini.md#parameters):
+
+```ini
+House.HeadingPunctuation[marks] = ?, !
+House.HeadingPunctuation[guide] = team style
+```
+
+Where a value is written decides how it is read:
+
+| Written in                                                                          | Read as                                                                                             |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| A pattern: `tokens`, `exceptions`, `raw`, `token`, `first`, `second`, a `swap` key   | The text it spells, so a `.` is a period and a `?` a question mark. A list is any one of its items. |
+| Anywhere else, such as `message` or `scope`                                          | As written.                                                                                         |
+
+A parameter whose default is a list is set as a list, its items divided by commas, or by semicolons when an item holds a comma. A `${name}` that isn't one of the rule's parameters is left as written, and a bracket key that names no parameter is an error. `level` can't be a parameter: a rule's level is set with `Style.Rule = level`.
 
 ## [Extending another rule](styles.md#extending-another-rule)
 

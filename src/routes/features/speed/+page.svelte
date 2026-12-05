@@ -18,8 +18,7 @@
 	/*
 		Four real documentation sets, each linted with the configuration its own
 		project ships. Rule counts differ more than corpus sizes do, which is why
-		the picker shows both — a faster project here is usually a lighter rule
-		set, not a better one.
+		the picker shows both.
 	*/
 	const projects = [
 		{
@@ -37,9 +36,9 @@
 			pages: 1056,
 			mb: 7.66,
 			rules: 14,
-			seconds: 5.57,
+			seconds: 4.84,
 			note: 'Fourteen rules they wrote themselves, with per-directory overrides that relax them for generated reference content and release notes.',
-			levels: { suggestion: 86, warning: 300, error: 362 }
+			levels: { suggestion: 86, warning: 300, error: 361 }
 		},
 		{
 			id: 'gitlab',
@@ -57,9 +56,9 @@
 			pages: 2826,
 			mb: 31.3,
 			rules: 82,
-			seconds: 12.8,
-			note: 'The largest corpus here and the most rules. Excludes one 4.5 MB generated GraphQL reference; including it the run takes 14 s.',
-			levels: { suggestion: 15214, warning: 9789, error: 16 }
+			seconds: 6.02,
+			note: 'The largest corpus here and the most rules. Excludes one 4.5 MB generated GraphQL reference; including it the run takes about as long.',
+			levels: { suggestion: 15214, warning: 9788, error: 18 }
 		},
 		{
 			id: 'ti',
@@ -76,9 +75,9 @@
 			pages: 632,
 			mb: 5.61,
 			rules: 38,
-			seconds: 8.9,
+			seconds: 1.81,
 			note: 'Every embedded-systems manual in the SDK, checked against the Red Hat style and their own vocabulary. Vale reads reStructuredText itself, so no Python runs alongside it.',
-			levels: { suggestion: 28650, warning: 12270, error: 1018 }
+			levels: { suggestion: 28730, warning: 12448, error: 1020 }
 		},
 		{
 			id: 'circleci',
@@ -95,9 +94,9 @@
 			pages: 812,
 			mb: 6.15,
 			rules: 62,
-			seconds: 11.7,
-			note: 'Eight hundred AsciiDoc pages against 62 rules, in under twelve seconds. Vale reads AsciiDoc itself, so no Ruby runs alongside it.',
-			levels: { suggestion: 8792, warning: 6123, error: 3328 }
+			seconds: 5.96,
+			note: 'Eight hundred AsciiDoc pages against 62 rules, in about six seconds. Vale reads AsciiDoc itself, so no Ruby runs alongside it.',
+			levels: { suggestion: 8811, warning: 6208, error: 3359 }
 		}
 	];
 
@@ -108,7 +107,7 @@
 
 	/*
 		The severity split from that same run. It is on a speed page because it is
-		the context the raw total needs: 25,019 alerts is not 25,019 defects, and
+		the context the raw total needs: 25,020 alerts is not 25,020 defects, and
 		the shape of the split is what lets a team run every rule without the
 		pipeline becoming noise.
 	*/
@@ -147,10 +146,10 @@
 	);
 
 	const page = [
-		{ label: 'Vale', value: 39 },
-		{ label: '+ Microsoft', value: 75 },
-		{ label: '+ Google', value: 85 },
-		{ label: '+ write-good, proselint', value: 124 }
+		{ label: 'Vale', value: 36 },
+		{ label: '+ Microsoft', value: 57 },
+		{ label: '+ Google', value: 64 },
+		{ label: '+ write-good, proselint', value: 130 }
 	];
 
 	const local = [
@@ -186,7 +185,7 @@
 	];
 
 	const description =
-		"Vale checks about 220 documentation pages a second—GitLab's 2,826-page repository, 31.3 MB against 82 rules, in under 13 seconds.";
+		"Vale checks about 470 documentation pages a second—GitLab's 2,826-page repository, 31.3 MB against 82 rules, in about 6 seconds.";
 </script>
 
 <MetaTags
@@ -226,9 +225,10 @@
 		</p>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Format moves this number more than corpus size does, and Vale parses all three of these
-			formats itself: Markdown at about 5 ms a page, reStructuredText and AsciiDoc at about 14 ms.
-			Rule count matters second: Docker runs fourteen rules, GitLab eighty-two.
+			Vale parses all three of these formats itself, so format is not what separates these runs:
+			per page of wall clock they range from about 2 ms for GitLab's Markdown to about 7 ms for
+			CircleCI's AsciiDoc. What the rules do matters more than how many there are: Docker runs
+			fourteen rules, GitLab eighty-two.
 		</p>
 		<p class="mt-8 text-sm leading-relaxed text-foreground/85">
 			Every rule ran against every page—no sampling, no incremental cache. Each project links to its
@@ -252,7 +252,7 @@
 			The shapes differ because the policies do. GitLab reserves <code
 				class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">error</code
 			>
-			for 16 findings across 2,826 pages and lets the rest inform; Docker puts nearly half of its findings
+			for 18 findings across 2,826 pages and lets the rest inform; Docker puts nearly half of its findings
 			there. Neither is wrong—the level is set per rule, so the decision about what stops a build gets
 			made once, in the rule, instead of being argued over in review.
 		</p>
@@ -270,7 +270,7 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Going from one style guide to five adds 85 ms. Most of even that is the one-time cost of
+			Going from one style guide to five adds 94 ms. Most of even that is the one-time cost of
 			loading and compiling the rules, paid on every CLI invocation—which is why the language
 			server, which pays it once and then keeps the styles in memory, can re-lint as you type.
 		</p>
@@ -342,8 +342,8 @@
 		<div class="mt-6 rounded-xl border border-border bg-muted p-5">
 			<h3 class="text-sm font-medium text-foreground">How these were measured</h3>
 			<p class="mt-2 text-sm leading-relaxed text-foreground/85">
-				Vale v3.28.1, built from commit
-				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">58f0dbfb</code>, on an
+				Vale v3.30.0, built from commit
+				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">6d0f15d5</code>, on an
 				Apple M1 with 8 cores, macOS 15.7. The {current.name} figures use commit
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">{current.commit}</code>
 				and the

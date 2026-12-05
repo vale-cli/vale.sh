@@ -16,6 +16,9 @@ Thumbs.db
 !.env.example
 !.env.test
 
+# Personal Claude Code settings; .claude/settings.json is shared.
+.claude/settings.local.json
+
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
@@ -34,4 +37,5 @@ src/lib/data/tools/engine.local.json
 # Written by `vale sync`.
 .github/styles/*
 !.github/styles/config/
+!.github/styles/Blog/
 .github/styles/config/templates/ai-tells-agent.tmpl

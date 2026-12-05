@@ -1,0 +1,5 @@
+extends: metric
+message: "Sentences average %s words, and the voice runs from 15.2 to 23.9. Below it, join the ones that share an idea. Above it, split the ones with two."
+level: suggestion
+formula: round(10 * words / sentences) / 10
+condition: "> 23.9 || round(10 * words / sentences) / 10 < 15.2"

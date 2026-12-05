@@ -73,6 +73,23 @@ This allows you to write more complex patterns without having to worry about any
 
 The `message` key is a string that will be used to generate the final message when a match is found. The (optional) `%s` placeholder will be replaced with the matched text. A rule with an [action](../topics/actions.md) may use a second `%s`, which is the fix.
 
+## [Without tokens](existence.md#without-tokens)
+
+{% hint style="info" %}
+Requires Vale v3.30.0 or later.
+{% endhint %}
+
+On a part of the [page as written](../topics/markup.md#a-scope-as-the-whole-rule), the scope can be the whole rule. With no `tokens` or `raw`, the rule reports what its scope selects, where that starts:
+
+```yaml
+extends: existence
+message: "No definition on this page has this label."
+level: error
+scope: 'raw & link.full.undefined'
+```
+
+`raw` alone, and any scope of prose, still require `tokens`.
+
 ## Affix flags
 
 {% hint style="info" %}

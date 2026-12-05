@@ -10,6 +10,8 @@ When writing conditions, be sure to use floating-point numbers. For example, use
 | ----------- | -------- | -------------------------------------------------------------- |
 | `formula`   | `string` | A formula of pre-defined variables to be evaluated.            |
 | `condition` | `string` | A binary condition upon which `formula` will trigger an alert. |
+| `max`       | `number` | The largest value `formula` may have, in place of a `condition`. |
+| `min`       | `number` | The smallest value `formula` may have, in place of a `condition`. |
 
 `metric` enforces arbitrary formulas based on pre-defined, built-in variables.
 
@@ -113,3 +115,39 @@ A `condition` is a comparison against the formula's result: `>`, `<`, `==`, `!=`
 ## [message](metric.md#message)
 
 The result of a `formula` will be compared to its `condition` and inserted into its `message` format specifier (`%s`).
+
+## [Bounds](metric.md#bounds)
+
+{% hint style="info" %}
+Requires Vale v3.30.0 or later.
+{% endhint %}
+
+`max` and `min` bound a formula the way they bound a count in [`occurrence`](occurrence.md). Unlike a number inside a `condition`, a bound is a value a configuration can set:
+
+```yaml
+# styles/House/LineLength.yml
+extends: metric
+message: "Keep lines to 80 characters."
+level: suggestion
+scope: 'raw & doc(p, li)'
+formula: width
+max: 80
+```
+
+```ini
+House.LineLength[max] = 100
+```
+
+A formula that is itself a comparison is the whole test. Without a `condition`, `max`, or `min`, the rule reports each block the formula is true of:
+
+```yaml
+extends: metric
+message: "Put a blank line before a heading."
+level: warning
+scope: 'raw & doc(:heading)'
+formula: blank_before < 1 && first == 0
+```
+
+## [Layout](metric.md#layout)
+
+On a [block as written](../topics/markup.md#blocks-as-written), a formula reads the block's layout in place of its prose, such as its indentation and the blank lines around it. [Markup](../topics/markup.md#layout) lists each count.

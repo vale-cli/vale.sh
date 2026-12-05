@@ -305,7 +305,7 @@
 					</div>
 					<div>
 						<dt>Start to finish</dt>
-						<dd>&lt;20<span>s</span></dd>
+						<dd>~6<span>s</span></dd>
 					</div>
 				</dl>
 			</div>

@@ -1,0 +1,5 @@
+extends: metric
+message: "Reading ease is %s, and the voice runs from 34.4 to 65.3. Below it, shorten the longest sentences. Above it, join short sentences and explain more."
+level: suggestion
+formula: round(10 * flesch_reading_ease) / 10
+condition: "> 65.3 || round(10 * flesch_reading_ease) / 10 < 34.4"

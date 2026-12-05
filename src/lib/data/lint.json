@@ -1,11 +1,11 @@
 {
 	"vale": "master",
-	"generated": "2026-11-19",
+	"generated": "2026-12-05",
 	"posts": {
 		"case-study-epic-lore": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 18,
+			"warnings": 8,
+			"suggestions": 10,
 			"words": 1062,
 			"sentences": 57,
 			"paragraphs": 22,
@@ -14,12 +14,12 @@
 			"smog": 10.6,
 			"complex": 8,
 			"minutes": 5,
-			"ms": 50
+			"ms": 164
 		},
 		"case-study-gov-uk": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 8,
+			"warnings": 7,
+			"suggestions": 9,
 			"words": 944,
 			"sentences": 51,
 			"paragraphs": 20,
@@ -28,12 +28,12 @@
 			"smog": 10.4,
 			"complex": 8,
 			"minutes": 5,
-			"ms": 49
+			"ms": 147
 		},
 		"case-study-pnpm": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 22,
+			"warnings": 9,
+			"suggestions": 18,
 			"words": 1838,
 			"sentences": 119,
 			"paragraphs": 42,
@@ -42,12 +42,12 @@
 			"smog": 9,
 			"complex": 5,
 			"minutes": 9,
-			"ms": 55
+			"ms": 189
 		},
 		"case-study-rubin-observatory": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 19,
+			"warnings": 11,
+			"suggestions": 6,
 			"words": 1604,
 			"sentences": 89,
 			"paragraphs": 34,
@@ -56,12 +56,12 @@
 			"smog": 10,
 			"complex": 7,
 			"minutes": 8,
-			"ms": 53
+			"ms": 172
 		},
 		"commits": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 18,
+			"warnings": 6,
+			"suggestions": 5,
 			"words": 1289,
 			"sentences": 69,
 			"paragraphs": 24,
@@ -70,12 +70,12 @@
 			"smog": 9.5,
 			"complex": 5,
 			"minutes": 6,
-			"ms": 53
+			"ms": 162
 		},
 		"diataxis": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 11,
+			"warnings": 4,
+			"suggestions": 11,
 			"words": 1115,
 			"sentences": 53,
 			"paragraphs": 17,
@@ -84,12 +84,12 @@
 			"smog": 11,
 			"complex": 8,
 			"minutes": 6,
-			"ms": 58
+			"ms": 151
 		},
 		"journals": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 10,
+			"warnings": 5,
+			"suggestions": 5,
 			"words": 1371,
 			"sentences": 81,
 			"paragraphs": 28,
@@ -98,13 +98,27 @@
 			"smog": 11.1,
 			"complex": 10,
 			"minutes": 7,
-			"ms": 51
+			"ms": 171
+		},
+		"markup": {
+			"errors": 4,
+			"warnings": 3,
+			"suggestions": 0,
+			"words": 1446,
+			"sentences": 82,
+			"paragraphs": 37,
+			"grade": 7.1,
+			"ease": 75.6,
+			"smog": 9,
+			"complex": 6,
+			"minutes": 7,
+			"ms": 160
 		},
 		"onboard": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
-			"words": 2222,
+			"errors": 24,
+			"warnings": 13,
+			"suggestions": 11,
+			"words": 2226,
 			"sentences": 146,
 			"paragraphs": 45,
 			"grade": 6.6,
@@ -112,11 +126,11 @@
 			"smog": 9.5,
 			"complex": 6,
 			"minutes": 11,
-			"ms": 54
+			"ms": 271
 		},
 		"openapi": {
-			"errors": 0,
-			"warnings": 0,
+			"errors": 3,
+			"warnings": 2,
 			"suggestions": 0,
 			"words": 687,
 			"sentences": 41,
@@ -126,12 +140,12 @@
 			"smog": 12.1,
 			"complex": 11,
 			"minutes": 3,
-			"ms": 47
+			"ms": 141
 		},
 		"quality-gate": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 20,
+			"warnings": 12,
+			"suggestions": 12,
 			"words": 1553,
 			"sentences": 81,
 			"paragraphs": 22,
@@ -140,12 +154,12 @@
 			"smog": 10.1,
 			"complex": 6,
 			"minutes": 8,
-			"ms": 51
+			"ms": 190
 		},
 		"spelling": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 13,
+			"warnings": 6,
+			"suggestions": 1,
 			"words": 1379,
 			"sentences": 78,
 			"paragraphs": 23,
@@ -154,12 +168,12 @@
 			"smog": 10.8,
 			"complex": 9,
 			"minutes": 7,
-			"ms": 43
+			"ms": 164
 		},
 		"std": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 14,
+			"warnings": 6,
+			"suggestions": 3,
 			"words": 1051,
 			"sentences": 69,
 			"paragraphs": 26,
@@ -168,11 +182,11 @@
 			"smog": 9.7,
 			"complex": 6,
 			"minutes": 5,
-			"ms": 56
+			"ms": 153
 		},
 		"testing-rules": {
-			"errors": 0,
-			"warnings": 0,
+			"errors": 12,
+			"warnings": 7,
 			"suggestions": 0,
 			"words": 785,
 			"sentences": 49,
@@ -182,12 +196,12 @@
 			"smog": 8.5,
 			"complex": 5,
 			"minutes": 4,
-			"ms": 48
+			"ms": 144
 		},
 		"voices": {
-			"errors": 0,
-			"warnings": 0,
-			"suggestions": 0,
+			"errors": 35,
+			"warnings": 12,
+			"suggestions": 4,
 			"words": 1762,
 			"sentences": 131,
 			"paragraphs": 40,
@@ -196,7 +210,7 @@
 			"smog": 9.3,
 			"complex": 7,
 			"minutes": 9,
-			"ms": 54
+			"ms": 210
 		}
 	}
 }

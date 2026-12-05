@@ -191,7 +191,7 @@ A digest works on a URL, a path to an archive, and a name from the library. Howe
 
 ## [Ordering](packages.md#ordering)
 
-Configuration is read in this order: each package's `.vale.ini` in the order `Packages` lists them, then your own file.
+Configuration is read in this order: each package's `.vale.ini` in the order `Packages` lists them, then the user-level file, then your project's. See [Layering](../topics/.vale.ini.md#layering).
 
 ```ini
 Packages = pkg1, pkg2

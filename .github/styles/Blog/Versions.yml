@@ -1,0 +1,6 @@
+extends: existence
+message: "Write a release with its v, as in 'the v3.30.0 release of Vale', not '%s'."
+level: warning
+nonword: true
+tokens:
+  - '\bVale \d+\.\d+(?:\.\d+)?\b'

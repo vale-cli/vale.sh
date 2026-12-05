@@ -19,6 +19,61 @@ BasedOnStyles = Voices, Direct
 
 `Voices` is the shared core, inflated words, throat-clearing, weasel attribution, recap endings, and is always on. `Direct`, `GenZ`, `Coach`, `Simple`, and `Claude` each add one voice beside it. `Claude` is derived from the formatting section of the published system prompts for Claude and is the demonstration of the argument: that section of a production prompt is already a linter. Voices requires Vale v3.20.0 or later and builds on [Std](https://github.com/vale-cli/Std).
 
+### [A voice of your own](agents.md#a-voice-of-your-own)
+
+Voices checks a draft against a voice that someone else described. To check it against yours, start from writing you already have.
+
+**Collect a corpus.** Put a few pieces you wrote in a directory, as Markdown. The corpus is the definition of the voice. The rules and the numbers below are both measured from it.
+
+**Write a style from it.** A rule belongs in the style when it reports nothing in the corpus and reports the drafts you would reject. If the corpus never has a statement of four words or fewer, that is a rule:
+
+```yaml
+# styles/House/Clipped.yml
+extends: existence
+message: "Give '%s' a few more words, or join it to the sentence beside it."
+level: warning
+scope: sentence & ~list
+nonword: true
+tokens:
+  - '^(?:\S+\s+){1,3}\S+\.$'
+```
+
+Keep a page of the corpus as a [test case](../topics/testing.md) that has to come back clean.
+
+**Measure the corpus.** A rule reports what is wrong in a draft. It doesn't report which way the draft is off. `vale ls-metrics` prints the counts behind reading ease, sentence length, and paragraph length, and the range each one takes across the corpus is a profile of the voice:
+
+```console
+$ vale ls-metrics voice/corpus
+```
+
+Write each range as a [`metric`](../checks/metric.md) rule, with a message that gives the direction:
+
+```yaml
+# styles/House/Ease.yml
+extends: metric
+message: "Reading ease is %s, and the voice runs from 34 to 65. Below it, shorten the longest sentences. Above it, join short sentences and explain more."
+level: suggestion
+formula: round(flesch_reading_ease)
+condition: "> 65.0 || round(flesch_reading_ease) < 34.0"
+```
+
+A draft that scores 75 is too clipped, and the alert is an instruction an assistant can act on.
+
+**Let your voice win.** A packaged style describes writing in general, and your corpus may do what one of its rules reports. Lint the corpus with every style the drafts get, and switch off each packaged rule that reports it, for those files only:
+
+```ini
+[posts/*.md]
+BasedOnStyles = Voices, Direct, House
+
+# The corpus has colon reveals and sentences past 25 words.
+Voices.ColonReveal = NO
+Direct.Length = NO
+```
+
+Run that check in your tests. When a package update adds a rule that reports the corpus, a test fails and you switch the rule off. Without the test, the assistant rewrites a phrase that was yours.
+
+**Give the assistant all three.** A skill for writing in the voice tells the assistant to read the corpus, lint the draft with the style, and revise. Have it stop after three passes and report what is still out. Reading ease follows the subject as well as the voice, and prose padded to move a number is worse than a number that is out.
+
 With the edit-time hook below, the assistant gets the alerts in the same turn it wrote the draft. If a rule includes a fix, the fix is applied without a decision.
 
 ## [What an agent reads](agents.md#what-an-agent-reads)

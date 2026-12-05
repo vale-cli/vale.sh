@@ -1,68 +1,49 @@
 # Vocabularies
 
-Learn about Vale's terminology management system.
-
-Vocabularies allow you to maintain custom lists of terminology independent of your styles.
-
-```ini
-StylesPath = "..."
-
-# Here's were we define the exceptions to use in *all*
-# `BasedOnStyles`.
-Vocab = Some-Name
-
-[*]
-# 'Vale' and 'MyStyle' automatically respect all
-# custom exceptions.
-#
-# The built-in 'Vale' style is required for using
-# `Vale.Terms`, `Vale.Avoid`, or `Vale.Spelling`.
-BasedOnStyles = Vale, MyStyle
-```
-
-Each `Vocab` is a single folder (stored at `<StylesPath>/config/vocabularies/<name>/`) consisting of two plain-text files, `accept.txt` and `reject.txt`, that contain one regular expression per line.
-
-The effects of using a custom `Vocab` are as follows:
-
-* Entries in `accept.txt` are added to every exception list in all styles listed in `BasedOnStyles`. This means that you now only need to update your project’s _vocabulary_ to customize third-party styles.
-* Entries in `accept.txt` are automatically added to a substitution rule (`Vale.Terms`), ensuring that any occurrences of these words or phrases exactly match their corresponding entry in `accept.txt`.
-* Entries in `reject.txt` are automatically added to an existence rule (`Vale.Avoid`) that will flag all occurrences as errors.
-* Entries in `accept.txt` and `reject.txt` should need little overlap, if any. For example, if you add `JavaScript` to `accept.txt`, then you do not need to add an overlapping regular expression entry of `[Jj]avascript` in `reject.txt`. Vale will enforce correct casing by virtue of the entry’s presence in `accept.txt`. See the section “Case sensitivity” for details.
-
-This means that your exceptions can be developed independent of a style, allowing you to use the same exceptions with multiple styles or switch styles without having to re-implement them.
-
-{% hint style="warning" %}
-In versions of Vale prior to 3.0, vocabularies were stored in `<StylesPath>/Vocab`. When upgrading from an older version of Vale, you'll need to move your vocabularies to the new `<StylesPath>/config/vocabularies` location.
-{% endhint %}
-
-Vocabulary entries are stored in `<StylesPath>/config/vocabularies/<name>/` and are then referenced by `<name>` in `.vale.ini`. For example, consider the following folder structure:
-
-```
-$ tree styles
-├───MyStyle
-├───config
-│   └───vocabularies
-│       ├───Blog
-│       │   ├───accept.txt
-│       │   └───reject.txt
-│       └───Marketing
-│           ├───accept.txt
-│           └───reject.txt
-└───MyOtherStyle
-```
-
-Here, our `StylesPath` (`/styles`) contains two styles (`MyStyle` and `MyOtherStyle`) and two vocabularies (`Blog` and `Marketing`). You can then reference these entries by their folder name:
+Learn how a project keeps its own terms: the ones every style should accept, and the ones none should.
 
 ```ini
 StylesPath = styles
 
-Vocab = Blog
+Vocab = Product
 
-[*]
-BasedOnStyles = Vale, MyStyle
+[*.md]
+# The built-in Vale style has the rules a vocabulary feeds:
+# Vale.Terms, Vale.Avoid, and Vale.Spelling.
+BasedOnStyles = Vale, Microsoft
 ```
 
-## Vocabularies for a section
+A vocabulary is a directory at `<StylesPath>/config/vocabularies/<name>/` with two plain-text files, `accept.txt` and `reject.txt`, each holding one entry per line. `Vocab` names the ones to load:
+
+```
+styles/
+├── Microsoft/
+└── config/
+    └── vocabularies/
+        ├── Product/
+        │   ├── accept.txt
+        │   └── reject.txt
+        └── Marketing/
+            ├── accept.txt
+            └── reject.txt
+```
+
+A vocabulary belongs to the project, not to a style, so the same terms hold whichever styles run, and switching styles doesn't mean writing them again.
+
+## [What a vocabulary does](vocabularies.md#what-a-vocabulary-does)
+
+| Entry in     | Effect                                                                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `accept.txt` | Every rule in `BasedOnStyles` treats the term as an exception, so a third-party style stops reporting it without being edited.           |
+| `accept.txt` | `Vale.Spelling` accepts it.                                                                                                              |
+| `accept.txt` | `Vale.Terms` reports it written any other way, as an error, with the entry's spelling as the fix.                                        |
+| `reject.txt` | `Vale.Avoid` reports each occurrence as an error.                                                                                        |
+
+`Vale.Terms`, `Vale.Avoid`, and `Vale.Spelling` are rules of the built-in `Vale` style, so they run where `Vale` is in `BasedOnStyles`. Without it, the terms are still exceptions for the other styles.
+
+The two files rarely need to overlap. With `JavaScript` in `accept.txt`, `Vale.Terms` already reports `Javascript`, and `reject.txt` doesn't need an entry for it.
+
+## [Vocabularies for a section](vocabularies.md#vocabularies-for-a-section)
 
 {% hint style="info" %}
 Requires Vale v3.22.0 or later.
@@ -87,55 +68,50 @@ A vocabulary named in `[*]` applies to every file, with rules of its own that ar
 
 `Vocab = NONE` clears the vocabularies named before it at the same level. At the top of the file, it clears the top-level ones from earlier configuration layers, such as a package's. In a section, it clears that section's.
 
-## File format
+## [File format](vocabularies.md#file-format)
 
-Both `accept.txt` and `reject.txt` are plain-text files that take one entry per line:
-
-```
-first
-[pP]y.*\b
-third
-```
-
-The entries are evaluated as case-sensitive (except for rules extending `spelling`) regular expressions, with two allowances for how terms are written. A period matches only a literal period unless the entry uses some other regular-expression construct, so `Node.js` accepts `Node.js` and nothing else. And the space in a phrase matches a line break as well, so `mea culpa` is found where a paragraph wraps between the two words.
-
-A line beginning with `#` and a space is a comment and is ignored, but `#tag` on its own is an entry.
-
-An alert from `Vale.Terms` offers the entry's spelling as a [fix](../topics/actions.md) when it is plain text, and the terms are candidates when a `spelling` rule [suggests](../fixes/suggest.md#spellings) a correction, ahead of the dictionary's own words.
-
-## Case sensitivity
-
-An important factor in successfully implementing a custom vocabulary is understanding how Vale handles case sensitivity.
-
-While most spell-checking tools ignore case altogether, Vale’s vocabulary files are case-aware by default. This means that, for example, a vocabulary consisting of
+Both files take one entry per line:
 
 ```
 MongoDB
-```
-
-will enforce the _exact_ use of “MongoDB”: “mongoDB,” “MongoDb,” etc., will all result in errors. You can work around this.
-
-First, you can indicate that a given entry should be case-insensitive by providing an appropriate regular expression:
-
-```
-(?i)MongoDB
+Node.js
+mea culpa
 [Oo]bservability
+# A comment.
 ```
 
-The first entry, `(?i)MongoDB`, marks the entire pattern as case-insensitive while the second, `[Oo]bservability`, provides two acceptable options.
+An entry is a case-sensitive regular expression, with two allowances for how terms are written:
 
-You can also disable `Vale.Terms` and just use `Vale.Spelling`:
+* A period matches only a literal period unless the entry uses some other regular-expression construct, so `Node.js` accepts `Node.js` and nothing else.
+* The space in a phrase matches a line break as well, so `mea culpa` is found where a paragraph wraps between the two words.
 
-```ini
-[*.md]
-BasedOnStyles = Vale
+A line beginning with `#` and a space is a comment. `#tag` on its own is an entry.
 
-Vale.Terms = NO
-```
+An alert from `Vale.Terms` offers the entry's spelling as a [fix](../topics/actions.md) when the entry is plain text, and the terms are candidates when a `spelling` rule [suggests](../fixes/suggest.md#spellings) a correction, ahead of the dictionary's own words.
 
-This will provide a more traditional spell-checking experience.
+## [Case](vocabularies.md#case)
 
-## Dictionaries and vocabularies
+A vocabulary holds a term to the case it is written in. With `MongoDB` in `accept.txt`, `mongoDB` and `MongoDb` are errors. Two ways to relax that:
+
+* **For one entry**, write the pattern to allow what you mean:
+
+  ```
+  (?i)MongoDB
+  [Oo]bservability
+  ```
+
+  `(?i)` accepts the term in any case, and `[Oo]` accepts two forms of one word.
+
+* **For every entry**, switch the rule off and keep the spelling check, which accepts the terms without enforcing their case:
+
+  ```ini
+  [*.md]
+  BasedOnStyles = Vale
+
+  Vale.Terms = NO
+  ```
+
+## [Dictionaries and vocabularies](vocabularies.md#dictionaries-and-vocabularies)
 
 A [dictionary](../checks/spelling.md#dictionaries) and a vocabulary answer different questions:
 
@@ -149,26 +125,22 @@ A [dictionary](../checks/spelling.md#dictionaries) and a vocabulary answer diffe
 
 Put ordinary words, including technical ones like `failover` or `namespace`, in a dictionary or let the built-in one cover them. Put names and terms with a required spelling, like `PostgreSQL` or your product's name, in a vocabulary. A vocabulary accepts them and enforces their case, and its alerts include the fix.
 
-## Relation to ignore files
+## [Ignore files](vocabularies.md#ignore-files)
 
-The functionality of vocabularies is similar to the existing concept of [ignore files](../checks/spelling.md#ignore-files).
+An [ignore file](../checks/spelling.md#ignore-files) is a word list one `spelling` rule reads. A vocabulary reaches every rule, takes regular expressions, and has rules of its own. So the two serve different people:
 
-The major differences are that vocabularies apply to multiple extension points (rather than just `spelling`) and support regular expressions. They also have built-in rules associated with them (`Vale.Terms` and `Vale.Avoid`).
+* **A style's author** ships a `spelling` rule with its own ignore files, for the words the style's subject needs.
+* **A style's user** keeps a vocabulary, and needs no ignore files.
 
-In general, this means that ignore files are for style _creators_ while vocabularies are for style _users_:
+## [A rule that reads past the vocabulary](vocabularies.md#a-rule-that-reads-past-the-vocabulary)
 
-* If you’re developing or maintaining a style, you may still want to include a custom `spelling` rule (`MyStyle.Spelling`) that packages its own ignore files.
-* As a user of styles, vocabularies should be able to replace the use of ignore files completely.
-
-## Rules targeting vocabulary entries
-
-In cases where you want to write a rule that needs to match against an otherwise-ignored token, you can add `vocab: false` to the rule definition. For example,
+An accepted term is an exception for every rule. A rule that has to match one anyway sets `vocab: false`:
 
 ```yaml
 extends: existence
-message: Did you mean '%s'?
+message: "Link the first mention of '%s' to its docs."
 vocab: false
 tokens:
-  # "MonoDB" can be in a vocab
+  # In the vocabulary, and still matched here.
   - MongoDB
 ```

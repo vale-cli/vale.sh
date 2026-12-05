@@ -1,0 +1,7 @@
+extends: existence
+message: "Put a comma before the last item in '%s'."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - '(?:[^\s,]+,){1,} (?:the |an? )?\w+ (?:and|or) (?!not\b)'

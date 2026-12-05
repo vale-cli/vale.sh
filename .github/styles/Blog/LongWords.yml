@@ -1,0 +1,5 @@
+extends: metric
+message: "%s%% of the words are long, and the voice runs from 18.0 to 30.8. Below it, use the exact term where there is one. Above it, use the common word."
+level: suggestion
+formula: round(1000 * long_words / words) / 10
+condition: "> 30.8 || round(1000 * long_words / words) / 10 < 18.0"

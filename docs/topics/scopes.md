@@ -138,6 +138,8 @@ Requires Vale v3.18.0 or later.
 
 A document’s machine-readable content (an anchor name or the file name of an image) is collected under the `meta` scope. This includes anchors and the file names of images in a [QDoc](../formats/qdoc.md) file, the content of an HTML `data` element, and the string attributes of a [Markdoc](../formats/markdoc.md) tag.
 
+In every format, a link's target is `meta.class.url`, an image's source is `meta.class.image`, and the language of a code block is `meta.class.language`. See [A page's data](markup.md#a-pages-data).
+
 Like the [inline elements](scopes.md#inline-elements), `meta` is a sibling of `text`: ordinary prose rules skip it. Only a rule that declares `meta` runs on it. Its text isn’t segmented either (an identifier has no sentences).
 
 Each piece includes its kind as a class, so a rule can target all of a document’s metadata or one kind of it:
@@ -161,6 +163,8 @@ The parts above name elements of the document. These four name units of prose th
 | `paragraph` | <p>Each body paragraph (a segment of text separated by two newlines).<br>Headings, list items, table cells, and blockquotes are not paragraphs.</p>                                                          |
 | `summary`   | <p>The document’s prose as one block, excluding headings, code spans, code blocks, and<br>table cells. This is what <a href="../checks/metric.md"><code>metric</code></a> and <a href="../checks/readability.md"><code>readability</code></a> measure by default.</p> |
 | `raw`       | <p>The raw, unprocessed markup source as one block. This scope is useful for regex-based rules<br>that need to match against the original source text.</p>                                                   |
+
+Beside a `doc(...)` term, `raw` is narrowed to a page's blocks as they are written, one at a time. [Markup](markup.md) covers rules on those.
 
 A scope is a request as well as a selection. Sentences exist only because some rule declared `sentence`, and paragraphs only because some rule declared `paragraph`. Vale builds each unit when a rule declares it and skips the work when none does. The same is true of the [selections](scopes.md#selections) below.
 
@@ -239,6 +243,7 @@ Selectors follow the syntax of [Selectors Level 4](https://www.w3.org/TR/selecto
 
 * `:contains("…")` matches any part of the text, ignoring case, so `h2:contains("Decision")` also matches a heading that reads “Decision log.” Give it the whole heading.
 * An element with no prose in it (a code block or an image) selects fine and then has nothing to lint. Selections are for elements that hold text.
+* `:heading` matches a heading of any level, and `:first-block` the block a page opens with (Vale v3.30.0 or later).
 * `:scope` and the `of S` form of `:nth-child()` are not supported. A relative selector in `:has()` is already anchored to the element, so `:has(:scope > h2)` is written `:has(> h2)`.
 
 {% hint style="info" %}

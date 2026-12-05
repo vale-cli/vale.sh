@@ -62,7 +62,9 @@ styles/
 │   ├── scripts/
 │   ├── filters/
 │   ├── templates/
-│   └── views/
+│   ├── views/
+│   ├── grammars/            installed by vale sync
+│   └── models/              installed by vale sync
 └── .vale-config/            written by vale sync
     └── 0-Microsoft.ini
 ```
@@ -97,6 +99,8 @@ The [Styles](../topics/styles.md) page covers what goes in a rule.
 | [`filters`](../topics/filters.md)              | Filter expressions, one per file.                                                                                                | The file's name on `--filter`.                                                                                    |
 | [`templates`](../topics/templates.md)          | Output templates.                                                                                                                | The file's name on `--output`.                                                                                    |
 | [`views`](../topics/views.md)                  | One View per `.yml` file.                                                                                                        | `View = Name` under a section.                                                                                    |
+| [`grammars`](grammars.md)                      | The tree-sitter grammars that read source code, one `<name>.wasm` each.                                                          | `Grammars` in `.vale.ini`, or the extensions the sections name.                                                   |
+| [`models`](lang.md#models)                     | One directory per language, holding its sentence and tagging models.                                                             | `Lang` in `.vale.ini`.                                                                                            |
 
 `vale sync` merges a package's `config/` into this one, directory by directory, so a package can include a vocabulary or a view along with its style.
 

@@ -1,0 +1,9 @@
+extends: existence
+message: "Give '%s' a few more words, or join it to the sentence beside it."
+level: warning
+# A statement of four words or fewer, in running text. Questions and the
+# lead-ins of list items are left alone.
+scope: sentence & ~list
+nonword: true
+tokens:
+  - '^(?:\S+\s+){1,3}\S+\.$'

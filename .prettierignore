@@ -5,3 +5,6 @@ yarn.lock
 
 # A fixed sample: the strictness numbers depend on it staying byte-for-byte.
 script/guides/corpus
+
+# The Medium posts as published: the voice profile is measured from them.
+.claude/skills/voice/corpus

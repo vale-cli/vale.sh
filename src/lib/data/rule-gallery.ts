@@ -94,7 +94,7 @@ export const rules: GalleryRule[] = [
 		category: 'build',
 		title: 'Unclosed code blocks',
 		summary: 'One missing fence turns the rest of the page into code.',
-		yaml: 'extends: script\nmessage: "This code block is never closed, so the rest of the page renders as code."\nlevel: error\nscope: raw\nscript: |\n  text := import("text")\n  matches := []\n  open := -1\n  pos := 0\n  for line in text.split(scope, "\\n") {\n    if text.has_prefix(text.trim_space(line), "```") {\n      open = open < 0 ? pos : -1\n    }\n    pos += len(line) + 1\n  }\n  if open >= 0 {\n    matches = append(matches, {begin: open, end: open + 3})\n  }\n',
+		yaml: 'extends: metric\nmessage: "This code block is never closed, so the rest of the page renders as code."\nlevel: error\nscope: \'raw & doc(pre.fenced)\'\nformula: fence_closed == 0\n',
 		sample: '# Run it\n\n```shell\nvale sync\n\nThen lint the docs.\n',
 		clean: '# Run it\n\n```shell\nvale sync\n```\n\nThen lint the docs.\n',
 		credits: [
@@ -113,7 +113,7 @@ export const rules: GalleryRule[] = [
 		category: 'build',
 		title: 'HTML comments in MDX',
 		summary: 'MDX rejects `<!-- -->`, and the build stops on it.',
-		yaml: "extends: existence\nmessage: \"MDX can't parse HTML comments; use '{/* ... */}' instead.\"\nlevel: error\nscope: raw\nnonword: true\ntokens:\n  - '<!--'\n",
+		yaml: "extends: existence\nmessage: \"MDX can't parse HTML comments; use '{/* ... */}' instead.\"\nlevel: error\nscope: 'raw & comment'\n",
 		sample: '# Setup\n\n<!-- TODO: screenshot -->\nInstall the CLI.\n',
 		clean: '# Setup\n\n{/* TODO: screenshot */}\nInstall the CLI.\n',
 		credits: [
@@ -128,7 +128,7 @@ export const rules: GalleryRule[] = [
 		category: 'links',
 		title: 'Relative links to your own docs',
 		summary: 'An absolute link to your own site breaks in previews and on version branches.',
-		yaml: "extends: existence\nmessage: \"Link to the page by its relative path, not '%s'.\"\nlevel: warning\nscope: raw\nnonword: true\ntokens:\n  - '(?<=\\]\\()https?://docs\\.example\\.com/[^)\\s]*'\n",
+		yaml: "extends: existence\nmessage: \"Link to the page by its relative path, not '%s'.\"\nlevel: warning\nscope: meta.class.url\nnonword: true\ntokens:\n  - '^https?://docs\\.example\\.com/\\S*'\n",
 		sample: 'See [the install guide](https://docs.example.com/install/).\n',
 		clean: 'See [the install guide](../install.md).\n',
 		credits: [
@@ -159,7 +159,7 @@ export const rules: GalleryRule[] = [
 		category: 'links',
 		title: 'Links to the source, not the build',
 		summary: 'Link `setup.md` so the generator can check it, not `setup.html`.',
-		yaml: "extends: existence\nmessage: \"Link the source file, not the built page: '%s'.\"\nlevel: warning\nscope: raw\nnonword: true\ntokens:\n  - '(?<=\\]\\()(?!https?:)[^)\\s]+\\.html?(?:#[^)\\s]*)?(?=\\))'\n",
+		yaml: "extends: existence\nmessage: \"Link the source file, not the built page: '%s'.\"\nlevel: warning\nscope: meta.class.url\nnonword: true\ntokens:\n  - '^(?!https?:)\\S+\\.html?(?:#\\S*)?$'\n",
 		sample: 'Follow [setup](./setup.html#linux).\n',
 		clean: 'Follow [setup](./setup.md#linux) or [the spec](https://example.org/spec.html).\n',
 		credits: [
@@ -182,7 +182,7 @@ export const rules: GalleryRule[] = [
 		category: 'links',
 		title: 'https only',
 		summary: 'Plain `http://` links in published docs.',
-		yaml: "extends: existence\nmessage: \"Link over https: '%s'.\"\nlevel: warning\nscope: raw\nnonword: true\ntokens:\n  - '(?<=\\]\\()http://[^)\\s]+'\n",
+		yaml: "extends: existence\nmessage: \"Link over https: '%s'.\"\nlevel: warning\nscope: meta.class.url\nnonword: true\ntokens:\n  - '^http://\\S+'\n",
 		sample: 'Read [the spec](http://example.org/spec).\n',
 		clean: 'Read [the spec](https://example.org/spec).\n',
 		credits: [
@@ -201,7 +201,7 @@ export const rules: GalleryRule[] = [
 		category: 'links',
 		title: 'No locale in URLs',
 		summary: '`/en-us/` pins every reader to one language.',
-		yaml: "extends: existence\nmessage: \"Drop the locale from '%s' so readers land on their own language.\"\nlevel: suggestion\nscope: raw\nnonword: true\ntokens:\n  - '(?<=\\]\\()https?://[^)\\s]*/(?:en-us|en-gb)/[^)\\s]*'\n",
+		yaml: "extends: existence\nmessage: \"Drop the locale from '%s' so readers land on their own language.\"\nlevel: suggestion\nscope: meta.class.url\nnonword: true\ntokens:\n  - '^https?://\\S*/(?:en-us|en-gb)/\\S*'\n",
 		sample: 'Read [the guide](https://learn.example.com/en-us/guide).\n',
 		clean: 'Read [the guide](https://learn.example.com/guide).\n',
 		credits: [
@@ -240,7 +240,7 @@ export const rules: GalleryRule[] = [
 		category: 'frontmatter',
 		title: 'Descriptions that say something',
 		summary: '“This page explains…” wastes the one line a search result shows.',
-		yaml: "extends: existence\nmessage: \"Say what the page covers instead of opening with '%s'.\"\nlevel: warning\nscope: raw\nnonword: true\ntokens:\n  - '(?mi)(?<=^description:\\s*[\"'']?)(?:this (?:page|document|article|guide|section)|in this (?:page|document|article|guide|section)|learn about)'\n",
+		yaml: "extends: existence\nmessage: \"Say what the page covers instead of opening with '%s'.\"\nlevel: warning\nscope: frontmatter.description\nignorecase: true\nnonword: true\ntokens:\n  - '^(?:this (?:page|document|article|guide|section)|in this (?:page|document|article|guide|section)|learn about)'\n",
 		sample: '---\ndescription: This page explains how to install the CLI.\n---\n',
 		clean: '---\ndescription: Install the CLI on macOS, Linux, or Windows.\n---\n',
 		credits: [
@@ -255,7 +255,7 @@ export const rules: GalleryRule[] = [
 		category: 'code',
 		title: 'Copy-pasteable commands',
 		summary: 'A `$ ` prompt comes along when the command is copied.',
-		yaml: "extends: existence\nmessage: \"Drop the '$ ' prompt so the command can be copied as is.\"\nlevel: warning\nscope: raw\nnonword: true\ntokens:\n  - '(?m)(?<=^```(?:bash|sh|shell)\\n(?:[^`\\n]*\\n)*?)\\$ '\n",
+		yaml: "extends: existence\nmessage: \"Drop the '$ ' prompt so the command can be copied as is.\"\nlevel: warning\nscope: 'raw & doc(pre.fenced)'\nnonword: true\ntokens:\n  - '^\\$ '\n",
 		sample: '```bash\n$ vale sync\n```\n',
 		clean: '```bash\nvale sync\n```\n',
 		credits: [
@@ -278,7 +278,7 @@ export const rules: GalleryRule[] = [
 		category: 'code',
 		title: 'A language on every fence',
 		summary: 'An unlabeled block gets no highlighting.',
-		yaml: 'extends: script\nmessage: "Name the code block\'s language so it gets highlighted."\nlevel: warning\nscope: raw\nscript: |\n  text := import("text")\n  matches := []\n  inside := false\n  pos := 0\n  for line in text.split(scope, "\\n") {\n    t := text.trim_space(line)\n    if text.has_prefix(t, "```") {\n      if !inside && t == "```" {\n        matches = append(matches, {begin: pos, end: pos + len(line)})\n      }\n      inside = !inside\n    }\n    pos += len(line) + 1\n  }\n',
+		yaml: "extends: occurrence\nmessage: \"Name the code block's language so it gets highlighted.\"\nlevel: warning\nscope: meta.class.language\nmin: 1\ntoken: '\\S'\n",
 		sample: 'Run:\n\n```\nvale sync\n```\n',
 		clean: 'Run:\n\n```shell\nvale sync\n```\n',
 		credits: [
@@ -301,7 +301,7 @@ export const rules: GalleryRule[] = [
 		category: 'code',
 		title: 'Code blocks that fit',
 		summary: 'Past 25 lines, link the file instead.',
-		yaml: 'extends: script\nmessage: "This code block runs over 25 lines; trim it or link the full file."\nlevel: suggestion\nscope: raw\nscript: |\n  text := import("text")\n  matches := []\n  max := 25\n  start := -1\n  count := 0\n  pos := 0\n  for line in text.split(scope, "\\n") {\n    if text.has_prefix(text.trim_space(line), "```") {\n      if start < 0 {\n        start = pos\n        count = 0\n      } else {\n        if count > max {\n          matches = append(matches, {begin: start, end: start + 3})\n        }\n        start = -1\n      }\n    } else if start >= 0 {\n      count += 1\n    }\n    pos += len(line) + 1\n  }\n',
+		yaml: 'extends: metric\nmessage: "This code block runs over 25 lines; trim it or link the full file."\nlevel: suggestion\nscope: \'raw & doc(pre.fenced)\'\nformula: lines - 2\nmax: 25\n',
 		sample:
 			'```text\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n```\n',
 		clean: '```text\n1\n2\n```\n',
@@ -321,7 +321,7 @@ export const rules: GalleryRule[] = [
 		category: 'structure',
 		title: 'No skipped heading levels',
 		summary: 'Screen readers navigate by heading level.',
-		yaml: 'extends: script\nmessage: "This heading skips a level; go down one level at a time."\nlevel: warning\nscope: raw\nscript: |\n  text := import("text")\n  matches := []\n  last := 0\n  inside := false\n  pos := 0\n  for line in text.split(scope, "\\n") {\n    if text.has_prefix(line, "```") {\n      inside = !inside\n    } else if !inside && text.re_match("^#{1,6} ", line) {\n      level := len(text.split(line, " ")[0])\n      if last > 0 && level > last + 1 {\n        matches = append(matches, {begin: pos, end: pos + len(line)})\n      }\n      last = level\n    }\n    pos += len(line) + 1\n  }\n',
+		yaml: 'extends: metric\nmessage: "This heading skips a level; go down one level at a time."\nlevel: warning\nscope: \'raw & doc(:heading)\'\nformula: heading_prev > 0 && heading_level > heading_prev + 1\n',
 		sample: '# Install\n\nIntro.\n\n### Linux\n\nSteps.\n',
 		clean: '# Install\n\nIntro.\n\n## Linux\n\nSteps.\n',
 		credits: [
@@ -340,7 +340,7 @@ export const rules: GalleryRule[] = [
 		category: 'structure',
 		title: 'A sentence under every heading',
 		summary: 'Two headings in a row leave a section empty.',
-		yaml: 'extends: existence\nmessage: "Add a sentence under this heading before the next one."\nlevel: suggestion\nscope: raw\nnonword: true\ntokens:\n  - \'(?m)^#{1,6} .+\\n\\s*(?=#{1,6} )\'\n',
+		yaml: 'extends: existence\nmessage: "Add a sentence under this heading before the next one."\nlevel: suggestion\nscope: \'raw & doc(:heading:has(+ section), section:has(+ section) > :heading:only-child)\'\n',
 		sample: '# Install\n\n## Linux\n\nRun the script.\n',
 		clean: '# Install\n\nPick your platform.\n\n## Linux\n\nRun the script.\n',
 		credits: [
@@ -367,7 +367,7 @@ export const rules: GalleryRule[] = [
 		category: 'structure',
 		title: 'Required sections',
 		summary: 'Every how-to ends with where to go next.',
-		yaml: "extends: occurrence\nmessage: \"How-to pages end with a '## Next steps' section.\"\nlevel: warning\nscope: raw\nmin: 1\ntoken: '(?m)^## Next steps$'\n",
+		yaml: "extends: occurrence\nmessage: \"How-to pages end with a '## Next steps' section.\"\nlevel: warning\nscope: 'doc(section:has(> h2:contains(\"Next steps\")))'\nmin: 1\ntoken: '(?s).'\n",
 		sample: '# Rotate a key\n\nRun the command.\n',
 		clean: '# Rotate a key\n\nRun the command.\n\n## Next steps\n\nSee the audit log.\n',
 		credits: [
@@ -382,7 +382,7 @@ export const rules: GalleryRule[] = [
 		category: 'structure',
 		title: 'Numbered steps in order',
 		summary: 'A step numbered twice after an edit.',
-		yaml: 'extends: script\nmessage: "This step is out of order; number the list 1, 2, 3."\nlevel: warning\nscope: raw\nscript: |\n  text := import("text")\n  matches := []\n  want := 1\n  pos := 0\n  for line in text.split(scope, "\\n") {\n    m := text.re_find("^(\\\\d+)\\\\. ", line)\n    if m != undefined {\n      n := text.atoi(m[0][1].text)\n      if n != want {\n        matches = append(matches, {begin: pos, end: pos + len(m[0][0].text) - 1})\n      }\n      want = n + 1\n    } else if text.trim_space(line) != "" && !text.has_prefix(line, " ") {\n      want = 1\n    }\n    pos += len(line) + 1\n  }\n',
+		yaml: 'extends: metric\nmessage: "This step is out of order; number the list 1, 2, 3."\nlevel: warning\nscope: \'raw & doc(ol > li::first-line)\'\nformula: number != item\n',
 		sample: '1. Install the CLI.\n2. Sync the styles.\n2. Run Vale.\n',
 		clean: '1. Install the CLI.\n2. Sync the styles.\n3. Run Vale.\n',
 		credits: [

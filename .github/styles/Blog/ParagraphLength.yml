@@ -1,0 +1,5 @@
+extends: metric
+message: "Paragraphs average %s sentences, and the voice runs from 1.2 to 2.1. Below it, let a point take two sentences. Above it, break after each point."
+level: suggestion
+formula: round(10 * sentences / paragraphs) / 10
+condition: "> 2.1 || round(10 * sentences / paragraphs) / 10 < 1.2"

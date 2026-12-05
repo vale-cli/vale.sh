@@ -4,8 +4,8 @@ name: Release docs
 #
 # Vale's own release workflow sends a `vale-release` dispatch with the tag it
 # published, and this pins the examples (see script/release.mjs) and pushes
-# the change to the branch GitBook syncs from. A post written for the release
-# (`release:` in its front matter) is published in the same push; see
+# the change to the branch GitBook syncs from. Each post written for the
+# release (`release:` in its front matter) is published in the same push; see
 # script/release-post.mjs. It can also be run by hand,
 # with or without a version; without one it asks GitHub for the latest
 # release.

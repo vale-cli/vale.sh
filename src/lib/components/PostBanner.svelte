@@ -28,6 +28,7 @@
 		// 'manuscript': a paper's headings as the sections a rule is scoped to.
 		// 'compass': the four kinds of documentation on their two axes.
 		// 'spelling': a document, a source file, and a data file, prose lit and code dark, one alert each.
+		// 'markup': a page's blocks outlined and named, markers lit and prose dark, one alert on a marker.
 		// 'test': a failing `vale test` case, expected against actual.
 		// 'gate': a rule being written on the left, the alerts it raised on the right.
 		// 'onboard': an agent's setup proposal, errors before and after the baseline.
@@ -311,6 +312,57 @@
 		}
 	];
 
+	// The 'markup' motif: a Markdown page as the blocks a rule is handed.
+	// The reverse of 'spelling': the markers are lit and the prose is dark,
+	// each block is outlined and named by its selector, and the one alert is
+	// on a marker. Widths are hand-set to read as the blocks.
+	type MarkupPart = { w: number; lit?: boolean; bad?: boolean };
+	type MarkupRow = { indent?: number; parts: MarkupPart[]; alert?: string };
+	type MarkupBlock = { name: string; rows: MarkupRow[] };
+
+	const cell = (lit?: boolean): MarkupPart[] => [
+		{ w: 2, lit: true },
+		{ w: 26, lit },
+		{ w: 2, lit: true },
+		{ w: 26, lit },
+		{ w: 2, lit: true },
+		{ w: 26, lit },
+		{ w: 2, lit: true }
+	];
+
+	const markupBlocks: MarkupBlock[] = [
+		{
+			name: ':heading',
+			rows: [
+				{ parts: [{ w: 12, lit: true }, { w: 58 }] },
+				{ parts: [{ w: 86 }] },
+				{ parts: [{ w: 62 }] }
+			]
+		},
+		{
+			name: 'ul',
+			rows: [
+				{ parts: [{ w: 5, lit: true }, { w: 66 }] },
+				{ parts: [{ w: 5, bad: true }, { w: 44 }], alert: '6:1' },
+				{ parts: [{ w: 5, lit: true }, { w: 58 }] },
+				{ indent: 1, parts: [{ w: 5, lit: true }, { w: 40 }] }
+			]
+		},
+		{
+			name: 'table',
+			rows: [{ parts: cell() }, { parts: cell(true) }, { parts: cell() }, { parts: cell() }]
+		},
+		{
+			name: 'pre.fenced',
+			rows: [
+				{ parts: [{ w: 34, lit: true }] },
+				{ parts: [{ w: 72 }] },
+				{ indent: 1, parts: [{ w: 50 }] },
+				{ parts: [{ w: 34, lit: true }] }
+			]
+		}
+	];
+
 	// The 'gate' motif: the split the post argues for, drawn abstractly.
 	// On the left, a tangle of nodes (the model) resolves into one line that
 	// writes a small rule card. From the card, a straight gate runs down the
@@ -363,7 +415,7 @@
 						? 'vale trial.md'
 						: motif === 'compass'
 							? 'vale docs/'
-							: motif === 'spelling'
+							: motif === 'spelling' || motif === 'markup'
 								? 'vale docs/'
 								: motif === 'test'
 									? 'vale test'
@@ -426,6 +478,36 @@
 											<span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
 											<span class="text-rose-400">{line.alert}</span>
 										</span>
+									{/if}
+								</div>
+							{/each}
+						</div>
+					{/each}
+				</div>
+			{:else if motif === 'markup'}
+				<div class="grid min-h-0 flex-1 grid-cols-4 gap-2 px-4 py-3">
+					{#each markupBlocks as block (block.name)}
+						<div
+							class="flex min-w-0 flex-col justify-evenly gap-1 rounded-md border border-dashed border-lime-500/40 px-2 py-1"
+						>
+							<span class="truncate font-mono text-[9px] text-muted-foreground">{block.name}</span>
+							{#each block.rows as row, i (i)}
+								<div
+									class="flex items-center gap-[3px]"
+									style="padding-left: {(row.indent ?? 0) * 8}px"
+								>
+									{#each row.parts as part, j (j)}
+										<span
+											class="h-2 shrink-0 rounded-[2px] {part.bad
+												? 'bg-rose-400'
+												: part.lit
+													? 'bg-lime-500'
+													: 'bg-foreground/15'}"
+											style="width: {part.w}%"
+										></span>
+									{/each}
+									{#if row.alert}
+										<span class="ml-0.5 shrink-0 font-mono text-[9px] text-rose-400">{row.alert}</span>
 									{/if}
 								</div>
 							{/each}

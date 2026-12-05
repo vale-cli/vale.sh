@@ -77,8 +77,8 @@ export const PAGES = [
 		path: '/features/speed',
 		head: ['Built for speed'],
 		lines: [
-			'About 220 documentation pages a second: GitLab’s',
-			'2,826-page repository in under 13 seconds.'
+			'About 470 documentation pages a second: GitLab’s',
+			'2,826-page repository in about 6 seconds.'
 		]
 	},
 	{
