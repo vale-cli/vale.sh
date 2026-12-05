@@ -245,7 +245,22 @@ Negated, the same names say what a rule about markup doesn't mean. A tag shown i
 scope: 'raw & doc(p, li) & ~code & ~comment'
 ```
 
-Each is found where the page's parser found one, so a code block has none and neither does text behind a backslash. `code` alone, without `raw`, is still the [prose scope](scopes.md#inline-elements): a span's text without its backticks.
+Each is found where the page's parser found one, so a code block has none and neither does text behind a backslash.
+
+### [In each format](markup.md#in-each-format)
+
+`code`, `emphasis`, `strong`, `link`, and `url` are read as each format writes them, so one rule works in all of them:
+
+| Scope | Markdown | AsciiDoc | reStructuredText | Org | Typst | LaTeX |
+| ----- | -------- | -------- | ---------------- | --- | ----- | ----- |
+| `code` | `` `x` `` | `` `x` ``, `+x+` | ``` ``x`` ``` | `~x~`, `=x=` | `` `x` `` | `\texttt{x}` |
+| `emphasis` | `*x*`, `_x_` | `_x_` | `*x*` | `/x/` | `_x_` | `\emph{x}` |
+| `strong` | `**x**` | `*x*` | `**x**` | `*x*` | `*x*` | `\textbf{x}` |
+| `link` | `[text](to)` | `to[text]`, `xref:to[text]` | `` `text <to>`_ `` | `[[to][text]]` | `#link("to")[text]` | `\href{to}{text}` |
+
+In HTML they are the elements themselves: `<code>`, `<em>`, `<strong>`, and `<a>`.
+
+The other scopes in the table above name things only Markdown writes, and find nothing in another format. The same goes for a link's states. `code` alone, without `raw`, is still the [prose scope](scopes.md#inline-elements): a span's text without its backticks.
 
 ### [Links](markup.md#links)
 
@@ -377,4 +392,4 @@ either:
 | Code in a list item | ✓ | ✓ | ✓ | ✓ | ✓ | not separated from its item | not separated from its item |
 | A link's target, an image's source, the language of a code block | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-The scopes [inside a block](markup.md#inside-a-block), the link states, and footnotes are read from Markdown and its dialects.
+The scopes [inside a block](markup.md#in-each-format) that every format writes are read in each of them. The link states and footnotes are read from Markdown and its dialects.
