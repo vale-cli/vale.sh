@@ -2,6 +2,7 @@
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { features } from '$lib/features';
 	import Section from './Section.svelte';
+	import SpeedChart from './SpeedChart.svelte';
 
 	/*
 		The four deep dives as cards. The landing page used to walk through
@@ -11,19 +12,15 @@
 		still holds the long form.
 
 		Below them, the case for a rule over a reviewer that reads the page
-		afresh each time, made without naming one. Every figure is from the
-		measurements in /blog/quality-gate; change them there first.
+		afresh each time, made without naming one. The speed claim is the one
+		with a measurement behind it, so it is drawn: SpeedChart reads the
+		figures from /blog/quality-gate's data file.
 	*/
 	const points = [
 		{
 			title: 'The same answer on every run.',
 			body: 'A rule’s verdict is decided before the draft exists. Test each one against the sentences it should catch and the ones it should leave alone.',
 			link: { href: 'https://docs.vale.sh/topics/testing', label: 'Testing rules' }
-		},
-		{
-			title: 'Milliseconds, not tokens.',
-			body: 'On one draft, Vale and a model review found the same fourteen long sentences. Vale took 70 milliseconds; the review took 46 seconds and 45,000 tokens.',
-			link: { href: '/blog/quality-gate', label: 'Read the measurements' }
 		},
 		{
 			title: 'Yours to read.',
@@ -81,7 +78,11 @@
 		{/each}
 	</ul>
 
-	<dl class="mt-12 grid gap-x-10 gap-y-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="mt-4">
+		<SpeedChart />
+	</div>
+
+	<dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-3">
 		{#each points as point (point.title)}
 			<div>
 				<dt class="text-base font-medium tracking-tight text-foreground">{point.title}</dt>
