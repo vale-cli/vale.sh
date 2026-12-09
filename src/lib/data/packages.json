@@ -16382,7 +16382,7 @@
         "style": "proselint",
         "name": "CurlyQuotes",
         "extends": "existence",
-        "level": "error",
+        "level": "warning",
         "scope": "text",
         "message": "Use curly quotes “”, not straight quotes \"\".",
         "link": "https://github.com/amperser/proselint"
@@ -17296,7 +17296,7 @@
         "name": "So",
         "extends": "existence",
         "level": "error",
-        "scope": "text",
+        "scope": "sentence",
         "message": "'%s' adds no meaning",
         "link": ""
       },
@@ -17305,7 +17305,7 @@
         "name": "ThereIs",
         "extends": "existence",
         "level": "error",
-        "scope": "text",
+        "scope": "sentence",
         "message": "'%s' is unnecessary verbiage",
         "link": ""
       },
