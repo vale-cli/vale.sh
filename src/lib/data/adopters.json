@@ -163,7 +163,8 @@
 		"context": "Lints its supercomputer user guides with its own ALCF style and vocabulary.",
 		"url": "https://github.com/argonne-lcf/user-guides/blob/HEAD/.vale.ini",
 		"github": "argonne-lcf",
-		"repo": "github.com/argonne-lcf/user-guides"
+		"repo": "github.com/argonne-lcf/user-guides",
+		"avatar": "/users/avatars/argonne-lcf.png"
 	},
 	{
 		"name": "Armory",
@@ -1967,7 +1968,8 @@
 		"context": "Lints a lab provisioning guide with alex, write-good, Red Hat, and proselint.",
 		"url": "https://github.com/uoitsci/pi-labs/blob/HEAD/.vale.ini",
 		"github": "uoitsci",
-		"repo": "github.com/uoitsci/pi-labs"
+		"repo": "github.com/uoitsci/pi-labs",
+		"avatar": "/users/avatars/uoitsci.png"
 	},
 	{
 		"name": "Onyx",
@@ -2781,7 +2783,8 @@
 		"context": "Lints each Diátaxis quadrant of its docs against its own readability targets, alongside Harper and A11y.",
 		"url": "https://github.com/super-productivity/super-productivity/blob/HEAD/docs/public/.meta/vale/.vale.ini",
 		"github": "super-productivity",
-		"repo": "github.com/super-productivity/super-productivity"
+		"repo": "github.com/super-productivity/super-productivity",
+		"avatar": "/users/avatars/super-productivity.png"
 	},
 	{
 		"name": "SuperOffice",
