@@ -92,7 +92,7 @@ condition: "> 400"
 A selection counts the elements it contains, so `heading.h3` inside a section is the number of subheadings in that section. Scoping a `metric` rule requires Vale v3.21.0 or later; `text` means the whole document, as an unset scope does.
 
 {% hint style="info" %}
-As of Vale v3.18.0, `paragraphs` counts body paragraphs alone. `words`, `sentences`, and the other prose-derived variables still take in every kind of prose, including list items and blockquotes, which are counted by `list` and `blockquote`.
+As of Vale v3.18.0, `paragraphs` counts body paragraphs alone. `words`, `sentences`, and the other prose-derived variables still take in every kind of prose, including list items and blockquotes, which are counted by `list` and `blockquote`. They take in a table's cells too, so a page that is all table is not an empty one.
 {% endhint %}
 
 ## [Operators](metric.md#operators)

@@ -220,4 +220,8 @@ It also means that the rules are yours to change. If your team wants headings no
 
 The block scopes and their counts already work in the other formats Vale supports, including AsciiDoc and reStructuredText. The scopes inside of a block are currently Markdown-only, and I'll be working on bringing them to the other formats next.
 
+<Callout kind="note" title="Update: every format, as of v3.31.0">
+The scopes inside of a block now work in every markup format Vale reads, and so do the counts and a page's data. See the [markup docs](https://docs.vale.sh/topics/markup#in-each-format) for how each format writes them.
+</Callout>
+
 If you have any questions or run into any problems, feel free to open an issue at the [Vale repository](https://github.com/vale-cli/vale).

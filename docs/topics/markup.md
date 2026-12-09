@@ -251,20 +251,33 @@ Each is found where the page's parser found one, so a code block has none and ne
 
 `code`, `emphasis`, `strong`, `link`, and `url` are read as each format writes them, so one rule works in all of them:
 
-| Scope | Markdown | AsciiDoc | reStructuredText | Org | Typst | LaTeX |
-| ----- | -------- | -------- | ---------------- | --- | ----- | ----- |
-| `code` | `` `x` `` | `` `x` ``, `+x+` | ``` ``x`` ``` | `~x~`, `=x=` | `` `x` `` | `\texttt{x}` |
-| `emphasis` | `*x*`, `_x_` | `_x_` | `*x*` | `/x/` | `_x_` | `\emph{x}` |
-| `strong` | `**x**` | `*x*` | `**x**` | `*x*` | `*x*` | `\textbf{x}` |
-| `link` | `[text](to)` | `to[text]`, `xref:to[text]` | `` `text <to>`_ `` | `[[to][text]]` | `#link("to")[text]` | `\href{to}{text}` |
+| Scope | Markdown | AsciiDoc | reStructuredText | Org | Typst | LaTeX | QDoc |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `code` | `` `x` `` | `` `x` ``, `+x+` | ` ``x`` ` | `~x~`, `=x=` | `` `x` `` | `\texttt{x}` | `\c x` |
+| `emphasis` | `*x*`, `_x_` | `_x_` | `*x*` | `/x/` | `_x_` | `\emph{x}` | `\e x` |
+| `strong` | `**x**` | `*x*` | `**x**` | `*x*` | `*x*` | `\textbf{x}` | `\b x` |
+| `link` | `[text](to)` | `to[text]`, `xref:to[text]` | `` `text <to>`_ `` | `[[to][text]]` | `#link("to")[text]` | `\href{to}{text}` | `\l {to}{text}` |
 
 In HTML they are the elements themselves: `<code>`, `<em>`, `<strong>`, and `<a>`.
 
-The other scopes in the table above name things only Markdown writes, and find nothing in another format. The same goes for a link's states. `code` alone, without `raw`, is still the [prose scope](scopes.md#inline-elements): a span's text without its backticks.
+The other scopes are read in each format that has a way to write them:
+
+| Scope | Markdown | AsciiDoc | reStructuredText | Org | HTML | Typst | LaTeX | QDoc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `comment` | `<!-- x -->` | `// x` | `.. x` | `# x` | `<!-- x -->` | `// x` | `% x` | `\omit x \endomit` |
+| `math` | `$x$` | `stem:[x]` | `` :math:`x` `` | `\(x\)` | `<math>` | `$x$` | `$x$` | |
+| `info` | ` ```sh ` | `[source,sh]` | `.. code-block:: sh` | `#+begin_src sh` | `class="language-sh"` | ` ```sh ` | `\begin{minted}{sh}` | `\qml` |
+| `html` | `<br>` | `+++<br>+++` | | `@@html:<br>@@` | | | | |
+| `delimiter` | `* x *` | `* x *` | `* x *` | `* x *` | | | | |
+| `emphasis.intraword` | `*n*th` | `__n__th` | `*n*\ th` | | `<em>n</em>th` | | `\emph{n}th` | `\e{n}th` |
+
+MDX, MyST, Quarto, Markdoc, and R Markdown write what Markdown does, and a comment in each is its own: `{/* x */}` in MDX, `% x` in MyST, and `{% comment %}` in Markdoc.
+
+`code` alone, without `raw`, is still the [prose scope](scopes.md#inline-elements): a span's text without its backticks.
 
 ### [Links](markup.md#links)
 
-A link says how it is written, and a reference link whether its label is defined:
+A link says how it is written, and a reference link whether its label is defined. In Markdown:
 
 | Scope | Written as |
 | ----- | ---------- |
@@ -274,6 +287,17 @@ A link says how it is written, and a reference link whether its label is defined
 | `link.shortcut` | `[label]` |
 | `link.autolink` | `<https://example.com>` |
 | `link.definition` | `[label]: target` |
+
+The other formats have the same scopes for the forms they write:
+
+| Scope | AsciiDoc | reStructuredText | Org | LaTeX |
+| --- | --- | --- | --- | --- |
+| `link.inline` | `to[text]` | `` `text <to>`_ `` | `[[to][text]]` | `\href{to}{text}` |
+| `link.full` | `{name}[text]` | `` `text`_ `` | `[[name:path][text]]` | |
+| `link.autolink` | `<https://example.com>` | | `<https://example.com>` | `\url{to}` |
+| `link.definition` | `:name: target` | `.. _text: target` | `#+LINK: name target` | |
+
+A link in HTML, Typst, or QDoc is `link.inline`.
 
 `link.full`, `link.collapsed`, and `link.shortcut` are also `.defined` or `.undefined`. A `link.definition` that no link uses is `.unused`, and one that repeats an earlier label is `.duplicate`.
 
@@ -297,7 +321,7 @@ tokens:
 
 ## [Front matter and footnotes](markup.md#front-matter-and-footnotes)
 
-`raw & frontmatter` is the front matter as written, from its opening line to its closing one, with a block's counts. The keys inside it are still read with [`frontmatter.<key>`](../formats/front-matter.md).
+`raw & frontmatter` is the front matter as written, from its opening line to its closing one, with a block's counts. In a format with no front matter of that kind, it is what the page opens with in its place: AsciiDoc's attribute entries, reStructuredText's field list, Org's `#+` keywords, an HTML `<head>`, Typst's `#set document(...)`, and a LaTeX preamble. The keys inside it are still read with [`frontmatter.<key>`](../formats/front-matter.md).
 
 ```yaml
 extends: metric
@@ -307,7 +331,7 @@ scope: 'raw & frontmatter'
 formula: blank_after < 1 && last == 0
 ```
 
-`raw & footnote.definition` is a footnote's definition with the lines under it that are written further in, and `raw & footnote.reference` is each place one is referred to. A definition with no text is still one, so a rule can find it:
+`raw & footnote.definition` is a footnote's definition with the lines under it that are written further in, and `raw & footnote.reference` is each place one is referred to. Where a format writes a note in the sentence that refers to it, as AsciiDoc's `footnote:[...]`, Typst's `#footnote[...]`, and LaTeX's and QDoc's `\footnote{...}` do, the note is both. A definition with no text is still one, so a rule can find it:
 
 ```yaml
 extends: existence
@@ -329,9 +353,10 @@ A link's target, or the language of a fence, is data. It is collected under the 
 | `meta.class.image` | An image's source. |
 | `meta.class.language` | The language of a code block. |
 | `meta.class.anchor` | Each id a link can point at, as the format makes it. |
-| `meta.class.definition` | Each label a Markdown page defines. |
-| `meta.class.footnote`, `meta.class.footnote-reference` | The label of each footnote a Markdown page defines, and of each place one is used. |
-| `meta.class.reference` | Each label a Markdown page uses. Only [`in`](../checks/conditional.md#across-a-pages-data) reads it. |
+| `meta.class.noalt` | Each image written with no alt text. |
+| `meta.class.definition`, `meta.class.reference` | Each label a page defines for its links, and each one a link uses. Read from Markdown, AsciiDoc, reStructuredText, and Org. |
+| `meta.class.footnote`, `meta.class.footnote-reference` | The label of each footnote a page defines, and of each place one is used. Read from every format but HTML and QDoc. |
+| `meta.class.<name>` | The value of an attribute named `<name>`: on an MDX component or a Markdoc tag, a Quarto div, a MyST or reStructuredText directive, an AsciiDoc block, an HTML custom element, or a Typst call. |
 
 ```yaml
 extends: existence
@@ -383,13 +408,8 @@ either:
 
 ## [Formats](markup.md#formats)
 
-`raw & doc(...)` is a page's blocks as written in every markup format. Markdown and its dialects get each block's lines from the parser. In the others, a block is placed by its text.
+Everything on this page works in every markup format Vale reads: Markdown, MDX, Quarto, MyST, Markdoc, R Markdown, AsciiDoc, reStructuredText, Org, HTML, Typst, LaTeX, and QDoc. `raw & doc(...)` is a page's blocks as written, each block has the counts under [Layout](markup.md#layout), and a page's data is collected under `meta`.
 
-| Construct | Markdown, MDX, Quarto, MyST, Markdoc, R Markdown | AsciiDoc | reStructuredText | Org | HTML | Typst | LaTeX |
-| --------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Heading, paragraph, list, table, code block, quotation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rule | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | not read |
-| Code in a list item | ✓ | ✓ | ✓ | ✓ | ✓ | not separated from its item | not separated from its item |
-| A link's target, an image's source, the language of a code block | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+Markdown and its dialects get each block's lines from the parser. In the others, a block is placed by its text.
 
-The scopes [inside a block](markup.md#in-each-format) that every format writes are read in each of them. The link states and footnotes are read from Markdown and its dialects.
+A scope or a count that names something a format has no way to write finds nothing there. QDoc has no rule and no front matter, and a reStructuredText literal block has no closing line for `fence_closed` to count.

@@ -161,7 +161,7 @@ The parts above name elements of the document. These four name units of prose th
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `sentence`  | Each sentence, from every kind of prose: paragraphs, headings, list items, and table cells.                                                                                                                   |
 | `paragraph` | <p>Each body paragraph (a segment of text separated by two newlines).<br>Headings, list items, table cells, and blockquotes are not paragraphs.</p>                                                          |
-| `summary`   | <p>The document’s prose as one block, excluding headings, code spans, code blocks, and<br>table cells. This is what <a href="../checks/metric.md"><code>metric</code></a> and <a href="../checks/readability.md"><code>readability</code></a> measure by default.</p> |
+| `summary`   | <p>The document’s prose as one block, excluding headings, code spans, and code blocks. This is what <a href="../checks/metric.md"><code>metric</code></a> and <a href="../checks/readability.md"><code>readability</code></a> measure by default.</p> |
 | `raw`       | <p>The raw, unprocessed markup source as one block. This scope is useful for regex-based rules<br>that need to match against the original source text.</p>                                                   |
 
 Beside a `doc(...)` term, `raw` is narrowed to a page's blocks as they are written, one at a time. [Markup](markup.md) covers rules on those.
