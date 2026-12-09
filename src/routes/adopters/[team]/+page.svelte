@@ -7,7 +7,7 @@
 	import { sectorSlug } from '$lib/data/sectors';
 
 	let { data } = $props();
-	const { team, record, groups, files, similar, study, writing } = $derived(data);
+	const { team, record, projects, groups, files, similar, study, writing } = $derived(data);
 
 	const day = (iso: string) =>
 		new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -53,6 +53,16 @@
 				].filter((r): r is { label: string; value: string } => Boolean(r.value))
 			: []
 	);
+
+	// One line of what was read from a project's repository.
+	const projectFacts = (p: (typeof projects)[number]) =>
+		[
+			p.since && `Since ${day(p.since)}`,
+			p.runs30 != null && `${p.runs30.toLocaleString('en-US')} Vale runs in 30 days`,
+			p.stars != null && `${p.stars.toLocaleString('en-US')} stars`
+		]
+			.filter(Boolean)
+			.join(' · ');
 
 	const description = $derived(`How ${team.name} uses Vale: ${team.context}`);
 	const slugUrl = $derived(`https://vale.sh/adopters/${data.slug}`);
@@ -127,6 +137,31 @@
 		</div>
 	</header>
 
+	{#if projects.length}
+		<section class="mt-12">
+			<h2 class="text-lg font-medium tracking-tight">More projects</h2>
+			<ul class="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
+				{#each projects as project (project.name)}
+					<li class="px-5 py-4">
+						<a
+							href={project.url}
+							target="_blank"
+							rel="noreferrer"
+							class="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-lime-600 dark:hover:text-lime-400"
+						>
+							{project.name}
+							<ArrowUpRight class="h-3.5 w-3.5" />
+						</a>
+						<p class="mt-1 text-sm text-foreground/80">{project.context}</p>
+						{#if projectFacts(project)}
+							<p class="mt-1 text-xs text-muted-foreground">{projectFacts(project)}</p>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
 	{#if record}
 		{#if config.length}
 			<section class="mt-12">
@@ -185,9 +220,9 @@
 		{/if}
 
 		<p class="mt-4 text-xs leading-5 text-muted-foreground">
-			Read from the public repository{record.repo ? ` ${record.repo}` : ''} on {day(
-				data.generated
-			)}, not reported by the team.
+			Read from the public repository{record.repo ? ` ${record.repo}` : ''}{projects.length
+				? ' and the projects above, whose CI runs and start dates count here too,'
+				: ''} on {day(data.generated)}, not reported by the team.
 		</p>
 	{:else}
 		<p

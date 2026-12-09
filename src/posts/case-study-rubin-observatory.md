@@ -72,7 +72,12 @@ Some of those alerts were Vale's. A substitution such as `|rsp-at|` is defined i
 
 </Callout>
 
+<!-- A quotation: the words are the team's own. -->
+<!-- vale ai-tells.HouseStyle = NO -->
+
 One more rule is still on, at a lower level, because it agrees with the project's style guide: "House style *encourages* contractions, and this rule agrees — it suggests 'don't' over 'do not' — so keep it as a low-key suggestion."
+
+<!-- vale ai-tells.HouseStyle = YES -->
 
 The pull request recorded where that left the corpus: 300 alerts, of which 31 are errors, 92 warnings, and 177 suggestions.
 
@@ -174,7 +179,12 @@ You can read all three in [ci.yaml](https://github.com/lsst/rsp_lsst_io/blob/HEA
 
 ## Frozen prose is left alone
 
+<!-- A quotation: the words are the team's own. -->
+<!-- vale ai-tells.FigurativeWorth = NO -->
+
 Three paths are excluded: the dated release notes, which are "frozen, not worth re-editing", the rough drafts in the inbox, and the roadmap, whose prose "is aspirational and future-tense by nature". Each excluded section clears `BasedOnStyles` and also switches off every rule the broader section set a level for, and the config explains the pattern before using it:
+
+<!-- vale ai-tells.FigurativeWorth = YES -->
 
 ```ini
 # These paths are excluded from linting. Vale merges glob sections, so an

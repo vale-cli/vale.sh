@@ -13,6 +13,8 @@
  *   - dockerPulls: pulls of the Vale image on Docker Hub, all time
  *   - publicConfigs: how many .vale.ini files GitHub's code search finds in
  *                public repos, a floor that reaches past this list
+ *   - publicOrgs: the GitHub organizations owning a non-fork public repo
+ *                with a Vale config, swept past code search's 1,000 cap
  *   - activity:  how often Vale itself is fetched, past this list: downloads
  *                of the releases published in the last thirty days, monthly
  *                pip, npm, and Homebrew installs, and VS Code installs
@@ -43,6 +45,8 @@
  * Run with: GITHUB_TOKEN=... node script/adopters-stats.mjs
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { projectKey, rollUp } from './adopter-projects.mjs';
+import { sweep, tally } from './public-orgs.mjs';
 
 const ADOPTERS = new URL('../src/lib/data/adopters.json', import.meta.url);
 const CONFIGS = new URL('../src/lib/data/config-stats.json', import.meta.url);
@@ -246,7 +250,12 @@ function treeOf(url) {
 
 // One query slot per adopter, since two entries can share a repo but point
 // at different files. Ten per round: each slot reads a dozen or more blobs.
+// A company's projects get slots of their own, under projectKey().
 const all = adopters
+	.flatMap((a) => [
+		{ ...a },
+		...(a.projects ?? []).map((p) => ({ ...p, name: projectKey(a.name, p.name) }))
+	])
 	.map((a) => ({
 		name: a.name,
 		repo: repoOf(a),
@@ -586,6 +595,43 @@ async function publicConfigs(previous) {
 	return previous ?? null;
 }
 
+/*
+	The GitHub organizations past this list: every public config, swept by
+	file size (script/public-orgs.mjs). Code search allows ten requests a
+	minute, so a limited response waits for the reset. An incomplete or
+	failed sweep keeps the previous figure.
+*/
+async function searchPage(q, page, attempt = 1) {
+	const url = `https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=100&page=${page}`;
+	const res = await fetch(url, {
+		headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+	});
+	if ((res.status === 403 || res.status === 429) && attempt <= 5) {
+		const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
+		const retry = Number(res.headers.get('retry-after')) * 1000;
+		const wait = retry || (reset ? Math.max(reset - Date.now(), 0) + 1000 : 60000);
+		await new Promise((r) => setTimeout(r, wait));
+		return searchPage(q, page, attempt + 1);
+	}
+	if (!res.ok) throw new Error(`search ${q} page ${page} -> ${res.status}`);
+	return res.json();
+}
+
+async function publicOrgs(previous) {
+	try {
+		const { items, incomplete } = await sweep(searchPage);
+		if (incomplete) throw new Error('GitHub returned incomplete results');
+		const counts = tally(items);
+		console.log(
+			`  public orgs: ${counts.orgs} organizations, ${counts.multi} with two or more repos, across ${counts.repos} repos`
+		);
+		return counts;
+	} catch (err) {
+		console.warn(`  public orgs: ${err.message}, keeping the previous figure`);
+		return previous ?? null;
+	}
+}
+
 let previous = {};
 try {
 	previous = JSON.parse(await readFile(OUT, 'utf8'));
@@ -596,6 +642,7 @@ const dependents = await actionDependents(previous.actionDependents ?? null);
 const pulls = await dockerPulls(previous.dockerPulls ?? null);
 const fetched = await activity(previous.activity ?? null, since);
 const found = await publicConfigs(previous.publicConfigs ?? null);
+const orgs = await publicOrgs(previous.publicOrgs ?? null);
 
 // Per adopter, then the totals the page shows.
 const sampledByName = new Map(configs.sampled.map((s) => [s.name, s]));
@@ -620,6 +667,14 @@ for (const a of adopters) {
 	const r = results[a.name];
 	const hit = r && !r.missing ? r : null;
 	const sampled = sampledByName.get(a.name);
+	const projects = (a.projects ?? []).map((p) => {
+		const pr = results[projectKey(a.name, p.name)];
+		return { name: p.name, result: pr && !pr.missing ? pr : null };
+	});
+	const rolled = rollUp(
+		hit,
+		projects.map((p) => p.result)
+	);
 	perAdopter[a.name] = {
 		proof: proofOf(a.url),
 		styles: sampled ? sampled.styles : null,
@@ -628,15 +683,27 @@ for (const a of adopters) {
 		level: sampled ? (sampled.minAlertLevel ?? null) : null,
 		repo: hit ? hit.repo : null,
 		integrations: hit ? hit.integrations : null,
-		ci: hit ? hit.ci : null,
-		preCommit: hit ? hit.preCommit : null,
+		// CI, adoption date and runs cover every project; the rest is the main repo's.
+		ci: rolled ? rolled.ci : null,
+		preCommit: rolled ? rolled.preCommit : null,
 		stars: hit ? hit.stars : null,
 		pushed: hit ? hit.pushed : null,
 		touched: hit ? hit.touched : null,
-		since: hit ? (hit.since ?? null) : null,
-		runs30: hit ? (hit.runs30 ?? null) : null,
-		house: sampled ? sampled.styles.some((s) => !REGISTRY.has(s)) : null
+		since: rolled ? rolled.since : null,
+		runs30: rolled ? rolled.runs30 : null,
+		house: sampled ? sampled.styles.some((s) => !REGISTRY.has(s)) : null,
+		...(projects.length && {
+			projects: projects.map(({ name, result: pr }) => ({
+				name,
+				repo: pr ? pr.repo : null,
+				ci: pr ? pr.ci : null,
+				stars: pr ? pr.stars : null,
+				since: pr ? (pr.since ?? null) : null,
+				runs30: pr ? (pr.runs30 ?? null) : null
+			}))
+		})
 	};
+	const projectStars = projects.reduce((n, p) => n + (p.result?.stars ?? 0), 0);
 
 	const sector = (bySector[a.category] ??= {
 		teams: 0,
@@ -647,16 +714,18 @@ for (const a of adopters) {
 		active30: 0
 	});
 	sector.teams++;
+	totals.stars += projectStars;
+	sector.stars += projectStars;
+	if (rolled?.ci) {
+		totals.ci++;
+		sector.ci++;
+	}
+	if (rolled?.preCommit) totals.preCommit++;
 	if (hit) {
 		totals.checked++;
 		sector.checked++;
 		totals.stars += hit.stars;
 		sector.stars += hit.stars;
-		if (hit.ci) {
-			totals.ci++;
-			sector.ci++;
-		}
-		if (hit.preCommit) totals.preCommit++;
 		const pushed = daysAgo(hit.pushed);
 		if (pushed !== null && pushed <= 30) {
 			totals.active30++;
@@ -690,6 +759,7 @@ await writeFile(
 			dockerPulls: pulls,
 			activity: fetched,
 			publicConfigs: found,
+			publicOrgs: orgs,
 			runs: { since, total: runs30, repos: runsRepos, floor: runsCapped },
 			...totals,
 			configs: { sampled, house, registryOnly, vocab },

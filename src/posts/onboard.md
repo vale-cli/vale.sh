@@ -137,7 +137,7 @@ Most teams do have opinions, though, and they're in a document called the style 
 - **Already covered.** "Use sentence case" is a package rule. It gets a level instead of a new rule.
 - **A rule.** "Write 'sign in,' not 'log in'" becomes one, with tests.
 - **Vocabulary.** "Our product is `Zentrix`, capital Z" goes in `accept.txt`.
-- **Not checkable.** "Be warm" and "write for a busy reader" are listed in the report as needing a person.
+- **Needs a person.** "Be warm" and "write for a busy reader" are listed in the report as things a rule can't check.
 
 The fourth pile is the important one. A rule that pretends to check tone fires on the wrong sentences, and then the team switches the whole style off.
 

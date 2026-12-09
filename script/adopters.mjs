@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import * as si from 'simple-icons';
+import { REPO, checkProjects } from './adopter-projects.mjs';
 
 const SYNC = process.argv.includes('--sync');
 
@@ -49,11 +50,9 @@ const ADOPTER_FIELDS = [
 	'github',
 	'avatar',
 	'logo',
-	'repo'
+	'repo',
+	'projects'
 ];
-// host/owner/name (or a deeper GitLab group path), no scheme, no trailing path.
-const REPO =
-	/^(github\.com|gitlab\.com|gitlab\.wikimedia\.org)\/[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)+$/;
 const PRESS_FIELDS = ['type', 'title', 'subtitle', 'outlet', 'author', 'year', 'url'];
 const STORY_FIELDS = ['name', 'figure', 'label', 'detail', 'url'];
 const EVENT_FIELDS = ['title', 'host', 'date', 'endDate', 'time', 'location', 'url'];
@@ -99,6 +98,13 @@ for (const [i, a] of adopters.entries()) {
 			where,
 			`repo "${a.repo}" should be host/owner/name, like github.com/DataDog/documentation`
 		);
+	}
+
+	for (const msg of checkProjects(a)) fail(where, msg);
+	for (const p of a.projects ?? []) {
+		if (!p?.url) continue;
+		if (seenUrls.has(p.url)) fail(where, `${p.name}: url already used by another adopter`);
+		seenUrls.set(p.url, i);
 	}
 
 	if (a.name) {

@@ -20,6 +20,16 @@ type Adopter = {
 	url: string;
 	icon?: string;
 	avatar?: string;
+	projects?: { name: string; context: string; url: string; repo?: string }[];
+};
+
+type ProjectRecord = {
+	name: string;
+	repo: string | null;
+	ci: boolean | null;
+	stars: number | null;
+	since: string | null;
+	runs30: number | null;
 };
 
 type Record_ = {
@@ -36,6 +46,7 @@ type Record_ = {
 	touched?: string | null;
 	since?: string | null;
 	runs30?: number | null;
+	projects?: ProjectRecord[];
 };
 
 const all = adopters as Adopter[];
@@ -105,6 +116,19 @@ export const load: PageServerLoad = ({ params }) => {
 			avatar: team.avatar ?? null
 		},
 		proofLabel: PROOF[record?.proof ?? ''] ?? 'Open the proof',
+		// Each further project, with what was read from its own repository.
+		projects: (team.projects ?? []).map((p) => {
+			const r = record?.projects?.find((x) => x.name === p.name);
+			return {
+				name: p.name,
+				context: p.context,
+				url: p.url,
+				repo: r?.repo ?? null,
+				stars: r?.stars ?? null,
+				since: r?.since ?? null,
+				runs30: r?.runs30 ?? null
+			};
+		}),
 		record: record && {
 			repo: record.repo ?? null,
 			styles: record.styles ?? null,

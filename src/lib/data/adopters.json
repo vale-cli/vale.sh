@@ -158,6 +158,14 @@
 		"icon": "appsmith"
 	},
 	{
+		"name": "Argonne Leadership Computing Facility",
+		"category": "Academia & public sector",
+		"context": "Lints its supercomputer user guides with its own ALCF style and vocabulary.",
+		"url": "https://github.com/argonne-lcf/user-guides/blob/HEAD/.vale.ini",
+		"github": "argonne-lcf",
+		"repo": "github.com/argonne-lcf/user-guides"
+	},
+	{
 		"name": "Armory",
 		"category": "Cloud & infrastructure",
 		"context": "Checks its docs against Google's style at the warning level.",
@@ -322,7 +330,15 @@
 		"context": "Runs Vale for style, spelling, and inclusive-language checks in the Sphinx Stack, the starter pack behind its documentation sites, with rules from its public style guide.",
 		"url": "https://documentation.ubuntu.com/sphinx-stack/latest/how-to/run-documentation-checks/",
 		"repo": "github.com/canonical/documentation-style-guide",
-		"icon": "canonical"
+		"icon": "canonical",
+		"projects": [
+			{
+				"name": "Ubuntu Desktop documentation",
+				"context": "Runs the Vale Action with write-good and Readability on every docs pull request.",
+				"url": "https://github.com/ubuntu/ubuntu-desktop-documentation/blob/HEAD/.github/workflows/vale-style.yaml",
+				"repo": "github.com/ubuntu/ubuntu-desktop-documentation"
+			}
+		]
 	},
 	{
 		"name": "Canton Network",
@@ -1152,6 +1168,14 @@
 		"avatar": "/users/avatars/IISERM.png"
 	},
 	{
+		"name": "Immich",
+		"category": "Open source & communities",
+		"context": "Lints its documentation with its own Immich style and vocabulary.",
+		"url": "https://github.com/immich-app/immich/blob/HEAD/docs/.vale.ini",
+		"icon": "immich",
+		"repo": "github.com/immich-app/immich"
+	},
+	{
 		"name": "immich-go",
 		"category": "Developer tools",
 		"context": "Lints the docs of the immich uploader against Microsoft's style.",
@@ -1903,7 +1927,15 @@
 		"context": "All NeMo Agent Toolkit documentation is checked with Vale before it merges.",
 		"url": "https://docs.nvidia.com/nemo/agent-toolkit/1.2/resources/contributing.html#checks",
 		"icon": "nvidia",
-		"repo": "github.com/NVIDIA/NeMo-Agent-Toolkit"
+		"repo": "github.com/NVIDIA/NeMo-Agent-Toolkit",
+		"projects": [
+			{
+				"name": "Elements",
+				"context": "Lints the design system's Markdown and TypeScript comments with its own Elements style, Google, and write-good.",
+				"url": "https://github.com/NVIDIA/elements/blob/HEAD/.vale.ini",
+				"repo": "github.com/NVIDIA/elements"
+			}
+		]
 	},
 	{
 		"name": "Nx",
@@ -1928,6 +1960,14 @@
 		"github": "oasis-tcs",
 		"repo": "github.com/oasis-tcs/csaf",
 		"avatar": "/users/avatars/oasis-tcs.png"
+	},
+	{
+		"name": "Ontario Tech University",
+		"category": "Academia & public sector",
+		"context": "Lints a lab provisioning guide with alex, write-good, Red Hat, and proselint.",
+		"url": "https://github.com/uoitsci/pi-labs/blob/HEAD/.vale.ini",
+		"github": "uoitsci",
+		"repo": "github.com/uoitsci/pi-labs"
 	},
 	{
 		"name": "Onyx",
@@ -2734,6 +2774,14 @@
 		"url": "https://getstream.io/blog/linting-documentation-with-vale/#setting-vale-up-in-ci",
 		"github": "GetStream",
 		"avatar": "/users/avatars/GetStream.png"
+	},
+	{
+		"name": "Super Productivity",
+		"category": "Open source & communities",
+		"context": "Lints each Diátaxis quadrant of its docs against its own readability targets, alongside Harper and A11y.",
+		"url": "https://github.com/super-productivity/super-productivity/blob/HEAD/docs/public/.meta/vale/.vale.ini",
+		"github": "super-productivity",
+		"repo": "github.com/super-productivity/super-productivity"
 	},
 	{
 		"name": "SuperOffice",

@@ -17,7 +17,12 @@ This is the first in a series that explains one team's Vale setup end to end: wh
 
 It's a new product in an old category, and that's the whole problem its docs face: everyone who writes about version control already has a vocabulary, and it belongs to Git or to Perforce.
 
+<!-- A quotation: the words are the team's own. -->
+<!-- vale ai-tells.FigurativeShape = NO -->
+
 The style guide says so in one sentence: "Lore is its own version-control system. Don't import Git or Perforce mental models — Lore has its own primitives, and forcing a Git-shaped translation onto them tends to mislead more than it teaches."
+
+<!-- vale ai-tells.FigurativeShape = YES -->
 
 A guide can say that, but it can't enforce it across contributors and pull requests, which is why the documentation, about eighty Markdown pages, runs a style of their own with sixty-two rules. The ones that could only belong to this project exist to keep those two vocabularies out.
 

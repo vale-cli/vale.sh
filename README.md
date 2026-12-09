@@ -29,18 +29,18 @@ pnpm install
 pnpm run dev -- --open
 ```
 
-| Command             | What it does                                                                                                                       |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm run dev`      | Development server                                                                                                                 |
-| `pnpm run build`    | Production build                                                                                                                   |
-| `pnpm run validate` | Check `adopters.json`, `press.json`, and `events.json`                                                                             |
-| `make guides`       | Re-read the open style guides behind `/guides` from their repositories into `guides.json`                                          |
-| `make tools`        | Refresh the patterns `/tools/ai-detector` runs from the ai-tells package's latest release                                          |
-| `make configs`      | Re-read the adopters' public `.vale.ini` files into `config-stats.json`                                                            |
-| `make stats`        | Count CI use, house rules, CI runs, and downloads into `adopter-stats.json` (a weekly workflow runs this and opens a pull request) |
-| `make og-adopters`  | Re-render the `/adopters` social card from the data                                                                                |
-| `pnpm run check`    | Type-check with `svelte-check`                                                                                                     |
-| `pnpm run lint`     | Prettier and ESLint                                                                                                                |
+| Command             | What it does                                                                                                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run dev`      | Development server                                                                                                                                                                |
+| `pnpm run build`    | Production build                                                                                                                                                                  |
+| `pnpm run validate` | Check `adopters.json`, `press.json`, and `events.json`                                                                                                                            |
+| `make guides`       | Re-read the open style guides behind `/guides` from their repositories into `guides.json`                                                                                         |
+| `make tools`        | Refresh the patterns `/tools/ai-detector` runs from the ai-tells package's latest release                                                                                         |
+| `make configs`      | Re-read the adopters' public `.vale.ini` files into `config-stats.json`                                                                                                           |
+| `make stats`        | Count CI use, house rules, CI runs, downloads, and the GitHub organizations with a public config into `adopter-stats.json` (a weekly workflow runs this and opens a pull request) |
+| `make og-adopters`  | Re-render the `/adopters` social card from the data                                                                                                                               |
+| `pnpm run check`    | Type-check with `svelte-check`                                                                                                                                                    |
+| `pnpm run lint`     | Prettier and ESLint                                                                                                                                                               |
 
 Home page numbers — downloads, stars, backers — are read from the GitHub, Docker
 Hub, PyPI, conda-forge, Homebrew, Chocolatey, and Open Collective APIs at **build
@@ -97,12 +97,29 @@ write-up. Entries without one get removed.
 | `icon`     | no       | A [Simple Icons](https://simpleicons.org) slug, e.g. `elastic`, `gitlab`.                                                   |
 | `github`   | no       | GitHub org login, e.g. `aiven`. Used when there's no icon.                                                                  |
 | `repo`     | no       | Where the config lives when `url` is a write-up: `github.com/owner/name` or a `gitlab.com` path. The stats scripts read it. |
+| `projects` | no       | Further projects of the same team, each with `name`, `context`, `url`, and optionally `repo`. See below.                    |
 
 Sectors: `AI & machine learning`, `Cloud & infrastructure`,
 `Data & observability`, `Developer tools`, `Enterprise software`,
 `Hardware & semiconductors`, `Open source & communities`,
 `Academia & public sector`, `Web3 & blockchain`. Pick the one a reader would
 file the team under, not the one the linted repository happens to be about.
+
+A team with Vale in more than one place keeps one entry and lists the rest
+under `projects`. Each project needs its own public proof, shows on the team's
+profile page, and is counted by the stats scripts, which roll its CI use,
+workflow runs, and start date into the team's figures.
+
+```json
+"projects": [
+	{
+		"name": "Elements",
+		"context": "Lints the design system's Markdown and TypeScript comments with its own style.",
+		"url": "https://github.com/NVIDIA/elements/blob/main/.vale.ini",
+		"repo": "github.com/NVIDIA/elements"
+	}
+]
+```
 
 Set **either** `icon` or `github`, not both. Simple Icons doesn't carry every
 brand — Microsoft and AWS, for example — so `github` falls back to your org's
