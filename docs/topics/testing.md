@@ -132,6 +132,8 @@ An **isolated** case runs one rule and nothing else: not the rest of its style, 
 
 A **project** case, a `.test.yml` case with no `rule`, is linted by the configuration a `vale` run in that directory would use: its sections, scopes, `MinAlertLevel`, and every style it enables. It tells you whether the rule applies to real documents. Its `format` has to be one your configuration covers, or nothing is linted.
 
+What `.vale.ini` sets doesn't reach an isolated case. That includes [`TokenIgnores`](../keys/tokenignores.md) and [`BlockIgnores`](../keys/blockignores.md), so text the project skips is still matched there. To test a rule together with the project's ignores, write a project case.
+
 An isolated rule keeps the name a project run gives it, so a case can move between the two without its `want` changing.
 
 ## [Running them](testing.md#running-them)
