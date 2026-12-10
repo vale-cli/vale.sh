@@ -32,6 +32,8 @@ By default, Vale ignores:
 
 Everything else is prose in its scope: `\title` and `\section1` through `\section4` are headings, `\li` items are `list` entries or table cells, `\b` and `\e` are `strong` and `emphasis`, and `\caption` is a figure caption.
 
+A run of `\value` entries is a table, as QDoc publishes it: each entry is a row with the constant's name, which is code, and its description, which goes on over the lines that follow it. A rule reaches the descriptions with `doc(table.valuelist td)`. An `\omitvalue` entry isn't read.
+
 ## [Classed paragraphs](qdoc.md#classed-paragraphs)
 
 `\brief`, `\note`, `\warning`, and `\important` become [class scopes](../topics/scopes.md#class-scopes), so a rule can target them by name:

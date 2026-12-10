@@ -234,6 +234,19 @@ Give each edge case its own case as you find it, so a later change to the script
 
 A script that doesn't compile fails every case of its rule as one that could not run, and the run exits `2`.
 
+A [module](../checks/script.md#a-styles-own-modules) several scripts share has cases of its own, in a `.test.yml` beside it. A case gives a `script` in place of an `input`. The script imports as a rule of that style does, and its `result` is compared with `want`. Requires Vale v3.31.0 or later.
+
+```yaml
+# styles/House/lib/names.test.yml
+- name: a title
+  script: |
+    names := import("House/lib/names")
+    result := names.is_title("A Title")
+  want: true
+```
+
+A string is compared as it is, a number or a boolean as it's written, and a list or a map as JSON, such as `want: '["a", "b"]'`.
+
 ## [Packages](testing.md#packages)
 
 A package whose rules [extend](styles.md#extending-another-rule) another package names it in the package's own `.vale.ini`, the way [Packages](../keys/packages.md) does for a project. `vale test` installs what a package names into a temporary `StylesPath` for the run. Its cases then resolve without a synced project. A package already on the `StylesPath` is used as it is.
