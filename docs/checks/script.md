@@ -146,7 +146,7 @@ A script reads more than `scope` when it uses one of the names below without dec
 | `blocks` | For a script on `raw`: the page's blocks in order, each with its `kind`, `begin`, `end`, and [layout counts](../topics/markup.md#layout). |
 | `links` | For a script on `raw`: each link the page writes, with its `kind`, `target`, `text`, `begin`, `end`, and `line`. A `kind` is `link`, `image`, `autolink`, `reference`, or `footnote`. |
 | `anchors` | For a script on `raw`: each id a link can point at, with its `id`, `kind` (`heading` or `anchor`), `begin`, `end`, and `line`. |
-| `definitions` | For a script on `raw`: each label the page defines, with its `label`, `kind` (`link` or `footnote`), `target`, `used`, `begin`, `end`, and `line`. |
+| `definitions` | For a script on `raw`: each label the page defines, with its `label`, `kind` (`link` or `footnote`), `target`, `used`, `begin`, `end`, `line`, `from`, and `to`. |
 | `rows` | For a script on a table: one entry per row, with the fields `text`, `at` (its offset in the scope), `cells`, `pipes` (the column each pipe is shown in), and `gaps` (the spaces beside each pipe). |
 
 On a [block as written](../topics/markup.md#blocks-as-written), the block's layout counts are names too, as they are in a `metric` formula.
@@ -187,7 +187,7 @@ Requires Vale v3.31.0 or later.
 
 `links`, `anchors`, and `definitions` are the page's own, read as Vale reads each format, so one script serves Markdown, AsciiDoc, reStructuredText, and the rest. `begin` and `end` are where the target, id, or label is written in the scope, and `line` counts from 0. Nothing inside a block of code is listed.
 
-A `reference` is a link written with a label, such as `[text][label]`. Its `text` is the label and its `target` is what the label's definition gives, or empty when the page doesn't define it. A `footnote` is a reference to a footnote, with the footnote's label as its `text`. An anchor whose id Vale made from a heading is placed on the heading's line.
+A `reference` is a link written with a label, such as `[text][label]`. Its `text` is the label and its `target` is what the label's definition gives, or empty when the page doesn't define it. A `footnote` is a reference to a footnote, with the footnote's label as its `text`. An anchor whose id Vale made from a heading is placed on the heading's line. A definition's `from` and `to` are the lines it's written on, with the indented lines under it, so a fix can move it whole.
 
 ```yaml
 extends: script
