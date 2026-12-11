@@ -2,8 +2,9 @@ extends: existence
 message: "Give '%s' a few more words, or join it to the sentence beside it."
 level: warning
 # A statement of four words or fewer, in running text. Questions and the
-# lead-ins of list items are left alone.
+# lead-ins of list items are left alone. \A and \z hold the
+# pattern to the whole sentence: ^ and $ would match one line of a wrapped one.
 scope: sentence & ~list
 nonword: true
 tokens:
-  - '^(?:\S+\s+){1,3}\S+\.$'
+  - '\A(?:\S+\s+){1,3}\S+\.\z'

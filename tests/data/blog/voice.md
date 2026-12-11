@@ -20,3 +20,6 @@ The extension has since been completely re-written to better support the feature
 ## Conclusion
 
 If you have any questions or run into any problems, feel free to open an issue at the Vale repository.
+
+A sentence that's wrapped across two lines is still one sentence, even when its
+last line is short.
