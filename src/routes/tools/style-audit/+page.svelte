@@ -181,13 +181,48 @@
 
 	const categories = $derived(result ? report(result) : []);
 
-	// A defect is a failure; an upgrade or a cost is room to improve.
-	const tones = {
-		upgrade: 'average',
-		correctness: 'fail',
-		performance: 'average',
-		audit: 'unread'
-	} as const;
+	const eyebrow =
+		'block font-mono text-[11px] font-medium uppercase tracking-[0.13em] text-muted-foreground';
+
+	// One line per category. Only correctness is scored: a defect is a
+	// failing, while an upgrade is an offer and a cost is a measurement.
+	const tiles = $derived(
+		categories
+			.filter((c) => c.id !== 'audit')
+			.map((c) => {
+				const vale = result?.vale;
+				const measured = result?.measured;
+				if (c.id === 'correctness') {
+					return {
+						...c,
+						figure: '',
+						takeaway: c.rules
+							? `${count(c.rules, 'rule')} ${c.rules === 1 ? 'doesn’t' : 'don’t'} match what ${c.rules === 1 ? 'it means' : 'they mean'} to.`
+							: 'No defects found.'
+					};
+				}
+				if (c.id === 'upgrade') {
+					return {
+						...c,
+						figure: String(c.findings),
+						takeaway: !c.findings
+							? 'Nothing a newer Vale would do for it.'
+							: needs
+								? `${c.findings === 1 ? 'Upgrade' : 'Upgrades'} available, up to Vale ≥ ${vale?.upgradesNeed}.`
+								: `${c.findings === 1 ? 'Upgrade' : 'Upgrades'} available.`
+					};
+				}
+				return {
+					...c,
+					figure: measured ? measured.lintMs.toFixed(1) : String(c.findings),
+					takeaway: measured
+						? `ms to lint the sample, after ${measured.compileFloorMs.toFixed(1)} ms to compile.`
+						: c.findings
+							? `Cost ${c.findings === 1 ? 'note' : 'notes'}. Time a sample to see what each is worth.`
+							: 'No cost notes.'
+				};
+			})
+	);
 
 	const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -238,18 +273,24 @@
 	{/each}
 {/snippet}
 
-<!-- The report's marks: a triangle, a square, and a circle, so a band reads
-     without its color. -->
-{#snippet mark(tone: 'fail' | 'average' | 'pass' | 'unread')}
-	{#if tone === 'fail'}
+<!-- A mark per kind of finding, each its own shape, so a kind reads without
+     its color. Red is for defects alone. -->
+{#snippet mark(kind: Finding['kind'] | 'clear')}
+	{#if kind === 'correctness'}
 		<svg
 			viewBox="0 0 12 12"
 			class="h-3 w-3 shrink-0 text-red-600 dark:text-red-400"
 			aria-hidden="true"><path d="M6 1 11.5 11H.5z" fill="currentColor" /></svg
 		>
-	{:else if tone === 'average'}
-		<span class="h-2.5 w-2.5 shrink-0 bg-amber-500" aria-hidden="true"></span>
-	{:else if tone === 'pass'}
+	{:else if kind === 'upgrade'}
+		<svg
+			viewBox="0 0 12 12"
+			class="h-3 w-3 shrink-0 text-lime-600 dark:text-lime-400"
+			aria-hidden="true"><path d="M6 1 11 7H8v4H4V7H1z" fill="currentColor" /></svg
+		>
+	{:else if kind === 'performance'}
+		<span class="h-2.5 w-2.5 shrink-0 bg-muted-foreground" aria-hidden="true"></span>
+	{:else if kind === 'clear'}
 		<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lime-500" aria-hidden="true"></span>
 	{:else}
 		<span
@@ -306,7 +347,7 @@
 
 <!-- Timing needs text to lint, which the audit otherwise never reads. -->
 {#snippet timing(result: Audit)}
-	<div class="mt-8 rounded-lg border border-border p-4">
+	<div class="rounded-lg border border-border p-4">
 		<h4 class="font-semibold">Time it over a sample</h4>
 		<p class="mt-1 text-sm text-muted-foreground">
 			Paste a document the style is meant for to see what each rule costs on it.
@@ -430,9 +471,9 @@
 	lede="Each release teaches Vale to do something a style once had to do for itself. Choose a style to see what a newer Vale would do for it, which rules don’t match what they mean to, and what it costs to run."
 	{faq}
 >
-	<div class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center">
+	<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 		<Select.Root type="single" value={chosen} onValueChange={runPackage}>
-			<Select.Trigger class="h-10 flex-1" aria-label="A package from the library">
+			<Select.Trigger class="h-10 sm:w-80" aria-label="A package from the library">
 				{#if chosen}{chosen}{:else}
 					<span class="text-muted-foreground">A package from the library…</span>
 				{/if}
@@ -457,7 +498,7 @@
 		</label>
 	</div>
 
-	<div class="mx-auto mt-10 max-w-3xl" aria-live="polite">
+	<div class="mt-8" aria-live="polite">
 		{#if running}
 			<p class="rounded-xl border border-border bg-muted/30 p-10 text-center text-muted-foreground">
 				Reading {subject}…
@@ -471,123 +512,137 @@
 				<header
 					class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-6 py-4"
 				>
-					<h2 class="font-semibold">{subject}</h2>
+					<h2 class="text-lg font-semibold">{subject}</h2>
 					<p class="text-sm text-muted-foreground">
 						{count(result.rulesAudited, 'rule')} audited · {count(result.count, 'finding')}
 					</p>
 				</header>
 
-				<!-- Every score at a glance; each jumps to its category. -->
-				<nav aria-label="Scores" class="flex flex-wrap justify-center gap-x-10 gap-y-6 px-6 pt-8">
-					{#each categories as c (c.id)}
-						{#if c.score !== undefined}
-							<a
-								href="#audit-{c.id}"
-								class="flex w-24 flex-col items-center gap-2 rounded-lg text-center text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-							>
-								<Gauge score={c.score} />
-								{c.title}
-							</a>
-						{/if}
+				<!-- The audit at a glance; each tile jumps to its category. -->
+				<nav
+					aria-label="Summary"
+					class="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+				>
+					{#each tiles as t (t.id)}
+						<a
+							href="#audit-{t.id}"
+							class="group flex items-center gap-4 px-6 py-6 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
+						>
+							{#if t.score !== undefined}
+								<Gauge score={t.score} />
+							{:else}
+								<span
+									class="font-mono text-4xl font-medium tabular-nums tracking-tight {t.id ===
+										'upgrade' && t.figure !== '0'
+										? 'text-lime-600 dark:text-lime-400'
+										: 'text-foreground'}">{t.figure}</span
+								>
+							{/if}
+							<span class="min-w-0">
+								<span class={eyebrow}>{t.title}</span>
+								<span class="mt-1 block text-sm text-foreground/85">{t.takeaway}</span>
+							</span>
+						</a>
 					{/each}
 				</nav>
-				<p
-					class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-6 pt-6 font-mono text-xs text-muted-foreground"
-				>
-					<span class="inline-flex items-center gap-1.5">{@render mark('fail')} 0–49</span>
-					<span class="inline-flex items-center gap-1.5">{@render mark('average')} 50–89</span>
-					<span class="inline-flex items-center gap-1.5">{@render mark('pass')} 90–100</span>
-				</p>
-				<p class="px-6 pb-8 pt-2 text-center text-xs text-muted-foreground">
-					A score is the share of the style’s rules with nothing to change.
-				</p>
 
 				{#each categories as c (c.id)}
-					<section id="audit-{c.id}" class="scroll-mt-24 border-t border-border px-6 py-10">
-						<div class="flex flex-col items-center text-center">
-							{#if c.score !== undefined}
-								<Gauge score={c.score} size="lg" />
-							{/if}
-							<h3 class="mt-3 text-xl font-semibold">{c.title}</h3>
-							<p class="mt-1 max-w-xl text-sm text-muted-foreground">{c.about}</p>
-							{#if c.clear !== undefined}
-								<p class="mt-2 font-mono text-xs text-muted-foreground">
-									{c.clear} of {count(result.rulesAudited, 'rule')} clear
+					<section
+						id="audit-{c.id}"
+						class="grid scroll-mt-24 gap-x-10 gap-y-6 border-t border-border px-6 py-10 lg:grid-cols-[15rem_minmax(0,1fr)]"
+					>
+						<div>
+							<h3 class="flex items-center gap-2.5 text-lg font-semibold">
+								{@render mark(c.rows.length ? c.id : 'clear')}
+								{c.title}
+							</h3>
+							<p class="mt-2 text-sm leading-6 text-muted-foreground">{c.about}</p>
+							{#if c.rows.length}
+								<p class="mt-3 font-mono text-xs text-muted-foreground">
+									{count(c.findings, 'finding')} in {count(c.rules, 'rule')}
 								</p>
 							{/if}
 						</div>
 
-						{#if c.id === 'upgrade' && needs}
-							<p class="mt-6 text-center text-sm text-muted-foreground">
-								{#if declared}
-									Declares Vale ≥ {declared}: {result.vale?.withinFloor ?? 0} of the upgrades fit that,
-									and
-									{result.vale?.raiseFloor ?? 0} need up to Vale ≥ {needs}.
-								{:else}
-									The upgrades need Vale ≥ {needs}.
-								{/if}
-							</p>
-							{#if result.vale?.byVersion?.length}
-								<ul class="mt-3 flex flex-wrap justify-center gap-2">
-									{#each result.vale.byVersion as v (v.version)}
-										<li
-											class="rounded-lg border border-border px-3 py-2 text-sm"
-											title="What this release of Vale offers the style."
-										>
-											<span class="font-mono font-medium text-lime-600 dark:text-lime-400"
-												>Vale {v.version}</span
+						<div class="min-w-0">
+							{#if c.id === 'upgrade' && needs}
+								<p class="text-sm text-muted-foreground">
+									{#if declared}
+										Declares Vale ≥ {declared}: {result.vale?.withinFloor ?? 0} of the upgrades fit that,
+										and
+										{result.vale?.raiseFloor ?? 0} need up to Vale ≥ {needs}.
+									{:else}
+										The upgrades need Vale ≥ {needs}.
+									{/if}
+								</p>
+								{#if result.vale?.byVersion?.length}
+									<ul class="mb-6 mt-3 flex flex-wrap gap-2">
+										{#each result.vale.byVersion as v (v.version)}
+											<li
+												class="rounded-lg border border-border px-3 py-2 text-sm"
+												title="What this release of Vale offers the style."
 											>
-											<span class="text-muted-foreground">
-												{count(v.fixes, 'fix', 'fixes')}{#if v.rules}, {count(v.rules, 'rule')}{/if}
-											</span>
-										</li>
-									{/each}
-								</ul>
-							{/if}
-						{/if}
-
-						{#if c.id === 'performance'}
-							{@render timing(result)}
-						{/if}
-
-						{#if c.rows.length}
-							<Accordion.Root type="multiple" class="mt-8 border-t border-border">
-								{#each c.rows as row (row.id)}
-									{@const key = `${c.id}:${row.id}`}
-									<Accordion.Item value={key}>
-										<Accordion.Trigger level={4} class="gap-3 py-3 hover:no-underline">
-											<span class="flex min-w-0 flex-1 items-center gap-3 text-left">
-												{@render mark(tones[c.id])}
-												<span class="truncate font-mono text-sm">{row.id}</span>
-												<span class="ml-auto shrink-0 text-xs font-normal text-muted-foreground">
-													{count(row.rules, 'rule')}
-												</span>
-											</span>
-										</Accordion.Trigger>
-										<Accordion.Content>
-											<ul class="divide-y divide-border rounded-lg border border-border">
-												{#each open[key] ? row.findings : row.findings.slice(0, FIRST) as f}
-													{@render finding(f)}
-												{/each}
-											</ul>
-											{#if row.findings.length > FIRST && !open[key]}
-												<Button
-													variant="link"
-													class="mt-2 h-auto p-0"
-													onclick={() => (open[key] = true)}
+												<span class="font-mono font-medium text-lime-600 dark:text-lime-400"
+													>Vale {v.version}</span
 												>
-													Show all {row.findings.length}
-												</Button>
-											{/if}
-										</Accordion.Content>
-									</Accordion.Item>
-								{/each}
-							</Accordion.Root>
-						{:else}
-							<p class="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-								{@render mark('pass')} Nothing to change.
-							</p>
-						{/if}
+												<span class="text-muted-foreground">
+													{count(v.fixes, 'fix', 'fixes')}{#if v.rules}, {count(
+															v.rules,
+															'rule'
+														)}{/if}
+												</span>
+											</li>
+										{/each}
+									</ul>
+								{/if}
+							{/if}
+
+							{#if c.id === 'performance'}
+								{@render timing(result)}
+							{/if}
+
+							{#if c.rows.length}
+								<Accordion.Root
+									type="multiple"
+									class="border-t border-border {c.id === 'performance' ? 'mt-6' : ''}"
+								>
+									{#each c.rows as row (row.id)}
+										{@const key = `${c.id}:${row.id}`}
+										<Accordion.Item value={key}>
+											<Accordion.Trigger level={4} class="gap-3 py-3 hover:no-underline">
+												<span class="flex min-w-0 flex-1 items-center gap-3 text-left">
+													{@render mark(c.id)}
+													<span class="truncate font-mono text-sm">{row.id}</span>
+													<span class="ml-auto shrink-0 text-xs font-normal text-muted-foreground">
+														{count(row.rules, 'rule')}
+													</span>
+												</span>
+											</Accordion.Trigger>
+											<Accordion.Content>
+												<ul class="divide-y divide-border rounded-lg border border-border">
+													{#each open[key] ? row.findings : row.findings.slice(0, FIRST) as f}
+														{@render finding(f)}
+													{/each}
+												</ul>
+												{#if row.findings.length > FIRST && !open[key]}
+													<Button
+														variant="link"
+														class="mt-2 h-auto p-0"
+														onclick={() => (open[key] = true)}
+													>
+														Show all {row.findings.length}
+													</Button>
+												{/if}
+											</Accordion.Content>
+										</Accordion.Item>
+									{/each}
+								</Accordion.Root>
+							{:else}
+								<p class="text-sm text-muted-foreground {c.id === 'performance' ? 'mt-6' : ''}">
+									Nothing to change.
+								</p>
+							{/if}
+						</div>
 					</section>
 				{/each}
 			</article>

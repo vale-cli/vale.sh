@@ -130,8 +130,10 @@ export type Row = { id: string; findings: Finding[]; rules: number };
 
 export type Category = (typeof kinds)[number] & {
 	rows: Row[];
-	/** Rules with no finding in the category, and that as a share of 100. */
-	clear?: number;
+	findings: number;
+	/** The rules its findings name. */
+	rules: number;
+	/** Correctness only: the share of rules with no defect, out of 100. */
 	score?: number;
 };
 
@@ -142,9 +144,10 @@ const named = (findings: Finding[]) =>
 	new Set(findings.flatMap((f) => (f.rule ? [f.rule] : (f.rules ?? [])))).size;
 
 /**
- * An audit as a report: a category per kind of finding, its findings grouped
- * by check, and a score that is the share of rules it has no finding for.
- * Unread rules are listed when there are any, and never scored.
+ * An audit as a report: a category per kind of finding, with its findings
+ * grouped by check. Only correctness is scored, since only a defect is a
+ * failing: an upgrade is an offer and a cost is a measurement. Unread rules
+ * are listed when there are any.
  */
 export function report(result: Audit): Category[] {
 	const total = result.rulesAudited;
@@ -157,9 +160,11 @@ export function report(result: Audit): Category[] {
 				groups.set(id, [...(groups.get(id) ?? []), f]);
 			}
 			const rows = [...groups].map(([id, fs]) => ({ id, findings: fs, rules: named(fs) }));
-			if (kind.id === 'audit') return { ...kind, rows };
-			const clear = Math.max(0, total - named(findings));
-			return { ...kind, rows, clear, score: total ? Math.round((100 * clear) / total) : 100 };
+			const rules = named(findings);
+			const category = { ...kind, rows, findings: findings.length, rules };
+			if (kind.id !== 'correctness') return category;
+			const clear = Math.max(0, total - rules);
+			return { ...category, score: total ? Math.round((100 * clear) / total) : 100 };
 		})
 		.filter((c) => c.id !== 'audit' || c.rows.length);
 }

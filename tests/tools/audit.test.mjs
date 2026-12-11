@@ -13,7 +13,7 @@ const finding = (kind, rule, extra = {}) => ({
 
 const audit = (findings, rulesAudited = 10) => ({ findings, count: findings.length, rulesAudited });
 
-test('a score is the share of rules with no finding in the category', () => {
+test('correctness is scored as the share of rules with no defect', () => {
 	const [upgrade, correctness, performance] = report(
 		audit([
 			finding('correctness', 'S.A', { check: 'no-op-group' }),
@@ -22,10 +22,12 @@ test('a score is the share of rules with no finding in the category', () => {
 			finding('performance', 'S.C', { costClass: 'scope' })
 		])
 	);
-	assert.deepEqual([upgrade.score, upgrade.clear], [100, 10]);
 	// Two findings on one rule count that rule once.
-	assert.deepEqual([correctness.score, correctness.clear], [80, 8]);
-	assert.deepEqual([performance.score, performance.clear], [90, 9]);
+	assert.deepEqual([correctness.score, correctness.findings, correctness.rules], [80, 3, 2]);
+	// An upgrade is an offer and a cost is a measurement: neither is scored.
+	assert.equal(upgrade.score, undefined);
+	assert.equal(performance.score, undefined);
+	assert.deepEqual([performance.findings, performance.rules], [1, 1]);
 });
 
 test('a finding over several rules counts each of them', () => {
@@ -34,8 +36,7 @@ test('a finding over several rules counts each of them', () => {
 			finding('upgrade', '', { check: 'no-tests', rules: ['S.A', 'S.B', 'S.C', 'S.D', 'S.E'] })
 		])
 	);
-	assert.equal(upgrade.score, 50);
-	assert.equal(upgrade.rows[0].rules, 5);
+	assert.deepEqual([upgrade.findings, upgrade.rules, upgrade.rows[0].rules], [1, 5, 5]);
 });
 
 test('findings group by check, then by cost class, in the order found', () => {
@@ -67,8 +68,8 @@ test('unread rules are listed only when there are some, and never scored', () =>
 	assert.equal(unread.score, undefined);
 });
 
-test('a style with no rules has nothing to change', () => {
-	assert.equal(report(audit([], 0))[0].score, 100);
+test('a style with no rules has no defects', () => {
+	assert.equal(report(audit([], 0))[1].score, 100);
 });
 
 test('bands', () => {
