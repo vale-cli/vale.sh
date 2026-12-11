@@ -15,11 +15,6 @@ const snippets = {
 		code: `Clone https://github.com/vale-cli/agent-tools into a temp directory, then
 follow skills/onboard/SKILL.md to set up Vale in this repository.`
 	},
-	check: {
-		lang: 'bash',
-		code: `vale ls-config >/dev/null && echo "config resolves"
-vale --no-exit --output=line path/to/file.md   # any error lines?`
-	},
 	// What the edit hook hands back, as it prints it.
 	alert: {
 		lang: 'plaintext',
@@ -28,22 +23,6 @@ vale --no-exit --output=line path/to/file.md   # any error lines?`
 
 Fix these before moving on, preserving the markup exactly. Do not disable a rule to clear one.`
 	},
-	level: { lang: 'bash', code: `VALE_HOOK_LEVEL=warning claude` },
-	// The section the commit hook looks for.
-	commits: {
-		lang: 'ini',
-		code: `Packages = Microsoft, Commits
-
-[COMMIT_EDITMSG]
-BasedOnStyles = Commits, SevenRules`
-	},
-	pane: {
-		lang: 'plaintext',
-		code: `/plugin install vale-onboard@agent-tools
-/vale-onboard`
-	},
-	tools: { lang: 'plaintext', code: `/plugin install vale-tools@agent-tools` },
-	lsp: { lang: 'plaintext', code: `/plugin install vale-lsp@agent-tools` },
 	// One per client in the MCP section's tabs.
 	mcpClaude: { lang: 'bash', code: `claude mcp add vale -- vale mcp` },
 	mcpCursor: {

@@ -51,44 +51,6 @@
 		}
 	];
 
-	// The MCP server's tools, by which half of the loop they serve.
-	const tools = [
-		{
-			title: 'Check the writing',
-			note: 'With the rules your project already has.',
-			tools: [
-				{
-					name: 'lint_text',
-					does: 'Lints a draft, or a file, with the project’s own configuration.'
-				},
-				{ name: 'list_rules', does: 'Lists the rules that run on a file, with their levels.' },
-				{
-					name: 'explain_rule',
-					does: 'Explains the rule an alert names: its message, link, file, and YAML.'
-				},
-				{ name: 'sync', does: 'Runs vale sync, installing the packages the configuration lists.' }
-			]
-		},
-		{
-			title: 'Check the rules',
-			note: 'Before one the assistant wrote reaches your repository.',
-			tools: [
-				{ name: 'scaffold_rule', does: 'Starts from a rule that compiles, for any check type.' },
-				{ name: 'diagnose_rule', does: 'Compiles a rule and reports the error with its position.' },
-				{ name: 'test_rule', does: 'Runs a rule over inputs and says which it flagged.' },
-				{ name: 'stress_rule', does: 'Finds the false positives the rule’s own examples miss.' },
-				{
-					name: 'diff_rule',
-					does: 'Lists the alerts an edit adds and removes over your documents.'
-				},
-				{
-					name: 'audit_style',
-					does: 'Finds defects compiling doesn’t catch, and what each rule costs to run.'
-				}
-			]
-		}
-	];
-
 	// Why a rule and not a paragraph in the prompt.
 	const reasons = [
 		{
@@ -143,67 +105,21 @@
 		}
 	];
 
-	const levels = [
-		{ value: 'error', relays: 'Errors', note: 'The default.' },
-		{ value: 'warning', relays: 'Errors and warnings', note: '' },
-		{ value: 'suggestion', relays: 'Everything', note: '' }
-	];
-
-	// What the proposal leaves switched off, each a skill of its own.
-	const options = [
-		{ name: 'Blocking checks', detail: 'once the remaining errors are fixed' },
-		{ name: 'One-click fixes', detail: 'suggested changes on pull requests' },
-		{ name: 'Translated docs', detail: 'a section and a dictionary per language' },
-		{ name: 'Code comments', detail: 'Go, Python, TypeScript, and about twenty more' },
-		{ name: 'One spelling', detail: 'American, British, Australian, Canadian' },
-		{ name: 'Commit messages', detail: 'the convention your history already follows' },
-		{ name: 'Your style guide', detail: 'turned into tested rules' },
-		{ name: 'A written guide', detail: 'generated from the configuration' }
-	];
-
 	const plugins = [
 		{
 			id: 'vale-onboard',
 			title: 'The setup pane',
-			body: 'The onboarding proposal, drawn beside the chat: a button per style package with its alert count, a button on each rule that makes it quieter, the unknown words to tick, and where Vale should run. Every press re-runs the preview, so the count is a real one. Apply hands the result to the assistant; nothing is written before that.',
-			note: '/vale-checks opens the “where it runs” part alone in a repository that already has Vale.',
-			snippet: 'pane' as const
+			body: 'The onboarding proposal drawn beside the chat, with a button per package and per rule. Every press re-runs the preview, and nothing is written before Apply.'
 		},
 		{
 			id: 'vale-tools',
 			title: 'Vale as tools',
-			body: 'Two tools the assistant calls with no shell command: lint, which checks a draft or a file against the project’s rules and returns each alert with the fix its rule carries, and test, which runs the cases beside the project’s own rules. Because lint takes text, a paragraph or a commit message can be checked before it is written.',
-			note: 'Works on Windows without Git Bash. In the desktop app it adds “Check with Vale” and “Add to Vale vocabulary” to the right-click menu.',
-			snippet: 'tools' as const
+			body: 'Lint and test as tools the assistant calls with no shell command, so it works on Windows without Git Bash.'
 		},
 		{
 			id: 'vale-lsp',
 			title: 'The language server',
-			body: 'Connects Claude Code to vale-ls, so alerts arrive as diagnostics after an edit, the way a type error does for code. Errors only, matching the hook’s default.',
-			note: 'An alternative to the edit hook: install one or the other, or every alert arrives twice. Needs vale-ls on your PATH.',
-			snippet: 'lsp' as const
-		}
-	];
-
-	const requirements = [
-		{
-			part: 'Hooks',
-			needs:
-				'The vale binary and any POSIX shell. On Windows that means Git Bash, which Git for Windows includes; without it the hooks do nothing and the skills do their scripted steps by hand.'
-		},
-		{
-			part: 'MCP server',
-			needs: 'Vale 3.31.0 or later. It runs on your machine, in the project, with no account.'
-		},
-		{
-			part: 'Skills',
-			needs:
-				'The vale binary on PATH; onboard and setup install it if it is missing. fix, triage, and vocab read Vale’s JSON with jq. tune and from-guide test their rules with vale test, which needs Vale v3.24.0 or later.'
-		},
-		{
-			part: 'More plugins',
-			needs:
-				'The vale binary. The pane needs a POSIX shell, the tools do not, and the language server needs vale-ls.'
+			body: 'Alerts arrive as diagnostics after an edit, the way a type error does. An alternative to the edit hook: install one or the other.'
 		}
 	];
 
@@ -371,60 +287,17 @@
 				</div>
 			</div>
 
-			<h3 class="mt-12 font-medium">Which alerts reach the assistant</h3>
-			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
+			<p class="mt-8 max-w-2xl text-sm leading-6 text-foreground/85">
 				Errors only, by default: a project's warnings and suggestions are advisory by its own
-				choice. For a style whose rules are deliberately advisory, run
-				<InlineCode>/plugin</InlineCode> and set
-				<span class="font-medium">Alert level the edit hook reports</span>.
+				choice. The second hook does the same for commit messages, in a repository whose
+				configuration has a <InlineCode>[COMMIT_EDITMSG]</InlineCode> section.
+				<a
+					href="https://docs.vale.sh/guides/agent-setup#5-let-the-hooks-check-the-assistant"
+					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
+					>The setup guide</a
+				>
+				has the alert levels, the commit hook, and what to check when a hook is quiet.
 			</p>
-			<div class="mt-5 overflow-x-auto rounded-xl border border-border">
-				<table class="w-full text-left text-sm">
-					<thead class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
-						<tr>
-							<th class="px-4 py-2.5 font-medium">Value</th>
-							<th class="px-4 py-2.5 font-medium">Relays</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-border">
-						{#each levels as level (level.value)}
-							<tr>
-								<td class="px-4 py-2.5 font-mono">{level.value}</td>
-								<td class="px-4 py-2.5">
-									{level.relays}
-									{#if level.note}<span class="text-muted-foreground"> · {level.note}</span>{/if}
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-			<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
-				Vale's own <InlineCode>MinAlertLevel</InlineCode> decides what is reported at all, and this setting
-				decides what is passed on, so raising it past <InlineCode>MinAlertLevel</InlineCode> gains nothing.
-				To override it for one session:
-			</p>
-			<CodeBlock html={data.html.level} code={data.code.level} class="mt-3 max-w-2xl" />
-
-			<h3 id="commit-hook" class="mt-12 scroll-mt-24 font-medium">Commit messages</h3>
-			<div class="mt-2 grid items-start gap-8 sm:grid-cols-2">
-				<p class="text-sm leading-6 text-foreground/85">
-					The second hook runs after the assistant makes a commit. If your configuration has a
-					<InlineCode>[COMMIT_EDITMSG]</InlineCode> section, it lints the message git just recorded and
-					hands back any error-level alerts, with the instruction to amend if the commit has not been
-					pushed. A project’s own commit-msg hook is installed per clone, and an assistant’s checkout
-					usually has not run that setup; this gives its commits the same check. Without the section
-					it does nothing. <InlineCode>/vale:commits</InlineCode> writes it.
-				</p>
-				<CodeBlock html={data.html.commits} />
-			</div>
-
-			<h3 class="mt-12 font-medium">Nothing happened</h3>
-			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
-				That is often correct. Ask for <InlineCode>/vale:doctor</InlineCode>, or check by hand; no
-				error lines means the hook has nothing to say.
-			</p>
-			<CodeBlock html={data.html.check} code={data.code.check} class="mt-3 max-w-2xl" />
 		</Section>
 	</div>
 
@@ -507,22 +380,17 @@
 				<CodeBlock html={data.html.mcpRule} code={data.code.mcpRule} />
 			</div>
 
-			<div class="mt-12 grid gap-10 sm:grid-cols-2">
-				{#each tools as group (group.title)}
-					<div>
-						<h3 class="font-medium">{group.title}</h3>
-						<p class="mt-1 text-sm leading-6 text-muted-foreground">{group.note}</p>
-						<dl class="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-							{#each group.tools as tool (tool.name)}
-								<div class="px-5 py-3.5">
-									<dt class="font-mono text-sm font-semibold">{tool.name}</dt>
-									<dd class="mt-1 text-sm leading-relaxed text-foreground/85">{tool.does}</dd>
-								</div>
-							{/each}
-						</dl>
-					</div>
-				{/each}
-			</div>
+			<p class="mt-10 max-w-2xl text-sm leading-6 text-foreground/85">
+				There are ten tools. Four check the writing: <InlineCode>lint_text</InlineCode>,
+				<InlineCode>list_rules</InlineCode>, <InlineCode>explain_rule</InlineCode>, and
+				<InlineCode>sync</InlineCode>. Six check the rules, from a starter that compiles to what an
+				edit changes over your documents.
+				<a
+					href="https://docs.vale.sh/guides/mcp#tools"
+					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
+					>The MCP guide</a
+				> lists them all.
+			</p>
 		</Section>
 	</div>
 
@@ -572,30 +440,6 @@
 					</p>
 				</div>
 			</div>
-
-			<h3 class="mt-12 font-medium">Everything else is offered, not switched on</h3>
-			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
-				The baseline is the smallest useful one: English prose, one package, advisory CI. The rest
-				is listed in the proposal with one fact from your repository, and each is a separate yes.
-			</p>
-			<ul class="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-				{#each options as option (option.name)}
-					<li class="flex gap-2 border-b border-border/60 py-2">
-						<span class="font-medium">{option.name}</span>
-						<span class="text-muted-foreground">{option.detail}</span>
-					</li>
-				{/each}
-			</ul>
-
-			<div class="mt-12">
-				{@render shot(
-					'/media/agents/preview.png',
-					1438,
-					1434,
-					'Terminal output of the preview script. Microsoft reports 427 alerts and Google 598 on 57 files. For Microsoft it then lists the busiest rules and, for each error-level rule, one real alert with its file and line.',
-					'Behind the proposal is a script that tries each package against your docs and shows a real alert from your own files for every rule that would block. It needs only Vale and writes nothing to the repository.'
-				)}
-			</div>
 		</Section>
 	</div>
 
@@ -604,39 +448,29 @@
 			title="{skills.length} skills"
 			lede="Ask in your own words and the assistant reaches for the one that fits, or call it by name. Each checks its prerequisites before touching anything, and one that cannot run Vale says so instead of improvising."
 		>
-			<div class="space-y-10">
+			<dl class="divide-y divide-border rounded-2xl border border-border bg-card">
 				{#each skillGroups as group (group.title)}
-					<div>
-						<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-							<h3 class="font-medium">{group.title}</h3>
-							<p class="text-sm text-muted-foreground">{group.note}</p>
-						</div>
-						<ul class="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+					<div class="grid gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-[11rem_1fr]">
+						<dt>
+							<p class="text-sm font-semibold">{group.title}</p>
+							<p class="mt-1 text-xs leading-5 text-muted-foreground">{group.note}</p>
+						</dt>
+						<dd class="flex flex-wrap content-start gap-2">
 							{#each group.skills as skill (skill.name)}
-								<li
+								<a
 									id="skill-{skill.name}"
-									class="grid scroll-mt-24 gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[10.5rem_1fr]"
+									href={skill.path}
+									target="_blank"
+									rel="noreferrer"
+									title={skill.summary}
+									class="scroll-mt-24 rounded-md border border-border px-2 py-1 font-mono text-xs font-semibold transition-colors hover:border-lime-500/40 hover:text-lime-600 dark:hover:text-lime-400"
+									><span class="text-muted-foreground">/vale:</span>{skill.name}</a
 								>
-									<div>
-										<a
-											href={skill.path}
-											target="_blank"
-											rel="noreferrer"
-											class="font-mono text-sm font-semibold hover:text-lime-600 dark:hover:text-lime-400"
-											><span class="text-muted-foreground">/vale:</span>{skill.name}</a
-										>
-										<p class="mt-1 text-xs leading-5 text-muted-foreground">“{skill.ask}”</p>
-									</div>
-									<div>
-										<p class="text-sm leading-relaxed">{skill.summary}</p>
-										<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{skill.guard}</p>
-									</div>
-								</li>
 							{/each}
-						</ul>
+						</dd>
 					</div>
 				{/each}
-			</div>
+			</dl>
 
 			<h3 class="mt-14 font-medium">A style guide, in both directions</h3>
 			<div class="mt-4 grid gap-8 text-sm leading-6 text-foreground/85 sm:grid-cols-2">
@@ -656,23 +490,6 @@
 				</p>
 			</div>
 
-			<div class="mt-12 grid items-start gap-8 lg:grid-cols-2">
-				{@render shot(
-					'/media/agents/doctor.png',
-					1892,
-					598,
-					'Terminal output of the doctor script: nine checks, two marked FAIL because the Microsoft style named in the configuration is not on disk, with "vale sync" given as the fix.',
-					'/vale:doctor on a fresh clone where the styles were never synced, the most common reason Vale “stops working”.'
-				)}
-				{@render shot(
-					'/media/agents/commits.png',
-					1778,
-					682,
-					'Terminal output of the history script: of the last 20 commits, 19 fail Conventional Commits and 3 fail the "seven rules", so it names SevenRules as the closest convention.',
-					'/vale:commits scoring a repository’s own history before suggesting a convention.'
-				)}
-			</div>
-
 			<p class="mt-8 text-sm leading-relaxed text-muted-foreground">
 				Type <InlineCode>/vale:</InlineCode> and all {skills.length} should complete. The
 				<a
@@ -689,53 +506,30 @@
 			title="More plugins"
 			lede="Three more plugins come from the same marketplace. Each is experimental and installs on its own, beside the main one."
 		>
-			<div class="space-y-10">
+			<dl class="divide-y divide-border rounded-2xl border border-border bg-card">
 				{#each plugins as plugin (plugin.id)}
 					<div
 						id={plugin.id}
-						class="grid scroll-mt-24 items-start gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]"
+						class="grid scroll-mt-24 gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[11rem_1fr]"
 					>
-						<div>
-							<h3 class="font-medium">
-								{plugin.title}
-								<span class="ml-2 font-mono text-xs font-normal text-muted-foreground"
-									>{plugin.id}</span
-								>
-							</h3>
-							<p class="mt-2 text-sm leading-6 text-foreground/85">{plugin.body}</p>
-							<p class="mt-2 text-sm leading-6 text-muted-foreground">{plugin.note}</p>
-						</div>
-						<CodeBlock html={data.html[plugin.snippet]} code={data.code[plugin.snippet]} />
+						<dt>
+							<p class="text-sm font-semibold">{plugin.title}</p>
+							<p class="mt-1 font-mono text-xs text-muted-foreground">{plugin.id}</p>
+						</dt>
+						<dd class="text-sm leading-relaxed text-foreground/85">{plugin.body}</dd>
 					</div>
 				{/each}
-			</div>
-
-			<div class="mt-12">
-				{@render shot(
-					'/media/agents/lint-tool.png',
-					1804,
-					640,
-					'What the lint tool returns for one sentence: six alerts, each with its position, severity, rule and message, and for four of them the exact replacement to make.',
-					'What the lint tool returns for one sentence: each alert with its position, level, rule, and message, and the replacement where the rule carries one.'
-				)}
-			</div>
+			</dl>
+			<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
+				<a
+					href="https://docs.vale.sh/guides/agent-setup#more-plugins"
+					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
+					>The setup guide</a
+				>
+				has the install command for each.
+			</p>
 		</Section>
 	</div>
-
-	<Section title="What each piece needs">
-		<dl class="divide-y divide-border rounded-2xl border border-border bg-card">
-			{#each requirements as row (row.part)}
-				<div class="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[8.5rem_1fr]">
-					<dt class="text-sm font-semibold">{row.part}</dt>
-					<dd class="text-sm leading-relaxed text-foreground/85">{row.needs}</dd>
-				</div>
-			{/each}
-		</dl>
-		<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
-			The pieces are independent: a missing one is quiet and the others keep working. All of them
-			run Vale on your machine, against your files.
-		</p>
-	</Section>
 
 	<section class="py-14 sm:py-16">
 		<div class="mx-auto max-w-4xl px-6 lg:px-8">
