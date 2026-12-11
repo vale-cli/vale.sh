@@ -1,0 +1,14 @@
+extends: existence
+message: "Use a period or two sentences in place of the semicolon."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - ';'
+tests:
+  - name: flags it
+    input: The parser knows; it says so.
+    contains: Voice.Semicolon
+  - name: leaves the plain form alone
+    input: The parser knows. It says so.
+    absent: Voice.Semicolon

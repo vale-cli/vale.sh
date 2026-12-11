@@ -1,0 +1,14 @@
+extends: existence
+message: "Move '%s' into the sentence."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '\([^()]{3,}\)'
+tests:
+  - name: flags it
+    input: The file (JSON or YAML) is read once.
+    contains: Voice.Parenthetical
+  - name: leaves the plain form alone
+    input: The file is read once.
+    absent: Voice.Parenthetical

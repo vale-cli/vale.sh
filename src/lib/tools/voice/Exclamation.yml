@@ -1,0 +1,14 @@
+extends: existence
+message: "End the sentence with a period."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '!(?=\s|$)'
+tests:
+  - name: flags it
+    input: It works on every site!
+    contains: Voice.Exclamation
+  - name: leaves the plain form alone
+    input: It works on every site.
+    absent: Voice.Exclamation

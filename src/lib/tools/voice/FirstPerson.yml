@@ -1,0 +1,14 @@
+extends: existence
+message: "Say it without '%s'."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '\b(?:I|me|my|mine)\b'
+tests:
+  - name: flags it
+    input: When I launched it, it was small.
+    contains: Voice.FirstPerson
+  - name: leaves the plain form alone
+    input: When it launched, it was small.
+    absent: Voice.FirstPerson

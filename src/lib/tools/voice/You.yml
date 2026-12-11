@@ -1,0 +1,14 @@
+extends: existence
+message: "Say it without '%s'."
+level: suggestion
+nonword: true
+ignorecase: true
+tokens:
+  - '\b(?:you|your|yours)\b'
+tests:
+  - name: flags it
+    input: When you run it, the page changes.
+    contains: Voice.You
+  - name: leaves the plain form alone
+    input: After a run, the page changes.
+    absent: Voice.You

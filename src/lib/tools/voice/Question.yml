@@ -1,0 +1,14 @@
+extends: existence
+message: "State '%s' instead of asking it."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '[A-Z][^.?!]*\?'
+tests:
+  - name: flags it
+    input: But what happened, exactly?
+    contains: Voice.Question
+  - name: leaves the plain form alone
+    input: Here is what happened.
+    absent: Voice.Question

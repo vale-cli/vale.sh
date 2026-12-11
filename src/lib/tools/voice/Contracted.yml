@@ -1,0 +1,14 @@
+extends: existence
+message: "Write '%s' out in full."
+level: suggestion
+nonword: true
+tokens:
+  - "\\b\\w+['’](?:t|re|ll|ve|d|m)\\b"
+  - "\\b(?:it|that|there|what|here|let)['’]s\\b"
+tests:
+  - name: flags a contraction
+    input: A rule doesn't have to understand the format.
+    contains: "doesn't"
+  - name: leaves a possessive alone
+    input: The page's headings are checked.
+    absent: Voice.Contracted

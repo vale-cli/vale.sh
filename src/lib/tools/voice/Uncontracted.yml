@@ -1,0 +1,34 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: suggestion
+ignorecase: true
+action:
+  name: replace
+swap:
+  are not: aren't
+  cannot: can't
+  could not: couldn't
+  did not: didn't
+  do not: don't
+  does not: doesn't
+  has not: hasn't
+  have not: haven't
+  is not: isn't
+  it is: it's
+  should not: shouldn't
+  that is: that's
+  there is: there's
+  was not: wasn't
+  we are: we're
+  we will: we'll
+  will not: won't
+  would not: wouldn't
+  you are: you're
+  you will: you'll
+tests:
+  - name: flags the full form
+    input: A rule does not have to understand the format.
+    contains: "'doesn't'"
+  - name: leaves a contraction alone
+    input: A rule doesn't have to understand the format.
+    absent: Voice.Uncontracted

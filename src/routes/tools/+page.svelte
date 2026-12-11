@@ -345,6 +345,18 @@ We rewrote ours last quarter. Sign-ups that finished setup went from 41% to 63%,
 									>
 								{/each}
 							</div>
+						{:else if t.slug === 'voice-builder'}
+							<div class="flex flex-col gap-2">
+								{#each [['Reading ease', '45.2 to 63.8'], ['Words per sentence', '14.0 to 25.8']] as [measure, range] (measure)}
+									<div class="flex items-center justify-between gap-3">
+										<span class="truncate text-sm text-foreground/80">{measure}</span>
+										<span
+											class="shrink-0 rounded-full border border-lime-500/40 px-2 py-0.5 text-[11px] font-medium tabular-nums text-lime-600 dark:text-lime-400"
+											>{range}</span
+										>
+									</div>
+								{/each}
+							</div>
 						{/if}
 					</div>
 

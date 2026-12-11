@@ -1,0 +1,16 @@
+extends: existence
+message: "Give '%s' a few more words, or join it to the sentence beside it."
+level: warning
+# A statement of four words or fewer, in running text. \A and \z hold the
+# pattern to the whole sentence: ^ and $ would match one line of a wrapped one.
+scope: sentence & ~list
+nonword: true
+tokens:
+  - '\A(?:\S+\s+){1,3}\S+\.\z'
+tests:
+  - name: flags a short statement
+    input: The parser already knows where a block ends. The position hasn't changed.
+    contains: "The position hasn't changed."
+  - name: leaves a question alone
+    input: The parser already knows where a block ends. But what happened, exactly?
+    absent: Voice.Clipped

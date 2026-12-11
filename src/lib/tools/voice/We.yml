@@ -1,0 +1,14 @@
+extends: existence
+message: "Say it without '%s'."
+level: suggestion
+nonword: true
+ignorecase: true
+tokens:
+  - '\b(?:we|us|our|ours)\b'
+tests:
+  - name: flags it
+    input: When we run it, the page changes.
+    contains: Voice.We
+  - name: leaves the plain form alone
+    input: After a run, the page changes.
+    absent: Voice.We

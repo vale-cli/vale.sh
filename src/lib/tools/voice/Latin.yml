@@ -1,0 +1,14 @@
+extends: existence
+message: "Write '%s' out in words."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '\b(?:e\.g\.|i\.e\.|etc\.)'
+tests:
+  - name: flags it
+    input: Pass a format, e.g., JSON.
+    contains: Voice.Latin
+  - name: leaves the plain form alone
+    input: Pass a format such as JSON.
+    absent: Voice.Latin

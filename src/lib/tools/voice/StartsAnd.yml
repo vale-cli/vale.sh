@@ -1,0 +1,14 @@
+extends: existence
+message: "Don't open a sentence with '%s'."
+level: warning
+scope: sentence
+nonword: true
+tokens:
+  - '^And\b'
+tests:
+  - name: flags the opener
+    input: The run finished. And the report was empty.
+    contains: "'And'"
+  - name: leaves it inside a sentence
+    input: The run finished and the report was empty.
+    absent: Voice.StartsAnd

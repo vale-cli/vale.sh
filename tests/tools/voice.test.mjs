@@ -1,0 +1,252 @@
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { parse } from 'yaml';
+import {
+	HABITS,
+	MEASURES,
+	archive,
+	heldOut,
+	measureRule,
+	probeConfig,
+	probeFiles,
+	ranges,
+	rates,
+	read,
+	styleConfig,
+	styleFiles,
+	styleName,
+	verdict
+} from '../../src/lib/tools/voice.ts';
+
+// The engine holds a timer open for as long as it lives; see worker.test.mjs.
+after(() => setImmediate(() => process.exit()));
+
+const DIR = 'src/lib/tools/voice';
+const habits = readdirSync(DIR)
+	.filter((f) => f.endsWith('.yml'))
+	.map((f) => ({ name: f.replace(/\.yml$/, ''), yaml: readFileSync(`${DIR}/${f}`, 'utf8') }));
+
+const piece = (ease, sentence, paragraph, long, words = 500, found = {}) => ({
+	words,
+	ease,
+	sentence,
+	paragraph,
+	long,
+	habits: found
+});
+
+const alert = (Check, Message) => ({
+	Check,
+	Message,
+	Line: 1,
+	Span: [1, 1],
+	Match: '',
+	Severity: 'suggestion'
+});
+
+test('every candidate rule has a label, and every label a rule', () => {
+	assert.deepEqual(habits.map((h) => h.name).sort(), Object.keys(HABITS).sort());
+});
+
+test('read takes the measures from the probes and counts the habits', () => {
+	const out = read([
+		alert('Probe.Words', '487.00'),
+		alert('Probe.Ease', '60.20'),
+		alert('Probe.SentenceLength', '18.00'),
+		alert('Probe.ParagraphLength', '1.40'),
+		alert('Probe.LongWords', '19.30'),
+		alert('Probe.You', ''),
+		alert('Probe.You', ''),
+		alert('Probe.Semicolon', '')
+	]);
+	assert.deepEqual(out, {
+		words: 487,
+		ease: 60.2,
+		sentence: 18,
+		paragraph: 1.4,
+		long: 19.3,
+		habits: { You: 2, Semicolon: 1 }
+	});
+});
+
+test('read gives nothing for a piece Vale found no prose in', () => {
+	assert.equal(read([]), null);
+	assert.equal(read([alert('Probe.Words', '0.00')]), null);
+});
+
+test('a range is the mean, plus and minus two sample standard deviations', () => {
+	// Sentence lengths 16, 20, 24: mean 20, SD 4, so 12 to 28.
+	const out = ranges([piece(50, 16, 2, 20), piece(50, 20, 2, 20), piece(50, 24, 2, 20)]);
+	assert.deepEqual(out.sentence, { min: 12, max: 28 });
+	// And one and a half of them when asked.
+	const tight = ranges([piece(50, 16, 2, 20), piece(50, 20, 2, 20), piece(50, 24, 2, 20)], 1.5);
+	assert.deepEqual(tight.sentence, { min: 14, max: 26 });
+});
+
+test('a range is never narrower than a tenth of its mean on each side', () => {
+	const out = ranges([piece(50, 20, 2, 20), piece(50, 20, 2, 20), piece(50, 20, 2, 20)]);
+	assert.deepEqual(out.ease, { min: 45, max: 55 });
+	assert.deepEqual(out.paragraph, { min: 1.8, max: 2.2 });
+});
+
+test('held out, a piece far from the others is named with its measure', () => {
+	const out = heldOut([
+		piece(50, 18, 2, 20),
+		piece(52, 19, 2, 21),
+		piece(51, 20, 2, 20),
+		piece(50, 40, 2, 20)
+	]);
+	assert.deepEqual(out, [[], [], [], ['sentence']]);
+});
+
+test('rates are per 1,000 words across every piece', () => {
+	const out = rates([
+		piece(50, 18, 2, 20, 600, { You: 9, Semicolon: 1 }),
+		piece(50, 18, 2, 20, 400, { You: 3 })
+	]);
+	assert.deepEqual(out, { You: 12, Semicolon: 1 });
+});
+
+test('a verdict needs the habit to set the two apart', () => {
+	assert.equal(verdict(0, 1.3).kind, 'ban');
+	assert.equal(verdict(10.8, 0.7).kind, 'require');
+	assert.equal(verdict(2.5, 0).kind, 'require');
+	assert.equal(verdict(0.4, 2.1).kind, 'consider');
+	assert.equal(verdict(0, 0.2), null);
+	assert.equal(verdict(3, 2), null);
+});
+
+test('a style name is letters and digits, and never the probe’s', () => {
+	assert.equal(styleName('My House!'), 'MyHouse');
+	assert.equal(styleName('2fast'), 'House');
+	assert.equal(styleName('Probe'), 'House');
+	assert.equal(styleName(''), 'House');
+});
+
+test('a measure rule holds both ends of its range, written as floats', () => {
+	const rule = parse(measureRule(MEASURES[1], { min: 14, max: 25.8 }));
+	assert.equal(rule.extends, 'metric');
+	assert.equal(rule.formula, 'round(10 * words / sentences) / 10');
+	assert.equal(rule.condition, '> 25.8 || round(10 * words / sentences) / 10 < 14.0');
+	assert.match(rule.message, /runs from 14\.0 to 25\.8/);
+});
+
+test('a built style has the four measures and the banned habits, under its name', () => {
+	const range = ranges([piece(50, 16, 2, 20), piece(50, 20, 2, 20), piece(50, 24, 2, 20)]);
+	const files = styleFiles(
+		'House',
+		range,
+		habits.filter((h) => h.name === 'StartsSo')
+	);
+	assert.deepEqual(Object.keys(files).sort(), [
+		'House/Ease.yml',
+		'House/LongWords.yml',
+		'House/ParagraphLength.yml',
+		'House/SentenceLength.yml',
+		'House/StartsSo.yml'
+	]);
+	assert.match(files['House/StartsSo.yml'], /absent: House\.StartsSo/);
+	for (const text of Object.values(files)) assert.ok(parse(text).extends);
+	assert.match(styleConfig('House'), /BasedOnStyles = House/);
+});
+
+/*
+	The rest runs the worker against the staged engine, as worker.test.mjs
+	does: the probes and the built style are only worth something if Vale
+	reads them.
+*/
+const staged = existsSync('static/wasm/vale-tools.wasm');
+
+test(
+	'Vale measures a piece, runs each habit’s own cases, and holds a draft to the style',
+	{
+		skip: !staged
+	},
+	async () => {
+		const require = createRequire(import.meta.url);
+		const zips = new Map();
+		let got;
+		let last;
+		globalThis.self = globalThis;
+		globalThis.importScripts = (url) => require(`${process.cwd()}/static${url}`);
+		globalThis.postMessage = (data) => {
+			last = data;
+			got?.();
+		};
+		const realFetch = globalThis.fetch;
+		globalThis.fetch = async (url) =>
+			new Response(zips.has(url) ? zips.get(url) : readFileSync(`static${url}`));
+
+		let ids = 0;
+		const lint = async (text, config, url, prefix) => {
+			const reply = new Promise((r) => (got = r));
+			globalThis.onmessage({
+				data: { id: ++ids, text, format: 'md', config, packages: [{ url, prefix }] }
+			});
+			await reply;
+			assert.equal(last.error, undefined, last.error);
+			return last.alerts;
+		};
+
+		try {
+			require(`${process.cwd()}/static/workers/vale.js`);
+			zips.set('blob:probe', archive(probeFiles(habits)));
+			const probe = (text) => lint(text, probeConfig('/probe'), 'blob:probe', '/probe');
+
+			// 29 words, 3 sentences, 2 paragraphs.
+			const text =
+				'The parser reads the file once. It keeps a list of every block that you write.\n\nSo the second pass is fast; it only has to check the list.\n';
+			const reading = read(await probe(text));
+			assert.equal(reading.words, 29);
+			assert.equal(reading.sentence, 9.7);
+			assert.equal(reading.paragraph, 1.5);
+			assert.deepEqual(reading.habits, { You: 1, StartsSo: 1, Semicolon: 1 });
+
+			// A sentence broken across lines is still one sentence.
+			const wrapped = read(
+				await probe('The parser keeps a list of every block in the\nfile it has read.\n')
+			);
+			assert.equal(wrapped.habits.Clipped, undefined);
+
+			// Each candidate's own cases, as the rule states them.
+			for (const habit of habits) {
+				for (const t of parse(habit.yaml).tests) {
+					const found = (await probe(`${t.input}\n`)).filter(
+						(a) => a.Check === `Probe.${habit.name}`
+					);
+					if (t.absent) assert.equal(found.length, 0, `${habit.name}: ${t.name}`);
+					else assert.ok(found.length > 0, `${habit.name}: ${t.name}`);
+				}
+			}
+
+			// A style built from three pieces reports a draft outside them.
+			const range = ranges([
+				{ ...reading, sentence: 16 },
+				{ ...reading, sentence: 20 },
+				{ ...reading, sentence: 24 }
+			]);
+			zips.set(
+				'blob:style',
+				archive(
+					styleFiles(
+						'House',
+						range,
+						habits.filter((h) => h.name === 'StartsSo')
+					)
+				)
+			);
+			const alerts = await lint(text, styleConfig('House', '/style'), 'blob:style', '/style');
+			const length = alerts.find((a) => a.Check === 'House.SentenceLength');
+			assert.match(
+				length.Message,
+				/^Sentences average 9\.70? words, and the voice runs from 12\.0/
+			);
+			assert.ok(alerts.some((a) => a.Check === 'House.StartsSo'));
+			assert.ok(!alerts.some((a) => a.Check === 'House.Semicolon'));
+		} finally {
+			globalThis.fetch = realFetch;
+		}
+	}
+);

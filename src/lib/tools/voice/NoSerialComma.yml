@@ -1,0 +1,14 @@
+extends: existence
+message: "Put a comma before the last item in '%s'."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - '(?:[^\s,]+,){1,} (?:the |an? )?\w+ (?:and|or) (?!not\b)'
+tests:
+  - name: flags a list without one
+    input: We ship the linter, the server and the docs together.
+    contains: "server and"
+  - name: leaves a list with one alone
+    input: We ship the linter, the server, and the docs together.
+    absent: Voice.NoSerialComma

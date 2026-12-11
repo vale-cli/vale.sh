@@ -1,0 +1,14 @@
+extends: existence
+message: "Remove '%s'."
+level: suggestion
+nonword: true
+ignorecase: true
+tokens:
+  - '\b(?:very|really|simply|just|actually|quite|extremely)\b'
+tests:
+  - name: flags it
+    input: We simply add one line.
+    contains: Voice.Intensifier
+  - name: leaves the plain form alone
+    input: We add one line.
+    absent: Voice.Intensifier

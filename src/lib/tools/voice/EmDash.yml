@@ -1,0 +1,14 @@
+extends: existence
+message: "Use a comma, a period, or parentheses in place of the dash."
+level: suggestion
+nonword: true
+ignorecase: false
+tokens:
+  - '—'
+tests:
+  - name: flags it
+    input: The parser knows — and it says so.
+    contains: Voice.EmDash
+  - name: leaves the plain form alone
+    input: The parser knows, and it says so.
+    absent: Voice.EmDash

@@ -1,0 +1,15 @@
+extends: existence
+message: "Say what it is and drop the '%s' tail."
+level: warning
+# "It was the test, not the goal."
+scope: sentence
+nonword: true
+tokens:
+  - ', not (?:[^\s.,;:—]+ ){0,4}[^\s.,;:—]+(?=\.$)'
+tests:
+  - name: flags the tail
+    input: Matching another tool was the test, not the goal.
+    contains: ", not the goal"
+  - name: leaves a plain negation alone
+    input: The hook does not run on your own edits.
+    absent: Voice.NotTail

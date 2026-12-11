@@ -7,6 +7,7 @@ import LetterText from 'lucide-svelte/icons/letter-text';
 import Timer from 'lucide-svelte/icons/timer';
 import MicVocal from 'lucide-svelte/icons/mic-vocal';
 import ALargeSmall from 'lucide-svelte/icons/a-large-small';
+import Fingerprint from 'lucide-svelte/icons/fingerprint';
 
 /**
  * The pages under /tools.
@@ -110,6 +111,18 @@ export const tools = [
 		description:
 			'Pick a writing voice, such as direct, plain, or brief, and see every place your draft breaks it, with the reason and a fix. Free, no sign-up, nothing uploaded.',
 		blurb: 'Pick a voice and see every place a draft breaks it, with the reason for each.'
+	},
+	{
+		slug: 'voice-builder',
+		// Every count on the page is Vale's; see listed().
+		engine: true,
+		icon: Fingerprint,
+		name: 'Voice Builder',
+		title: 'Writing Voice Builder',
+		metaTitle: 'Writing Voice Builder: Turn Your Own Writing Into a Style',
+		description:
+			'Add three or more pieces you wrote to see how your writing reads and which habits it has, then download rules that hold a new draft to your voice. Free, nothing uploaded.',
+		blurb: 'Measures your own writing and builds the rules that hold a new draft to it.'
 	}
 ] as const;
 
