@@ -26,7 +26,14 @@ In Claude Code, from the project:
 claude mcp add vale -- vale mcp
 ```
 
-In any other client, add it as a local server whose working directory is the project:
+In Codex and Gemini CLI:
+
+```
+codex mcp add vale -- vale mcp
+gemini mcp add vale vale mcp
+```
+
+In any other client, add it as a local server whose working directory is the project. Cursor reads this from `.cursor/mcp.json`, and VS Code from `.mcp.json` at the workspace root:
 
 ```json
 {
@@ -40,6 +47,13 @@ In any other client, add it as a local server whose working directory is the pro
 ```
 
 `--config` and `--no-global` work as they do for a lint run.
+
+Claude Code can run Vale on every edit with [hooks](agents.md#claude-code). In a client with no hooks, tell the assistant when to call the server, in `AGENTS.md` or wherever it reads its instructions:
+
+```
+After you write or edit prose, call Vale's lint_text tool with the file's
+path and fix every error it reports. Never disable a rule to clear an alert.
+```
 
 ## Tools
 

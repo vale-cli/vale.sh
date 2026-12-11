@@ -44,8 +44,9 @@ BasedOnStyles = Commits, SevenRules`
 	},
 	tools: { lang: 'plaintext', code: `/plugin install vale-tools@agent-tools` },
 	lsp: { lang: 'plaintext', code: `/plugin install vale-lsp@agent-tools` },
-	mcpAdd: { lang: 'bash', code: `claude mcp add vale -- vale mcp` },
-	mcp: {
+	// One per client in the MCP section's tabs.
+	mcpClaude: { lang: 'bash', code: `claude mcp add vale -- vale mcp` },
+	mcpCursor: {
 		lang: 'json',
 		code: `{
   "mcpServers": {
@@ -55,6 +56,68 @@ BasedOnStyles = Commits, SevenRules`
     }
   }
 }`
+	},
+	mcpVscode: {
+		lang: 'json',
+		code: `{
+  "mcpServers": {
+    "vale": {
+      "type": "stdio",
+      "command": "vale",
+      "args": ["mcp"]
+    }
+  }
+}`
+	},
+	mcpCodex: { lang: 'bash', code: `codex mcp add vale -- vale mcp` },
+	mcpGemini: { lang: 'bash', code: `gemini mcp add vale vale mcp` },
+	// A line for the assistant's instructions, where there are no hooks.
+	mcpRule: {
+		lang: 'plaintext',
+		code: `After you write or edit prose, call Vale's lint_text tool with the file's
+path and fix every error it reports. Never disable a rule to clear an alert.`
+	},
+	// Real results from vale mcp, cut to the fields an assistant acts on.
+	mcpLint: {
+		lang: 'json',
+		code: `{
+  "alerts": [
+    {
+      "Check": "House.Simply",
+      "Severity": "warning",
+      "Line": 1,
+      "Span": [1, 6],
+      "Message": "Don't use 'Simply': it tells the reader the step is easy."
+    },
+    {
+      "Check": "House.Terms",
+      "Severity": "error",
+      "Line": 1,
+      "Span": [28, 36],
+      "Message": "Use 'allowlist' instead of 'whitelist'.",
+      "Link": "https://example.com/style#terms"
+    }
+  ],
+  "count": 2
+}`
+	},
+	mcpDiagnose: {
+		lang: 'json',
+		code: `[
+  {
+    "line": 1,
+    "col": 1,
+    "severity": "error",
+    "message": "Invalid pattern: missing closing ) in \`(just|simply\` (in '(just|simply')"
+  }
+]`
+	},
+	mcpTest: {
+		lang: 'json',
+		code: `[
+  { "pass": true,  "matched": true, "matches": [{ "match": "Just" }] },
+  { "pass": false, "matched": true, "matches": [{ "match": "just" }] }
+]`
 	}
 } as const;
 

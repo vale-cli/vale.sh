@@ -10,6 +10,7 @@
 	import InlineCode from '$lib/components/features/InlineCode.svelte';
 	import ExternalLink from '$lib/components/features/ExternalLink.svelte';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import * as Tabs from '$lib/components/ui/tabs';
 	import { skillGroups, skills } from '$lib/data/skills';
 
 	let { data } = $props();
@@ -85,6 +86,60 @@
 					does: 'Finds defects compiling doesn’t catch, and what each rule costs to run.'
 				}
 			]
+		}
+	];
+
+	// Why a rule and not a paragraph in the prompt.
+	const reasons = [
+		{
+			title: 'The same answer every time',
+			body: 'A rule matches or it doesn’t. The same sentence gets the same alert in the assistant’s session, in your editor, and in CI, however long the conversation has run.'
+		},
+		{
+			title: 'No model call',
+			body: 'Vale runs on your machine and the checks say nothing when the text is clean, so checking every edit spends no tokens and adds nothing to the context but the alerts.'
+		},
+		{
+			title: 'It reads the markup',
+			body: 'Markdown, MDX, AsciiDoc, reStructuredText, and more are parsed, not pattern-matched, so a rule about prose leaves code blocks and URLs alone and can be aimed at headings, tables, or links.'
+		},
+		{
+			title: 'Rules your team can review',
+			body: 'Each rule is a short YAML file with a message and a level. A change to the house style is a pull request, not a prompt somebody edited.'
+		}
+	];
+
+	// Where each client keeps a local MCP server.
+	const clients = [
+		{
+			id: 'claude',
+			name: 'Claude Code',
+			snippet: 'mcpClaude' as const,
+			note: 'The plugin registers it; without the plugin, run this from the project.'
+		},
+		{
+			id: 'cursor',
+			name: 'Cursor',
+			snippet: 'mcpCursor' as const,
+			note: 'In .cursor/mcp.json, in the project.'
+		},
+		{
+			id: 'vscode',
+			name: 'VS Code',
+			snippet: 'mcpVscode' as const,
+			note: 'In .mcp.json, at the workspace root.'
+		},
+		{
+			id: 'codex',
+			name: 'Codex',
+			snippet: 'mcpCodex' as const,
+			note: 'Or a [mcp_servers.vale] table in ~/.codex/config.toml.'
+		},
+		{
+			id: 'gemini',
+			name: 'Gemini CLI',
+			snippet: 'mcpGemini' as const,
+			note: 'From the project; it is saved to .gemini/settings.json.'
 		}
 	];
 
@@ -264,6 +319,20 @@
 		</div>
 	</header>
 
+	<Section
+		title="A style guide in the prompt is a request. A rule is a check."
+		lede="You can paste the house style into the assistant’s instructions, and it will follow most of it, most of the time. Vale is what tells you, and the assistant, about the rest."
+	>
+		<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+			{#each reasons as reason (reason.title)}
+				<div>
+					<h3 class="font-medium">{reason.title}</h3>
+					<p class="mt-2 text-sm leading-6 text-foreground/85">{reason.body}</p>
+				</div>
+			{/each}
+		</div>
+	</Section>
+
 	<div id="hook" class="scroll-mt-24">
 		<Section
 			title="The hooks"
@@ -380,14 +449,62 @@
 						>
 					</p>
 				</div>
+				<Tabs.Root value="claude">
+					<Tabs.List class="h-auto flex-wrap justify-start">
+						{#each clients as client (client.id)}
+							<Tabs.Trigger value={client.id}>{client.name}</Tabs.Trigger>
+						{/each}
+					</Tabs.List>
+					{#each clients as client (client.id)}
+						<Tabs.Content value={client.id}>
+							<CodeBlock html={data.html[client.snippet]} code={data.code[client.snippet]} />
+							<p class="mt-3 text-xs leading-5 text-muted-foreground">{client.note}</p>
+						</Tabs.Content>
+					{/each}
+				</Tabs.Root>
+			</div>
+
+			<h3 class="mt-12 font-medium">What the assistant gets back</h3>
+			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
+				Real results from a project with two house rules, cut to the fields an assistant acts on.
+			</p>
+			<div class="mt-5 grid items-start gap-8 lg:grid-cols-2">
 				<div>
-					<CodeBlock html={data.html.mcpAdd} code={data.code.mcpAdd} />
-					<p class="mt-3 text-xs leading-5 text-muted-foreground">
-						The plugin registers it for Claude Code; without the plugin, run this from the project.
-						Any other client takes the same command as a local server:
+					<p class="text-sm leading-6 text-foreground/85">
+						<InlineCode>lint_text</InlineCode> on a sentence it is about to write, “Simply add the host
+						to the whitelist, then restart.”:
 					</p>
-					<CodeBlock html={data.html.mcp} code={data.code.mcp} class="mt-3" />
+					<CodeBlock html={data.html.mcpLint} class="mt-3" />
+					<p class="mt-3 text-xs leading-5 text-muted-foreground">
+						Each alert names its rule, so <InlineCode>explain_rule</InlineCode> can say why it exists.
+						The rewrite, “Add the host to the allowlist, then restart.”, comes back with a count of 0.
+					</p>
 				</div>
+				<div>
+					<p class="text-sm leading-6 text-foreground/85">
+						<InlineCode>diagnose_rule</InlineCode> on a rule it drafted with an unclosed group:
+					</p>
+					<CodeBlock html={data.html.mcpDiagnose} class="mt-3" />
+					<p class="mt-5 text-sm leading-6 text-foreground/85">
+						<InlineCode>test_rule</InlineCode> on the fixed rule, with “Just run the installer.” to flag
+						and “That is a just decision.” to leave alone:
+					</p>
+					<CodeBlock html={data.html.mcpTest} class="mt-3" />
+					<p class="mt-3 text-xs leading-5 text-muted-foreground">
+						The second case fails: the rule flags the adjective too. The assistant learns that from
+						the engine, before you learn it from a reader.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-12 font-medium">Where there are no hooks</h3>
+			<div class="mt-2 grid items-start gap-8 sm:grid-cols-2">
+				<p class="text-sm leading-6 text-foreground/85">
+					The hooks are a Claude Code plugin. In any other client the MCP server does the same job
+					once the assistant is told when to call it: put a line like this in
+					<InlineCode>AGENTS.md</InlineCode>, or wherever your assistant reads its instructions.
+				</p>
+				<CodeBlock html={data.html.mcpRule} code={data.code.mcpRule} />
 			</div>
 
 			<div class="mt-12 grid gap-10 sm:grid-cols-2">
@@ -638,6 +755,13 @@
 					class="font-medium text-foreground underline decoration-lime-500 decoration-2 underline-offset-4"
 					>AGENTS.md</a
 				>, which covers the same ground as prose.
+			</p>
+
+			<h3 class="mt-10 font-medium">And the ones that run somewhere else</h3>
+			<p class="mt-2 max-w-2xl text-pretty leading-7 text-foreground/85">
+				An agent that opens a pull request from a machine you never see has none of this installed.
+				CI is where its work meets the same rules: <InlineCode>/vale:ci</InlineCode> adds the check,
+				which can start advisory and report only the lines a pull request adds.
 			</p>
 		</div>
 	</section>
