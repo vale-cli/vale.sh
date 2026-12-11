@@ -14,7 +14,7 @@
     "site": "jdkato/a11y",
     "repo": "jdkato/a11y",
     "stars": 0,
-    "downloads": 20636,
+    "downloads": 53487,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -207,7 +207,7 @@
     "site": "jdkato/apidocs",
     "repo": "jdkato/apidocs",
     "stars": 0,
-    "downloads": 18,
+    "downloads": 147,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -378,7 +378,7 @@
     "site": "krishnasunkam/vale-ai-tells",
     "repo": "krishnasunkam/vale-ai-tells",
     "stars": 1,
-    "downloads": 26120,
+    "downloads": 60234,
     "version": "v1.0.0",
     "released": "2026-08-25",
     "rules": [
@@ -553,9 +553,9 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 195747,
-    "version": "v686",
-    "released": "2026-11-20",
+    "downloads": 199878,
+    "version": "v688",
+    "released": "2026-11-27",
     "rules": [
       {
         "style": "AsciiDoc",
@@ -701,7 +701,7 @@
     "site": "jhradilek/asciidoctor-dita-vale",
     "repo": "jhradilek/asciidoctor-dita-vale",
     "stars": 7,
-    "downloads": 86633,
+    "downloads": 88427,
     "version": "v1.1.16",
     "released": "2026-10-27",
     "rules": [
@@ -1106,6 +1106,208 @@
     "valeVersion": ""
   },
   {
+    "name": "AsciiDocLint",
+    "description": "Markup rules for AsciiDoc: the Asciidoctor recommended practices, and the structural checks a page in any format is held to.",
+    "homepage": "https://github.com/vale-cli/AsciiDoc",
+    "url": "https://github.com/vale-cli/AsciiDoc/releases/latest/download/AsciiDocLint.zip",
+    "logo": "https://github.com/vale-cli.png",
+    "tags": [
+      "style",
+      "markup"
+    ],
+    "host": "github",
+    "site": "vale-cli/AsciiDoc",
+    "repo": "vale-cli/AsciiDoc",
+    "stars": 0,
+    "downloads": 0,
+    "version": "v0.1.0",
+    "released": "2026-12-11",
+    "rules": [
+      {
+        "style": "AsciiDocLint",
+        "name": "AttributePrefix",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Name this attribute for what it holds: 'url-' for a URL, 'cnt-' for a counter.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#attribute-groups"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "AuthorLine",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Follow the document's title with its author.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#document-title"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "DelimiterLength",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Write a block's delimiter with four characters, no more.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#delimited-blocks"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "DelimiterMatch",
+        "extends": "script",
+        "level": "error",
+        "scope": "raw",
+        "message": "Close this block with the delimiter that opens it, at the same length.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#delimited-blocks"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "HeaderAttributes",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Put the document's attributes right under its title, with no blank line between.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#document-settings"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "HeadingIncrement",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Don't skip a section level.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "ListMarkerDepth",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Mark this item with %s.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#lists"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoAltText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "meta.class.noalt",
+        "message": "Give the image alternative text.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoDuplicateHeading",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Another section beside this one has the same title.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoEmptyLinks",
+        "extends": "occurrence",
+        "level": "warning",
+        "scope": "meta.class.url",
+        "message": "Give the link somewhere to go.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoHardTabs",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Use spaces, not a tab.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoMultipleBlanks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Leave one blank line, not several.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoSetextTitles",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Write the title on one line, as '== Title', not underlined.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#section-titles"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "NoTrailingSpaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Remove the trailing space.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "SectionTitleStyle",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Write the title with its marker in front only: '== Title'.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#section-titles"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "SentencePerLine",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p) & ~doc(li, li *, td, td *, th, th *, dd, dd *, blockquote *, pre) & ~code",
+        "message": "Write one sentence per line.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#one-sentence-per-line"
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "SingleTitle",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "A document has one title: start a section with '=='.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "SingleTrailingNewline",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "End the file with a newline.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "SourceLanguage",
+        "extends": "occurrence",
+        "level": "warning",
+        "scope": "meta.class.language",
+        "message": "Say what language the listing is in: '[source,ruby]'.",
+        "link": ""
+      },
+      {
+        "style": "AsciiDocLint",
+        "name": "UrlAttributes",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Keep '%s' in an attribute: the page writes it more than once.",
+        "link": "https://asciidoctor.org/docs/asciidoc-recommended-practices/#dry-urls"
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.31.0"
+  },
+  {
     "name": "AvoidAIWriting",
     "description": "Flags common AI-writing patterns, generated from the avoid-ai-writing detector's pattern tables, with per-rule coverage and a measured false-positive rate.",
     "homepage": "https://github.com/conorbronsdon/avoid-ai-writing/tree/main/vale",
@@ -1118,6 +1320,10 @@
     "host": "github",
     "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
     "repo": "conorbronsdon/avoid-ai-writing",
+    "stars": 6669,
+    "downloads": 205,
+    "version": "v3.41.0",
+    "released": "2026-11-29",
     "rules": [
       {
         "style": "AvoidAIWriting",
@@ -1803,7 +2009,7 @@
     "site": "jdkato/changelog",
     "repo": "jdkato/changelog",
     "stars": 0,
-    "downloads": 0,
+    "downloads": 751,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -1969,7 +2175,7 @@
     "site": "jdkato/comments",
     "repo": "jdkato/comments",
     "stars": 0,
-    "downloads": 989,
+    "downloads": 2249,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -2116,8 +2322,8 @@
     "host": "github",
     "site": "jdkato/commits",
     "repo": "jdkato/commits",
-    "stars": 1,
-    "downloads": 7159,
+    "stars": 2,
+    "downloads": 13907,
     "version": "v0.2.0",
     "released": "2026-09-10",
     "rules": [
@@ -3047,8 +3253,8 @@
     "host": "github",
     "site": "jdkato/diataxis",
     "repo": "jdkato/diataxis",
-    "stars": 1,
-    "downloads": 21910,
+    "stars": 3,
+    "downloads": 55900,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -3249,8 +3455,8 @@
     "host": "github",
     "site": "elastic/vale-rules",
     "repo": "elastic/vale-rules",
-    "stars": 11,
-    "downloads": 54366,
+    "stars": 12,
+    "downloads": 58718,
     "version": "v1.7.3",
     "released": "2026-10-20",
     "rules": [
@@ -3585,6 +3791,10 @@
     "host": "github",
     "site": "juanfranbrv/vale-espanol",
     "repo": "juanfranbrv/vale-espanol",
+    "stars": 0,
+    "downloads": 6,
+    "version": "v0.1.0",
+    "released": "2026-12-08",
     "rules": [
       {
         "style": "Espanol",
@@ -3745,8 +3955,8 @@
     "host": "github",
     "site": "jdkato/fiction",
     "repo": "jdkato/fiction",
-    "stars": 1,
-    "downloads": 880,
+    "stars": 2,
+    "downloads": 1205,
     "version": "v0.1.0",
     "released": "2026-09-18",
     "rules": [
@@ -3984,7 +4194,7 @@
     "site": "jdkato/global-english",
     "repo": "jdkato/global-english",
     "stars": 0,
-    "downloads": 0,
+    "downloads": 1040,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -4212,8 +4422,8 @@
     "host": "github",
     "site": "vale-cli/Google",
     "repo": "vale-cli/Google",
-    "stars": 98,
-    "downloads": 2184268,
+    "stars": 96,
+    "downloads": 2384727,
     "version": "v0.7.2",
     "released": "2026-11-12",
     "rules": [
@@ -4559,9 +4769,9 @@
     "site": "vale-cli/Harper",
     "repo": "vale-cli/Harper",
     "stars": 1,
-    "downloads": 35332,
-    "version": "v0.1.1",
-    "released": "2026-11-19",
+    "downloads": 42392,
+    "version": "v0.2.0",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "Harper",
@@ -12020,9 +12230,9 @@
     "site": "vale-cli/Hugo",
     "repo": "vale-cli/Hugo",
     "stars": 7,
-    "downloads": 157147,
-    "version": "v0.4.0",
-    "released": "2026-08-28",
+    "downloads": 164029,
+    "version": "v0.4.1",
+    "released": "2026-11-23",
     "rules": [],
     "assets": [],
     "valeVersion": ""
@@ -12042,7 +12252,7 @@
     "site": "vale-cli/Joblint",
     "repo": "vale-cli/Joblint",
     "stars": 14,
-    "downloads": 148621,
+    "downloads": 152806,
     "version": "v0.4.1",
     "released": "2021-04-07",
     "rules": [
@@ -12217,7 +12427,7 @@
     "site": "jdkato/journals",
     "repo": "jdkato/journals",
     "stars": 1,
-    "downloads": 1089,
+    "downloads": 1459,
     "version": "v0.1.0",
     "released": "2026-09-17",
     "rules": [
@@ -13342,6 +13552,10 @@
     "host": "github",
     "site": "jdkato/kubernetes",
     "repo": "jdkato/kubernetes",
+    "stars": 0,
+    "downloads": 579,
+    "version": "v0.1.0",
+    "released": "2026-11-23",
     "rules": [
       {
         "style": "Kubernetes",
@@ -13739,7 +13953,7 @@
     "site": "vale-cli/MDX",
     "repo": "vale-cli/MDX",
     "stars": 3,
-    "downloads": 192530,
+    "downloads": 214745,
     "version": "v0.3.0",
     "released": "2026-07-31",
     "rules": [],
@@ -13759,6 +13973,10 @@
     "host": "github",
     "site": "vale-cli/Markdown",
     "repo": "vale-cli/Markdown",
+    "stars": 1,
+    "downloads": 277,
+    "version": "v0.1.0",
+    "released": "2026-12-05",
     "rules": [
       {
         "style": "markdownlint",
@@ -14795,7 +15013,7 @@
     "site": "jdkato/microcopy",
     "repo": "jdkato/microcopy",
     "stars": 0,
-    "downloads": 0,
+    "downloads": 693,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -14973,8 +15191,8 @@
     "host": "github",
     "site": "vale-cli/Microsoft",
     "repo": "vale-cli/Microsoft",
-    "stars": 114,
-    "downloads": 1106920,
+    "stars": 113,
+    "downloads": 1207096,
     "version": "v0.15.2",
     "released": "2026-11-12",
     "rules": [
@@ -15419,6 +15637,10 @@
     "host": "github",
     "site": "jdkato/nhs",
     "repo": "jdkato/nhs",
+    "stars": 0,
+    "downloads": 123,
+    "version": "v0.1.0",
+    "released": "2026-11-23",
     "rules": [
       {
         "style": "NHS",
@@ -20645,6 +20867,141 @@
     ],
     "assets": [],
     "valeVersion": ">=3.28.1"
+  },
+  {
+    "name": "reStructuredText",
+    "description": "Markup rules for reStructuredText: the checks doc8 makes, the mistakes docutils warns about, and the conventions Sphinx projects keep.",
+    "homepage": "https://github.com/vale-cli/reStructuredText",
+    "url": "https://github.com/vale-cli/reStructuredText/releases/latest/download/reStructuredText.zip",
+    "logo": "https://github.com/vale-cli.png",
+    "tags": [
+      "style",
+      "markup"
+    ],
+    "host": "github",
+    "site": "vale-cli/reStructuredText",
+    "repo": "vale-cli/reStructuredText",
+    "rules": [
+      {
+        "style": "reStructuredText",
+        "name": "AdornmentStyle",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Underline a title at this level with '%s'.",
+        "link": "https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html#sections"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "CodeBlockLanguage",
+        "extends": "occurrence",
+        "level": "warning",
+        "scope": "meta.class.language",
+        "message": "Say what language the code block is in.",
+        "link": "https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-code-block"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "DefaultRole",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & doc(p, li, dd, td, th) & ~doc(pre)",
+        "message": "Write code between double backticks, or give '%s' a role.",
+        "link": "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#interpreted-text"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "LineLength",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(p, li, dd, dt, blockquote) & ~doc(pre, table, table *)",
+        "message": "Break this line: it runs past the limit.",
+        "link": "https://github.com/PyCQA/doc8"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "NoAltText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "meta.class.noalt",
+        "message": "Give the image alternative text, with ':alt:'.",
+        "link": "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#image"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "NoDuplicateHeading",
+        "extends": "metric",
+        "level": "warning",
+        "scope": "raw & doc(:heading)",
+        "message": "Another section beside this one has the same title.",
+        "link": ""
+      },
+      {
+        "style": "reStructuredText",
+        "name": "NoHardTabs",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Indent with spaces, not a tab.",
+        "link": "https://github.com/PyCQA/doc8"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "NoMultipleBlanks",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Leave one blank line, not several.",
+        "link": ""
+      },
+      {
+        "style": "reStructuredText",
+        "name": "NoTrailingSpaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw & ~doc(pre)",
+        "message": "Remove the trailing space.",
+        "link": "https://github.com/PyCQA/doc8"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "SingleTrailingNewline",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "End the file with a newline.",
+        "link": "https://github.com/PyCQA/doc8"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "TitleUnderline",
+        "extends": "script",
+        "level": "error",
+        "scope": "raw",
+        "message": "Make the title's %s as long as the title.",
+        "link": "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#sections"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "UndefinedReference",
+        "extends": "script",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Nothing on the page defines '%s'.",
+        "link": "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#hyperlink-references"
+      },
+      {
+        "style": "reStructuredText",
+        "name": "UnusedTarget",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Nothing on the page links to '%s'.",
+        "link": "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#hyperlink-targets"
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.31.0"
   },
   {
     "name": "write-good",

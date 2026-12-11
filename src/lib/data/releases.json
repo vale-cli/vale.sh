@@ -10,16 +10,8 @@
 			"**[QDoc](https://docs.vale.sh/topics/markup#formats).** QDoc's blocks and spans are read as written, and every markup format has the same `meta` classes and layout counts."
 		],
 		"packages": [
-			{
-				"name": "AsciiDocLint",
-				"url": "https://github.com/vale-cli/AsciiDoc",
-				"summary": "Markup rules for AsciiDoc as a Vale style: Asciidoctor's recommended practices, and structural checks."
-			},
-			{
-				"name": "reStructuredText",
-				"url": "https://github.com/vale-cli/reStructuredText",
-				"summary": "Markup rules for reStructuredText as a Vale style: the checks `doc8` makes, the mistakes docutils warns about, and the conventions Sphinx projects keep."
-			},
+			"AsciiDocLint",
+			"reStructuredText",
 			"Harper"
 		],
 		"links": []
