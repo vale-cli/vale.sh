@@ -247,7 +247,7 @@ script: |
 Requires Vale v3.31.0 or later.
 {% endhint %}
 
-A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, and the modules of its own style.
+A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, the modules of its own style, and the modules under `config/scripts`.
 
 ### [The `vale` module](script.md#the-vale-module)
 
@@ -260,6 +260,7 @@ A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` mo
 | `needs(name, text, keys)` | Tells Vale the rule finds nothing in a text whose kept value has none of `keys`. |
 | `pattern(p)` | A pattern for `finder`, read once. |
 | `finder(tokens, pattern, lo, hi)` | A search for `pattern` in a list of tokens. |
+| `regex(p)` | A regular expression in the syntax of Vale's other rules. |
 
 Each entry `pairs` returns has `begin`, `end`, `name`, `open` (whether it's an opener left open), and `want` (for a closer, the name that was open, or empty when nothing was). A fourth argument lists the ranges to pass over, such as `fences`.
 
@@ -276,6 +277,35 @@ script: |
     }
   }
 ```
+
+### [Regular expressions](script.md#regular-expressions)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+The `text` module's `re_find` and `re_match` take Go's regular expressions, which have no lookarounds and no backreferences. `vale.regex` takes the syntax every other rule has, such as the `tokens` of an [`existence`](existence.md) rule:
+
+```yaml
+extends: script
+message: "'%s' is repeated."
+scope: text
+setup: |
+  vale := import("vale")
+  twice := vale.regex(`\b(\w+) \1\b`)
+script: |
+  matches := []
+  for m in twice.find(scope) {
+    matches = append(matches, {begin: m[1].begin, end: m[1].end, args: [m[1].text]})
+  }
+```
+
+| Function | Returns |
+| -------- | ------- |
+| `find(s)` | Each match in `s`, as a list of its groups: the whole match first, then each group in the pattern. A second argument limits how many. |
+| `match(s)` | Whether the pattern is anywhere in `s`. |
+
+A group is a map of `text`, `begin`, and `end`, as `text.re_find` returns it, and a group that took no part in a match is `undefined`. Compile a pattern in `setup`, so that it's read once and not on every block.
 
 ### [Sharing work between rules](script.md#sharing-work-between-rules)
 
@@ -386,9 +416,31 @@ script: |
   }
 ```
 
-A rule imports from its own style only. A module is given what the rule passes it: it can't read `scope` or the rule's other names.
+A rule imports from its own style and from `config/scripts`. A module is given what the rule passes it: it can't read `scope` or the rule's other names.
 
 A module imported at the top of a rule is set up once and kept from block to block, so what it holds is there on the next one. A module that exports data alone, with no function, is read once for the whole style and shared by its rules: it can't be changed.
+
+### [Modules for every style](script.md#modules-for-every-style)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+A module that more than one style uses goes under `config/scripts` in the `StylesPath`, and any rule imports it by that place. `import("config/scripts/names")` reads `styles/config/scripts/names.tengo`:
+
+```yaml
+extends: script
+message: "Write '%s' in title case."
+scope: heading
+script: |
+  names := import("config/scripts/names")
+  matches := []
+  if !names.is_title(scope) {
+    matches = append(matches, {begin: 0, end: len(scope)})
+  }
+```
+
+A style's own module can import one too. A package that depends on a module here has to ship it in its own `config/scripts` folder, so a style that is distributed on its own is better served by a module inside it.
 
 ## [Time limit](script.md#time-limit)
 
