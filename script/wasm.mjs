@@ -147,16 +147,25 @@ async function toolsFromSource() {
 	}
 }
 
+// The commit the staged engine was built from, so moving VALE_REF rebuilds
+// an engine that is already there.
+const STAMP = `${OUT}/vale-tools.ref`;
+const stamped = (await exists(STAMP)) ? (await readFile(STAMP, 'utf8')).trim() : '';
+const { rm: unstamp } = await import('node:fs/promises');
+
 if (TOOLS) {
 	await writeFile(`${OUT}/vale-tools.wasm`, await readFile(TOOLS));
+	await unstamp(STAMP, { force: true });
 	console.log(`  vale-tools.wasm from ${TOOLS}`);
-} else if (await exists(`${OUT}/vale-tools.wasm`)) {
+} else if ((await exists(`${OUT}/vale-tools.wasm`)) && stamped === VALE_REF) {
 	console.log('  vale-tools.wasm already present');
 } else {
 	try {
 		await toolsFromSource();
+		await writeFile(STAMP, `${VALE_REF}\n`);
 		console.log(`  vale-tools.wasm built from Vale ${VALE_REF.slice(0, 8)}`);
 	} catch (built) {
+		await unstamp(STAMP, { force: true });
 		try {
 			console.log(`  vale-tools.wasm from Vale ${await toolsFromRelease()}`);
 		} catch (err) {
