@@ -9,7 +9,7 @@ To get started, here’s an example configuration that installs your packages be
 ```yaml
 repos:
   - repo: https://github.com/vale-cli/vale
-    rev: v3.30.0
+    rev: v3.31.0
     hooks:
       - id: vale-sync
       - id: vale

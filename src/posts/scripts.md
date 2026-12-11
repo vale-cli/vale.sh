@@ -3,7 +3,7 @@ title: 'Rules that are programs'
 description: 'Script rules in Vale v3.31.0 get a setup that runs once, patterns over tokens, the links a page writes, and modules that a style shares between its rules.'
 date: '2026-12-11'
 release: 'v3.31.0'
-draft: true
+draft: false
 tags: ['tutorials', 'releases']
 motif: 'script'
 imageAlt: "A rule's setup with a two-part token pattern, and the alert it raises: write 'an' before 'hour'."

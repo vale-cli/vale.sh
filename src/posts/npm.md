@@ -3,7 +3,7 @@ title: 'Vale is on npm'
 description: 'Each Vale release is published to npm as @vale-cli/vale: the prebuilt binary for your platform as a dev dependency, with no install script, and functions for linting from Node.'
 date: '2026-12-11'
 release: 'v3.31.0'
-draft: true
+draft: false
 tags: ['tutorials', 'releases']
 motif: 'npm'
 imageAlt: 'A terminal installing @vale-cli/vale as a dev dependency, then running npx vale on a docs folder, with one error reported.'
