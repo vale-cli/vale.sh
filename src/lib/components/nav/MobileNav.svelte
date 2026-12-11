@@ -5,7 +5,7 @@
 	import ExternalLink from 'lucide-svelte/icons/external-link';
 	import MobileLink from './MobileLink.svelte';
 	import * as Sheet from '$lib/components/ui/sheet';
-	import { Button } from '$lib/components/ui/button';
+	import { buttonVariants } from '$lib/components/ui/button';
 	import { docsConfig } from '$lib/config/docs.js';
 	import { siteConfig } from '$lib/config/site.js';
 
@@ -13,14 +13,16 @@
 </script>
 
 <Sheet.Root bind:open>
-	<Sheet.Trigger>
-		<Button
-			variant="ghost"
-			class="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
-		>
-			<Icon src={AiOutlineMenu} className="h-5 w-5" />
-			<span class="sr-only">Toggle Menu</span>
-		</Button>
+	<!-- The trigger is the button; see ModeToggle for why nothing is nested. -->
+	<Sheet.Trigger
+		class={buttonVariants({
+			variant: 'ghost',
+			class:
+				'mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden'
+		})}
+	>
+		<Icon src={AiOutlineMenu} className="h-5 w-5" />
+		<span class="sr-only">Toggle Menu</span>
 	</Sheet.Trigger>
 
 	<Sheet.Content side="left" class="flex flex-col gap-6 overflow-y-auto">
