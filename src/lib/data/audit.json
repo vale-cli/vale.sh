@@ -1,11 +1,11 @@
 {
-  "vale": "eb5d92dda0637c3b11afa9421fa800f829702351",
+  "vale": "e1151f51ffba26be9e4f6f61eb7bd9655cc21635",
   "sample": {
     "words": 10998,
     "bytes": 75460
   },
   "baseline": {
-    "compileMs": 0.23,
-    "lintMs": 9.2
+    "compileMs": 0.085,
+    "lintMs": 9.3
   }
 }
