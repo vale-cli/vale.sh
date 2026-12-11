@@ -8,6 +8,7 @@ import Timer from 'lucide-svelte/icons/timer';
 import MicVocal from 'lucide-svelte/icons/mic-vocal';
 import ALargeSmall from 'lucide-svelte/icons/a-large-small';
 import Fingerprint from 'lucide-svelte/icons/fingerprint';
+import Stethoscope from 'lucide-svelte/icons/stethoscope';
 
 /**
  * The pages under /tools.
@@ -123,6 +124,19 @@ export const tools = [
 		description:
 			'Add three or more pieces you wrote to see how your writing reads and which habits it has, then download rules that hold a new draft to your voice. Free, nothing uploaded.',
 		blurb: 'Measures your own writing and builds the rules that hold a new draft to it.'
+	},
+	{
+		slug: 'style-audit',
+		// The audit is Vale's own.
+		engine: true,
+		icon: Stethoscope,
+		name: 'Style Audit',
+		title: 'Vale Style Audit',
+		metaTitle: 'Vale Style Audit: What a Newer Vale Does for Your Style',
+		description:
+			'Audit a Vale style in your browser: what a newer Vale would do for it, the rules that don’t match what they mean to, and what it costs to run. Free, nothing uploaded.',
+		blurb:
+			'For a Vale style of your own: what a newer Vale would do for it, and the rules that are wrong or slow.'
 	}
 ] as const;
 

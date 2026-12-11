@@ -9,7 +9,7 @@
 </script>
 
 <a
-	href="/explorer/audit"
+	href="/tools/style-audit"
 	class="group block border-b border-border/60 bg-lime-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
 >
 	<div

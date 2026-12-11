@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { MetaTags } from 'svelte-meta-tags';
 	import FolderUp from 'lucide-svelte/icons/folder-up';
 	import FileArchive from 'lucide-svelte/icons/file-archive';
 	import ExternalLink from 'lucide-svelte/icons/external-link';
@@ -8,7 +7,8 @@
 	import Copy from 'lucide-svelte/icons/copy';
 	import Check from 'lucide-svelte/icons/check';
 	import packages from '$lib/data/packages.json';
-	import Tabs from '$lib/components/explorer/Tabs.svelte';
+	import ToolPage from '$lib/components/tools/ToolPage.svelte';
+	import { tool } from '$lib/tools';
 	import { audit, readable, type Audit, type Finding, type Subject } from '$lib/tools/audit';
 
 	// Only a package with rules has an archive staged for the browser.
@@ -192,21 +192,34 @@
 	const declared = $derived(result?.vale?.declared?.replace(/^>=\s*/, '') ?? '');
 	const needs = $derived(result?.vale?.upgradesNeed ?? '');
 
+	const page = tool('style-audit');
+
+	const faq = [
+		{
+			q: 'What is a style audit?',
+			a: 'It is a review of a Vale style’s rules: which ones a newer Vale can replace or shorten, which patterns match more or less than they mean to, and which rules cost more to run than they need to.'
+		},
+		{
+			q: 'What can I audit?',
+			a: 'A package from the library, your own styles folder, or a .zip of one. A folder is read from your disk by the browser.'
+		},
+		{
+			q: 'Are my files uploaded?',
+			a: 'No. Vale runs in your browser, and the style is read there. Nothing is sent to a server or stored.'
+		},
+		{
+			q: 'How do I see what a rule costs?',
+			a: 'Paste a page of your own writing into the sample box. Vale times every rule over it and lists the slowest, and each finding shows what its rule cost.'
+		},
+		{
+			q: 'How do I make the changes?',
+			a: 'Each finding names its fix. The page also writes a prompt that lists the findings, for an agent connected to Vale’s MCP server to work through.'
+		}
+	];
+
 	const button =
 		'inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors focus-within:ring-2 focus-within:ring-lime-500/40 hover:border-lime-500/40 hover:bg-muted/60';
 </script>
-
-<MetaTags
-	title="Style Audit"
-	description="Audit a Vale style in your browser: rules that don't match what they mean to, what the style costs to run, and what a newer Vale would do for it."
-	canonical="https://vale.sh/explorer/audit"
-	openGraph={{
-		url: 'https://vale.sh/explorer/audit',
-		title: 'Vale Style Audit',
-		description:
-			'Find what a newer Vale would do for your style, and the rules that are wrong or slow.'
-	}}
-/>
 
 {#snippet prose(text: string)}
 	{#each parts(text) as part}
@@ -216,23 +229,13 @@
 	{/each}
 {/snippet}
 
-<div class="mx-auto max-w-6xl px-6 py-14 lg:px-8">
-	<Tabs active="audit" />
-
-	<div class="mx-auto mt-10 max-w-2xl text-center">
-		<p class="text-base font-semibold text-lime-600 dark:text-lime-400">Style Audit</p>
-		<h1 class="mt-2 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-			Keep a style up with Vale
-		</h1>
-		<p class="mx-auto mt-4 text-pretty text-lg leading-8 text-muted-foreground">
-			Each release teaches Vale to do something a style once had to do for itself. The audit reads a
-			style and says what a newer Vale would do for it, which rules don’t match what they mean to,
-			and what the style costs to run. It runs in your browser, and your files stay on your
-			computer.
-		</p>
-	</div>
-
-	<div class="mx-auto mt-10 flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center">
+<ToolPage
+	tool={page}
+	wide
+	lede="Each release teaches Vale to do something a style once had to do for itself. Choose a style to see what a newer Vale would do for it, which rules don’t match what they mean to, and what it costs to run."
+	{faq}
+>
+	<div class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center">
 		<select
 			aria-label="A package from the library"
 			bind:value={chosen}
@@ -582,11 +585,29 @@ gemini mcp add vale vale mcp</pre>
 		{/if}
 	</div>
 
-	<p class="mx-auto mt-10 max-w-3xl text-sm text-muted-foreground">
-		The same audit is a tool of Vale’s MCP server, where an agent can read the findings and make the
-		changes. See <a
-			href="https://docs.vale.sh/guides/mcp"
-			class="font-medium text-lime-600 hover:underline dark:text-lime-400">vale mcp</a
-		>.
-	</p>
-</div>
+	{#snippet about()}
+		<h2>What it finds</h2>
+		<p>The audit reads each rule where it stands. Nothing is linted unless you give it a sample.</p>
+		<ul>
+			<li>
+				<strong>Upgrades</strong> are rules a newer Vale can replace or shorten, each with the version
+				it needs and a link to the docs.
+			</li>
+			<li>
+				<strong>Correctness</strong> findings are patterns that can match more, or less, than the rule
+				means to.
+			</li>
+			<li>
+				<strong>Performance</strong> findings are rules that cost more to compile or to run than they
+				need to.
+			</li>
+		</ul>
+
+		<h2>Run it somewhere else</h2>
+		<p>
+			The same audit is <code>vale audit</code> on the command line, and a tool of Vale’s MCP
+			server, where an agent can read the findings and make the changes. See
+			<a href="https://docs.vale.sh/guides/mcp">vale mcp</a>.
+		</p>
+	{/snippet}
+</ToolPage>

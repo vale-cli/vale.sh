@@ -196,7 +196,7 @@
 		{/if}
 		{#if pkg.rules.length}
 			<a
-				href="/explorer/audit?package={pkg.name}"
+				href="/tools/style-audit?package={pkg.name}"
 				class="ml-auto font-medium text-lime-600 hover:underline dark:text-lime-400"
 			>
 				Audit this package

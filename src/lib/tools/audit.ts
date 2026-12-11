@@ -1,5 +1,5 @@
 /**
- * Vale's audit of a style, for /explorer/audit: the checks the MCP server's
+ * Vale's audit of a style, for /tools/style-audit: the checks the MCP server's
  * `audit_style` makes, run in the browser by the same worker /tools uses.
  *
  * A style is read where it stands and nothing is linted, so the answer

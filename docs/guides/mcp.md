@@ -169,11 +169,11 @@ finding marked raisesFloor, stop and ask me.
 If a rule doesn't do what its finding says, leave it and tell me.
 ```
 
-The [audit page](https://vale.sh/explorer/audit) writes this for a style it has audited, with the findings listed.
+The [audit page](https://vale.sh/tools/style-audit) writes this for a style it has audited, with the findings listed.
 
 The answer's `vale.byVersion` counts the fixes each release of Vale offers the style and the rules they bear on, newest first.
 
-A style's own CI can run it against each new Vale to learn what that release added. In the browser, [vale.sh/explorer/audit](https://vale.sh/explorer/audit) audits a package from the library or a folder of your own, and times it over a sample you paste.
+A style's own CI can run it against each new Vale to learn what that release added. In the browser, [vale.sh/tools/style-audit](https://vale.sh/tools/style-audit) audits a package from the library or a folder of your own, and times it over a sample you paste.
 
 ## See also
 

@@ -6,7 +6,6 @@
 	import Cpu from 'lucide-svelte/icons/cpu';
 	import ShieldCheck from 'lucide-svelte/icons/shield-check';
 	import BookOpen from 'lucide-svelte/icons/book-open';
-	import Stethoscope from 'lucide-svelte/icons/stethoscope';
 	import ProseInput from '$lib/components/tools/ProseInput.svelte';
 	import { listed, type ToolSlug } from '$lib/tools';
 	import { settled } from '$lib/tools/settle.svelte';
@@ -357,6 +356,18 @@ We rewrote ours last quarter. Sign-ups that finished setup went from 41% to 63%,
 									</div>
 								{/each}
 							</div>
+						{:else if t.slug === 'style-audit'}
+							<div class="flex flex-col gap-2">
+								{#each [['House.LineLength', '3.30.0'], ['House.Sentences', '3.32.0']] as [rule, since] (rule)}
+									<div class="flex items-center justify-between gap-3">
+										<span class="truncate font-mono text-sm text-foreground/80">{rule}</span>
+										<span
+											class="shrink-0 rounded-full border border-lime-500/40 px-2 py-0.5 font-mono text-[11px] font-medium text-lime-600 dark:text-lime-400"
+											>Vale ≥ {since}</span
+										>
+									</div>
+								{/each}
+							</div>
 						{/if}
 					</div>
 
@@ -381,54 +392,6 @@ We rewrote ours last quarter. Sign-ups that finished setup went from 41% to 63%,
 				</a>
 			</li>
 		{/each}
-
-		<!-- For a style's author, not a draft: it lives in the explorer. -->
-		{#if data.engine}
-			<li class="flex">
-				<a
-					href="/explorer/audit"
-					class="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-lime-500/40"
-				>
-					<div
-						class="flex h-32 flex-col justify-center gap-2 border-b border-border/70 bg-muted/40 px-6"
-						aria-hidden="true"
-					>
-						{#each [['House.LineLength', '3.30.0'], ['House.Sentences', '3.32.0']] as [rule, since] (rule)}
-							<div class="flex items-center justify-between gap-3">
-								<span class="truncate font-mono text-sm text-foreground/80">{rule}</span>
-								<span
-									class="shrink-0 rounded-full border border-lime-500/40 px-2 py-0.5 font-mono text-[11px] font-medium text-lime-600 dark:text-lime-400"
-									>Vale ≥ {since}</span
-								>
-							</div>
-						{/each}
-					</div>
-
-					<div class="flex flex-1 flex-col gap-2 p-6">
-						<h2 class="flex items-center gap-2 text-lg font-medium text-foreground">
-							<Stethoscope
-								class="h-4 w-4 shrink-0 text-lime-600 dark:text-lime-400"
-								aria-hidden="true"
-							/>
-							Style Audit
-						</h2>
-						<p class="text-sm leading-relaxed text-foreground/85">
-							For a Vale style of your own: what a newer Vale would do for it, and the rules that
-							are wrong or slow.
-						</p>
-						<span
-							class="mt-auto flex items-center justify-between gap-3 pt-3 text-sm font-medium text-lime-600 dark:text-lime-400"
-						>
-							Open
-							<ArrowRight
-								class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
-								aria-hidden="true"
-							/>
-						</span>
-					</div>
-				</a>
-			</li>
-		{/if}
 
 		<li class="flex">
 			<a
