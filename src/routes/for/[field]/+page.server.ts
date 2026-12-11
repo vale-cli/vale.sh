@@ -13,6 +13,7 @@ import type { EntryGenerator, PageServerLoad } from './$types';
 // field lists but the site doesn't have fails the build instead of leaving
 // a hole in the page.
 // The two lines that install the agent tools in Claude Code, as /agents gives them.
+const RUN = 'vale sync\nvale .';
 const PLUGIN = '/plugin marketplace add vale-cli/agent-tools\n/plugin install vale@agent-tools';
 
 export const entries: EntryGenerator = () => fields.map((f) => ({ field: f.id }));
@@ -97,7 +98,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	const html = await highlightAll({
 		config: { code: field.config.code, lang: 'ini' },
-		run: { code: '$ vale sync\n$ vale .', lang: 'console' },
+		run: { code: RUN, lang: 'bash' },
 		plugin: { code: PLUGIN, lang: 'plaintext' }
 	});
 
@@ -111,6 +112,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		adopters,
 		integrations,
 		skills,
+		run: RUN,
 		plugin: PLUGIN,
 		html
 	};

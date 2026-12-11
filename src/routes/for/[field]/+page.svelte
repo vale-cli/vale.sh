@@ -5,6 +5,7 @@
 	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
 	import Section from '$lib/components/features/Section.svelte';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import Shell from '$lib/components/term/Shell.svelte';
 	import BrandIcon from '$lib/components/landing/BrandIcon.svelte';
 	import { fields } from '$lib/data/fields';
 
@@ -96,7 +97,7 @@
 				<p class="mb-2 text-sm text-foreground/85">
 					Then download the packages it names and run Vale over the project:
 				</p>
-				<CodeBlock html={data.html.run} code={'vale sync\nvale .'} />
+				<Shell code={data.run} html={data.html.run} />
 			</div>
 		</div>
 	</Section>

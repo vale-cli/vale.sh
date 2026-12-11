@@ -160,3 +160,46 @@ pre {
 		}
 	}
 }
+
+/*
+    The title bar follows the visitor's OS, as TermWindow does: on Windows and
+    Linux the lights go and the window buttons sit on the right.
+*/
+:root:is([data-os='windows'], [data-os='linux']) pre .pre-header .wrapper-copy-code {
+	&::before {
+		display: none;
+	}
+
+	& .code-block-title {
+		margin-right: auto;
+	}
+
+	& .copy-code {
+		margin-left: 0;
+	}
+
+	&::after {
+		content: '';
+		flex-shrink: 0;
+	}
+}
+
+:root[data-os='windows'] pre .pre-header .wrapper-copy-code::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 10' fill='none' stroke='%23888' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5h8M29.5 1.5h7v7h-7zM57.5 1.5l7 7m0-7-7 7'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+	height: 10px;
+	margin-left: 10px;
+	width: 66px;
+}
+
+/* Three round buttons: one dot, two shadows. */
+:root[data-os='linux'] pre .pre-header .wrapper-copy-code::after {
+	background-color: hsl(var(--foreground) / 0.12);
+	border-radius: 9999px;
+	box-shadow:
+		-20px 0 0 hsl(var(--foreground) / 0.12),
+		-40px 0 0 hsl(var(--foreground) / 0.12);
+	height: 14px;
+	margin-left: 46px;
+	width: 14px;
+}

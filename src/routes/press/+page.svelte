@@ -496,7 +496,7 @@
 			</div>
 
 			<div class="mt-4">
-				<Terminal files={demoFiles} packages={demoPackages} />
+				<Terminal files={demoFiles} packages={demoPackages} os="mac" />
 			</div>
 
 			<div class="mt-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">

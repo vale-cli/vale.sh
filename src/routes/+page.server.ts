@@ -53,8 +53,7 @@ level: warning
 swap:
   utilize: use`,
 				lang: 'yaml'
-			},
-			commands: { code: '$ vale sync\n$ vale docs/', lang: 'console' }
+			}
 		})
 	]);
 	return {

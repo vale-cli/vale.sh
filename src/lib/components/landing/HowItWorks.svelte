@@ -3,8 +3,9 @@
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import Prompt from '$lib/components/term/Prompt.svelte';
 
-	let { snippets }: { snippets: { config: string; rule: string; commands: string } } = $props();
+	let { snippets }: { snippets: { config: string; rule: string } } = $props();
 </script>
 
 <section id="how-it-works" class="workflow-shell">
@@ -53,7 +54,8 @@
 			</div>
 			<div class="snippet"><CodeBlock html={snippets.config} bare /></div>
 			<div class="command-example">
-				<CodeBlock html={snippets.commands} bare />
+				<div><span class="prompt"><Prompt /></span>{' '}vale sync</div>
+				<div><span class="prompt"><Prompt /></span>{' '}vale docs/</div>
 			</div>
 			<details>
 				<summary>Make it your own with a YAML rule <span aria-hidden="true"></span></summary>
@@ -218,6 +220,9 @@
 		font:
 			13px/2 ui-monospace,
 			monospace;
+	}
+	.command-example .prompt {
+		color: hsl(var(--primary));
 	}
 	details {
 		border-top: 1px solid hsl(var(--border));

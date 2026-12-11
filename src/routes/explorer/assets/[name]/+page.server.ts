@@ -11,8 +11,7 @@ export const entries: EntryGenerator = () => assets.map((a) => ({ name: a.name }
 const langFor: Partial<Record<Asset['kind'], Lang>> = { view: 'yaml' };
 
 /** A view's usage is .vale.ini; a filter's or a template's is a command. */
-const usageLang = (kind: Asset['kind']): Lang =>
-	kind === 'filter' || kind === 'template' ? 'bash' : 'ini';
+const isCommand = (kind: Asset['kind']) => kind === 'filter' || kind === 'template';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const asset = assets.find((a) => a.name.toLowerCase() === params.name.toLowerCase());
@@ -22,6 +21,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	return {
 		asset,
 		html: await highlight(asset.content, langFor[asset.kind] ?? 'plaintext'),
-		usageHtml: await highlight(asset.usage, usageLang(asset.kind))
+		command: isCommand(asset.kind),
+		usageHtml: await highlight(asset.usage, isCommand(asset.kind) ? 'bash' : 'ini')
 	};
 };

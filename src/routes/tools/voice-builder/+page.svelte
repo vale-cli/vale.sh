@@ -8,6 +8,7 @@
 	import ToolPage from '$lib/components/tools/ToolPage.svelte';
 	import CopyButton from '$lib/components/tools/CopyButton.svelte';
 	import Formats from '$lib/components/tools/Formats.svelte';
+	import Shell from '$lib/components/term/Shell.svelte';
 	import Draft from './Draft.svelte';
 	import { tool } from '$lib/tools';
 	import { accept, FileError, readFile } from '$lib/tools/files';
@@ -34,6 +35,8 @@
 	import { example } from '$lib/tools/voice-example';
 
 	const page = tool('voice-builder');
+
+	let { data } = $props();
 
 	// The candidate habit rules, as files: the same ones the Vale plugin's
 	// `voice` skill mines a corpus with.
@@ -669,19 +672,7 @@
 			<a href="https://docs.vale.sh/topics/installation">Vale</a> and <code>jq</code>. Put your
 			posts in a folder, in Markdown or any other format Vale reads, then:
 		</p>
-		<pre class="overflow-x-auto rounded-lg bg-muted/50 p-4 text-sm leading-6"><code
-				>git clone https://github.com/vale-cli/agent-tools
-cd agent-tools/skills/voice
-
-# The four measures of each post, the ranges, and the hold-one-out check
-sh scripts/voice.sh profile ~/blog/posts
-
-# The habits, against a folder of writing that isn't yours
-sh scripts/voice.sh mine ~/blog/posts ~/other
-
-# Write the ranges as rules into a style of your own
-sh scripts/voice.sh rules ~/blog/posts ~/project/styles/House</code
-			></pre>
+		<Shell posix code={data.local} html={data.localHtml} class="my-6" />
 		<p>
 			The numbers match this page’s, since both take them from Vale. In Claude Code, the plugin runs
 			these steps for you: install it with

@@ -5,6 +5,8 @@
 	import BarChart from '$lib/components/features/BarChart.svelte';
 	import ProjectPicker from '$lib/components/features/ProjectPicker.svelte';
 	import ExternalLink from '$lib/components/features/ExternalLink.svelte';
+	import InstallCommand from '$lib/components/term/InstallCommand.svelte';
+	import Prompt from '$lib/components/term/Prompt.svelte';
 	import { features } from '$lib/features';
 
 	const feature = features.find((f) => f.slug === 'speed')!;
@@ -281,10 +283,10 @@
 			class="overflow-x-auto rounded-2xl border border-border bg-card p-5 font-mono text-[13px] leading-relaxed sm:p-6"
 		>
 			<div class="whitespace-pre">
-				<span class="text-lime-600 dark:text-lime-400">$</span> brew install vale
+				<span class="text-lime-600 dark:text-lime-400"><Prompt /></span>{' '}<InstallCommand />
 			</div>
 			<div class="mt-3 whitespace-pre">
-				<span class="text-lime-600 dark:text-lime-400">$</span> vale doc/
+				<span class="text-lime-600 dark:text-lime-400"><Prompt /></span> vale doc/
 			</div>
 			<div class="mt-3 whitespace-pre text-muted-foreground/60">
 				# That is the whole dependency list.

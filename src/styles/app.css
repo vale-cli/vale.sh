@@ -323,3 +323,14 @@
 	--vis-tooltip-background-color: 'transparent';
 	--vis-tooltip-border-color: 'transparent';
 }
+
+/*
+    Per-OS variants. app.html sets `data-os` on <html> before first paint;
+    with none set, the macOS variant shows.
+*/
+:root:not([data-os='windows']) .os-windows,
+:root:not([data-os='linux']) .os-linux,
+:root:is([data-os='windows'], [data-os='linux']) .os-mac,
+:root[data-os='windows'] .os-unix {
+	display: none;
+}

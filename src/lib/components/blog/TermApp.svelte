@@ -2,10 +2,11 @@
 	// A terminal app the way it sits on screen: window chrome, what has been
 	// typed so far with whatever it printed, and the prompt waiting for the
 	// next line. Output is shown only where the post has the real thing.
-	// The chrome matches the landing page's terminal.
+	// The frame follows the visitor's OS; the shell inside is the post's.
 	import Copy from 'lucide-svelte/icons/copy';
 	import Check from 'lucide-svelte/icons/check';
 
+	import TermWindow from '$lib/components/term/TermWindow.svelte';
 	import Figure from './Figure.svelte';
 
 	type Entry = { cmd: string; out?: string[] };
@@ -32,16 +33,12 @@
 </script>
 
 <Figure {caption}>
-	<div class="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-		<div class="flex items-center gap-1.5 border-b border-border/60 bg-muted/40 px-3.5 py-1.5">
-			<span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
-			<span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
-			<span class="h-2.5 w-2.5 rounded-full bg-lime-500/80"></span>
-			<span class="ml-2 select-none font-mono text-xs text-muted-foreground">{app}</span>
+	<TermWindow title={app}>
+		{#snippet actions()}
 			<button
 				type="button"
 				onclick={copy}
-				class="ml-auto inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+				class="inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
 				aria-label="Copy commands"
 			>
 				{#if copied}
@@ -52,12 +49,14 @@
 					Copy
 				{/if}
 			</button>
-		</div>
+		{/snippet}
 
 		<div class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed">
 			{#each entries as entry, i (i)}
 				<div class="whitespace-pre {i > 0 ? 'mt-3' : ''} {claude ? 'text-muted-foreground' : ''}">
-					<span class="select-none {claude ? '' : 'text-lime-600 dark:text-lime-400'}">{prompt}</span>
+					<span class="select-none {claude ? '' : 'text-lime-600 dark:text-lime-400'}"
+						>{prompt}</span
+					>
 					{entry.cmd}
 				</div>
 				{#each entry.out ?? [] as line, j (j)}
@@ -79,5 +78,5 @@
 				</div>
 			{/if}
 		</div>
-	</div>
+	</TermWindow>
 </Figure>

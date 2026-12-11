@@ -65,9 +65,20 @@
 </script>
 
 <script lang="ts">
+	import Prompt from '$lib/components/term/Prompt.svelte';
+	import TermWindow from '$lib/components/term/TermWindow.svelte';
+	import type { Os } from '$lib/platform.svelte';
+
 	// The home page shows the session above. /brand passes its own files, so
 	// the summary and the sync line are computed rather than typed in.
-	let { files = session, packages = 2 }: { files?: File[]; packages?: number } = $props();
+	// `os` pins the frame and prompt; without it they follow the visitor's.
+	let {
+		files = session,
+		packages = 2,
+		os
+	}: { files?: File[]; packages?: number; os?: Os } = $props();
+
+	const title = { mac: 'bash — vale', windows: 'PowerShell', linux: 'bash — vale' };
 
 	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -89,19 +100,11 @@
 	};
 </script>
 
-<div class="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-	<!-- Title bar -->
-	<div class="flex items-center gap-2 border-b border-border/60 bg-muted/40 px-4 py-3">
-		<span class="h-3 w-3 rounded-full bg-red-500/80"></span>
-		<span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
-		<span class="h-3 w-3 rounded-full bg-lime-500/80"></span>
-		<span class="ml-2 select-none font-mono text-xs text-muted-foreground">bash — vale</span>
-	</div>
-
+<TermWindow {title} {os} size="md">
 	<!-- Body -->
 	<div class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed">
 		<div class="whitespace-pre text-foreground">
-			<span class="text-lime-600 dark:text-lime-400">$</span> vale sync
+			<span class="text-lime-600 dark:text-lime-400"><Prompt {os} /></span> vale sync
 		</div>
 		<div class="mt-1 whitespace-pre">
 			<span
@@ -112,7 +115,7 @@
 		</div>
 
 		<div class="mt-4 whitespace-pre text-foreground">
-			<span class="text-lime-600 dark:text-lime-400">$</span> vale docs/
+			<span class="text-lime-600 dark:text-lime-400"><Prompt {os} /></span> vale docs/
 		</div>
 
 		{#each files as file (file.path)}
@@ -145,4 +148,4 @@
 			{/if}
 		</div>
 	</div>
-</div>
+</TermWindow>

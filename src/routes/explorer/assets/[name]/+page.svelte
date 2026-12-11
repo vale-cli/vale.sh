@@ -3,6 +3,7 @@
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import ExternalLink from 'lucide-svelte/icons/external-link';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import Shell from '$lib/components/term/Shell.svelte';
 	import { fileName, kindInfo, requires } from '$lib/data/assets';
 
 	let { data } = $props();
@@ -73,7 +74,11 @@
 			<code class="font-mono text-xs text-foreground">{info.dir}/{fileName(asset)}</code>
 			under your <code class="font-mono text-xs text-foreground">StylesPath</code>, then:
 		</p>
-		<CodeBlock html={data.usageHtml} code={asset.usage} class="mt-3" />
+		{#if data.command}
+			<Shell code={asset.usage} html={data.usageHtml} class="mt-3" />
+		{:else}
+			<CodeBlock html={data.usageHtml} code={asset.usage} class="mt-3" />
+		{/if}
 	</section>
 
 	<!-- The file -->

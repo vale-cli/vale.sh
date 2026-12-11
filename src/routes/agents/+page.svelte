@@ -10,6 +10,7 @@
 	import InlineCode from '$lib/components/features/InlineCode.svelte';
 	import ExternalLink from '$lib/components/features/ExternalLink.svelte';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import Shell from '$lib/components/term/Shell.svelte';
 	import * as Tabs from '$lib/components/ui/tabs';
 	import { skillGroups, skills } from '$lib/data/skills';
 
@@ -77,30 +78,35 @@
 			id: 'claude',
 			name: 'Claude Code',
 			snippet: 'mcpClaude' as const,
+			shell: true,
 			note: 'The plugin registers it; without the plugin, run this from the project.'
 		},
 		{
 			id: 'cursor',
 			name: 'Cursor',
 			snippet: 'mcpCursor' as const,
+			shell: false,
 			note: 'In .cursor/mcp.json, in the project.'
 		},
 		{
 			id: 'vscode',
 			name: 'VS Code',
 			snippet: 'mcpVscode' as const,
+			shell: false,
 			note: 'In .mcp.json, at the workspace root.'
 		},
 		{
 			id: 'codex',
 			name: 'Codex',
 			snippet: 'mcpCodex' as const,
+			shell: true,
 			note: 'Or a [mcp_servers.vale] table in ~/.codex/config.toml.'
 		},
 		{
 			id: 'gemini',
 			name: 'Gemini CLI',
 			snippet: 'mcpGemini' as const,
+			shell: true,
 			note: 'From the project; it is saved to .gemini/settings.json.'
 		}
 	];
@@ -330,7 +336,11 @@
 					</Tabs.List>
 					{#each clients as client (client.id)}
 						<Tabs.Content value={client.id}>
-							<CodeBlock html={data.html[client.snippet]} code={data.code[client.snippet]} />
+							{#if client.shell}
+								<Shell code={data.code[client.snippet]} html={data.html[client.snippet]} />
+							{:else}
+								<CodeBlock html={data.html[client.snippet]} code={data.code[client.snippet]} />
+							{/if}
 							<p class="mt-3 text-xs leading-5 text-muted-foreground">{client.note}</p>
 						</Tabs.Content>
 					{/each}

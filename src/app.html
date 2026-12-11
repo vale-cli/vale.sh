@@ -11,6 +11,29 @@
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
+		<script>
+			// The visitor's OS on <html>, before first paint, for the per-OS
+			// variants in app.css. A phone is checked first, since Android
+			// reports Linux; it and ChromeOS keep the default.
+			(function () {
+				try {
+					var n = navigator;
+					var p = (n.userAgentData && n.userAgentData.platform) || n.platform + ' ' + n.userAgent;
+					var os = /Android|iPhone|iPad|iPod|CrOS|Chrome OS/i.test(p)
+						? ''
+						: /Win/i.test(p)
+							? 'windows'
+							: /Mac/i.test(p)
+								? 'mac'
+								: /Linux/i.test(p)
+									? 'linux'
+									: '';
+					if (os) document.documentElement.dataset.os = os;
+				} catch (e) {
+					// Nothing to read: keep the default.
+				}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
