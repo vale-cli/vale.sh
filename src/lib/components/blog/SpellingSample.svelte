@@ -13,6 +13,7 @@
 	import tokens from '$lib/data/spelling-tokens.json';
 
 	import Figure from './Figure.svelte';
+	import * as Select from '$lib/components/ui/select';
 
 	let { family, caption }: { family: Sample['family']; caption?: string } = $props();
 
@@ -136,17 +137,24 @@
 			and left
 			<span class="font-medium">{now.skipped} {now.skipped === 1 ? 'word' : 'words'} of code</span> alone.
 		</p>
-		<label class="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-			<span class="hidden sm:inline">Format</span>
-			<select
-				bind:value={format}
-				class="rounded-md border border-border bg-background px-1.5 py-1 font-mono text-[11px] text-foreground"
-			>
-				{#each samples as s (s.id)}
-					<option value={s.id}>{s.label}</option>
-				{/each}
-			</select>
-		</label>
+		<div class="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+			<span class="hidden sm:inline" aria-hidden="true">Format</span>
+			<Select.Root type="single" value={format} onValueChange={(v) => (format = v)}>
+				<Select.Trigger
+					aria-label="Format"
+					class="h-7 w-auto gap-1.5 px-2 font-mono text-[11px] text-foreground"
+				>
+					{sample.label}
+				</Select.Trigger>
+				<Select.Content>
+					<Select.Group>
+						{#each samples as s (s.id)}
+							<Select.Item value={s.id} label={s.label} class="font-mono text-xs" />
+						{/each}
+					</Select.Group>
+				</Select.Content>
+			</Select.Root>
+		</div>
 	</div>
 	<div class="excerpt rounded-lg border bg-card p-4 font-mono text-[12px] leading-relaxed">
 		{#each lines as pieces, i (i)}

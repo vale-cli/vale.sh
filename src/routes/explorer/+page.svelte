@@ -4,6 +4,7 @@
 	import { copyStringToClipboard } from '$lib/utils.js';
 	import Search from 'lucide-svelte/icons/search';
 	import Plus from 'lucide-svelte/icons/plus';
+	import * as Select from '$lib/components/ui/select';
 	import Copy from 'lucide-svelte/icons/copy';
 	import Check from 'lucide-svelte/icons/check';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
@@ -189,20 +190,18 @@
 				class="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
 			/>
 		</div>
-		<label class="relative">
-			<span class="sr-only">Sort packages</span>
-			<select
-				bind:value={sort}
-				class="h-10 appearance-none rounded-lg border border-border bg-background pl-3 pr-9 text-sm text-foreground transition-colors hover:border-lime-500/40 focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
-			>
-				{#each sorts as s (s.id)}
-					<option value={s.id}>{s.label}</option>
-				{/each}
-			</select>
-			<ArrowRight
-				class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-muted-foreground"
-			/>
-		</label>
+		<Select.Root type="single" value={sort} onValueChange={(v) => (sort = v as Sort)}>
+			<Select.Trigger aria-label="Sort packages" class="h-10 w-full gap-2 rounded-lg sm:w-auto">
+				{sorts.find((s) => s.id === sort)?.label}
+			</Select.Trigger>
+			<Select.Content>
+				<Select.Group>
+					{#each sorts as s (s.id)}
+						<Select.Item value={s.id} label={s.label} />
+					{/each}
+				</Select.Group>
+			</Select.Content>
+		</Select.Root>
 		<a
 			href={addURL}
 			target="_blank"

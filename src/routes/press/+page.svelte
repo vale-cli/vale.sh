@@ -2,6 +2,8 @@
 	import { MetaTags } from 'svelte-meta-tags';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
+	import { Checkbox } from '$lib/components/ui/checkbox';
+	import * as Select from '$lib/components/ui/select';
 	import Check from 'lucide-svelte/icons/check';
 	import Copy from 'lucide-svelte/icons/copy';
 	import Download from 'lucide-svelte/icons/download';
@@ -473,26 +475,26 @@
 				<span class="font-medium text-foreground">Styles</span>
 				{#each demoStyles as style (style.name)}
 					<label class="inline-flex cursor-pointer items-center gap-2">
-						<input
-							type="checkbox"
-							bind:checked={style.on}
-							class="h-4 w-4 rounded border-input text-lime-600 focus:ring-lime-500 dark:text-lime-400"
-						/>
+						<Checkbox bind:checked={style.on} />
 						<span class="font-mono text-[13px]">{style.name}</span>
 						<span class="text-xs text-muted-foreground">{style.note}</span>
 					</label>
 				{/each}
-				<label class="ml-auto inline-flex items-center gap-2">
-					<span class="font-medium text-foreground">Minimum level</span>
-					<select
-						bind:value={minLevel}
-						class="h-8 rounded-md border-input bg-background py-0 pl-2 pr-8 font-mono text-[13px] focus:ring-lime-500"
-					>
-						<option value="suggestion">suggestion</option>
-						<option value="warning">warning</option>
-						<option value="error">error</option>
-					</select>
-				</label>
+				<div class="ml-auto inline-flex items-center gap-2">
+					<span class="font-medium text-foreground" aria-hidden="true">Minimum level</span>
+					<Select.Root type="single" value={minLevel} onValueChange={(v) => (minLevel = v as Sev)}>
+						<Select.Trigger aria-label="Minimum level" class="h-8 w-32 font-mono text-[13px]">
+							{minLevel}
+						</Select.Trigger>
+						<Select.Content>
+							<Select.Group>
+								{#each ['suggestion', 'warning', 'error'] as level (level)}
+									<Select.Item value={level} label={level} class="font-mono text-[13px]" />
+								{/each}
+							</Select.Group>
+						</Select.Content>
+					</Select.Root>
+				</div>
 			</div>
 
 			<div class="mt-4">

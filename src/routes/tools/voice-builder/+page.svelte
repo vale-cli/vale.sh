@@ -6,6 +6,7 @@
 	import TextQuote from 'lucide-svelte/icons/text-quote';
 	import X from 'lucide-svelte/icons/x';
 	import ToolPage from '$lib/components/tools/ToolPage.svelte';
+	import { Checkbox } from '$lib/components/ui/checkbox';
 	import CopyButton from '$lib/components/tools/CopyButton.svelte';
 	import Formats from '$lib/components/tools/Formats.svelte';
 	import Shell from '$lib/components/term/Shell.svelte';
@@ -515,12 +516,10 @@
 											</td>
 										{/if}
 										<td class="px-3 py-2 text-right">
-											<input
-												type="checkbox"
+											<Checkbox
 												checked={on}
-												onchange={(e) => (choice[row.habit.name] = e.currentTarget.checked)}
+												onCheckedChange={(v) => (choice[row.habit.name] = v)}
 												aria-label="Ban {info?.label ?? row.habit.name}"
-												class="h-4 w-4 rounded border-border text-lime-600 focus:ring-lime-500/40"
 											/>
 										</td>
 									</tr>

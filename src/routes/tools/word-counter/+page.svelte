@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ToolPage from '$lib/components/tools/ToolPage.svelte';
+	import { Checkbox } from '$lib/components/ui/checkbox';
 	import Editor, { type Category, type Highlight } from '$lib/components/tools/Editor.svelte';
 	import Stat from '$lib/components/tools/Stat.svelte';
 	import Formats from '$lib/components/tools/Formats.svelte';
@@ -118,11 +119,7 @@ So count early. It is easier to write to a length than to cut down to one.`;
 		<div>
 			<Editor bind:value={text} {highlights} {categories} sample={SAMPLE} minHeight="24rem" />
 			<label class="mt-3 flex items-center gap-2 text-sm text-foreground/85">
-				<input
-					type="checkbox"
-					bind:checked={markdown}
-					class="rounded border-border text-lime-600 focus:ring-lime-500"
-				/>
+				<Checkbox bind:checked={markdown} />
 				My text is Markdown: leave out code blocks, URLs, and markup
 			</label>
 		</div>
