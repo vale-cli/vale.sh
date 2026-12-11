@@ -11,7 +11,7 @@
  *   node script/wasm.mjs
  *
  * None of it is committed. The tools' engine is built from a pinned commit of
- * Vale (VALE_REF below), or taken from VALE_TOOLS_WASM when working on the
+ * Vale (script/vale-ref.mjs), or taken from VALE_TOOLS_WASM when working on the
  * engine itself; the demo's comes from a release, or from VALE_WASM.
  *
  * The package archives are the same ones `vale sync` downloads, so the demo
@@ -21,6 +21,7 @@
 import { createWriteStream } from 'node:fs';
 import { mkdir, writeFile, readFile, stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
+import { VALE_REF } from './vale-ref.mjs';
 import { pipeline } from 'node:stream/promises';
 
 const WASM_RELEASE =
@@ -99,14 +100,10 @@ async function toolsFromRelease() {
 	return release.tag_name;
 }
 
-/**
- * The commit of Vale the tools' engine is built from. The site carries its
- * own engine this way: built here, from source it names, so a deploy does
- * not wait on a Vale release. Move it forward to pick up engine changes.
- */
-const VALE_REF = '3f968363d9e7367fc833f90fbd1e169b613e67f9';
-// vale_nodict: the tools' spelling rules bring their own dictionaries.
-const TOOLS_TAGS = 'vale_nocode vale_noconvert vale_noviews vale_noexpr vale_nodict';
+// The site carries its own engine: built here from VALE_REF, so a deploy does
+// not wait on a Vale release.
+// The default dictionary stays in: the style audit checks rule text with it.
+const TOOLS_TAGS = 'vale_nocode vale_noconvert vale_noviews vale_noexpr';
 
 /** Builds the tools' engine from VALE_REF. Needs git and Go. */
 async function toolsFromSource() {

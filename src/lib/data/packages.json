@@ -14,7 +14,7 @@
     "site": "jdkato/a11y",
     "repo": "jdkato/a11y",
     "stars": 0,
-    "downloads": 53487,
+    "downloads": 53650,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -191,7 +191,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.23.0"
+    "valeVersion": ">=3.23.0",
+    "audit": {
+      "rules": 19,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 1.5,
+      "lintMs": 28.4,
+      "times": 3.1
+    }
   },
   {
     "name": "APIDocs",
@@ -207,7 +216,7 @@
     "site": "jdkato/apidocs",
     "repo": "jdkato/apidocs",
     "stars": 0,
-    "downloads": 147,
+    "downloads": 192,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -362,7 +371,16 @@
         ]
       }
     ],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 14,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 2.3,
+      "lintMs": 9.2,
+      "times": 1
+    }
   },
   {
     "name": "AiTells",
@@ -377,8 +395,8 @@
     "host": "github",
     "site": "krishnasunkam/vale-ai-tells",
     "repo": "krishnasunkam/vale-ai-tells",
-    "stars": 1,
-    "downloads": 60234,
+    "stars": 2,
+    "downloads": 60414,
     "version": "v1.0.0",
     "released": "2026-08-25",
     "rules": [
@@ -537,7 +555,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 17,
+      "score": 71,
+      "defects": 5,
+      "upgrades": 1,
+      "compileMs": 0.9,
+      "lintMs": 25.3,
+      "times": 2.7
+    }
   },
   {
     "name": "AsciiDoc",
@@ -553,7 +580,7 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 199878,
+    "downloads": 200059,
     "version": "v688",
     "released": "2026-11-27",
     "rules": [
@@ -685,7 +712,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 14,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 6,
+      "compileMs": 1.6,
+      "lintMs": 43.6,
+      "times": 4.7
+    }
   },
   {
     "name": "AsciiDocDITA",
@@ -701,7 +737,7 @@
     "site": "jhradilek/asciidoctor-dita-vale",
     "repo": "jhradilek/asciidoctor-dita-vale",
     "stars": 7,
-    "downloads": 88427,
+    "downloads": 88482,
     "version": "v1.1.16",
     "released": "2026-10-27",
     "rules": [
@@ -1103,7 +1139,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 44,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 3,
+      "compileMs": 5.3,
+      "lintMs": 61.7,
+      "times": 6.7
+    }
   },
   {
     "name": "AsciiDocLint",
@@ -1119,7 +1164,7 @@
     "site": "vale-cli/AsciiDoc",
     "repo": "vale-cli/AsciiDoc",
     "stars": 0,
-    "downloads": 0,
+    "downloads": 44,
     "version": "v0.1.0",
     "released": "2026-12-11",
     "rules": [
@@ -1305,7 +1350,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.31.0"
+    "valeVersion": ">=3.31.0",
+    "audit": {
+      "rules": 20,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 1.2,
+      "lintMs": 28.4,
+      "times": 3.1
+    }
   },
   {
     "name": "AvoidAIWriting",
@@ -1320,8 +1374,8 @@
     "host": "github",
     "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
     "repo": "conorbronsdon/avoid-ai-writing",
-    "stars": 6669,
-    "downloads": 205,
+    "stars": 6673,
+    "downloads": 251,
     "version": "v3.41.0",
     "released": "2026-11-29",
     "rules": [
@@ -1993,7 +2047,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.24.0"
+    "valeVersion": ">=3.24.0",
+    "audit": {
+      "rules": 74,
+      "score": 41,
+      "defects": 44,
+      "upgrades": 1
+    }
   },
   {
     "name": "Changelog",
@@ -2009,7 +2069,7 @@
     "site": "jdkato/changelog",
     "repo": "jdkato/changelog",
     "stars": 0,
-    "downloads": 751,
+    "downloads": 798,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -2159,7 +2219,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 16,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 2,
+      "compileMs": 1.3,
+      "lintMs": 29,
+      "times": 3.2
+    }
   },
   {
     "name": "Comments",
@@ -2175,7 +2244,7 @@
     "site": "jdkato/comments",
     "repo": "jdkato/comments",
     "stars": 0,
-    "downloads": 2249,
+    "downloads": 2292,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -2307,7 +2376,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.23.0"
+    "valeVersion": ">=3.23.0",
+    "audit": {
+      "rules": 14,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 0.6,
+      "lintMs": 9.2,
+      "times": 1
+    }
   },
   {
     "name": "Commits",
@@ -2323,7 +2401,7 @@
     "site": "jdkato/commits",
     "repo": "jdkato/commits",
     "stars": 2,
-    "downloads": 13907,
+    "downloads": 14127,
     "version": "v0.2.0",
     "released": "2026-09-10",
     "rules": [
@@ -3238,7 +3316,13 @@
         ]
       }
     ],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 102,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 7
+    }
   },
   {
     "name": "Diataxis",
@@ -3254,7 +3338,7 @@
     "site": "jdkato/diataxis",
     "repo": "jdkato/diataxis",
     "stars": 3,
-    "downloads": 55900,
+    "downloads": 56133,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -3440,7 +3524,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.23.0"
+    "valeVersion": ">=3.23.0",
+    "audit": {
+      "rules": 20,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 1.5,
+      "lintMs": 13.4,
+      "times": 1.5
+    }
   },
   {
     "name": "Elastic",
@@ -3456,7 +3549,7 @@
     "site": "elastic/vale-rules",
     "repo": "elastic/vale-rules",
     "stars": 12,
-    "downloads": 58718,
+    "downloads": 58832,
     "version": "v1.7.3",
     "released": "2026-10-20",
     "rules": [
@@ -3775,7 +3868,16 @@
         "reject": 0
       }
     ],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 32,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 2.1,
+      "lintMs": 57,
+      "times": 6.2
+    }
   },
   {
     "name": "Espanol",
@@ -3792,7 +3894,7 @@
     "site": "juanfranbrv/vale-espanol",
     "repo": "juanfranbrv/vale-espanol",
     "stars": 0,
-    "downloads": 6,
+    "downloads": 47,
     "version": "v0.1.0",
     "released": "2026-12-08",
     "rules": [
@@ -3940,7 +4042,16 @@
         "reject": 0
       }
     ],
-    "valeVersion": ">=3.30.0"
+    "valeVersion": ">=3.30.0",
+    "audit": {
+      "rules": 15,
+      "score": 87,
+      "defects": 2,
+      "upgrades": 1,
+      "compileMs": 2.4,
+      "lintMs": 15.7,
+      "times": 1.7
+    }
   },
   {
     "name": "Fiction",
@@ -3956,7 +4067,7 @@
     "site": "jdkato/fiction",
     "repo": "jdkato/fiction",
     "stars": 2,
-    "downloads": 1205,
+    "downloads": 1248,
     "version": "v0.1.0",
     "released": "2026-09-18",
     "rules": [
@@ -4178,7 +4289,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.22.0"
+    "valeVersion": ">=3.22.0",
+    "audit": {
+      "rules": 24,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 3.7,
+      "lintMs": 21.8,
+      "times": 2.4
+    }
   },
   {
     "name": "Formats",
@@ -4192,6 +4312,10 @@
     "host": "github",
     "site": "vale-cli/Formats",
     "repo": "vale-cli/Formats",
+    "stars": 0,
+    "downloads": 21,
+    "version": "v1.0.0",
+    "released": "2026-12-11",
     "rules": [],
     "assets": [
       {
@@ -4239,7 +4363,7 @@
     "site": "jdkato/global-english",
     "repo": "jdkato/global-english",
     "stars": 0,
-    "downloads": 1040,
+    "downloads": 1096,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -4452,7 +4576,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 23,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1
+    }
   },
   {
     "name": "Google",
@@ -4468,9 +4598,9 @@
     "site": "vale-cli/Google",
     "repo": "vale-cli/Google",
     "stars": 96,
-    "downloads": 2384727,
-    "version": "v0.7.2",
-    "released": "2026-11-12",
+    "downloads": 2389511,
+    "version": "v0.7.3",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "Google",
@@ -4798,7 +4928,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=1.0.0"
+    "valeVersion": ">=1.0.0",
+    "audit": {
+      "rules": 36,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 2.1,
+      "lintMs": 37.4,
+      "times": 4.1
+    }
   },
   {
     "name": "Harper",
@@ -4814,8 +4953,8 @@
     "site": "vale-cli/Harper",
     "repo": "vale-cli/Harper",
     "stars": 1,
-    "downloads": 42392,
-    "version": "v0.2.0",
+    "downloads": 42558,
+    "version": "v0.2.1",
     "released": "2026-12-11",
     "rules": [
       {
@@ -12259,7 +12398,13 @@
         "name": "harper.dict"
       }
     ],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 826,
+      "score": 99,
+      "defects": 5,
+      "upgrades": 4
+    }
   },
   {
     "name": "Hugo",
@@ -12275,7 +12420,7 @@
     "site": "vale-cli/Hugo",
     "repo": "vale-cli/Hugo",
     "stars": 7,
-    "downloads": 164029,
+    "downloads": 164242,
     "version": "v0.4.1",
     "released": "2026-11-23",
     "rules": [],
@@ -12297,7 +12442,7 @@
     "site": "vale-cli/Joblint",
     "repo": "vale-cli/Joblint",
     "stars": 14,
-    "downloads": 152806,
+    "downloads": 152943,
     "version": "v0.4.1",
     "released": "2021-04-07",
     "rules": [
@@ -12456,7 +12601,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=1.0.0"
+    "valeVersion": ">=1.0.0",
+    "audit": {
+      "rules": 17,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 0.7,
+      "lintMs": 19.1,
+      "times": 2.1
+    }
   },
   {
     "name": "Journals",
@@ -12472,7 +12626,7 @@
     "site": "jdkato/journals",
     "repo": "jdkato/journals",
     "stars": 1,
-    "downloads": 1459,
+    "downloads": 1507,
     "version": "v0.1.0",
     "released": "2026-09-17",
     "rules": [
@@ -13582,7 +13736,13 @@
         "reject": 0
       }
     ],
-    "valeVersion": ">=3.22.0"
+    "valeVersion": ">=3.22.0",
+    "audit": {
+      "rules": 121,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1
+    }
   },
   {
     "name": "Kubernetes",
@@ -13598,7 +13758,7 @@
     "site": "jdkato/kubernetes",
     "repo": "jdkato/kubernetes",
     "stars": 0,
-    "downloads": 579,
+    "downloads": 626,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -13982,7 +14142,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 42,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0
+    }
   },
   {
     "name": "MDX",
@@ -13998,7 +14164,7 @@
     "site": "vale-cli/MDX",
     "repo": "vale-cli/MDX",
     "stars": 3,
-    "downloads": 214745,
+    "downloads": 215368,
     "version": "v0.3.0",
     "released": "2026-07-31",
     "rules": [],
@@ -14019,7 +14185,7 @@
     "site": "vale-cli/Markdown",
     "repo": "vale-cli/Markdown",
     "stars": 1,
-    "downloads": 277,
+    "downloads": 359,
     "version": "v0.1.0",
     "released": "2026-12-05",
     "rules": [
@@ -15042,7 +15208,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.30.0"
+    "valeVersion": ">=3.30.0",
+    "audit": {
+      "rules": 113,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 7,
+      "compileMs": 8.6,
+      "lintMs": 21,
+      "times": 2.3
+    }
   },
   {
     "name": "Microcopy",
@@ -15058,7 +15233,7 @@
     "site": "jdkato/microcopy",
     "repo": "jdkato/microcopy",
     "stars": 0,
-    "downloads": 693,
+    "downloads": 741,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -15221,7 +15396,16 @@
         ]
       }
     ],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 16,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 1.3,
+      "lintMs": 11.5,
+      "times": 1.2
+    }
   },
   {
     "name": "Microsoft",
@@ -15237,9 +15421,9 @@
     "site": "vale-cli/Microsoft",
     "repo": "vale-cli/Microsoft",
     "stars": 113,
-    "downloads": 1207096,
-    "version": "v0.15.2",
-    "released": "2026-11-12",
+    "downloads": 1209179,
+    "version": "v0.15.3",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "Microsoft",
@@ -15666,7 +15850,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=1.0.0"
+    "valeVersion": ">=1.0.0",
+    "audit": {
+      "rules": 47,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 5.5,
+      "lintMs": 50.5,
+      "times": 5.5
+    }
   },
   {
     "name": "NHS",
@@ -15683,9 +15876,9 @@
     "site": "jdkato/nhs",
     "repo": "jdkato/nhs",
     "stars": 0,
-    "downloads": 123,
-    "version": "v0.1.0",
-    "released": "2026-11-23",
+    "downloads": 165,
+    "version": "v0.1.1",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "NHS",
@@ -16157,7 +16350,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 52,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1
+    }
   },
   {
     "name": "OpenShiftAsciiDoc",
@@ -16173,9 +16372,9 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 114915,
-    "version": "v686",
-    "released": "2026-11-20",
+    "downloads": 116170,
+    "version": "v688",
+    "released": "2026-11-27",
     "rules": [
       {
         "style": "OpenShiftAsciiDoc",
@@ -16323,7 +16522,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 16,
+      "score": 94,
+      "defects": 1,
+      "upgrades": 4,
+      "compileMs": 1.3,
+      "lintMs": 15.9,
+      "times": 1.7
+    }
   },
   {
     "name": "OpenSource",
@@ -16339,6 +16547,10 @@
     "host": "github",
     "site": "jdkato/opensource",
     "repo": "jdkato/opensource",
+    "stars": 0,
+    "downloads": 248,
+    "version": "v0.1.1",
+    "released": "2026-11-23",
     "rules": [
       {
         "style": "Contributing",
@@ -16545,7 +16757,13 @@
         "name": "ReadmeSectionOrder.tengo"
       }
     ],
-    "valeVersion": ">=3.23.0"
+    "valeVersion": ">=3.23.0",
+    "audit": {
+      "rules": 22,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 2
+    }
   },
   {
     "name": "PlainLanguage",
@@ -16560,8 +16778,8 @@
     "host": "github",
     "site": "vale-cli/PlainLanguage",
     "repo": "vale-cli/PlainLanguage",
-    "stars": 0,
-    "downloads": 0,
+    "stars": 1,
+    "downloads": 1434,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -16810,7 +17028,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.20.0"
+    "valeVersion": ">=3.20.0",
+    "audit": {
+      "rules": 27,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0
+    }
   },
   {
     "name": "Prompts",
@@ -16825,8 +17049,8 @@
     "host": "github",
     "site": "jdkato/prompts",
     "repo": "jdkato/prompts",
-    "stars": 2,
-    "downloads": 92,
+    "stars": 3,
+    "downloads": 1351,
     "version": "v0.1.1",
     "released": "2026-11-21",
     "rules": [
@@ -16949,7 +17173,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.21.0"
+    "valeVersion": ">=3.21.0",
+    "audit": {
+      "rules": 13,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 2,
+      "compileMs": 2.2,
+      "lintMs": 50.9,
+      "times": 5.5
+    }
   },
   {
     "name": "Readability",
@@ -16964,8 +17197,8 @@
     "host": "github",
     "site": "vale-cli/readability",
     "repo": "vale-cli/readability",
-    "stars": 32,
-    "downloads": 297439,
+    "stars": 34,
+    "downloads": 349505,
     "version": "v0.2.0",
     "released": "2026-09-24",
     "rules": [
@@ -17043,7 +17276,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=2.13.0"
+    "valeVersion": ">=2.13.0",
+    "audit": {
+      "rules": 8,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 0.3,
+      "lintMs": 26.7,
+      "times": 2.9
+    }
   },
   {
     "name": "RedHat",
@@ -17059,9 +17301,9 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 372392,
-    "version": "v686",
-    "released": "2026-11-20",
+    "downloads": 385510,
+    "version": "v688",
+    "released": "2026-11-27",
     "rules": [
       {
         "style": "RedHat",
@@ -17398,7 +17640,13 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=2.20.0"
+    "valeVersion": ">=2.20.0",
+    "audit": {
+      "rules": 37,
+      "score": 97,
+      "defects": 1,
+      "upgrades": 1
+    }
   },
   {
     "name": "Salesforce",
@@ -17414,7 +17662,7 @@
     "site": "sfadriaan/Salesforce",
     "repo": "sfadriaan/Salesforce",
     "stars": 1,
-    "downloads": 794,
+    "downloads": 1783,
     "version": "v0.1.0",
     "released": "2026-07-30",
     "rules": [
@@ -17672,7 +17920,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 28,
+      "score": 96,
+      "defects": 1,
+      "upgrades": 1,
+      "compileMs": 1.3,
+      "lintMs": 12.3,
+      "times": 1.3
+    }
   },
   {
     "name": "Std",
@@ -17687,10 +17944,10 @@
     "host": "github",
     "site": "vale-cli/Std",
     "repo": "vale-cli/Std",
-    "stars": 4,
-    "downloads": 24536,
-    "version": "v0.2.0",
-    "released": "2026-09-08",
+    "stars": 5,
+    "downloads": 44243,
+    "version": "v0.2.2",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "Std",
@@ -17748,6 +18005,24 @@
       },
       {
         "style": "Std",
+        "name": "Headings.Capitalization",
+        "extends": "capitalization",
+        "level": "suggestion",
+        "scope": "heading",
+        "message": "'%s' should use sentence-style capitalization.",
+        "link": ""
+      },
+      {
+        "style": "Std",
+        "name": "Punctuation.Dashes",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Remove the spaces around '%s'.",
+        "link": ""
+      },
+      {
+        "style": "Std",
         "name": "Punctuation.Ellipses",
         "extends": "existence",
         "level": "suggestion",
@@ -17762,6 +18037,15 @@
         "level": "suggestion",
         "scope": "sentence",
         "message": "Missing serial comma before '%s'.",
+        "link": ""
+      },
+      {
+        "style": "Std",
+        "name": "Punctuation.QuotePlacement",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Put the comma or period inside the quotation marks: '%s'.",
         "link": ""
       },
       {
@@ -17817,10 +18101,28 @@
         "scope": "text",
         "message": "Consider '%s' instead of '%s'.",
         "link": ""
+      },
+      {
+        "style": "Std",
+        "name": "Usage.Units",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Put a space between the number and the unit in '%s'.",
+        "link": ""
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.20.0"
+    "valeVersion": ">=3.20.0",
+    "audit": {
+      "rules": 18,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 3.2,
+      "lintMs": 29.8,
+      "times": 3.2
+    }
   },
   {
     "name": "TechTerms",
@@ -17835,6 +18137,10 @@
     "host": "github",
     "site": "jdkato/techterms",
     "repo": "jdkato/techterms",
+    "stars": 0,
+    "downloads": 634,
+    "version": "v0.1.0",
+    "released": "2026-11-21",
     "rules": [],
     "assets": [
       {
@@ -17862,10 +18168,10 @@
     "host": "github",
     "site": "jdkato/voices",
     "repo": "jdkato/voices",
-    "stars": 7,
-    "downloads": 13587,
-    "version": "v0.2.0",
-    "released": "2026-09-28",
+    "stars": 8,
+    "downloads": 26806,
+    "version": "v0.2.1",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "Claude",
@@ -18190,7 +18496,13 @@
         "reject": 0
       }
     ],
-    "valeVersion": ">=3.23.0"
+    "valeVersion": ">=3.23.0",
+    "audit": {
+      "rules": 35,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1
+    }
   },
   {
     "name": "WriteSimply",
@@ -18204,6 +18516,10 @@
     "host": "github",
     "site": "edmundmiller/WriteSimply",
     "repo": "edmundmiller/WriteSimply",
+    "stars": 0,
+    "downloads": 895,
+    "version": "v1.2.0",
+    "released": "2026-12-09",
     "rules": [
       {
         "style": "WriteSimply",
@@ -18252,7 +18568,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.15.1"
+    "valeVersion": ">=3.15.1",
+    "audit": {
+      "rules": 5,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 1.1,
+      "lintMs": 12.7,
+      "times": 1.4
+    }
   },
   {
     "name": "ai-tells",
@@ -18267,8 +18592,8 @@
     "host": "github",
     "site": "tbhb/vale-ai-tells",
     "repo": "tbhb/vale-ai-tells",
-    "stars": 137,
-    "downloads": 272649,
+    "stars": 155,
+    "downloads": 431172,
     "version": "v1.37.0",
     "released": "2026-09-15",
     "rules": [
@@ -19485,7 +19810,16 @@
         "name": "ai-tells-agent.tmpl"
       }
     ],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 137,
+      "score": 98,
+      "defects": 3,
+      "upgrades": 2,
+      "compileMs": 23.5,
+      "lintMs": 468.2,
+      "times": 50.8
+    }
   },
   {
     "name": "alex",
@@ -19501,9 +19835,9 @@
     "site": "vale-cli/alex",
     "repo": "vale-cli/alex",
     "stars": 25,
-    "downloads": 442297,
-    "version": "v0.3.0",
-    "released": "2026-11-19",
+    "downloads": 521320,
+    "version": "v0.3.1",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "alex",
@@ -19669,7 +20003,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.28.1"
+    "valeVersion": ">=3.28.1",
+    "audit": {
+      "rules": 18,
+      "score": 94,
+      "defects": 1,
+      "upgrades": 1,
+      "compileMs": 45,
+      "lintMs": 325.9,
+      "times": 35.4
+    }
   },
   {
     "name": "neighbor",
@@ -19686,7 +20029,7 @@
     "site": "a11yfred/neighbor",
     "repo": "a11yfred/neighbor",
     "stars": 1,
-    "downloads": 16768,
+    "downloads": 58118,
     "version": "v2.2.0",
     "released": "2026-05-26",
     "rules": [
@@ -19809,7 +20152,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ""
+    "valeVersion": "",
+    "audit": {
+      "rules": 13,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 2.2,
+      "lintMs": 15.2,
+      "times": 1.7
+    }
   },
   {
     "name": "proselint",
@@ -19824,10 +20176,10 @@
     "host": "github",
     "site": "vale-cli/proselint",
     "repo": "vale-cli/proselint",
-    "stars": 45,
-    "downloads": 883067,
-    "version": "v0.4.0",
-    "released": "2026-11-19",
+    "stars": 44,
+    "downloads": 1032147,
+    "version": "v0.4.2",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "proselint",
@@ -20911,7 +21263,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.28.1"
+    "valeVersion": ">=3.28.1",
+    "audit": {
+      "rules": 120,
+      "score": 98,
+      "defects": 2,
+      "upgrades": 1,
+      "compileMs": 27.9,
+      "lintMs": 157.5,
+      "times": 17.1
+    }
   },
   {
     "name": "reStructuredText",
@@ -20926,6 +21287,10 @@
     "host": "github",
     "site": "vale-cli/reStructuredText",
     "repo": "vale-cli/reStructuredText",
+    "stars": 0,
+    "downloads": 39,
+    "version": "v0.1.0",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "reStructuredText",
@@ -21046,7 +21411,16 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.31.0"
+    "valeVersion": ">=3.31.0",
+    "audit": {
+      "rules": 13,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 0,
+      "compileMs": 1.5,
+      "lintMs": 12.2,
+      "times": 1.3
+    }
   },
   {
     "name": "write-good",
@@ -21061,10 +21435,10 @@
     "host": "github",
     "site": "vale-cli/write-good",
     "repo": "vale-cli/write-good",
-    "stars": 51,
-    "downloads": 1503401,
-    "version": "v0.5.0",
-    "released": "2026-11-19",
+    "stars": 50,
+    "downloads": 1736797,
+    "version": "v0.5.2",
+    "released": "2026-12-11",
     "rules": [
       {
         "style": "write-good",
@@ -21149,6 +21523,15 @@
       }
     ],
     "assets": [],
-    "valeVersion": ">=3.28.1"
+    "valeVersion": ">=3.28.1",
+    "audit": {
+      "rules": 9,
+      "score": 100,
+      "defects": 0,
+      "upgrades": 1,
+      "compileMs": 8.9,
+      "lintMs": 29.3,
+      "times": 3.2
+    }
   }
 ]

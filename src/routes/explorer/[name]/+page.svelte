@@ -8,11 +8,18 @@
 	import Globe from 'lucide-svelte/icons/globe';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
 	import BrandIcon from '$lib/components/landing/BrandIcon.svelte';
+	import Gauge from '$lib/components/tools/Gauge.svelte';
+	import measuredWith from '$lib/data/audit.json';
 
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 
 	let { data } = $props();
 	const pkg = $derived(data.pkg);
+
+	// Vale's audit of the package, run when the site was built.
+	const audit = $derived(pkg.audit);
+	const words = Math.round(measuredWith.sample.words / 1000) * 1000;
+	const multiple = (n: number) => (n >= 10 ? Math.round(n) : n.toFixed(1));
 
 	// The newest release's date, for the stats row.
 	const released = $derived(
@@ -203,6 +210,52 @@
 			</a>
 		{/if}
 	</div>
+
+	<!-- Audit -->
+	{#if audit}
+		<section class="mt-8 rounded-lg border border-border p-5" aria-label="Audit">
+			<div class="flex flex-wrap items-center gap-x-10 gap-y-5">
+				<div class="flex items-center gap-4">
+					<Gauge score={audit.score} />
+					<div>
+						<p class="text-sm font-medium">Correctness</p>
+						<p class="mt-0.5 text-sm text-muted-foreground">
+							{#if audit.defects}
+								{audit.defects} of {audit.rules} rules {audit.defects === 1 ? 'has' : 'have'} a defect.
+							{:else}
+								No defects in {audit.rules} rules.
+							{/if}
+						</p>
+					</div>
+				</div>
+				{#if audit.times}
+					<div>
+						<p class="font-mono text-2xl tabular-nums">{multiple(audit.times)}×</p>
+						<p class="mt-0.5 text-sm text-muted-foreground">the time of a one-rule style to lint</p>
+					</div>
+					<div>
+						<p class="font-mono text-2xl tabular-nums">
+							{audit.compileMs}<span class="ml-1 text-sm text-muted-foreground">ms</span>
+						</p>
+						<p class="mt-0.5 text-sm text-muted-foreground">to load, before any text is read</p>
+					</div>
+				{/if}
+			</div>
+			<p class="mt-4 text-xs text-muted-foreground">
+				{#if audit.times}
+					Timed on the build machine over a {words}-word Markdown page, with Vale
+					<span class="font-mono">{measuredWith.vale.slice(0, 8)}</span>. A one-rule style took
+					{measuredWith.baseline.lintMs} ms.
+				{:else}
+					Audited with Vale <span class="font-mono">{measuredWith.vale.slice(0, 8)}</span>.
+				{/if}
+				<a
+					href="/tools/style-audit?package={pkg.name}"
+					class="font-medium text-lime-600 hover:underline dark:text-lime-400">Full report</a
+				>
+			</p>
+		</section>
+	{/if}
 
 	<!-- Install -->
 	<section class="mt-10">

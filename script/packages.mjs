@@ -18,6 +18,17 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { parse } from 'yaml';
+import {
+	SAMPLE,
+	auditFiles,
+	baseline,
+	cost,
+	dependencies,
+	sampleSize,
+	summarize as auditSummary,
+	valeAt
+} from './audit.mjs';
+import { VALE_REF } from './vale-ref.mjs';
 
 // `VALE_LIBRARY` points the build at another copy of the library: a commit's
 // raw URL when the branch's is still cached, or a fork's while an entry is
@@ -26,6 +37,8 @@ const LIBRARY =
 	process.env.VALE_LIBRARY ??
 	'https://raw.githubusercontent.com/vale-cli/packages/refs/heads/master/library.json';
 const OUT = 'src/lib/data/packages.json';
+// What the audits on the package pages were measured with.
+const AUDIT_OUT = 'src/lib/data/audit.json';
 
 /** Repairs the UTF-8 mojibake present in some upstream library.json entries. */
 const fixEncoding = (s = '') =>
@@ -311,7 +324,7 @@ async function rulesFor(pkg) {
 	const listed = [...assets.values()].sort(
 		(a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name)
 	);
-	return { rules, assets: listed, valeVersion };
+	return { rules, assets: listed, valeVersion, files };
 }
 
 // Part of `make build`, so an unreachable library must not stop a build: the
@@ -344,6 +357,56 @@ if (existsSync(OUT)) {
 	} catch {
 		// Unreadable is the same as absent.
 	}
+}
+
+// Each package is audited by Vale itself. Without Go or a network there is
+// no Vale to run, and a package keeps the audit it had.
+let vale = '';
+let base;
+try {
+	vale = valeAt(VALE_REF);
+	base = baseline(vale);
+} catch (err) {
+	console.warn(`packages: no audits (${String(err.message).split('\n')[0]})`);
+}
+
+const reason = (err) =>
+	String(err.stderr || err.message).match(/"Text": "([^"]+)"/)?.[1] ??
+	String(err.message).split('\n')[0];
+
+// A package that names others in its .vale.ini extends their rules, so it is
+// timed beside them and their rules' time is left out of its own.
+const archives = new Map();
+async function archive(name) {
+	const found = library.find((p) => p.name.toLowerCase() === name.toLowerCase() || p.url === name);
+	const url = found?.url ?? name;
+	if (!archives.has(url)) {
+		const res = await fetch(url);
+		if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
+		const files = unzipSync(new Uint8Array(await res.arrayBuffer()));
+		archives.set(url, { files, measured: auditFiles(vale, files, SAMPLE).measured });
+	}
+	return archives.get(url);
+}
+
+async function costOf(files) {
+	const deps = await Promise.all(dependencies(files).map(archive));
+	// As `vale sync` leaves them: a dependency's styles beside the package's.
+	const styles = Object.keys(files).find((p) => p.includes('/styles/'));
+	const root = styles ? styles.slice(0, styles.indexOf('/styles/') + '/styles/'.length) : '';
+	const tree = { ...files };
+	for (const dep of deps) {
+		for (const [path, bytes] of Object.entries(dep.files)) {
+			const at = path.indexOf('/styles/');
+			tree[root + (at < 0 ? path : path.slice(at + '/styles/'.length))] ??= bytes;
+		}
+	}
+	const { measured } = auditFiles(vale, tree, SAMPLE);
+	return cost(
+		measured,
+		base,
+		deps.map((d) => d.measured)
+	);
 }
 
 const packages = [];
@@ -380,10 +443,21 @@ for (const pkg of library) {
 	}
 
 	try {
-		const { rules, assets, valeVersion } = await rulesFor(pkg);
+		const { rules, assets, valeVersion, files } = await rulesFor(pkg);
 		entry.rules = rules;
 		entry.assets = assets;
 		entry.valeVersion = valeVersion;
+		if (rules.length) {
+			entry.audit = last?.audit;
+			if (vale) {
+				try {
+					entry.audit = auditSummary(auditFiles(vale, files));
+					Object.assign(entry.audit, await costOf(files));
+				} catch (err) {
+					console.warn(`packages: ${pkg.name}: audit: ${reason(err)}`);
+				}
+			}
+		}
 	} catch (err) {
 		// A package that won't download shouldn't take the whole build with it;
 		// it still gets a page, just without the rule listing.
@@ -399,13 +473,22 @@ for (const pkg of library) {
 	const counts =
 		entry.stars !== undefined ? `, ${entry.stars} stars, ${entry.downloads} downloads` : '';
 	const version = entry.version ? `, ${entry.version}` : '';
+	const audited = entry.audit?.times ? `, ${entry.audit.score}/100, ${entry.audit.times}x` : '';
 	console.log(
-		`  ${entry.name.padEnd(16)} ${String(entry.rules.length).padStart(3)} rules${extra}${counts}${version}`
+		`  ${entry.name.padEnd(16)} ${String(entry.rules.length).padStart(3)} rules${extra}${counts}${version}${audited}`
 	);
 }
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(packages, null, 2) + '\n');
+if (vale) {
+	const stamp = {
+		vale: VALE_REF,
+		sample: sampleSize(),
+		baseline: { compileMs: base.compileFloorMs, lintMs: Math.round(base.lintMs * 10) / 10 }
+	};
+	writeFileSync(AUDIT_OUT, JSON.stringify(stamp, null, 2) + '\n');
+}
 
 const total = packages.reduce((n, p) => n + p.rules.length, 0);
 console.log(`\n${OUT}: ${packages.length} packages, ${total} rules`);

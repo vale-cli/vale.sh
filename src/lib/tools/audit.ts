@@ -89,7 +89,10 @@ export type Subject = {
 
 /** The files of a style that the audit reads; the rest stay on the reader's disk. */
 export const readable = (name: string) =>
-	/\.(ya?ml|tengo|tmpl|ini)$/i.test(name) || /(^|\/)meta\.json$/.test(name);
+	/\.(ya?ml|tengo|tmpl|ini)$/i.test(name) ||
+	/(^|\/)meta\.json$/.test(name) ||
+	// A vocabulary says which unknown words the style means.
+	/(^|\/)vocabularies\/[^/]+\/accept\.txt$/.test(name);
 
 /** Audits a style in a worker of its own, which is ended when it answers. */
 export function audit(subject: Subject): Promise<Audit> {
