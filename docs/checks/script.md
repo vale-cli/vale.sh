@@ -9,6 +9,7 @@ When using `script`-based rules, you're limited to the standard Go [regex syntax
 | Name     | Type     | Description                                            |
 | -------- | -------- | ------------------------------------------------------ |
 | `script` | `string` | The [Tengo](https://tengolang.com/) script to execute. |
+| `setup`  | `string` | A script to run once, before `script`: what it declares is there for `script` on every block. See [Setup](script.md#setup). |
 | `timeout` | `number` | How long the script may run on one block, in seconds. The default is 2. |
 
 `script` allows for the creation of arbitrary logic-based rules using [Tengo](https://tengolang.com/), a Go-like scripting language.
@@ -65,6 +66,7 @@ Populate the `matches` array with rule matches. Each match must be a map with th
 * `end`: where the match ends in the content provided by the `scope` variable.
 * `message`, optionally: a message for this match, in place of the rule's own. Its `%s` is the matched text.
 * `args`, optionally: a list of strings that fill the `%s` of the rule's own `message`, in place of the matched text. Requires Vale v3.31.0 or later.
+* `fix`, optionally: what the match should be instead, as a string or a list of them. An editor offers each as a replacement. Requires Vale v3.31.0 or later.
 {% endstep %}
 {% endstepper %}
 
@@ -179,6 +181,38 @@ script: |
   }
 ```
 
+## [Setup](script.md#setup)
+
+{% hint style="info" %}
+Requires Vale v3.31.0 or later.
+{% endhint %}
+
+A script runs on every block of its scope, and so does everything in it: an import, a table, a function. `setup` is the part that doesn't change with the block. It runs once, and the names it declares are there for `script` each time:
+
+```yaml
+extends: script
+message: "'%s' has a shorter form."
+scope: text
+setup: |
+  text := import("text")
+  short := {"in order to": "to", "due to the fact that": "because"}
+  find := func(s) {
+    out := []
+    for long, unused in short {
+      for m in text.re_find("(?i)" + long, s, -1) {
+        out = append(out, {begin: m[0].begin, end: m[0].end, fix: short[long]})
+      }
+    }
+    return out
+  }
+script: |
+  matches := find(scope)
+```
+
+A function declared in `setup` can read `scope` and the other names Vale gives a script: it reads them when `script` calls it. A name belongs to one of the two, and `script` can't declare one `setup` has.
+
+Treat what `setup` declares as read-only. Vale runs a rule on several blocks at once, each with its own copy, so a value `script` changes is not the same on the next block as it would be in a run of one.
+
 ## [Links, anchors, and definitions](script.md#links-anchors-and-definitions)
 
 {% hint style="info" %}
@@ -221,6 +255,11 @@ A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` mo
 | -------- | ------- |
 | `width(s)` | How many columns `s` takes when shown: 2 for a wide character such as a CJK one, 0 for a combining mark, and 1 for the rest. |
 | `pairs(text, open, close)` | What opens in `text` and never closes, and what closes something else or nothing. `open` and `close` are patterns whose first group is the name being paired. |
+| `kept(name, text)` | What a rule kept for `text` under `name`, or `undefined`. |
+| `keep(name, text, value)` | Keeps `value` for the rules that read `text` after this one, and returns what is kept. |
+| `needs(name, text, keys)` | Tells Vale the rule finds nothing in a text whose kept value has none of `keys`. |
+| `pattern(p)` | A pattern for `finder`, read once. |
+| `finder(tokens, pattern, lo, hi)` | A search for `pattern` in a list of tokens. |
 
 Each entry `pairs` returns has `begin`, `end`, `name`, `open` (whether it's an opener left open), and `want` (for a closer, the name that was open, or empty when nothing was). A fourth argument lists the ranges to pass over, such as `fences`.
 
@@ -236,6 +275,90 @@ script: |
       matches = append(matches, {begin: m.begin, end: m.end, args: [m.name]})
     }
   }
+```
+
+### [Sharing work between rules](script.md#sharing-work-between-rules)
+
+Rules that read the same block often start with the same work, such as splitting it into words. `keep` leaves a value for the rules after it, and `kept` reads it back:
+
+```go
+words := vale.kept("words", scope)
+if is_undefined(words) {
+  words = vale.keep("words", scope, text.fields(scope))
+}
+```
+
+A kept value is data: strings, numbers, lists, and maps, with no function in it. It can't be changed once kept, and the first rule to keep a value for a text is the one whose value stays. Vale holds the newest values up to a size and works out the rest again.
+
+When the kept value is a map, `needs` lets a rule skip the blocks that can't match. A rule that calls `vale.needs("seen", scope, ["cat", "dog"])` isn't run again on a block whose `seen` map has neither key. What a rule says on its first run stands for the rule, so call it the same way on every block.
+
+### [Patterns over tokens](script.md#patterns-over-tokens)
+
+`finder` looks for a pattern in a list of tokens. A token is a map of whatever the script put there, and a pattern is a list headed by its kind:
+
+| Pattern | Matches |
+| ------- | ------- |
+| `["seq", [p, ...]]` | Each in turn. |
+| `["first", [p, ...]]` | The first that matches. |
+| `["longest", [p, ...]]` | The one that takes the most tokens. |
+| `["all", [p, ...]]` | All of them at the same place. |
+| `["opt", p]` | `p`, or nothing. |
+| `["many", p, n]` | `p` over and over, `n` times at the least. |
+| `["within", [p, ...]]` | The first, then each of the rest inside the one before. |
+| `["not", p]` | One token, where `p` doesn't match. |
+| `["any"]` | One token. |
+| `["start", p]` | Nothing, at the first place `p` matches in the span. |
+| `["end", p]` | Nothing, at or after the last place `p` matches. |
+
+One token is asked for by a field of its:
+
+| Pattern | Matches a token whose field |
+| ------- | --------------------------- |
+| `["is", field, value]` | Is `value`. |
+| `["like", field, text]` | Is `text`, in lowercase. |
+| `["in", field, [v, ...]]` | Is one of these. |
+| `["among", field, [v, ...]]` | Is one of these, in lowercase. |
+| `["has", field, bits]` | Has every one of `bits`. |
+| `["some", field, bits]` | Has one of `bits`. |
+| `["set", field]` | Is there at all. |
+| `["test", f]` | Is anything, when `f(token)` says so. |
+| `["test_at", f]` | Is anything, when `f(tokens, index)` says so. |
+
+`lo` and `hi` are the span a match is read in: two numbers, or a list of each with one entry per token, so a match stays inside its sentence. A fifth argument lists the tokens to look from, and a sixth, when true, asks for every match, the empty and the overlapping too.
+
+Calling the finder returns the matches, each `[start, end, lo, hi]`:
+
+```yaml
+extends: script
+message: "Write '%s' as one word."
+scope: text
+setup: |
+  text := import("text")
+  vale := import("vale")
+  words := func(s) {
+    toks := []
+    for m in text.re_find("[A-Za-z]+", s, -1) {
+      toks = append(toks, {t: m[0].text, begin: m[0].begin, end: m[0].end})
+    }
+    return toks
+  }
+  two := vale.pattern(["seq", [["like", "t", "data"], ["among", "t", ["base", "set"]]]])
+script: |
+  toks := words(scope)
+  matches := []
+  for m in vale.finder(toks, two, 0, len(toks))() {
+    matches = append(matches, {begin: toks[m[0]].begin, end: toks[m[1]-1].end})
+  }
+```
+
+A pattern with a `test` in it asks the script for each answer. The call returns a map, `{test, at, tokens}`, in place of the matches, and the script calls the finder again with what the test says:
+
+```go
+find := vale.finder(toks, p, 0, len(toks))
+r := find()
+for !is_array(r) {
+  r = find(r.tokens ? r.test(toks, r.at) : r.test(toks[r.at]))
+}
 ```
 
 ### [A style's own modules](script.md#a-styles-own-modules)
@@ -264,6 +387,8 @@ script: |
 ```
 
 A rule imports from its own style only. A module is given what the rule passes it: it can't read `scope` or the rule's other names.
+
+A module imported at the top of a rule is set up once and kept from block to block, so what it holds is there on the next one. A module that exports data alone, with no function, is read once for the whole style and shared by its rules: it can't be changed.
 
 ## [Time limit](script.md#time-limit)
 
