@@ -17,7 +17,7 @@ The most commonly used assertion constructs are:
 * Positive lookbehind: `(?<=re)`
 * Negative lookbehind: `(?<!re)`
 
-This extended syntax is supported everywhere in Vale, except for `script`-based rules (which are limited to the standard Go regex syntax).
+This extended syntax is supported everywhere in Vale. In a [`script`](../checks/script.md#regular-expressions) rule, it's what `vale.regex` takes; the `text` module's functions take the standard Go syntax.
 
 ## [YAML](regex.md#yaml)
 

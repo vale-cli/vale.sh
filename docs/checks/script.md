@@ -149,6 +149,10 @@ A script reads more than `scope` when it uses one of the names below without dec
 | `links` | For a script on `raw`: each link the page writes, with its `kind`, `target`, `text`, `begin`, `end`, and `line`. A `kind` is `link`, `image`, `autolink`, `reference`, or `footnote`. |
 | `anchors` | For a script on `raw`: each id a link can point at, with its `id`, `kind` (`heading` or `anchor`), `begin`, `end`, and `line`. |
 | `definitions` | For a script on `raw`: each label the page defines, with its `label`, `kind` (`link` or `footnote`), `target`, `used`, `begin`, `end`, `line`, `from`, and `to`. |
+| `sections` | For a script on `raw`: the page by its headings, each with its `level`, `title`, `begin`, `end`, `body`, and `all`. Requires Vale v3.32.0 or later. |
+| `comments` | For a script on `raw`: each comment on the page as `[begin, end]`, in bytes, as the page's format writes one. Requires Vale v3.32.0 or later. |
+| `directives` | For a script on `raw`: each line the page's toolchain reads and its reader doesn't, with its `kind`, `name`, `begin`, and `end`. Requires Vale v3.32.0 or later. |
+| `front_matter` | For a script on `raw`: the page's [front matter](../topics/markup.md#front-matter-and-footnotes) as `[begin, end]`, or `undefined` on a page with none. Requires Vale v3.32.0 or later. |
 | `rows` | For a script on a table: one entry per row, with the fields `text`, `at` (its offset in the scope), `cells`, `pipes` (the column each pipe is shown in), and `gaps` (the spaces beside each pipe). |
 
 On a [block as written](../topics/markup.md#blocks-as-written), the block's layout counts are names too, as they are in a `metric` formula.
@@ -261,8 +265,14 @@ A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` mo
 | `pattern(p)` | A pattern for `finder`, read once. |
 | `finder(tokens, pattern, lo, hi)` | A search for `pattern` in a list of tokens. |
 | `regex(p)` | A regular expression in the syntax of Vale's other rules. |
+| `mask(text, ranges...)` | `text` with each range written over in spaces. |
+| `sentences(text)` | The sentences Vale reads `text` as. |
+| `words(text)` | The words Vale reads `text` as, with no punctuation among them. |
+| `tagged(text)` | The words of `text`, each with its part of speech. |
+| `cased(text, match)` | Whether `text` is written as a [`capitalization`](capitalization.md) rule would have it, and how the rule would write it. |
+| `stats(numbers)` | A list's `n`, `sum`, `mean`, `sd` (standard deviation), `min`, and `max`. |
 
-Each entry `pairs` returns has `begin`, `end`, `name`, `open` (whether it's an opener left open), and `want` (for a closer, the name that was open, or empty when nothing was). A fourth argument lists the ranges to pass over, such as `fences`.
+Each entry `pairs` returns has `begin`, `end`, `name`, `open` (whether it's an opener left open), and `want` (for a closer, the name that was open, or empty when nothing was). A fourth argument lists the ranges to pass over, such as `fences`. A delimiter that opens and closes with the same line, such as AsciiDoc's `----`, is given as both patterns: it closes when one is open.
 
 ```yaml
 extends: script
@@ -306,6 +316,165 @@ script: |
 | `match(s)` | Whether the pattern is anywhere in `s`. |
 
 A group is a map of `text`, `begin`, and `end`, as `text.re_find` returns it, and a group that took no part in a match is `undefined`. Compile a pattern in `setup`, so that it's read once and not on every block.
+
+### [Reading only the prose](script.md#reading-only-the-prose)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+A script on `raw` sees the whole page: its front matter, its comments, and its code. `mask` writes over the ranges it's given in spaces and keeps every line ending, so the result is as long as the page and a match in it is where it is on the page:
+
+```yaml
+extends: script
+message: "'%s' is left in the text."
+scope: raw
+script: |
+  vale := import("vale")
+  text := import("text")
+  matches := []
+  prose := vale.mask(scope, fences, comments, front_matter)
+  for m in text.re_find("TODO", prose, -1) {
+    matches = append(matches, {begin: m[0].begin, end: m[0].end})
+  }
+```
+
+A range is `[begin, end]` or a map with `begin` and `end`, and an argument is one range or a list of them, so `fences`, `comments`, `directives`, `front_matter`, `spans`, and `blocks` can each be passed as they are. An argument that is `undefined` is passed over.
+
+`sentences` and `words` split a text as Vale does, so an abbreviation such as "e.g." ends no sentence. Each entry has `text`, `begin`, and `end`. `sentences` reads English unless a second argument names another language, such as `"de"`.
+
+```yaml
+extends: script
+message: "A sentence of %s words: try to stay under 30."
+scope: paragraph
+script: |
+  vale := import("vale")
+  matches := []
+  for s in vale.sentences(scope) {
+    n := len(vale.words(s.text))
+    if n > 30 {
+      matches = append(matches, {begin: s.begin, end: s.end, args: [string(n)]})
+    }
+  }
+```
+
+### [Directives](script.md#directives)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+A directive is a line that tells the page's toolchain what to do and says nothing to a reader. `directives` lists the page's, outside its code and its comments, each with one of five kinds:
+
+| `kind` | AsciiDoc | reStructuredText | Org | MDX | Markdown |
+| ------ | -------- | ---------------- | --- | --- | -------- |
+| `include` | `include::f[]` | `.. include:: f` | `#+INCLUDE: f` | | `{% include f %}` |
+| `conditional` | `ifdef::a[]`, `endif::[]` | `.. only:: a` | | | `{% if a %}` |
+| `definition` | `:a: value` | `.. \|a\| replace:: x` | `#+OPTIONS: x` | | `{% assign a = 1 %}` |
+| `import` | | | | `import`, `export` | |
+| `tag` | | `.. note::` | `#+BEGIN_QUOTE` | `<Note>` | `{{< note >}}`, `<div>` |
+
+LaTeX's `\input` and `\newcommand` and Typst's `#import`, `#include`, `#let`, and `#set` are read too. A directive's `name` is what it names: the file an include reads, the attribute a conditional tests, the tag. For a Liquid tag such as `{% include f %}`, it is the tag's own name.
+
+Only the directive's own line is listed, so what a conditional or a tag wraps is still text. Markdown has no directives of its own: a shortcode, a Liquid tag, and an HTML or JSX tag alone on its line are known by how they're written.
+
+```yaml
+extends: script
+message: "'%s' is included twice."
+scope: raw
+script: |
+  matches := []
+  seen := {}
+  for d in directives {
+    if d.kind != "include" { continue }
+    if seen[d.name] {
+      matches = append(matches, {begin: d.begin, end: d.end, args: [d.name]})
+    }
+    seen[d.name] = true
+  }
+```
+
+Among a page's `blocks`, one that is nothing but directives has the `kind` `directive`, and one that is nothing but comments has `comment`.
+
+### [Sections](script.md#sections)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+`sections` is the page divided at its headings, in any format Vale reads headings in. A section's `begin` and `end` are where its heading is written, and `title` is the heading's text. `body` is what follows the heading up to the next one, and `all` runs on through the headings below it; each is a `[begin, end]` range. What a page says before its first heading is a section of level 0, with no title.
+
+```yaml
+extends: script
+message: "'%s' has fewer than 25 words under it."
+scope: raw
+script: |
+  vale := import("vale")
+  matches := []
+  for s in sections {
+    body := vale.mask(scope[s.all[0]:s.all[1]], fences)
+    if s.level > 0 && len(vale.words(body)) < 25 {
+      matches = append(matches, {begin: s.begin, end: s.end, args: [s.title]})
+    }
+  }
+```
+
+### [Parts of speech](script.md#parts-of-speech)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+`tagged` returns a text's words as a [`sequence`](sequence.md) rule reads them. Each has `text`, `begin`, `end`, and a `tag`: its [part of speech](sequence.md), such as `VBN` for a past participle. It reads English unless a second argument names another language.
+
+```yaml
+extends: script
+message: "More than a third of this paragraph's sentences are passive."
+scope: paragraph
+script: |
+  vale := import("vale")
+  matches := []
+  passive := 0
+  sents := vale.sentences(scope)
+  for s in sents {
+    toks := vale.tagged(s.text)
+    for i := 0; i + 1 < len(toks); i++ {
+      if toks[i].tag[:2] == "VB" && toks[i+1].tag == "VBN" {
+        passive++
+        break
+      }
+    }
+  }
+  if len(sents) > 2 && passive * 3 > len(sents) {
+    matches = append(matches, {begin: 0, end: len(scope)})
+  }
+```
+
+### [Capitalization](script.md#capitalization)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+`cased` asks of any text what a [`capitalization`](capitalization.md) rule asks of its scope. Its second argument is the rule's `match` (`$title`, `$sentence`, `$lower`, `$upper`, or a pattern), and it returns `ok` and `want`, the text as the rule would write it:
+
+```yaml
+extends: script
+message: "Write this link's text as '%s'."
+scope: raw
+script: |
+  vale := import("vale")
+  matches := []
+  for l in links {
+    if l.kind != "link" || l.text == l.target { continue }
+    c := vale.cased(l.text, "$title")
+    if !c.ok {
+      matches = append(matches, {begin: l.begin, end: l.end, args: [c.want]})
+    }
+  }
+```
+
+A third argument is a map of the rule's `style`, `exceptions`, `indicators`, `prefix`, and `threshold`, such as `{style: "Chicago", exceptions: ["macOS"]}`. The project's vocabulary isn't read: name each exception.
 
 ### [Sharing work between rules](script.md#sharing-work-between-rules)
 

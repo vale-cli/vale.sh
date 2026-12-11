@@ -92,6 +92,7 @@
 * [Commits](guides/commit-messages.md)
 * [MCP](guides/mcp.md)
 * [Regex](guides/regex.md)
+* [Scripts](guides/scripts.md)
 * [TextFSM](guides/textfsm.md)
 * [Hunspell](guides/hunspell.md)
 * [Globbing](guides/globbing.md)
