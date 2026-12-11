@@ -18,7 +18,7 @@
 </script>
 
 <span
-	class="relative inline-grid place-items-center {tone} {size === 'lg' ? 'h-28 w-28' : 'h-20 w-20'}"
+	class="relative inline-grid shrink-0 place-items-center {tone} {size === 'lg' ? 'h-28 w-28' : 'h-20 w-20'}"
 	role="img"
 	aria-label="{score} out of 100"
 >
