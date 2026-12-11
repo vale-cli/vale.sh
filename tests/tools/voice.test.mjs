@@ -19,6 +19,8 @@ import {
 	styleName,
 	verdict
 } from '../../src/lib/tools/voice.ts';
+import { example } from '../../src/lib/tools/voice-example.ts';
+import { samples } from '../../src/lib/tools/voice-samples.ts';
 
 // The engine holds a timer open for as long as it lives; see worker.test.mjs.
 after(() => setImmediate(() => process.exit()));
@@ -209,6 +211,12 @@ test(
 				await probe('The parser keeps a list of every block in the\nfile it has read.\n')
 			);
 			assert.equal(wrapped.habits.Clipped, undefined);
+
+			// The example the page shows unasked is what Vale reads in the samples.
+			for (const [i, sample] of samples.entries()) {
+				assert.equal(example[i].name, sample.name);
+				assert.deepEqual(read(await probe(sample.text)), example[i].reading, sample.name);
+			}
 
 			// Each candidate's own cases, as the rule states them.
 			for (const habit of habits) {

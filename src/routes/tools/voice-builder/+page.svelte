@@ -31,6 +31,7 @@
 		type Habit,
 		type Reading
 	} from '$lib/tools/voice';
+	import { example } from '$lib/tools/voice-example';
 
 	const page = tool('voice-builder');
 
@@ -154,7 +155,13 @@
 			.catch(() => {});
 	});
 
-	const read_ = $derived(pieces.filter((p) => p.reading));
+	/*
+		Before the first piece, the page shows what it makes: the sample posts as
+		Vale read them at build time, so nothing is downloaded to draw it.
+	*/
+	const EXAMPLE: Piece[] = example.map((e, i) => ({ id: -1 - i, text: '', ...e }));
+	const demo = $derived(pieces.length === 0);
+	const read_ = $derived(demo ? EXAMPLE : pieces.filter((p) => p.reading));
 	const readings = $derived(read_.map((p) => p.reading!));
 	const waiting = $derived(pieces.some((p) => p.reading === undefined));
 	const enough = $derived(readings.length >= MIN_PIECES);
@@ -337,6 +344,9 @@
 					Vale didn’t load. Reload the page to try again. <span class="opacity-80">({failed})</span>
 				{:else if problem}
 					{problem}
+				{:else if demo}
+					Add {MIN_PIECES} pieces to start. Each one should be a few hundred words. For a whole blog,
+					<a href="#local" class="underline">run it on a folder</a>.
 				{:else if enough}
 					{readings.length} pieces, {words.toLocaleString('en-US')} words. More pieces make a steadier
 					voice.
@@ -358,227 +368,248 @@
 	</section>
 
 	{#if range && held}
-		<!-- 2. The four measures. -->
-		<section class="mt-10" aria-labelledby="reads">
-			<div class="flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<h2 id="reads" class={heading}>How it reads</h2>
-					<p class="mt-1 text-sm text-foreground/85">
-						Four measures of each piece, and the range your voice runs in.
-					</p>
-				</div>
-				<div class="flex items-center gap-1.5" role="group" aria-label="How wide the ranges are">
-					{#each WIDTHS as w (w.k)}
-						<button
-							type="button"
-							onclick={() => (k = w.k)}
-							aria-pressed={k === w.k}
-							class="rounded-lg border px-2.5 py-1 text-xs transition-colors {k === w.k
-								? 'border-lime-500/60 bg-lime-500/15 font-medium text-foreground'
-								: 'border-border bg-card text-foreground/80 hover:border-lime-500/40'}"
-						>
-							{w.label}
-						</button>
-					{/each}
-				</div>
+		{#if demo}
+			<div
+				class="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-lime-500/40 bg-lime-500/5 px-5 py-4"
+			>
+				<p class="text-sm text-foreground/90">
+					<strong class="font-medium text-foreground">An example.</strong>
+					This is what three posts from the Vale blog make. Yours replaces it.
+				</p>
+				<button
+					type="button"
+					onclick={sample}
+					class="inline-flex items-center gap-1.5 rounded-lg bg-lime-600 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700"
+				>
+					<TextQuote class="h-4 w-4" aria-hidden="true" />
+					Try it with these posts
+				</button>
 			</div>
-
-			<div class="mt-4 overflow-x-auto rounded-2xl border border-border bg-card">
-				<table class="w-full min-w-[36rem] text-sm">
-					<thead class="border-b border-border/70">
-						<tr>
-							<th class={th} scope="col">Piece</th>
-							{#each MEASURES as m (m.id)}
-								<th class="{th} text-right" scope="col">{m.label}</th>
-							{/each}
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-border/60">
-						{#each read_ as piece, i (piece.id)}
-							<tr>
-								<th class="max-w-[16rem] truncate px-3 py-2 text-left font-normal" scope="row">
-									{piece.name || 'Untitled'}
-								</th>
-								{#each MEASURES as m (m.id)}
-									<td
-										class="px-3 py-2 text-right tabular-nums {held[i]?.includes(m.id)
-											? 'font-medium text-amber-600 dark:text-amber-400'
-											: 'text-foreground/85'}"
-									>
-										{one(piece.reading![m.id])}
-									</td>
-								{/each}
-							</tr>
+		{/if}
+		<!-- The example is a picture of a result: nothing in it can be used. -->
+		<div inert={demo} class={demo ? 'opacity-70' : ''}>
+			<!-- 2. The four measures. -->
+			<section class="mt-10" aria-labelledby="reads">
+				<div class="flex flex-wrap items-end justify-between gap-3">
+					<div>
+						<h2 id="reads" class={heading}>How it reads</h2>
+						<p class="mt-1 text-sm text-foreground/85">
+							Four measures of each piece, and the range your voice runs in.
+						</p>
+					</div>
+					<div class="flex items-center gap-1.5" role="group" aria-label="How wide the ranges are">
+						{#each WIDTHS as w (w.k)}
+							<button
+								type="button"
+								onclick={() => (k = w.k)}
+								aria-pressed={k === w.k}
+								class="rounded-lg border px-2.5 py-1 text-xs transition-colors {k === w.k
+									? 'border-lime-500/60 bg-lime-500/15 font-medium text-foreground'
+									: 'border-border bg-card text-foreground/80 hover:border-lime-500/40'}"
+							>
+								{w.label}
+							</button>
 						{/each}
-					</tbody>
-					<tfoot class="border-t border-border bg-muted/40">
-						<tr>
-							<th class="px-3 py-2.5 text-left font-medium" scope="row">Your voice</th>
-							{#each MEASURES as m (m.id)}
-								<td class="px-3 py-2.5 text-right font-medium tabular-nums">
-									{one(range[m.id].min)} to {one(range[m.id].max)}
-								</td>
-							{/each}
-						</tr>
-					</tfoot>
-				</table>
-			</div>
-			<p class="mt-3 text-sm leading-6 text-foreground/85">
-				Held out one at a time, {inside} of {readings.length} pieces are inside the ranges of the others.
-				{#if inside < readings.length}
-					The ones outside are marked. Add more pieces, or pick a looser range.
-				{/if}
-				{#if waiting}Still reading the rest…{/if}
-			</p>
-		</section>
+					</div>
+				</div>
 
-		<!-- 3. The habits. -->
-		<section class="mt-10" aria-labelledby="habits">
-			<h2 id="habits" class={heading}>Your habits</h2>
-			<p class="mt-1 text-sm text-foreground/85">
-				How often each one turns up in your writing, per 1,000 words. Tick the ones a draft in your
-				voice should never have.
-			</p>
-
-			<div class="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
-				<div class="overflow-x-auto rounded-2xl border border-border bg-card">
-					<table class="w-full min-w-[30rem] text-sm">
+				<div class="mt-4 overflow-x-auto rounded-2xl border border-border bg-card">
+					<table class="w-full min-w-[36rem] text-sm">
 						<thead class="border-b border-border/70">
 							<tr>
-								<th class={th} scope="col">Habit</th>
-								<th class="{th} text-right" scope="col">Yours</th>
-								{#if contrast}<th class="{th} text-right" scope="col">Other</th>{/if}
-								<th class="{th} text-right" scope="col">Ban</th>
+								<th class={th} scope="col">Piece</th>
+								{#each MEASURES as m (m.id)}
+									<th class="{th} text-right" scope="col">{m.label}</th>
+								{/each}
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-border/60">
-							{#each rows as row (row.habit.name)}
-								{@const info = HABITS[row.habit.name]}
-								{@const on = choice[row.habit.name] ?? row.verdict?.kind === 'ban'}
+							{#each read_ as piece, i (piece.id)}
 								<tr>
-									<th class="px-3 py-2 text-left font-normal" scope="row">
-										<span class="text-foreground">{info?.label ?? row.habit.name}</span>
-										<span class="block text-xs text-muted-foreground">
-											{#if row.verdict}
-												<span
-													class={row.verdict.kind === 'require'
-														? 'text-lime-600 dark:text-lime-400'
-														: 'text-amber-600 dark:text-amber-400'}>{row.verdict.says}</span
-												>
-											{:else}
-												{info?.eg}
-											{/if}
-										</span>
+									<th class="max-w-[16rem] truncate px-3 py-2 text-left font-normal" scope="row">
+										{piece.name || 'Untitled'}
 									</th>
-									<td
-										class="px-3 py-2 text-right tabular-nums {row.mine
-											? 'text-foreground/85'
-											: 'text-muted-foreground/60'}">{one(row.mine)}</td
-									>
-									{#if contrast}
-										<td class="px-3 py-2 text-right tabular-nums text-foreground/85">
-											{one(row.theirs ?? 0)}
+									{#each MEASURES as m (m.id)}
+										<td
+											class="px-3 py-2 text-right tabular-nums {held[i]?.includes(m.id)
+												? 'font-medium text-amber-600 dark:text-amber-400'
+												: 'text-foreground/85'}"
+										>
+											{one(piece.reading![m.id])}
 										</td>
-									{/if}
-									<td class="px-3 py-2 text-right">
-										<input
-											type="checkbox"
-											checked={on}
-											onchange={(e) => (choice[row.habit.name] = e.currentTarget.checked)}
-											aria-label="Ban {info?.label ?? row.habit.name}"
-											class="h-4 w-4 rounded border-border text-lime-600 focus:ring-lime-500/40"
-										/>
-									</td>
+									{/each}
 								</tr>
 							{/each}
 						</tbody>
+						<tfoot class="border-t border-border bg-muted/40">
+							<tr>
+								<th class="px-3 py-2.5 text-left font-medium" scope="row">Your voice</th>
+								{#each MEASURES as m (m.id)}
+									<td class="px-3 py-2.5 text-right font-medium tabular-nums">
+										{one(range[m.id].min)} to {one(range[m.id].max)}
+									</td>
+								{/each}
+							</tr>
+						</tfoot>
 					</table>
 				</div>
+				<p class="mt-3 text-sm leading-6 text-foreground/85">
+					Held out one at a time, {inside} of {readings.length} pieces are inside the ranges of the others.
+					{#if inside < readings.length}
+						The ones outside are marked. Add more pieces, or pick a looser range.
+					{/if}
+					{#if waiting}Still reading the rest…{/if}
+				</p>
+			</section>
 
-				<div class="lg:sticky lg:top-24 lg:self-start">
-					<label for="other" class="block text-sm font-medium text-foreground">
-						Writing that isn’t yours
-					</label>
-					<p class="mt-1 text-xs leading-5 text-muted-foreground">
-						Optional. A habit shows only against writing that lacks it. Paste a piece on the same
-						subject by someone else, or by an AI assistant, to see which habits set yours apart.
-					</p>
-					<textarea
-						id="other"
-						bind:value={other}
-						rows="7"
-						spellcheck="false"
-						placeholder="Paste other writing to compare…"
-						class="mt-2 block w-full resize-y rounded-xl border border-border bg-card p-3 text-sm leading-6 text-foreground placeholder:text-muted-foreground/70 focus:border-lime-500/60 focus:outline-none focus:ring-2 focus:ring-lime-500/30"
-					></textarea>
-					<p class="mt-2 text-xs leading-5 text-muted-foreground" aria-live="polite">
-						{#if other.trim() && otherReading?.text !== other}
-							Reading…
-						{:else if otherReading?.reading}
-							{otherReading.reading.words.toLocaleString('en-US')} words compared.
-						{:else if otherReading}
-							Vale found no prose in it.
-						{/if}
-					</p>
-				</div>
-			</div>
-		</section>
+			<!-- 3. The habits. -->
+			<section class="mt-10" aria-labelledby="habits">
+				<h2 id="habits" class={heading}>Your habits</h2>
+				<p class="mt-1 text-sm text-foreground/85">
+					How often each one turns up in your writing, per 1,000 words. Tick the ones a draft in
+					your voice should never have.
+				</p>
 
-		<!-- 4. The style. -->
-		<section class="mt-10" aria-labelledby="style">
-			<h2 id="style" class={heading}>Your style</h2>
-			<p class="mt-1 text-sm text-foreground/85">
-				{files ? Object.keys(files).length : 0} rules for Vale: the four measures{banned.length
-					? `, and ${banned.length === 1 ? 'one habit' : `${banned.length} habits`} to keep out`
-					: ''}.
-			</p>
-
-			<div class="mt-4 grid gap-6 lg:grid-cols-2">
-				<div class="rounded-2xl border border-border bg-card p-5">
-					<label for="named" class="block text-sm font-medium text-foreground">Name</label>
-					<input
-						id="named"
-						bind:value={named}
-						spellcheck="false"
-						class="mt-2 block w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground focus:border-lime-500/60 focus:outline-none focus:ring-2 focus:ring-lime-500/30"
-					/>
-					<p class="mt-2 text-xs leading-5 text-muted-foreground">
-						Name it for yourself or your publication. Letters and digits only.
-					</p>
-					<ul class="mt-4 space-y-1 font-mono text-xs text-foreground/85">
-						<li>.vale.ini</li>
-						{#each Object.keys(files ?? {}) as path (path)}
-							<li>styles/{path}</li>
-						{/each}
-					</ul>
-					<button
-						type="button"
-						onclick={download}
-						class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-lime-600 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700"
-					>
-						<Download class="h-4 w-4" aria-hidden="true" />
-						Download {name}-voice.zip
-					</button>
-				</div>
-
-				<div class="min-w-0 rounded-2xl border border-border bg-card p-5">
-					<div class="flex items-center justify-between gap-3">
-						<span class="font-mono text-sm text-foreground">.vale.ini</span>
-						<CopyButton text={ini} />
+				<div class="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+					<div class="overflow-x-auto rounded-2xl border border-border bg-card">
+						<table class="w-full text-sm">
+							<thead class="border-b border-border/70">
+								<tr>
+									<th class={th} scope="col">Habit</th>
+									<th class="{th} text-right" scope="col">Yours</th>
+									{#if contrast}<th class="{th} text-right" scope="col">Other</th>{/if}
+									<th class="{th} text-right" scope="col">Ban</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-border/60">
+								{#each rows as row (row.habit.name)}
+									{@const info = HABITS[row.habit.name]}
+									{@const on = choice[row.habit.name] ?? row.verdict?.kind === 'ban'}
+									<tr>
+										<th class="px-3 py-2 text-left font-normal" scope="row">
+											<span class="text-foreground">{info?.label ?? row.habit.name}</span>
+											<span class="block text-xs text-muted-foreground">
+												{#if row.verdict}
+													<span
+														class={row.verdict.kind === 'require'
+															? 'text-lime-600 dark:text-lime-400'
+															: 'text-amber-600 dark:text-amber-400'}>{row.verdict.says}</span
+													>
+												{:else}
+													{info?.eg}
+												{/if}
+											</span>
+										</th>
+										<td
+											class="px-3 py-2 text-right tabular-nums {row.mine
+												? 'text-foreground/85'
+												: 'text-muted-foreground/60'}">{one(row.mine)}</td
+										>
+										{#if contrast}
+											<td class="px-3 py-2 text-right tabular-nums text-foreground/85">
+												{one(row.theirs ?? 0)}
+											</td>
+										{/if}
+										<td class="px-3 py-2 text-right">
+											<input
+												type="checkbox"
+												checked={on}
+												onchange={(e) => (choice[row.habit.name] = e.currentTarget.checked)}
+												aria-label="Ban {info?.label ?? row.habit.name}"
+												class="h-4 w-4 rounded border-border text-lime-600 focus:ring-lime-500/40"
+											/>
+										</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
 					</div>
-					<pre
-						class="mt-3 overflow-x-auto rounded-lg bg-muted/50 p-3 text-xs leading-5 text-foreground/90">{ini}</pre>
-					<p class="mt-3 text-xs leading-5 text-muted-foreground">
-						Unzip the download into a project and run <code>vale draft.md</code>. In a project that
-						already has a <code>.vale.ini</code>, copy the <code>{name}</code> folder into its
-						styles and add <code>{name}</code> to <code>BasedOnStyles</code>.
-					</p>
+
+					<div class="lg:sticky lg:top-24 lg:self-start">
+						<label for="other" class="block text-sm font-medium text-foreground">
+							Writing that isn’t yours
+						</label>
+						<p class="mt-1 text-xs leading-5 text-muted-foreground">
+							Optional. A habit shows only against writing that lacks it. Paste a piece on the same
+							subject by someone else, or by an AI assistant, to see which habits set yours apart.
+						</p>
+						<textarea
+							id="other"
+							bind:value={other}
+							rows="7"
+							spellcheck="false"
+							placeholder="Paste other writing to compare…"
+							class="mt-2 block w-full resize-y rounded-xl border border-border bg-card p-3 text-sm leading-6 text-foreground placeholder:text-muted-foreground/70 focus:border-lime-500/60 focus:outline-none focus:ring-2 focus:ring-lime-500/30"
+						></textarea>
+						<p class="mt-2 text-xs leading-5 text-muted-foreground" aria-live="polite">
+							{#if other.trim() && otherReading?.text !== other}
+								Reading…
+							{:else if otherReading?.reading}
+								{otherReading.reading.words.toLocaleString('en-US')} words compared.
+							{:else if otherReading}
+								Vale found no prose in it.
+							{/if}
+						</p>
+					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+
+			<!-- 4. The style. -->
+			<section class="mt-10" aria-labelledby="style">
+				<h2 id="style" class={heading}>Your style</h2>
+				<p class="mt-1 text-sm text-foreground/85">
+					{files ? Object.keys(files).length : 0} rules for Vale: the four measures{banned.length
+						? `, and ${banned.length === 1 ? 'one habit' : `${banned.length} habits`} to keep out`
+						: ''}.
+				</p>
+
+				<div class="mt-4 grid gap-6 lg:grid-cols-2">
+					<div class="rounded-2xl border border-border bg-card p-5">
+						<label for="named" class="block text-sm font-medium text-foreground">Name</label>
+						<input
+							id="named"
+							bind:value={named}
+							spellcheck="false"
+							class="mt-2 block w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground focus:border-lime-500/60 focus:outline-none focus:ring-2 focus:ring-lime-500/30"
+						/>
+						<p class="mt-2 text-xs leading-5 text-muted-foreground">
+							Name it for yourself or your publication. Letters and digits only.
+						</p>
+						<ul class="mt-4 space-y-1 font-mono text-xs text-foreground/85">
+							<li>.vale.ini</li>
+							{#each Object.keys(files ?? {}) as path (path)}
+								<li>styles/{path}</li>
+							{/each}
+						</ul>
+						<button
+							type="button"
+							onclick={download}
+							class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-lime-600 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-lime-700"
+						>
+							<Download class="h-4 w-4" aria-hidden="true" />
+							Download {name}-voice.zip
+						</button>
+					</div>
+
+					<div class="min-w-0 rounded-2xl border border-border bg-card p-5">
+						<div class="flex items-center justify-between gap-3">
+							<span class="font-mono text-sm text-foreground">.vale.ini</span>
+							<CopyButton text={ini} />
+						</div>
+						<pre
+							class="mt-3 overflow-x-auto rounded-lg bg-muted/50 p-3 text-xs leading-5 text-foreground/90">{ini}</pre>
+						<p class="mt-3 text-xs leading-5 text-muted-foreground">
+							Unzip the download into a project and run <code>vale draft.md</code>. In a project
+							that already has a <code>.vale.ini</code>, copy the <code>{name}</code> folder into
+							its styles and add <code>{name}</code> to <code>BasedOnStyles</code>.
+						</p>
+					</div>
+				</div>
+			</section>
+		</div>
 
 		<!-- 5. A draft against it. -->
-		{#if files}
+		{#if files && !demo}
 			<section class="mt-10" aria-labelledby="draft">
 				<h2 id="draft" class={heading}>Hold a draft to it</h2>
 				<p class="mb-4 mt-1 text-sm text-foreground/85">
@@ -637,7 +668,7 @@
 			<a href="https://docs.vale.sh/topics/installation">Vale</a> and <code>jq</code>. Put your
 			posts in a folder, in Markdown or any other format Vale reads, then:
 		</p>
-		<pre><code
+		<pre class="overflow-x-auto rounded-lg bg-muted/50 p-4 text-sm leading-6"><code
 				>git clone https://github.com/vale-cli/agent-tools
 cd agent-tools/skills/voice
 
