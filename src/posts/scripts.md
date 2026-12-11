@@ -1,15 +1,15 @@
 ---
 title: 'Rules that are programs'
-description: 'Script rules in Vale v3.31.0 get a setup that runs once, patterns over tokens, the links a page writes, and modules that a style shares between its rules.'
+description: 'Script rules in Vale v3.32.0 have a setup that runs once, patterns over tokens, the links and sections a page writes, and modules that styles share between their rules.'
 date: '2026-12-11'
-release: 'v3.31.0'
-draft: false
+release: 'v3.32.0'
+draft: true
 tags: ['tutorials', 'releases']
 motif: 'script'
 imageAlt: "A rule's setup with a two-part token pattern, and the alert it raises: write 'an' before 'hour'."
 ---
 
-The v3.31.0 release of Vale includes a significant update to `script` rules: the ability to run a setup once, match patterns over tokens, read the links a page writes, and share code with the rest of a style.
+The v3.32.0 release of Vale completes a significant update to `script` rules that began in v3.31.0: the ability to run a setup once, match patterns over tokens, read a page's links and sections, and share code with the rest of a style.
 
 Until now, a script was the last resort: the extension point you used when no other could express the rule, at a cost you paid on every block of every file.
 
@@ -111,6 +111,8 @@ A token here is a map of whatever we decide to put in it: the word in lowercase,
 
 The two calls at the bottom are what stop the repeated work. `vale.keep` leaves a value for the rules that read the same text after this one, and `vale.kept` reads it back, so a block is split into words once however many rules ask for them.
 
+A module that more than one style needs goes under `config/scripts` in the `StylesPath` instead (new in v3.32.0), and any rule imports it from there: `import("config/scripts/words")`.
+
 ## Setup, and a pattern
 
 Now we can write the rule again. The `setup` key holds the part that doesn't change from block to block, and Vale runs it once:
@@ -205,6 +207,67 @@ guide.rst:4:7:House.Definitions:Nothing defines 'the reference'.
 guide.rst:6:5:House.Definitions:Nothing uses 'dashboard'.
 ```
 
+## Only the prose
+
+A script on `raw` sees everything on the page: its front matter, its comments, and its code. In v3.32.0, a script can also read the page's `sections`, `comments`, `directives`, and `front_matter` by name, and the `vale` module has functions for reading only the prose.
+
+Our next rule reports a heading with almost nothing under it. Here is a page that has two of them, although neither one looks empty:
+
+````markdown
+# Install
+
+Download the binary for your platform and put it on your path.
+
+## Configure
+
+```ini
+StylesPath = styles
+MinAlertLevel = suggestion
+```
+
+## Upgrade
+
+<!-- TODO: write this once the installer ships. -->
+````
+
+The rule needs to count the words a reader will see, so we have to leave out the code and the comment before we count:
+
+```yaml
+# styles/House/Thin.yml
+extends: script
+message: "'%s' has fewer than 10 words under it."
+level: warning
+scope: raw
+script: |
+  vale := import("vale")
+  matches := []
+  prose := vale.mask(scope, fences, comments)
+  for s in sections {
+    body := prose[s.all[0]:s.all[1]]
+    if s.level > 0 && len(vale.words(body)) < 10 {
+      matches = append(matches, {begin: s.begin, end: s.end, args: [s.title]})
+    }
+  }
+```
+
+`vale.mask` writes over the ranges it's given in spaces, so the result is as long as the page and a position in it means the same thing on the page. `vale.words` then splits what's left as Vale itself does.
+
+Each entry in `sections` is one heading: its `level`, its `title`, and the range of everything under it, including the headings below it (`all`).
+
+When we run Vale on the page, both sections are reported:
+
+```console
+$ vale install.md
+
+ install.md
+ 5:1   warning  'Configure' has fewer than 10 words under it.  House.Thin
+ 12:1  warning  'Upgrade' has fewer than 10 words under it.    House.Thin
+
+✖ 0 errors, 2 warnings and 0 suggestions in 1 file.
+```
+
+There are functions for sentences, parts of speech, and capitalization as well (`vale.sentences`, `vale.tagged`, and `vale.cased`), and `vale.regex` compiles a pattern in the syntax every other rule uses, with lookarounds and references to an earlier group.
+
 ## Testing a script
 
 A rule that depends on a table of exceptions will eventually be wrong about a particular word. We can keep [test cases](/blog/testing-rules) beside it, and `vale test` loads the style's modules as a lint run would:
@@ -256,7 +319,7 @@ With `setup` and `vale.finder`, linting a 300 KB Markdown document with the whol
 
 ## Conclusion
 
-Script rules started as a way out for the rule nothing else could express. With a setup, modules, patterns, and the page's own structure, they're now a reasonable way to write a whole style.
+Script rules started as a way out for the rule nothing else could express. With a setup, modules, patterns, and the page's own structure and prose, they're now a reasonable way to write a whole style.
 
 The [`script` documentation](https://docs.vale.sh/checks/script) covers each of the features above in more detail, including the ones we skipped here.
 
