@@ -5,12 +5,39 @@ Learn how to write an output format of your own.
 `--output` takes `CLI`, `line`, or `JSON`, and otherwise the name of a template. A template is a [Go template](https://pkg.go.dev/text/template) that Vale renders with the run's alerts in place of a built-in format.
 
 ```sh
-vale --output=sarif.tmpl docs/ > vale.sarif
+vale --output=report.tmpl docs/ > report.txt
 ```
 
 The value is read as a path first. When no file is there, it is looked up by name on the `StylesPath`, where templates live in `config/templates`.
 
 The exit code is the same as for any other format: `1` when an alert at the `error` level was reported, `0` otherwise, and `--no-exit` turns the first into the second.
+
+## [Formats for continuous integration](templates.md#formats-for-continuous-integration)
+
+The [`Formats`](https://github.com/vale-cli/Formats) package holds the templates most projects need, so a project writes its own only for a format the package doesn't have. Add it to the configuration file and run `vale sync`:
+
+```ini
+StylesPath = styles
+
+Packages = Formats
+```
+
+| Name | Writes | Read by |
+| ---- | ------ | ------- |
+| `github.tmpl` | An annotation per alert, as a workflow command. | GitHub Actions, which shows each on its line of the pull request. |
+| `gitlab.tmpl` | A Code Quality report. | GitLab, as a job's `codequality` report. |
+| `junit.tmpl` | JUnit XML, with a suite per file. | Jenkins, CircleCI, Azure Pipelines, and most other runners. |
+| `rdjsonl.tmpl` | A diagnostic per line. | [reviewdog](https://github.com/reviewdog/reviewdog), with `-f=rdjsonl`. |
+| `sarif.tmpl` | SARIF 2.1.0. | GitHub code scanning and other tools that keep a history of findings. |
+| `jsonl.tmpl` | A JSON object per alert, one to a line. | `jq`, scripts, and agents that read alerts one at a time. |
+| `summary.tmpl` | A Markdown table per file, then the totals. | A job summary or a pull request comment. |
+
+```sh
+vale sync
+vale --output=gitlab.tmpl docs/ > gl-code-quality-report.json
+```
+
+Each escapes a message for the format it writes, so a quote or an angle bracket in one leaves the report valid. A suggestion is a notice in `github.tmpl`, `info` in `gitlab.tmpl`, and a test that passes in `junit.tmpl`.
 
 ## [The data](templates.md#the-data)
 
@@ -20,6 +47,9 @@ A template is executed once, with the whole run:
 type Data struct {
     Files       []ProcessedFile // every file that had at least one alert
     LintedTotal int             // every file the run read, alerts or not
+    Errors      int             // the run's alerts at each level
+    Warnings    int
+    Suggestions int
 }
 
 type ProcessedFile struct {
@@ -28,7 +58,7 @@ type ProcessedFile struct {
 }
 ```
 
-A file with no alerts is left out of `Files` and counted in `LintedTotal`, which is how a summary line can say "in 12 files" while ranging over three. Each alert has the fields the [JSON output](cli.md#output) shows: `Check`, `Severity`, `Message`, `Description`, `Link`, `Match`, `Line`, `Span`, `Action`, and `Suggestions`. `Span` is a pair of one-based character columns, and both ends are inclusive.
+A file with no alerts is left out of `Files` and counted in `LintedTotal`, which is how a summary line can say "in 12 files" while ranging over three. `Errors`, `Warnings`, and `Suggestions` require Vale v3.32.0 or later. Each alert has the fields the [JSON output](cli.md#output) shows: `Check`, `Severity`, `Message`, `Description`, `Link`, `Match`, `Line`, `Span`, `Action`, and `Suggestions`. `Span` is a pair of one-based character columns, and both ends are inclusive.
 
 ## [The functions](templates.md#the-functions)
 
@@ -54,35 +84,22 @@ The colors and the underline are terminal escapes, so a template meant to be red
 The following example re-implements Vale’s default output style using a template.
 
 ```go
-{{- /* Keep track of our various counts */ -}}
-
-{{- $e := 0 -}}
-{{- $w := 0 -}}
-{{- $s := 0 -}}
-{{- $f := 0 -}}
-
 {{- /* Range over the linted files */ -}}
 
 {{- range .Files}}
 {{$table := newTable true}}
 
-{{- $f = add1 $f -}}
 {{- .Path | underline | indent 1 -}}
 
 {{- /* Range over the file's alerts */ -}}
 
 {{- range .Alerts -}}
 
-{{- $error := "" -}}
+{{- $error := .Severity | blue -}}
 {{- if eq .Severity "error" -}}
     {{- $error = .Severity | red -}}
-    {{- $e = add1 $e  -}}
 {{- else if eq .Severity "warning" -}}
     {{- $error = .Severity | yellow -}}
-    {{- $w = add1 $w -}}
-{{- else -}}
-    {{- $error = .Severity | blue -}}
-    {{- $s = add1 $s -}}
 {{- end}}
 
 {{- $loc := printf "%d:%d" .Line (index .Span 0) -}}
@@ -93,12 +110,13 @@ The following example re-implements Vale’s default output style using a templa
 
 {{- $table = renderTable $table -}}
 {{end}}
-{{- $e}} {{"errors" | red}}, {{$w}} {{"warnings" | yellow}} and {{$s}} {{"suggestions" | blue}} in {{$f}} {{$f | int | plural "file" "files"}}.
+{{- $f := len .Files -}}
+{{- .Errors}} {{"errors" | red}}, {{.Warnings}} {{"warnings" | yellow}} and {{.Suggestions}} {{"suggestions" | blue}} in {{$f}} {{$f | plural "file" "files"}}.
 ```
 
 ### [Creating a RDJSONL template](templates.md#creating-a-rdjsonl-template)
 
-The following example converts Vale’s output to [RDJSONL](https://github.com/reviewdog/reviewdog?tab=readme-ov-file#reviewdog-diagnostic-format-rdformat), which you can then pass to [Reviewdog](https://github.com/reviewdog/reviewdog) to display on pull request. This can be useful when the [Vale action](https://github.com/vale-cli/vale-action) is not suitable for your workflow.
+The `Formats` package has this format as `rdjsonl.tmpl`. The following example is a template of the same kind, to adapt when a project needs the format written another way. It converts Vale’s output to [RDJSONL](https://github.com/reviewdog/reviewdog?tab=readme-ov-file#reviewdog-diagnostic-format-rdformat), which you can then pass to [Reviewdog](https://github.com/reviewdog/reviewdog) to display on pull request. This can be useful when the [Vale action](https://github.com/vale-cli/vale-action) is not suitable for your workflow.
 
 ```go
 {{- /* Range over the linted files */ -}}
@@ -139,7 +157,7 @@ When adapting this, note that Reviewdog reads a range, so giving it the end of t
 
 ### [Creating a SARIF template](templates.md#creating-a-sarif-template)
 
-The following example converts Vale's output to [SARIF](https://sarifweb.azurewebsites.net/), the format that [GitHub code scanning](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github), GitLab, and Azure DevOps read. Unlike a pull request comment, an alert reported this way persists: it has a history, and someone can dismiss it with a reason.
+The `Formats` package has this format as `sarif.tmpl`, and the template below is the one it holds. It converts Vale's output to [SARIF](https://sarifweb.azurewebsites.net/), the format that [GitHub code scanning](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github), GitLab, and Azure DevOps read. Unlike a pull request comment, an alert reported this way persists: it has a history, and someone can dismiss it with a reason.
 
 ```bash
 $ vale --output=sarif.tmpl . > vale.sarif

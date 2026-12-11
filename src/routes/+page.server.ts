@@ -1,5 +1,6 @@
 import { highlightAll } from '$lib/server/highlight';
 import { getStats } from '$lib/server/stats';
+import { engineStaged } from '$lib/server/engine';
 import { adopterBand } from '$lib/server/adopter-band';
 import { guides, splits, totals } from '$lib/server/guides';
 import type { ExplorerBand } from '$lib/types/explorer-band';
@@ -56,5 +57,12 @@ swap:
 			commands: { code: '$ vale sync\n$ vale docs/', lang: 'console' }
 		})
 	]);
-	return { stats, snippets, band: adopterBand(), explorer: explorerBand() };
+	return {
+		stats,
+		snippets,
+		band: adopterBand(),
+		explorer: explorerBand(),
+		// The style audit runs on the browser engine.
+		engine: engineStaged
+	};
 };

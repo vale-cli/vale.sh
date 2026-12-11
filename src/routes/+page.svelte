@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import Overview from '$lib/components/landing/Overview.svelte';
+	import AuditBanner from '$lib/components/landing/AuditBanner.svelte';
 	import SponsorSpotlight from '$lib/components/landing/SponsorSpotlight.svelte';
 	import AdopterConfigs from '$lib/components/landing/AdopterConfigs.svelte';
 	import Promo from '$lib/components/landing/Promo.svelte';
@@ -86,6 +87,7 @@
 	the header.
 -->
 <main>
+	{#if data.engine}<AuditBanner />{/if}
 	<Overview stats={data.stats} adopters={data.band.total} marks={data.band.marks} />
 	<Promo />
 	<WritingGuides />

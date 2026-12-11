@@ -7,9 +7,16 @@
  *
  *   in   { id, text, format, config, packages: [{ url, prefix }] }
  *   out  { id, alerts } or { id, error }
+ *
+ * The explorer's audit page sends a style in place of text; see
+ * src/lib/tools/audit.ts.
+ *
+ *   in   { id, audit: { packages, zips: [Uint8Array], files: [{ path, text }], checks,
+ *                       sample: { text, format }, baseline: { packages, zips, files } } }
+ *   out  { id, audit } or { id, error }
  */
 
-/* global Go, ValeLint, ValeAddPackage */
+/* global Go, ValeLint, ValeAddPackage, ValeAddFile, ValeAudit, ValeCompare, ValeResetFS */
 
 let engine;
 const added = new Set();
@@ -53,10 +60,61 @@ async function add(pkg) {
 	added.add(pkg.url);
 }
 
+// Where a style under audit is unpacked, apart from what a lint has added.
+const ROOT = '/audit';
+
+const BASELINE = '/baseline';
+
+/** Puts a style's archives and files under `root`. */
+async function unpack(style, root) {
+	for (const url of style.packages ?? []) await add({ url, prefix: root });
+	for (const zip of style.zips ?? []) {
+		const out = ValeAddPackage(root, zip);
+		if (out.error) throw new Error(out.error);
+	}
+	for (const file of style.files ?? []) ValeAddFile(`${root}/${file.path}`, file.text);
+}
+
+/** Audits a style: the engine reads everything it holds, so it is emptied first. */
+async function audit(spec) {
+	if (typeof self.ValeAudit !== 'function') {
+		throw new Error('this build of the engine cannot audit a style');
+	}
+	ValeResetFS();
+	added.clear();
+	await unpack(spec, ROOT);
+
+	const out = ValeAudit(
+		spec.checks ?? [],
+		ROOT,
+		spec.sample?.text ?? '',
+		spec.sample?.format ?? 'md'
+	);
+	if (out.error) throw new Error(out.error);
+	const result = JSON.parse(out.result);
+
+	// An earlier copy of the style, timed over the same sample.
+	if (spec.baseline && spec.sample?.text) {
+		if (typeof self.ValeCompare !== 'function') {
+			throw new Error('this build of the engine cannot compare two styles');
+		}
+		added.clear();
+		await unpack(spec.baseline, BASELINE);
+		const compared = ValeCompare(BASELINE, ROOT, spec.sample.text, spec.sample.format ?? 'md');
+		if (compared.error) throw new Error(compared.error);
+		result.compared = JSON.parse(compared.result);
+	}
+	return result;
+}
+
 self.onmessage = async (event) => {
 	const { id, text, format, config, packages } = event.data;
 	try {
 		await start();
+		if (event.data.audit) {
+			self.postMessage({ id, audit: await audit(event.data.audit) });
+			return;
+		}
 		for (const pkg of packages) await add(pkg);
 
 		const out = ValeLint(text, format, config);

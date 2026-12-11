@@ -43,6 +43,7 @@ The environment variables `ls-vars` reports are all Vale reads:
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `sync`       | <p>Install every entry in the configuration's <a href="../keys/packages.md"><code>Packages</code></a> key into the <code>StylesPath</code>, then the models for the languages its <a href="../keys/lang.md"><code>Lang</code></a> keys name and the grammars its <a href="../keys/grammars.md"><code>Grammars</code></a> key names. Run it after changing any of them, and in CI before linting.<br><code>$ vale sync</code></p> |
 | `test`       | <p>Run the test cases kept beside your rules, and report the ones that failed. See <a href="testing.md">Testing</a>.<br><code>$ vale test styles</code></p>                                                                          |
+| `audit`      | <p>Audit a style or a package without linting anything: rules that don't match what they mean to, what the style costs to run, and the work in it that Vale has since taken over. Reads the <code>StylesPath</code> when no path is given. See <a href="../guides/mcp.md#a-style-was-written-for-an-older-vale">keeping a style up with Vale</a>. Requires Vale v3.32.0 or later.<br><code>$ vale audit --checks=upgrade styles</code></p> |
 | `ls-config`  | <p>Resolve the configuration the way a lint run would, every source in order, and print the result as JSON. The fastest way to see which styles and rules a directory has in scope.<br><code>$ vale ls-config</code></p>             |
 | `ls-metrics` | <p>Print the counts Vale computed while reading a file, as JSON: words, sentences, paragraphs, and the elements of its markup. Several files, or a directory, print an object keyed by file. <code>--glob</code> chooses a directory's files. See <a href="../checks/metric.md">metric</a>.<br><code>$ vale ls-metrics README.md docs/</code></p> |
 | `ls-dirs`    | <p>Print where Vale looks for the default <code>StylesPath</code>, the user-level configuration, and the native messaging host, and whether each is there.<br><code>$ vale ls-dirs</code></p>                                        |
@@ -88,6 +89,9 @@ VALE_CACHE_DIR     | Where `--cache` keeps its results, in place of the user's c
 | `--plain-progress` | <p>Log each step of a long operation instead of redrawing a progress bar, for CI logs that keep every frame.<br><code>$ vale sync --plain-progress</code></p>                                                                                                    |
 | `--if-needed`      | <p>With <code>vale sync</code>, skip the sync while the packages, languages, grammars, and Vale version match the last sync's. See <a href="../integrations/pre-commit.md">pre-commit</a>.<br><code>$ vale sync --if-needed</code></p>                         |
 | `--coverage`       | <p>With <code>vale test</code>, fail when a rule didn't produce an alert in any case. See <a href="testing.md#coverage">Coverage</a>.<br><code>$ vale test --coverage styles</code></p>                                                                                |
+| `--checks`         | <p>With <code>vale audit</code>, the kinds of finding to report: <code>upgrade</code>, <code>correctness</code>, <code>performance</code>.<br><code>$ vale audit --checks=upgrade,correctness</code></p> |
+| `--sample`         | <p>With <code>vale audit</code>, a document to time each rule over: what the style costs to compile, then the slowest rules on that document.<br><code>$ vale audit --sample docs/index.md</code></p> |
+| `--baseline`       | <p>With <code>vale audit --sample</code>, an earlier copy of the style to compare with: each rule's time and alerts before and after.<br><code>$ vale audit --sample docs/index.md --baseline ../before/styles styles</code></p> |
 | `--version`, `-v`  | <p>Print the version.<br><code>$ vale --version</code></p>                                                                                                                                                                                                       |
 | `--help`, `-h`     | <p>Print the listing of options and commands. After a command, that command's help.<br><code>$ vale sync --help</code></p>                                                                                                                                       |
 
@@ -131,7 +135,7 @@ README.md:6:23:Vale.Spelling:Did you really mean 'detials'?
 }
 ```
 
-**A template** is any other value, either the path of a Go template or the name of one in the `StylesPath`'s `config/templates` directory. It's rendered with the same data. See [Templates](templates.md).
+**A template** is any other value, either the path of a Go template or the name of one in the `StylesPath`'s `config/templates` directory. It's rendered with the same data. The [`Formats`](templates.md#formats-for-continuous-integration) package has templates for GitHub, GitLab, JUnit, reviewdog, and SARIF. See [Templates](templates.md).
 
 Errors in Vale's own configuration are printed to standard error, and follow `--output` when the format supports them. For example, a rule that fails to load reports its file and line.
 

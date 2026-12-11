@@ -104,7 +104,7 @@ async function toolsFromRelease() {
  * own engine this way: built here, from source it names, so a deploy does
  * not wait on a Vale release. Move it forward to pick up engine changes.
  */
-const VALE_REF = '34e0484db986928ee213ac8c1fb59777c7857e0e';
+const VALE_REF = '3f968363d9e7367fc833f90fbd1e169b613e67f9';
 // vale_nodict: the tools' spelling rules bring their own dictionaries.
 const TOOLS_TAGS = 'vale_nocode vale_noconvert vale_noviews vale_noexpr vale_nodict';
 
