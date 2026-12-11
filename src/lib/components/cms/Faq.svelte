@@ -10,7 +10,7 @@
 	const faqs = [
 		{
 			q: 'Do I need Vale CMS to use Vale?',
-			a: 'No, and that is deliberate. Vale is MIT licensed and always will be — the CLI, the engine, the styles. Vale CMS is a hosted place to author the project and an MCP server for your assistant. Everything it writes is ordinary files in your repository that the free CLI reads.'
+			a: 'No, and that is deliberate. Vale is MIT licensed and always will be — the CLI, the engine, the styles. Vale CMS is a hosted place to author the project. Everything it writes is ordinary files in your repository that the free CLI reads.'
 		},
 		{
 			q: 'Does it replace Vale in my CI?',
@@ -18,15 +18,15 @@
 		},
 		{
 			q: 'What happens to my work if I cancel?',
-			a: 'Nothing. Your style guide lives in your Git repository the whole time — there is no second copy on our side to export, and no format only we can read. Cancelling costs you the editor and the MCP server, not your project.'
+			a: 'Nothing. Your style guide lives in your Git repository the whole time — there is no second copy on our side to export, and no format only we can read. Cancelling costs you the editor, not your project.'
 		},
 		{
-			q: 'Can my assistant use it without me?',
-			a: 'On a Site license, yes. Entitlement resolves by the email domain on the subscription, so an account your CI or an agent signs in as is covered like any colleague. On Pro the MCP token is tied to you personally.'
+			q: 'Does my assistant need a subscription?',
+			a: 'No. The MCP server is part of Vale: vale mcp runs on your own machine, in your project, with no account. A subscription is for the editor and the repository workflow.'
 		},
 		{
 			q: 'What can I do without paying?',
-			a: 'Open your own folders and zips, lint them against the real engine, and read the full sample project. It is read-only until you subscribe — editing, Git, and MCP are the paid parts.'
+			a: 'Open your own folders and zips, lint them against the real engine, and read the full sample project. It is read-only until you subscribe — editing and Git are the paid parts.'
 		},
 		{
 			q: 'Is there a Team plan?',

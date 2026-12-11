@@ -23,15 +23,10 @@
 				<span class="text-lime-600 dark:text-lime-400">just a document.</span>
 			</h1>
 
-			<!--
-				This has to promise both products. An earlier version described only the
-				editor, which left a reader who came for the MCP server reading someone
-				else's pitch until section three. Surfaces.svelte then splits the two.
-			-->
 			<p class="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-				Vale CMS is the hosted editor for your whole Vale project — and a hosted MCP server that
-				hands the same engine to your AI assistant. Rules get checked as they are written, by you or
-				by it, so one that silently never fires can't reach your repo.
+				Vale CMS is the hosted editor for your whole Vale project, with the real engine linting as
+				you type. Rules get checked as they are written, so one that silently never fires can't
+				reach your repo.
 			</p>
 
 			<div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

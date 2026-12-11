@@ -138,7 +138,7 @@ export const partner = [
 	{
 		term: 'Vale CMS',
 		detail:
-			'The Site plan, for as long as you sponsor: the full editor for every address at your domain, and the MCP server for the accounts your CI and agents run as.'
+			'The Site plan, for as long as you sponsor: the full editor for every address at your domain, including the accounts your CI and agents run as.'
 	}
 ];
 

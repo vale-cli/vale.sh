@@ -3,13 +3,9 @@
 	import MonitorSmartphone from 'lucide-svelte/icons/monitor-smartphone';
 	import Bot from 'lucide-svelte/icons/bot';
 
-	// Two products, one argument. The hero sells the editor and the MCP section
-	// sells the server, but nothing said they were the same claim — so a reader
-	// who wanted the assistant had to scroll past a pitch aimed at someone else
-	// to find out this page was also for them.
-	//
-	// The promise here, the proof below: Mcp.svelte then Assets.svelte are the
-	// evidence for the right and left halves of this band, in that order.
+	// Two ways to the same engine. The editor is this product; the MCP server
+	// is Vale's own, free and local, and is named here so a reader who wants
+	// the assistant knows where it lives.
 	const surfaces = [
 		{
 			icon: MonitorSmartphone,
@@ -22,10 +18,10 @@
 		{
 			icon: Bot,
 			eyebrow: 'Your assistant writes',
-			title: 'The hosted MCP server',
-			body: 'The same engine, exposed as tools your assistant can call. It writes a rule, the engine tells it whether that rule compiles and what it actually matches, and it fixes its own mistake before you ever see one.',
-			href: '#mcp',
-			cta: 'See it catch an error'
+			title: "Vale's MCP server",
+			body: 'The same engine, as tools your assistant calls on your own machine. It writes a rule, the engine tells it whether that rule compiles and what it actually matches, and it fixes its own mistake before you ever see one. It ships in Vale, free.',
+			href: '/agents#mcp',
+			cta: 'How it works'
 		}
 	];
 </script>
@@ -80,7 +76,7 @@
 		</div>
 
 		<p class="mt-8 text-center text-sm text-muted-foreground">
-			Both are included on every paid plan.
+			The editor is what the plans below pay for. The MCP server is free, in Vale itself.
 		</p>
 	</div>
 </section>

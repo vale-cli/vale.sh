@@ -46,7 +46,6 @@
 			features: [
 				'Full editor — rules, vocab, dictionaries, filters, views, templates',
 				'Edit and ship GitHub or GitLab repos — commit, open pull requests',
-				'Hosted MCP server for every client',
 				'Discord support'
 			],
 			cta: 'Start free trial',
@@ -68,7 +67,7 @@
 			features: [
 				'Everything in Pro, for every address at your domain',
 				'No seats to assign, reassign, or run out of',
-				'MCP for the accounts your CI and agents run as',
+				'Covers the accounts your CI and agents run as',
 				'Priority support — private Discord channel'
 			],
 			cta: 'Start free trial',

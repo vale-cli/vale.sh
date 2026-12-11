@@ -535,7 +535,7 @@
 					</p>
 					<p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
 						<a
-							href="{repo}/blob/main/docs/mcp.md"
+							href="https://docs.vale.sh/guides/mcp"
 							class="inline-flex items-center gap-1 font-medium text-lime-600 hover:underline dark:text-lime-400"
 							>Setup and tools <ArrowRight class="size-3.5" /></a
 						>

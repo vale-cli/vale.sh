@@ -121,7 +121,7 @@ The skills run the CLI you installed and don't need an account.
 
 ### [Claude Code](agents.md#claude-code)
 
-In Claude Code, the skills, two hooks, and the Vale CMS MCP server install together as one plugin, [agent tools](https://vale.sh/agents):
+In Claude Code, the skills and two hooks install together as one plugin, [agent tools](https://vale.sh/agents):
 
 ```
 /plugin marketplace add vale-cli/agent-tools
@@ -134,4 +134,4 @@ A second hook lints each commit message the assistant writes, in a repository wh
 
 [Agent setup](agent-setup.md) walks through every skill, the hooks, and the experimental plugins that come from the same marketplace.
 
-The MCP server is the one paid piece. It belongs to [Vale CMS](https://vale.sh/cms) and lets an assistant check a rule against the engine itself. See [MCP](mcp.md).
+Vale's own MCP server lets an assistant lint with your configuration and check a rule against the engine itself. It is free and runs with `vale mcp`. See [MCP](mcp.md).

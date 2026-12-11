@@ -480,7 +480,7 @@ It does the same job as the edit hook by another route. Install one or the other
 
 ## [The MCP server](agent-setup.md#the-mcp-server)
 
-The plugin also registers the Vale CMS [MCP server](mcp.md). The skills test a rule with `vale test`; the server goes further, diagnosing why a pattern doesn't match and stress-testing a rule for false positives. It's the one paid piece, and nothing above depends on it. Without a subscription its tools return a 401 that names Vale CMS.
+Vale has its own [MCP server](mcp.md), built into the binary. The skills test a rule with `vale test`; the server goes further, diagnosing why a rule doesn't compile and stress-testing it for false positives. It's free and runs on your machine. Add it with `claude mcp add vale -- vale mcp`.
 
 ## [Other assistants](agent-setup.md#other-assistants)
 

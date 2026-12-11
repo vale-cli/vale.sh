@@ -8,7 +8,7 @@
 	// page, and should follow the reader's theme.
 	const surfaces = [
 		{ label: 'You', via: 'the hosted editor' },
-		{ label: 'Your assistant', via: 'the MCP server' }
+		{ label: 'Your assistant', via: 'vale mcp' }
 	];
 </script>
 

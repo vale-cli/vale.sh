@@ -25,8 +25,8 @@
 				<span class="text-lime-600 dark:text-lime-400">hope</span> work.
 			</h2>
 			<p class="mx-auto mt-5 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-				A month of the full editor and the MCP server, on your own repository. If it hasn't caught
-				something your CI would have missed, cancel and keep using Vale for free.
+				A month of the full editor, on your own repository. If it hasn't caught something your CI
+				would have missed, cancel and keep using Vale for free.
 			</p>
 
 			<div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
