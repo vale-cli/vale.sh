@@ -1,7 +1,7 @@
 import type { Reading } from './voice';
 
 /**
- * What Vale reads in the three sample posts of ./voice-samples: the example
+ * What Vale reads in the sample posts of ./voice-samples: the example
  * the voice builder shows before anyone has added a piece, so the page has a
  * result on it without loading the engine. tests/tools/voice.test.mjs holds
  * these to what the engine reports.
@@ -63,6 +63,47 @@ export const example: { name: string; reading: Reading }[] = [
 			sentence: 17,
 			paragraph: 1.9,
 			long: 23.2
+		}
+	},
+	{
+		name: 'Vale and the OpenAPI Specification',
+		reading: {
+			words: 739,
+			habits: {
+				Contracted: 22,
+				EmDash: 1,
+				FirstPerson: 2,
+				Intensifier: 5,
+				Latin: 4,
+				Parenthetical: 16,
+				SerialComma: 2,
+				We: 6,
+				You: 30
+			},
+			ease: 44.3,
+			sentence: 23.1,
+			paragraph: 1.4,
+			long: 26
+		}
+	},
+	{
+		name: 'Vale and the OpenAPI Specification, updated',
+		reading: {
+			words: 583,
+			habits: {
+				Contracted: 1,
+				EmDash: 9,
+				Intensifier: 1,
+				Parenthetical: 4,
+				Question: 1,
+				SerialComma: 4,
+				We: 4,
+				You: 10
+			},
+			ease: 48.1,
+			sentence: 18.8,
+			paragraph: 1.9,
+			long: 27.3
 		}
 	}
 ];

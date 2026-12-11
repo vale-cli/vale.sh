@@ -374,7 +374,7 @@
 			>
 				<p class="text-sm text-foreground/90">
 					<strong class="font-medium text-foreground">An example.</strong>
-					This is what three posts from the Vale blog make. Yours replaces it.
+					This is what five posts from the Vale blog make. Yours replaces it.
 				</p>
 				<button
 					type="button"
@@ -456,7 +456,8 @@
 				<p class="mt-3 text-sm leading-6 text-foreground/85">
 					Held out one at a time, {inside} of {readings.length} pieces are inside the ranges of the others.
 					{#if inside < readings.length}
-						The ones outside are marked. Add more pieces, or pick a looser range.
+						The ones outside are marked.
+						{#if !demo}Add more pieces, or pick a looser range.{/if}
 					{/if}
 					{#if waiting}Still reading the rest…{/if}
 				</p>
