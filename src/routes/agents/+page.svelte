@@ -16,36 +16,75 @@
 
 	const repo = 'https://github.com/vale-cli/agent-tools';
 
-	// What each piece costs is on its card, not in a footnote: all of it
-	// needs nothing but the binary, and that has to be obvious.
+	// In the order the loop meets them: what runs on every edit, what the
+	// assistant can call, what you ask for. All of it is free, which the lede
+	// says once, so the chip says when each piece acts.
 	const pieces = [
-		{
-			icon: Sparkles,
-			title: 'Skills',
-			cost: 'Free',
-			href: '#skills',
-			body: `${skills.length} of them: one-prompt onboarding, style choices, rules from your style guide, a written guide, vocabularies, fixes, CI, and commit messages.`
-		},
 		{
 			icon: Zap,
 			title: 'Hooks',
-			cost: 'Free',
+			when: 'On every edit',
 			href: '#hook',
 			body: 'Lint each file the assistant writes and each commit it makes, and hand the alerts back in the same turn.'
 		},
 		{
-			icon: Blocks,
-			title: 'More plugins',
-			cost: 'Experimental',
-			href: '#plugins',
-			body: 'A setup pane beside the chat, Vale as tools the assistant calls directly, and the language server.'
-		},
-		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Free',
+			when: 'When it asks',
 			href: '#mcp',
-			body: 'The engine as tools, in the binary: the assistant lints with your rules, and a rule it writes is diagnosed and stress-tested before it reaches your repository.'
+			body: 'The engine as tools, built into Vale: the assistant lints a draft with your rules, and a rule it writes is compiled and stress-tested before it reaches your repository.'
+		},
+		{
+			icon: Sparkles,
+			title: 'Skills',
+			when: 'When you ask',
+			href: '#skills',
+			body: `${skills.length} of them: one-prompt onboarding, style choices, rules from your style guide, a written guide, vocabularies, fixes, CI, and commit messages.`
+		},
+		{
+			icon: Blocks,
+			title: 'More plugins',
+			when: 'Experimental',
+			href: '#plugins',
+			body: 'A setup pane beside the chat, Vale as tools the assistant calls directly, and the language server.'
+		}
+	];
+
+	// The MCP server's tools, by which half of the loop they serve.
+	const tools = [
+		{
+			title: 'Check the writing',
+			note: 'With the rules your project already has.',
+			tools: [
+				{
+					name: 'lint_text',
+					does: 'Lints a draft, or a file, with the project’s own configuration.'
+				},
+				{ name: 'list_rules', does: 'Lists the rules that run on a file, with their levels.' },
+				{
+					name: 'explain_rule',
+					does: 'Explains the rule an alert names: its message, link, file, and YAML.'
+				},
+				{ name: 'sync', does: 'Runs vale sync, installing the packages the configuration lists.' }
+			]
+		},
+		{
+			title: 'Check the rules',
+			note: 'Before one the assistant wrote reaches your repository.',
+			tools: [
+				{ name: 'scaffold_rule', does: 'Starts from a rule that compiles, for any check type.' },
+				{ name: 'diagnose_rule', does: 'Compiles a rule and reports the error with its position.' },
+				{ name: 'test_rule', does: 'Runs a rule over inputs and says which it flagged.' },
+				{ name: 'stress_rule', does: 'Finds the false positives the rule’s own examples miss.' },
+				{
+					name: 'diff_rule',
+					does: 'Lists the alerts an edit adds and removes over your documents.'
+				},
+				{
+					name: 'audit_style',
+					does: 'Finds defects compiling doesn’t catch, and what each rule costs to run.'
+				}
+			]
 		}
 	];
 
@@ -93,28 +132,28 @@
 
 	const requirements = [
 		{
-			part: 'Skills',
-			needs:
-				'The vale binary on PATH; onboard and setup install it if it is missing. fix, triage, and vocab read Vale’s JSON with jq. tune and from-guide test their rules with vale test, which needs Vale v3.24.0 or later.'
-		},
-		{
 			part: 'Hooks',
 			needs:
 				'The vale binary and any POSIX shell. On Windows that means Git Bash, which Git for Windows includes; without it the hooks do nothing and the skills do their scripted steps by hand.'
 		},
 		{
+			part: 'MCP server',
+			needs: 'Vale 3.31.0 or later. It runs on your machine, in the project, with no account.'
+		},
+		{
+			part: 'Skills',
+			needs:
+				'The vale binary on PATH; onboard and setup install it if it is missing. fix, triage, and vocab read Vale’s JSON with jq. tune and from-guide test their rules with vale test, which needs Vale v3.24.0 or later.'
+		},
+		{
 			part: 'More plugins',
 			needs:
 				'The vale binary. The pane needs a POSIX shell, the tools do not, and the language server needs vale-ls.'
-		},
-		{
-			part: 'MCP server',
-			needs: 'Vale 3.31.0 or later. It runs on your machine, in the project, with no account.'
 		}
 	];
 
 	const description =
-		'Vale for coding agents: one-prompt onboarding, thirteen skills, hooks that lint what the assistant writes, and an MCP server, installed as a Claude Code plugin.';
+		'Vale for coding agents: hooks that lint what the assistant writes, an MCP server built into Vale, thirteen skills, and one-prompt onboarding.';
 </script>
 
 <MetaTags
@@ -171,14 +210,15 @@
 			</h1>
 			<p class="mt-6 text-pretty text-lg leading-8 text-foreground/85">
 				A model writes plausible prose and plausible linter rules with equal confidence. Agent tools
-				put Vale in the loop: an assistant that sets Vale up in one prompt, shapes it to how your
-				team writes, and is checked by it on every file and commit.
+				put Vale in the loop: it checks every file and commit the assistant writes, answers when the
+				assistant asks, and is set up and shaped to how your team writes in one prompt. All of it is
+				free and runs on your machine.
 			</p>
 
 			<CodeBlock html={data.html.install} code={data.code.install} class="mt-8" />
 			<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-				Type both in Claude Code. The second restarts the session, which registers the hooks. The
-				plugin drives the
+				Type both in Claude Code. The second restarts the session, which registers the hooks and the
+				skills. The plugin drives the
 				<a
 					href="https://docs.vale.sh/topics/installation"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
@@ -189,7 +229,13 @@
 					href="https://docs.vale.sh/guides/agent-setup"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
 					>The setup guide</a
-				> walks through the whole process.
+				>
+				walks through the whole process, and a repository with no Vale yet starts with
+				<a
+					href="#onboard"
+					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
+					>one prompt</a
+				>.
 			</p>
 
 			<div class="mt-10 grid gap-4 sm:grid-cols-2">
@@ -207,7 +253,7 @@
 							<span
 								class="rounded-md bg-muted px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground"
 							>
-								{piece.cost}
+								{piece.when}
 							</span>
 						</div>
 						<h2 class="mt-4 font-semibold">{piece.title}</h2>
@@ -217,6 +263,151 @@
 			</div>
 		</div>
 	</header>
+
+	<div id="hook" class="scroll-mt-24">
+		<Section
+			title="The hooks"
+			lede="Two checks that run on the assistant’s work, not yours: one when it writes a file, one when it makes a commit. Both are silent unless there is something to fix."
+		>
+			{@render shot(
+				'/media/agents/hook.svg',
+				812,
+				763,
+				'A Claude Code session. Asked to add a line about disk space to docs/install.md, the assistant makes the edit, says the Vale hook flagged the existing word whitelist on line 4, and makes a second edit replacing it with allowlist.',
+				'A real session. The request was one line about disk space; the edit hook reported a house-style error already in the file, and the assistant fixed it in the same turn.'
+			)}
+			<p class="mt-8 text-sm leading-6 text-foreground/85">
+				What the edit hook hands back, word for word:
+			</p>
+			<CodeBlock html={data.html.alert} class="mt-3" />
+
+			<div class="mt-8 grid gap-8 sm:grid-cols-2">
+				<div>
+					<h3 class="font-medium">Silent unless there is something to fix</h3>
+					<p class="mt-2 text-sm leading-6 text-foreground/85">
+						No Vale binary, no configuration, a file Vale does not lint, or a clean run: the hook
+						says nothing. It covers Markdown, MDX, AsciiDoc, reStructuredText, Org, and plain text,
+						and source files too when your configuration has a section for them, so a typo in a doc
+						comment is caught the same way.
+					</p>
+				</div>
+				<div>
+					<h3 class="font-medium">Anchored at the file's own configuration</h3>
+					<p class="mt-2 text-sm leading-6 text-foreground/85">
+						The hook walks up from the edited file to the nearest
+						<InlineCode>.vale.ini</InlineCode> and runs Vale from there, so a section like
+						<InlineCode>[docs/**/*.md]</InlineCode> matches wherever the session started. A configuration
+						that fails to load is reported, not passed over.
+					</p>
+				</div>
+			</div>
+
+			<h3 class="mt-12 font-medium">Which alerts reach the assistant</h3>
+			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
+				Errors only, by default: a project's warnings and suggestions are advisory by its own
+				choice. For a style whose rules are deliberately advisory, run
+				<InlineCode>/plugin</InlineCode> and set
+				<span class="font-medium">Alert level the edit hook reports</span>.
+			</p>
+			<div class="mt-5 overflow-x-auto rounded-xl border border-border">
+				<table class="w-full text-left text-sm">
+					<thead class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
+						<tr>
+							<th class="px-4 py-2.5 font-medium">Value</th>
+							<th class="px-4 py-2.5 font-medium">Relays</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-border">
+						{#each levels as level (level.value)}
+							<tr>
+								<td class="px-4 py-2.5 font-mono">{level.value}</td>
+								<td class="px-4 py-2.5">
+									{level.relays}
+									{#if level.note}<span class="text-muted-foreground"> · {level.note}</span>{/if}
+								</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
+				Vale's own <InlineCode>MinAlertLevel</InlineCode> decides what is reported at all, and this setting
+				decides what is passed on, so raising it past <InlineCode>MinAlertLevel</InlineCode> gains nothing.
+				To override it for one session:
+			</p>
+			<CodeBlock html={data.html.level} code={data.code.level} class="mt-3 max-w-2xl" />
+
+			<h3 id="commit-hook" class="mt-12 scroll-mt-24 font-medium">Commit messages</h3>
+			<div class="mt-2 grid items-start gap-8 sm:grid-cols-2">
+				<p class="text-sm leading-6 text-foreground/85">
+					The second hook runs after the assistant makes a commit. If your configuration has a
+					<InlineCode>[COMMIT_EDITMSG]</InlineCode> section, it lints the message git just recorded and
+					hands back any error-level alerts, with the instruction to amend if the commit has not been
+					pushed. A project’s own commit-msg hook is installed per clone, and an assistant’s checkout
+					usually has not run that setup; this gives its commits the same check. Without the section
+					it does nothing. <InlineCode>/vale:commits</InlineCode> writes it.
+				</p>
+				<CodeBlock html={data.html.commits} />
+			</div>
+
+			<h3 class="mt-12 font-medium">Nothing happened</h3>
+			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
+				That is often correct. Ask for <InlineCode>/vale:doctor</InlineCode>, or check by hand; no
+				error lines means the hook has nothing to say.
+			</p>
+			<CodeBlock html={data.html.check} code={data.code.check} class="mt-3 max-w-2xl" />
+		</Section>
+	</div>
+
+	<div id="mcp" class="scroll-mt-24">
+		<Section
+			title="The MCP server"
+			lede="The hooks tell the assistant what it got wrong after it wrote. The MCP server lets it ask first: Vale’s engine as tools it can call, built into the binary."
+		>
+			<div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+				<div class="text-sm leading-6 text-foreground/85">
+					<p>
+						<InlineCode>vale mcp</InlineCode> serves it over stdio in your project, reading your
+						<InlineCode>.vale.ini</InlineCode> and styles from disk. It is part of Vale from 3.31.0,
+						with no account and nothing hosted. Only <InlineCode>sync</InlineCode> writes files or uses
+						the network; every other tool reads, and the assistant makes the edits itself.
+					</p>
+					<p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+						<a
+							href="https://docs.vale.sh/guides/mcp"
+							class="inline-flex items-center gap-1 font-medium text-lime-600 hover:underline dark:text-lime-400"
+							>Setup and tools <ArrowRight class="size-3.5" /></a
+						>
+					</p>
+				</div>
+				<div>
+					<CodeBlock html={data.html.mcpAdd} code={data.code.mcpAdd} />
+					<p class="mt-3 text-xs leading-5 text-muted-foreground">
+						The plugin registers it for Claude Code; without the plugin, run this from the project.
+						Any other client takes the same command as a local server:
+					</p>
+					<CodeBlock html={data.html.mcp} code={data.code.mcp} class="mt-3" />
+				</div>
+			</div>
+
+			<div class="mt-12 grid gap-10 sm:grid-cols-2">
+				{#each tools as group (group.title)}
+					<div>
+						<h3 class="font-medium">{group.title}</h3>
+						<p class="mt-1 text-sm leading-6 text-muted-foreground">{group.note}</p>
+						<dl class="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+							{#each group.tools as tool (tool.name)}
+								<div class="px-5 py-3.5">
+									<dt class="font-mono text-sm font-semibold">{tool.name}</dt>
+									<dd class="mt-1 text-sm leading-relaxed text-foreground/85">{tool.does}</dd>
+								</div>
+							{/each}
+						</dl>
+					</div>
+				{/each}
+			</div>
+		</Section>
+	</div>
 
 	<div id="onboard" class="scroll-mt-24">
 		<Section
@@ -376,101 +567,6 @@
 		</Section>
 	</div>
 
-	<div id="hook" class="scroll-mt-24">
-		<Section
-			title="The hooks"
-			lede="Two checks that run on the assistant’s work, not yours: one when it writes a file, one when it makes a commit. Both are silent unless there is something to fix."
-		>
-			{@render shot(
-				'/media/agents/hook.svg',
-				812,
-				763,
-				'A Claude Code session. Asked to add a line about disk space to docs/install.md, the assistant makes the edit, says the Vale hook flagged the existing word whitelist on line 4, and makes a second edit replacing it with allowlist.',
-				'A real session. The request was one line about disk space; the edit hook reported a house-style error already in the file, and the assistant fixed it in the same turn.'
-			)}
-			<p class="mt-8 text-sm leading-6 text-foreground/85">
-				What the edit hook hands back, word for word:
-			</p>
-			<CodeBlock html={data.html.alert} class="mt-3" />
-
-			<div class="mt-8 grid gap-8 sm:grid-cols-2">
-				<div>
-					<h3 class="font-medium">Silent unless there is something to fix</h3>
-					<p class="mt-2 text-sm leading-6 text-foreground/85">
-						No Vale binary, no configuration, a file Vale does not lint, or a clean run: the hook
-						says nothing. It covers Markdown, MDX, AsciiDoc, reStructuredText, Org, and plain text,
-						and source files too when your configuration has a section for them, so a typo in a doc
-						comment is caught the same way.
-					</p>
-				</div>
-				<div>
-					<h3 class="font-medium">Anchored at the file's own configuration</h3>
-					<p class="mt-2 text-sm leading-6 text-foreground/85">
-						The hook walks up from the edited file to the nearest
-						<InlineCode>.vale.ini</InlineCode> and runs Vale from there, so a section like
-						<InlineCode>[docs/**/*.md]</InlineCode> matches wherever the session started. A configuration
-						that fails to load is reported, not passed over.
-					</p>
-				</div>
-			</div>
-
-			<h3 class="mt-12 font-medium">Which alerts reach the assistant</h3>
-			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
-				Errors only, by default: a project's warnings and suggestions are advisory by its own
-				choice. For a style whose rules are deliberately advisory, run
-				<InlineCode>/plugin</InlineCode> and set
-				<span class="font-medium">Alert level the edit hook reports</span>.
-			</p>
-			<div class="mt-5 overflow-x-auto rounded-xl border border-border">
-				<table class="w-full text-left text-sm">
-					<thead class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
-						<tr>
-							<th class="px-4 py-2.5 font-medium">Value</th>
-							<th class="px-4 py-2.5 font-medium">Relays</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-border">
-						{#each levels as level (level.value)}
-							<tr>
-								<td class="px-4 py-2.5 font-mono">{level.value}</td>
-								<td class="px-4 py-2.5">
-									{level.relays}
-									{#if level.note}<span class="text-muted-foreground"> · {level.note}</span>{/if}
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-			<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
-				Vale's own <InlineCode>MinAlertLevel</InlineCode> decides what is reported at all, and this setting
-				decides what is passed on, so raising it past <InlineCode>MinAlertLevel</InlineCode> gains nothing.
-				To override it for one session:
-			</p>
-			<CodeBlock html={data.html.level} code={data.code.level} class="mt-3 max-w-2xl" />
-
-			<h3 id="commit-hook" class="mt-12 scroll-mt-24 font-medium">Commit messages</h3>
-			<div class="mt-2 grid items-start gap-8 sm:grid-cols-2">
-				<p class="text-sm leading-6 text-foreground/85">
-					The second hook runs after the assistant makes a commit. If your configuration has a
-					<InlineCode>[COMMIT_EDITMSG]</InlineCode> section, it lints the message git just recorded and
-					hands back any error-level alerts, with the instruction to amend if the commit has not been
-					pushed. A project’s own commit-msg hook is installed per clone, and an assistant’s checkout
-					usually has not run that setup; this gives its commits the same check. Without the section
-					it does nothing. <InlineCode>/vale:commits</InlineCode> writes it.
-				</p>
-				<CodeBlock html={data.html.commits} />
-			</div>
-
-			<h3 class="mt-12 font-medium">Nothing happened</h3>
-			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
-				That is often correct. Ask for <InlineCode>/vale:doctor</InlineCode>, or check by hand; no
-				error lines means the hook has nothing to say.
-			</p>
-			<CodeBlock html={data.html.check} code={data.code.check} class="mt-3 max-w-2xl" />
-		</Section>
-	</div>
-
 	<div id="plugins" class="scroll-mt-24">
 		<Section
 			title="More plugins"
@@ -509,43 +605,6 @@
 		</Section>
 	</div>
 
-	<div id="mcp" class="scroll-mt-24">
-		<Section
-			title="The MCP server"
-			lede="The skills test a rule the way anyone can, with vale test and cases kept beside it. The MCP server goes further than a pass or a fail, by handing the assistant the engine itself."
-		>
-			<div class="grid items-start gap-8 sm:grid-cols-2">
-				<div class="text-sm leading-6 text-foreground/85">
-					<p>
-						<InlineCode>diagnose_rule</InlineCode> says why a rule does not compile,
-						<InlineCode>stress_rule</InlineCode> finds the false positives the cases miss,
-						<InlineCode>diff_rule</InlineCode> shows what an edit changes in a rule already in use, and
-						<InlineCode>audit_style</InlineCode> reports what a style costs to run.
-					</p>
-					<p class="mt-4">
-						It lints too: <InlineCode>lint_text</InlineCode> runs your configuration over what the assistant
-						wrote, <InlineCode>list_rules</InlineCode> says which rules apply to a file,
-						<InlineCode>explain_rule</InlineCode> explains the rule an alert names, and
-						<InlineCode>sync</InlineCode> installs the packages your configuration lists.
-					</p>
-					<p class="mt-4">
-						It is part of Vale, from 3.31.0: <InlineCode>vale mcp</InlineCode> serves it over stdio in
-						your project, reading your <InlineCode>.vale.ini</InlineCode> and styles from disk. There
-						is no account, and only <InlineCode>sync</InlineCode> writes files or uses the network.
-					</p>
-					<p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-						<a
-							href="https://docs.vale.sh/guides/mcp"
-							class="inline-flex items-center gap-1 font-medium text-lime-600 hover:underline dark:text-lime-400"
-							>Setup and tools <ArrowRight class="size-3.5" /></a
-						>
-					</p>
-				</div>
-				<CodeBlock html={data.html.mcp} code={data.code.mcp} />
-			</div>
-		</Section>
-	</div>
-
 	<Section title="What each piece needs">
 		<dl class="divide-y divide-border rounded-2xl border border-border bg-card">
 			{#each requirements as row (row.part)}
@@ -556,8 +615,8 @@
 			{/each}
 		</dl>
 		<p class="mt-5 max-w-2xl text-sm leading-6 text-foreground/85">
-			The pieces are independent: a missing one is quiet and the others keep working. The skills and
-			the hooks run the CLI on your machine, against your files.
+			The pieces are independent: a missing one is quiet and the others keep working. All of them
+			run Vale on your machine, against your files.
 		</p>
 	</Section>
 

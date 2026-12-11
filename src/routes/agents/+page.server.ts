@@ -44,6 +44,7 @@ BasedOnStyles = Commits, SevenRules`
 	},
 	tools: { lang: 'plaintext', code: `/plugin install vale-tools@agent-tools` },
 	lsp: { lang: 'plaintext', code: `/plugin install vale-lsp@agent-tools` },
+	mcpAdd: { lang: 'bash', code: `claude mcp add vale -- vale mcp` },
 	mcp: {
 		lang: 'json',
 		code: `{

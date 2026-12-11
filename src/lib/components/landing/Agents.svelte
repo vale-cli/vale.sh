@@ -5,17 +5,10 @@
 	import Server from 'lucide-svelte/icons/server';
 	import Section from './Section.svelte';
 
-	// The landing page's summary of /agents. The cost chip is on every row:
-	// two of the three need nothing but the binary, and this is the page whose
-	// promise is that Vale is free.
+	// The landing page's summary of /agents, in the order the loop meets the
+	// pieces. The cost chip is on every row: all three need nothing but the
+	// binary, and this is the page whose promise is that Vale is free.
 	const pieces = [
-		{
-			icon: Sparkles,
-			title: 'Skills',
-			cost: 'Free',
-			href: '/agents#skills',
-			body: 'One-prompt onboarding, style choices, rules from your style guide, fixes, CI, and commit messages, each run through the CLI in your repository.'
-		},
 		{
 			icon: Zap,
 			title: 'Hooks',
@@ -28,7 +21,14 @@
 			title: 'MCP server',
 			cost: 'Free',
 			href: '/agents#mcp',
-			body: 'The engine as tools, so a rule the assistant writes is compiled and tested before you see it.'
+			body: 'The engine as tools, built into Vale: the assistant lints a draft with your rules, and a rule it writes is compiled and tested before you see it.'
+		},
+		{
+			icon: Sparkles,
+			title: 'Skills',
+			cost: 'Free',
+			href: '/agents#skills',
+			body: 'One-prompt onboarding, style choices, rules from your style guide, fixes, CI, and commit messages, each run through the CLI in your repository.'
 		}
 	];
 </script>

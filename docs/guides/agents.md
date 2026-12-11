@@ -119,6 +119,16 @@ For specific tasks, there are [skills](https://vale.sh/skills) to copy in beside
 
 The skills run the CLI you installed and don't need an account.
 
+### [MCP](agents.md#mcp)
+
+Vale has an MCP server built in, so an assistant can call the engine as tools: lint a draft with your configuration, ask which rules apply to a file, and compile, test, and stress a rule before saving it. It runs on your machine and needs no account:
+
+```
+vale mcp
+```
+
+[MCP](mcp.md) has the client setup and the tools.
+
 ### [Claude Code](agents.md#claude-code)
 
 In Claude Code, the skills and two hooks install together as one plugin, [agent tools](https://vale.sh/agents):
@@ -133,5 +143,3 @@ The hook lints each prose file as the assistant writes it and hands back the ale
 A second hook lints each commit message the assistant writes, in a repository whose configuration has a `[COMMIT_EDITMSG]` section.
 
 [Agent setup](agent-setup.md) walks through every skill, the hooks, and the experimental plugins that come from the same marketplace.
-
-Vale's own MCP server lets an assistant lint with your configuration and check a rule against the engine itself. It is free and runs with `vale mcp`. See [MCP](mcp.md).
