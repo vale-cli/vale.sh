@@ -33,7 +33,7 @@ The package version is the Vale release it installs, so our `package.json` now s
 
 ```json
 "devDependencies": {
-  "@vale-cli/vale": "^3.30.0"
+  "@vale-cli/vale": "^3.31.0"
 }
 ```
 
@@ -55,7 +55,7 @@ The package puts `vale` where `npx` (and any script in `package.json`) can find 
 
 ```console
 $ npx vale --version
-vale version 3.30.0
+vale version 3.31.0
 ```
 
 We'll give the project a short configuration that uses the `write-good` package:
