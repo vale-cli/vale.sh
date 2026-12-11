@@ -16,8 +16,8 @@
 
 	const repo = 'https://github.com/vale-cli/agent-tools';
 
-	// What each piece costs is on its card, not in a footnote: everything but
-	// the MCP server needs nothing but the binary, and that has to be obvious.
+	// What each piece costs is on its card, not in a footnote: all of it
+	// needs nothing but the binary, and that has to be obvious.
 	const pieces = [
 		{
 			icon: Sparkles,
@@ -43,9 +43,9 @@
 		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Vale CMS',
+			cost: 'Free',
 			href: '#mcp',
-			body: 'The engine as tools, so a rule the assistant writes is diagnosed and stress-tested before it reaches your repository.'
+			body: 'The engine as tools, in the binary: the assistant lints with your rules, and a rule it writes is diagnosed and stress-tested before it reaches your repository.'
 		}
 	];
 
@@ -109,7 +109,7 @@
 		},
 		{
 			part: 'MCP server',
-			needs: 'A Vale CMS Pro or Site subscription. Nothing else here depends on it.'
+			needs: 'Vale 3.31.0 or later. It runs on your machine, in the project, with no account.'
 		}
 	];
 
@@ -177,8 +177,8 @@
 
 			<CodeBlock html={data.html.install} code={data.code.install} class="mt-8" />
 			<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-				Type both in Claude Code. The second restarts the session, which registers the hooks and the
-				MCP server. The plugin drives the
+				Type both in Claude Code. The second restarts the session, which registers the hooks. The
+				plugin drives the
 				<a
 					href="https://docs.vale.sh/topics/installation"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
@@ -517,30 +517,27 @@
 			<div class="grid items-start gap-8 sm:grid-cols-2">
 				<div class="text-sm leading-6 text-foreground/85">
 					<p>
-						<InlineCode>diagnose_rule</InlineCode> says why a pattern does not match,
+						<InlineCode>diagnose_rule</InlineCode> says why a rule does not compile,
 						<InlineCode>stress_rule</InlineCode> finds the false positives the cases miss,
 						<InlineCode>diff_rule</InlineCode> shows what an edit changes in a rule already in use, and
 						<InlineCode>audit_style</InlineCode> reports what a style costs to run.
 					</p>
 					<p class="mt-4">
-						It is hosted by <a
-							href="/cms"
-							class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
-							>Vale CMS</a
-						> and needs a Pro or Site subscription. Claude Code prompts you to sign in the first time
-						a tool is called. Until then every call returns a 401 that names Vale CMS, which is the server
-						working, not a broken install.
+						It lints too: <InlineCode>lint_text</InlineCode> runs your configuration over what the assistant
+						wrote, <InlineCode>list_rules</InlineCode> says which rules apply to a file,
+						<InlineCode>explain_rule</InlineCode> explains the rule an alert names, and
+						<InlineCode>sync</InlineCode> installs the packages your configuration lists.
+					</p>
+					<p class="mt-4">
+						It is part of Vale, from 3.31.0: <InlineCode>vale mcp</InlineCode> serves it over stdio in
+						your project, reading your <InlineCode>.vale.ini</InlineCode> and styles from disk. There
+						is no account, and only <InlineCode>sync</InlineCode> writes files or uses the network.
 					</p>
 					<p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
 						<a
-							href="/cms#mcp"
+							href="{repo}/blob/main/docs/mcp.md"
 							class="inline-flex items-center gap-1 font-medium text-lime-600 hover:underline dark:text-lime-400"
-							>What it can check <ArrowRight class="size-3.5" /></a
-						>
-						<a
-							href="https://docs.vale.sh/guides/mcp"
-							class="inline-flex items-center gap-1 font-medium text-lime-600 hover:underline dark:text-lime-400"
-							>Tool reference <ArrowRight class="size-3.5" /></a
+							>Setup and tools <ArrowRight class="size-3.5" /></a
 						>
 					</p>
 				</div>

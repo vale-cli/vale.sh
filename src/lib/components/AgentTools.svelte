@@ -39,9 +39,9 @@
 		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Vale CMS',
+			cost: 'Free',
 			body: 'The engine itself, as tools an assistant can call — so a rule it writes gets compiled, tested, and costed before it reaches your repository.',
-			href: '/cms#mcp',
+			href: '/agents#mcp',
 			cta: 'What it can check',
 			external: false
 		}
@@ -104,12 +104,8 @@
 			</div>
 			<CodeBlock html={installHtml} code={install} class="mt-3" />
 			<p class="mt-3 text-sm text-muted-foreground">
-				The skills and the hook need nothing but the Vale binary. The MCP server is the one paid
-				piece &mdash; it runs on <a
-					href="/cms"
-					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 hover:text-lime-600 dark:hover:text-lime-400"
-					>Vale CMS</a
-				>, and everything else works without it.
+				All three need nothing but the Vale binary. The MCP server is in it, as
+				<code class="font-mono">vale mcp</code>.
 			</p>
 		</div>
 	</div>

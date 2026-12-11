@@ -48,9 +48,9 @@ BasedOnStyles = Commits, SevenRules`
 		lang: 'json',
 		code: `{
   "mcpServers": {
-    "vale-cms": {
-      "type": "http",
-      "url": "https://api.vale.sh/mcp"
+    "vale": {
+      "command": "vale",
+      "args": ["mcp"]
     }
   }
 }`

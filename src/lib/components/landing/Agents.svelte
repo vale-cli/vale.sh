@@ -26,7 +26,7 @@
 		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Vale CMS',
+			cost: 'Free',
 			href: '/agents#mcp',
 			body: 'The engine as tools, so a rule the assistant writes is compiled and tested before you see it.'
 		}

@@ -36,7 +36,7 @@
 		<h2 class="text-sm font-semibold">Get started</h2>
 		<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 			In Claude Code, install the plugin&mdash;the second command restarts the session, which is
-			what registers the linting hook and the MCP server alongside the skills:
+			what registers the linting hook alongside the skills:
 		</p>
 		<CodeBlock html={data.installHtml} code={data.install} class="mt-3" />
 		<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -71,9 +71,9 @@
 		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
 			Want the engine itself rather than the CLI&mdash;scaffolding rules, auditing a style, diffing
 			a rule change across a corpus? That is what
-			<a href="/cms" class="font-medium text-lime-600 hover:underline dark:text-lime-400"
-				>Vale CMS</a
-			> and its MCP server are for. These skills stay on the command line.
+			<a href="/agents#mcp" class="font-medium text-lime-600 hover:underline dark:text-lime-400"
+				>the MCP server</a
+			> is for. These skills stay on the command line.
 		</p>
 	</div>
 
