@@ -7,9 +7,22 @@
 	import Copy from 'lucide-svelte/icons/copy';
 	import Check from 'lucide-svelte/icons/check';
 	import packages from '$lib/data/packages.json';
+	import Gauge from '$lib/components/tools/Gauge.svelte';
 	import ToolPage from '$lib/components/tools/ToolPage.svelte';
+	import * as Accordion from '$lib/components/ui/accordion';
+	import { Button, buttonVariants } from '$lib/components/ui/button';
+	import * as Select from '$lib/components/ui/select';
+	import { Textarea } from '$lib/components/ui/textarea';
 	import { tool } from '$lib/tools';
-	import { audit, readable, type Audit, type Finding, type Subject } from '$lib/tools/audit';
+	import {
+		audit,
+		readable,
+		report,
+		type Audit,
+		type Finding,
+		type Subject
+	} from '$lib/tools/audit';
+	import { cn } from '$lib/utils';
 
 	// Only a package with rules has an archive staged for the browser.
 	const choices = packages.filter((p) => p.rules.length).map((p) => p.name);
@@ -19,8 +32,7 @@
 	let running = $state(false);
 	let failure = $state('');
 	let result = $state<Audit | null>(null);
-	let kind = $state<'all' | Finding['kind']>('all');
-	// A large style can have hundreds of findings of one kind.
+	// A large style can have hundreds of findings of one check.
 	const FIRST = 25;
 	let open = $state<Record<string, boolean>>({});
 
@@ -28,6 +40,12 @@
 	let last: Subject | null = null;
 	let sample = $state('');
 	let format = $state('md');
+	const formats = [
+		{ id: 'md', label: 'Markdown' },
+		{ id: 'adoc', label: 'AsciiDoc' },
+		{ id: 'rst', label: 'reStructuredText' },
+		{ id: 'txt', label: 'Plain text' }
+	];
 	const SLOWEST = 15;
 	// An earlier copy of the style, to compare with over the sample.
 	let baseline = $state<Subject['baseline'] | null>(null);
@@ -40,7 +58,6 @@
 		running = true;
 		failure = '';
 		result = null;
-		kind = 'all';
 		open = {};
 		try {
 			result = await audit(what);
@@ -61,10 +78,12 @@
 		});
 	}
 
-	function baselinePackage() {
-		if (!baselinePick) return;
-		baseline = { packages: [`/wasm/packages/${baselinePick}.zip`] };
-		baselineName = `${baselinePick}, as published`;
+	// A select has no empty value, so "nothing" is a value of its own.
+	const NONE = 'none';
+	function baselinePackage(pick: string) {
+		baselinePick = pick === NONE ? '' : pick;
+		baseline = baselinePick ? { packages: [`/wasm/packages/${baselinePick}.zip`] } : null;
+		baselineName = baselinePick ? `${baselinePick}, as published` : '';
 	}
 
 	async function baselineFolder(event: Event) {
@@ -160,30 +179,17 @@
 		if (name) runPackage(choices.find((c) => c.toLowerCase() === name.toLowerCase()) ?? '');
 	});
 
-	const kinds = [
-		{
-			id: 'upgrade',
-			title: 'Upgrades',
-			about:
-				'What the style does by hand that Vale now does itself, and what lets it change safely: a declared Vale version and test cases.'
-		},
-		{
-			id: 'correctness',
-			title: 'Correctness',
-			about: 'Rules that compile and don’t match what they mean to.'
-		},
-		{ id: 'performance', title: 'Performance', about: 'What the style costs to load and to run.' },
-		{ id: 'audit', title: 'Unread', about: 'Rules the audit could not read.' }
-	] as const;
+	const categories = $derived(result ? report(result) : []);
 
-	const groups = $derived(
-		kinds
-			.map((k) => ({ ...k, findings: (result?.findings ?? []).filter((f) => f.kind === k.id) }))
-			.filter((g) => g.findings.length && (kind === 'all' || kind === g.id))
-	);
-	const present = $derived(
-		kinds.filter((k) => (result?.findings ?? []).some((f) => f.kind === k.id))
-	);
+	// A defect is a failure; an upgrade or a cost is room to improve.
+	const tones = {
+		upgrade: 'average',
+		correctness: 'fail',
+		performance: 'average',
+		audit: 'unread'
+	} as const;
+
+	const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 	// The findings name code in backticks, as the MCP tool's answers do.
 	const parts = (text: string) => text.split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
@@ -217,8 +223,11 @@
 		}
 	];
 
-	const button =
-		'inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors focus-within:ring-2 focus-within:ring-lime-500/40 hover:border-lime-500/40 hover:bg-muted/60';
+	// A file input's label, dressed as an outline button.
+	const upload = cn(
+		buttonVariants({ variant: 'outline' }),
+		'cursor-pointer focus-within:ring-1 focus-within:ring-ring'
+	);
 </script>
 
 {#snippet prose(text: string)}
@@ -229,6 +238,192 @@
 	{/each}
 {/snippet}
 
+<!-- The report's marks: a triangle, a square, and a circle, so a band reads
+     without its color. -->
+{#snippet mark(tone: 'fail' | 'average' | 'pass' | 'unread')}
+	{#if tone === 'fail'}
+		<svg
+			viewBox="0 0 12 12"
+			class="h-3 w-3 shrink-0 text-red-600 dark:text-red-400"
+			aria-hidden="true"><path d="M6 1 11.5 11H.5z" fill="currentColor" /></svg
+		>
+	{:else if tone === 'average'}
+		<span class="h-2.5 w-2.5 shrink-0 bg-amber-500" aria-hidden="true"></span>
+	{:else if tone === 'pass'}
+		<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lime-500" aria-hidden="true"></span>
+	{:else}
+		<span
+			class="h-2.5 w-2.5 shrink-0 rounded-full border border-muted-foreground"
+			aria-hidden="true"
+		></span>
+	{/if}
+{/snippet}
+
+{#snippet finding(f: Finding)}
+	<li class="flex flex-col gap-2 p-4">
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+			<span class="font-mono text-sm font-medium">
+				{f.rule || `${f.rules?.length ?? 'Several'} rules`}
+			</span>
+			{#if f.since}
+				<span
+					class="rounded-full border border-lime-500/40 px-2 py-0.5 font-mono text-[11px] font-medium text-lime-600 dark:text-lime-400"
+					title="The fix needs this Vale version or later.">Vale ≥ {f.since}</span
+				>
+			{/if}
+			{#if f.costMs}
+				<span class="font-mono text-xs tabular-nums text-muted-foreground"
+					>{f.costMs.toFixed(2)} ms on the sample</span
+				>
+			{/if}
+			{#if f.raisesFloor}
+				<span
+					class="rounded-full border border-amber-500/40 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400"
+					title="The package declares an older Vale than this fix needs.">raises the floor</span
+				>
+			{/if}
+			{#if f.link}
+				<a
+					href={f.link}
+					target="_blank"
+					rel="noreferrer"
+					class="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-lime-600 dark:hover:text-lime-400"
+				>
+					Docs <ExternalLink class="h-3 w-3" aria-hidden="true" />
+				</a>
+			{/if}
+		</div>
+		<p class="text-sm text-foreground">{@render prose(f.reason)}</p>
+		<p class="text-sm text-muted-foreground">{@render prose(f.fix)}</p>
+		{#if f.rules?.length}
+			<details class="text-sm text-muted-foreground">
+				<summary class="cursor-pointer hover:text-foreground">The rules</summary>
+				<p class="mt-2 font-mono text-xs leading-relaxed">{f.rules.join(', ')}</p>
+			</details>
+		{/if}
+	</li>
+{/snippet}
+
+<!-- Timing needs text to lint, which the audit otherwise never reads. -->
+{#snippet timing(result: Audit)}
+	<div class="mt-8 rounded-lg border border-border p-4">
+		<h4 class="font-semibold">Time it over a sample</h4>
+		<p class="mt-1 text-sm text-muted-foreground">
+			Paste a document the style is meant for to see what each rule costs on it.
+		</p>
+		<Textarea
+			bind:value={sample}
+			rows={4}
+			aria-label="A sample document"
+			placeholder="A page of your documentation…"
+			class="mt-3 font-mono"
+		/>
+		<div class="mt-3 flex flex-wrap items-center gap-3">
+			<Select.Root type="single" value={format} onValueChange={(v) => (format = v)}>
+				<Select.Trigger class="w-44" aria-label="The sample's format">
+					{formats.find((f) => f.id === format)?.label}
+				</Select.Trigger>
+				<Select.Content>
+					<Select.Group>
+						{#each formats as f (f.id)}
+							<Select.Item value={f.id} label={f.label} />
+						{/each}
+					</Select.Group>
+				</Select.Content>
+			</Select.Root>
+			<span class="text-sm text-muted-foreground">against</span>
+			<Select.Root type="single" value={baselinePick || NONE} onValueChange={baselinePackage}>
+				<Select.Trigger class="w-56" aria-label="An earlier copy of the style, from the library">
+					{baselinePick ? `${baselinePick}, as published` : 'nothing'}
+				</Select.Trigger>
+				<Select.Content>
+					<Select.Group>
+						<Select.Item value={NONE} label="nothing" />
+						{#each choices as name}
+							<Select.Item value={name} label="{name}, as published" />
+						{/each}
+					</Select.Group>
+				</Select.Content>
+			</Select.Root>
+			<label class={upload}>
+				<FolderUp aria-hidden="true" />
+				{baseline?.files ? baselineName : 'an earlier folder'}
+				<input type="file" webkitdirectory multiple class="sr-only" onchange={baselineFolder} />
+			</label>
+			<Button onclick={time} disabled={!sample.trim()}>Time each rule</Button>
+		</div>
+
+		{#if result.compared}
+			{@const c = result.compared}
+			<p class="mt-4 text-sm text-foreground">
+				{c.beforeMs.toFixed(1)} ms before, {c.afterMs.toFixed(1)} ms now, to lint the sample.
+			</p>
+			<table class="mt-3 w-full text-sm">
+				<thead class="text-left text-xs text-muted-foreground">
+					<tr>
+						<th class="py-1 font-medium">Rule</th>
+						<th class="py-1 text-right font-medium">Before</th>
+						<th class="py-1 text-right font-medium">Now</th>
+						<th class="py-1 pl-4 font-medium">Alerts</th>
+						<th class="py-1 text-right font-medium">Lines</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-border">
+					{#each c.rules.slice(0, SLOWEST) as r (r.rule)}
+						<tr>
+							<td class="py-1.5 font-mono">{r.rule}</td>
+							<td class="py-1.5 text-right tabular-nums">{r.beforeMs.toFixed(2)} ms</td>
+							<td class="py-1.5 text-right tabular-nums">{r.afterMs.toFixed(2)} ms</td>
+							<td
+								class="py-1.5 pl-4 {r.sameAlerts
+									? 'text-muted-foreground'
+									: 'text-amber-600 dark:text-amber-400'}"
+							>
+								{r.sameAlerts ? 'the same' : `${r.afterAlerts}, was ${r.beforeAlerts}`}
+							</td>
+							<td class="py-1.5 text-right tabular-nums text-muted-foreground">
+								{r.beforeLines === r.afterLines
+									? r.afterLines
+									: `${r.beforeLines} → ${r.afterLines}`}
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
+
+		{#if result.measured}
+			{@const m = result.measured}
+			<dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+				{#each [{ v: `${m.compileFloorMs.toFixed(1)} ms`, l: 'to compile the style' }, { v: `${m.lintMs.toFixed(1)} ms`, l: `to lint ${m.sampleBytes.toLocaleString('en-US')} bytes` }, ...(m.fixableMs ? [{ v: `${m.fixableMs.toFixed(1)} ms`, l: 'in rules with a speed fix' }] : []), ...(m.idle ? [{ v: String(m.idle), l: `${m.idle === 1 ? 'rule' : 'rules'} never ran on it` }] : [])] as s (s.l)}
+					<div class="border-t border-border pt-2">
+						<dd class="font-mono text-lg tabular-nums">{s.v}</dd>
+						<dt class="text-xs text-muted-foreground">{s.l}</dt>
+					</div>
+				{/each}
+			</dl>
+			<table class="mt-4 w-full text-sm">
+				<thead class="text-left text-xs text-muted-foreground">
+					<tr>
+						<th class="py-1 font-medium">Rule</th>
+						<th class="py-1 text-right font-medium">Time</th>
+						<th class="py-1 text-right font-medium">Alerts</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-border">
+					{#each m.rules.filter((r) => r.lintMs > 0).slice(0, SLOWEST) as r (r.rule)}
+						<tr>
+							<td class="py-1.5 font-mono">{r.rule}</td>
+							<td class="py-1.5 text-right tabular-nums">{r.lintMs.toFixed(2)} ms</td>
+							<td class="py-1.5 text-right tabular-nums">{r.alerts}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
+	</div>
+{/snippet}
+
 <ToolPage
 	tool={page}
 	wide
@@ -236,24 +431,27 @@
 	{faq}
 >
 	<div class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center">
-		<select
-			aria-label="A package from the library"
-			bind:value={chosen}
-			onchange={() => runPackage(chosen)}
-			class="h-10 flex-1 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
-		>
-			<option value="" disabled>A package from the library…</option>
-			{#each choices as name}
-				<option value={name}>{name}</option>
-			{/each}
-		</select>
-		<label class={button}>
-			<FolderUp class="h-4 w-4" aria-hidden="true" />
+		<Select.Root type="single" value={chosen} onValueChange={runPackage}>
+			<Select.Trigger class="h-10 flex-1" aria-label="A package from the library">
+				{#if chosen}{chosen}{:else}
+					<span class="text-muted-foreground">A package from the library…</span>
+				{/if}
+			</Select.Trigger>
+			<Select.Content>
+				<Select.Group>
+					{#each choices as name}
+						<Select.Item value={name} label={name} />
+					{/each}
+				</Select.Group>
+			</Select.Content>
+		</Select.Root>
+		<label class={cn(upload, 'h-10')}>
+			<FolderUp aria-hidden="true" />
 			Your styles folder
 			<input type="file" webkitdirectory multiple class="sr-only" onchange={runFolder} />
 		</label>
-		<label class={button}>
-			<FileArchive class="h-4 w-4" aria-hidden="true" />
+		<label class={cn(upload, 'h-10')}>
+			<FileArchive aria-hidden="true" />
 			A .zip
 			<input type="file" accept=".zip,application/zip" class="sr-only" onchange={runZip} />
 		</label>
@@ -269,267 +467,133 @@
 				{failure}
 			</p>
 		{:else if result}
-			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<h2 class="text-lg font-semibold">
-					{subject}
-					<span class="ml-1 text-sm font-normal text-muted-foreground">
-						{result.rulesAudited}
-						{result.rulesAudited === 1 ? 'rule' : 'rules'}, {result.count}
-						{result.count === 1 ? 'finding' : 'findings'}
-					</span>
-				</h2>
-				{#if needs}
-					<p class="text-sm text-muted-foreground">
-						{#if declared}
-							Declares Vale ≥ {declared}: {result.vale?.withinFloor ?? 0} of the upgrades fit that, and
-							{result.vale?.raiseFloor ?? 0} need up to Vale ≥ {needs}.
-						{:else}
-							The upgrades need Vale ≥ {needs}.
-						{/if}
-					</p>
-				{/if}
-			</div>
-
-			{#if result.vale?.byVersion?.length}
-				<ul class="mt-4 flex flex-wrap gap-2">
-					{#each result.vale.byVersion as v (v.version)}
-						<li
-							class="rounded-lg border border-border px-3 py-2 text-sm"
-							title="What this release of Vale offers the style."
-						>
-							<span class="font-mono font-medium text-lime-600 dark:text-lime-400"
-								>Vale {v.version}</span
-							>
-							<span class="text-muted-foreground">
-								{v.fixes}
-								{v.fixes === 1 ? 'fix' : 'fixes'}{#if v.rules}, {v.rules}
-									{v.rules === 1 ? 'rule' : 'rules'}{/if}
-							</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-
-			<!-- Timing needs text to lint, which the audit otherwise never reads. -->
-			<section class="mt-6 rounded-lg border border-border p-4">
-				<h3 class="font-semibold">Time it over a sample</h3>
-				<p class="mt-1 text-sm text-muted-foreground">
-					Paste a document the style is meant for to see what each rule costs on it.
-				</p>
-				<textarea
-					bind:value={sample}
-					rows={4}
-					aria-label="A sample document"
-					placeholder="A page of your documentation…"
-					class="mt-3 w-full rounded-lg border border-border bg-background p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
-				></textarea>
-				<div class="mt-3 flex flex-wrap items-center gap-3">
-					<select
-						aria-label="The sample's format"
-						bind:value={format}
-						class="h-9 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
-					>
-						<option value="md">Markdown</option>
-						<option value="adoc">AsciiDoc</option>
-						<option value="rst">reStructuredText</option>
-						<option value="txt">Plain text</option>
-					</select>
-					<span class="text-sm text-muted-foreground">against</span>
-					<select
-						aria-label="An earlier copy of the style, from the library"
-						bind:value={baselinePick}
-						onchange={baselinePackage}
-						class="h-9 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-lime-500/50 focus:outline-none focus:ring-2 focus:ring-lime-500/20"
-					>
-						<option value="">nothing</option>
-						{#each choices as name}
-							<option value={name}>{name}, as published</option>
-						{/each}
-					</select>
-					<label
-						class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm text-foreground transition-colors focus-within:ring-2 focus-within:ring-lime-500/40 hover:border-lime-500/40 hover:bg-muted/60"
-					>
-						<FolderUp class="h-4 w-4" aria-hidden="true" />
-						{baseline?.files ? baselineName : 'an earlier folder'}
-						<input type="file" webkitdirectory multiple class="sr-only" onchange={baselineFolder} />
-					</label>
-					<button
-						type="button"
-						onclick={time}
-						disabled={!sample.trim()}
-						class="inline-flex h-9 items-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-lime-500/40 hover:bg-muted/60 disabled:opacity-50"
-					>
-						Time each rule
-					</button>
-				</div>
-
-				{#if result.compared}
-					{@const c = result.compared}
-					<p class="mt-4 text-sm text-foreground">
-						{c.beforeMs.toFixed(1)} ms before, {c.afterMs.toFixed(1)} ms now, to lint the sample.
-					</p>
-					<table class="mt-3 w-full text-sm">
-						<thead class="text-left text-xs text-muted-foreground">
-							<tr>
-								<th class="py-1 font-medium">Rule</th>
-								<th class="py-1 text-right font-medium">Before</th>
-								<th class="py-1 text-right font-medium">Now</th>
-								<th class="py-1 pl-4 font-medium">Alerts</th>
-								<th class="py-1 text-right font-medium">Lines</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-border">
-							{#each c.rules.slice(0, SLOWEST) as r (r.rule)}
-								<tr>
-									<td class="py-1.5 font-mono">{r.rule}</td>
-									<td class="py-1.5 text-right tabular-nums">{r.beforeMs.toFixed(2)} ms</td>
-									<td class="py-1.5 text-right tabular-nums">{r.afterMs.toFixed(2)} ms</td>
-									<td
-										class="py-1.5 pl-4 {r.sameAlerts
-											? 'text-muted-foreground'
-											: 'text-amber-600 dark:text-amber-400'}"
-									>
-										{r.sameAlerts ? 'the same' : `${r.afterAlerts}, was ${r.beforeAlerts}`}
-									</td>
-									<td class="py-1.5 text-right tabular-nums text-muted-foreground">
-										{r.beforeLines === r.afterLines
-											? r.afterLines
-											: `${r.beforeLines} → ${r.afterLines}`}
-									</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				{/if}
-
-				{#if result.measured}
-					{@const m = result.measured}
-					<p class="mt-4 text-sm text-muted-foreground">
-						{m.compileFloorMs.toFixed(1)} ms to compile the style, then {m.lintMs.toFixed(1)} ms to lint
-						{m.sampleBytes.toLocaleString('en-US')} bytes.
-						{#if m.idle}{m.idle} {m.idle === 1 ? 'rule' : 'rules'} never ran on this sample.{/if}
-						{#if m.fixableMs}
-							{m.fixableMs.toFixed(1)} ms of that is in rules with a speed fix below.
-						{/if}
-					</p>
-					<table class="mt-3 w-full text-sm">
-						<thead class="text-left text-xs text-muted-foreground">
-							<tr>
-								<th class="py-1 font-medium">Rule</th>
-								<th class="py-1 text-right font-medium">Time</th>
-								<th class="py-1 text-right font-medium">Alerts</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-border">
-							{#each m.rules.filter((r) => r.lintMs > 0).slice(0, SLOWEST) as r (r.rule)}
-								<tr>
-									<td class="py-1.5 font-mono">{r.rule}</td>
-									<td class="py-1.5 text-right tabular-nums">{r.lintMs.toFixed(2)} ms</td>
-									<td class="py-1.5 text-right tabular-nums">{r.alerts}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				{/if}
-			</section>
-
-			{#if result.count === 0}
-				<p
-					class="mt-4 rounded-xl border border-border bg-muted/30 p-10 text-center text-muted-foreground"
+			<article class="rounded-xl border border-border bg-card">
+				<header
+					class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-6 py-4"
 				>
-					Nothing to change.
-				</p>
-			{:else}
-				<div class="mt-4 flex flex-wrap items-center gap-2">
-					{#each [{ id: 'all', title: 'All' }, ...present] as k}
-						<button
-							type="button"
-							onclick={() => (kind = k.id as typeof kind)}
-							class="rounded-full border px-3 py-1 text-sm font-medium transition-colors {kind ===
-							k.id
-								? 'border-lime-500/50 bg-lime-500/10 text-lime-600 dark:text-lime-400'
-								: 'border-border text-muted-foreground hover:border-lime-500/40 hover:text-foreground'}"
-						>
-							{k.title}
-						</button>
-					{/each}
-				</div>
+					<h2 class="font-semibold">{subject}</h2>
+					<p class="text-sm text-muted-foreground">
+						{count(result.rulesAudited, 'rule')} audited · {count(result.count, 'finding')}
+					</p>
+				</header>
 
-				{#each groups as group (group.id)}
-					<section class="mt-8">
-						<h3 class="font-semibold">
-							{group.title}
-							<span class="ml-1 text-sm font-normal text-muted-foreground"
-								>{group.findings.length}</span
+				<!-- Every score at a glance; each jumps to its category. -->
+				<nav aria-label="Scores" class="flex flex-wrap justify-center gap-x-10 gap-y-6 px-6 pt-8">
+					{#each categories as c (c.id)}
+						{#if c.score !== undefined}
+							<a
+								href="#audit-{c.id}"
+								class="flex w-24 flex-col items-center gap-2 rounded-lg text-center text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 							>
-						</h3>
-						<p class="mt-1 text-sm text-muted-foreground">{group.about}</p>
-						<ul class="mt-3 divide-y divide-border rounded-lg border border-border">
-							{#each open[group.id] ? group.findings : group.findings.slice(0, FIRST) as f}
-								<li class="flex flex-col gap-2 p-4">
-									<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-										<span class="font-mono text-sm font-medium">
-											{f.rule || `${f.rules?.length ?? 'Several'} rules`}
-										</span>
-										{#if f.check || f.costClass}
-											<span class="font-mono text-xs text-muted-foreground"
-												>{f.check || f.costClass}</span
+								<Gauge score={c.score} />
+								{c.title}
+							</a>
+						{/if}
+					{/each}
+				</nav>
+				<p
+					class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-6 pt-6 font-mono text-xs text-muted-foreground"
+				>
+					<span class="inline-flex items-center gap-1.5">{@render mark('fail')} 0–49</span>
+					<span class="inline-flex items-center gap-1.5">{@render mark('average')} 50–89</span>
+					<span class="inline-flex items-center gap-1.5">{@render mark('pass')} 90–100</span>
+				</p>
+				<p class="px-6 pb-8 pt-2 text-center text-xs text-muted-foreground">
+					A score is the share of the style’s rules with nothing to change.
+				</p>
+
+				{#each categories as c (c.id)}
+					<section id="audit-{c.id}" class="scroll-mt-24 border-t border-border px-6 py-10">
+						<div class="flex flex-col items-center text-center">
+							{#if c.score !== undefined}
+								<Gauge score={c.score} size="lg" />
+							{/if}
+							<h3 class="mt-3 text-xl font-semibold">{c.title}</h3>
+							<p class="mt-1 max-w-xl text-sm text-muted-foreground">{c.about}</p>
+							{#if c.clear !== undefined}
+								<p class="mt-2 font-mono text-xs text-muted-foreground">
+									{c.clear} of {count(result.rulesAudited, 'rule')} clear
+								</p>
+							{/if}
+						</div>
+
+						{#if c.id === 'upgrade' && needs}
+							<p class="mt-6 text-center text-sm text-muted-foreground">
+								{#if declared}
+									Declares Vale ≥ {declared}: {result.vale?.withinFloor ?? 0} of the upgrades fit that,
+									and
+									{result.vale?.raiseFloor ?? 0} need up to Vale ≥ {needs}.
+								{:else}
+									The upgrades need Vale ≥ {needs}.
+								{/if}
+							</p>
+							{#if result.vale?.byVersion?.length}
+								<ul class="mt-3 flex flex-wrap justify-center gap-2">
+									{#each result.vale.byVersion as v (v.version)}
+										<li
+											class="rounded-lg border border-border px-3 py-2 text-sm"
+											title="What this release of Vale offers the style."
+										>
+											<span class="font-mono font-medium text-lime-600 dark:text-lime-400"
+												>Vale {v.version}</span
 											>
-										{/if}
-										{#if f.since}
-											<span
-												class="rounded-full border border-lime-500/40 px-2 py-0.5 font-mono text-[11px] font-medium text-lime-600 dark:text-lime-400"
-												title="The fix needs this Vale version or later.">Vale ≥ {f.since}</span
-											>
-										{/if}
-										{#if f.costMs}
-											<span class="font-mono text-xs tabular-nums text-muted-foreground"
-												>{f.costMs.toFixed(2)} ms on the sample</span
-											>
-										{/if}
-										{#if f.raisesFloor}
-											<span
-												class="rounded-full border border-amber-500/40 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400"
-												title="The package declares an older Vale than this fix needs."
-												>raises the floor</span
-											>
-										{/if}
-										{#if f.link}
-											<a
-												href={f.link}
-												target="_blank"
-												rel="noreferrer"
-												class="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-lime-600 dark:hover:text-lime-400"
-											>
-												Docs <ExternalLink class="h-3 w-3" aria-hidden="true" />
-											</a>
-										{/if}
-									</div>
-									<p class="text-sm text-foreground">{@render prose(f.reason)}</p>
-									<p class="text-sm text-muted-foreground">{@render prose(f.fix)}</p>
-									{#if f.rules?.length}
-										<details class="text-sm text-muted-foreground">
-											<summary class="cursor-pointer hover:text-foreground">The rules</summary>
-											<p class="mt-2 font-mono text-xs leading-relaxed">{f.rules.join(', ')}</p>
-										</details>
-									{/if}
-								</li>
-							{/each}
-						</ul>
-						{#if group.findings.length > FIRST && !open[group.id]}
-							<button
-								type="button"
-								onclick={() => (open[group.id] = true)}
-								class="mt-3 text-sm font-medium text-lime-600 hover:underline dark:text-lime-400"
-							>
-								Show all {group.findings.length}
-							</button>
+											<span class="text-muted-foreground">
+												{count(v.fixes, 'fix', 'fixes')}{#if v.rules}, {count(v.rules, 'rule')}{/if}
+											</span>
+										</li>
+									{/each}
+								</ul>
+							{/if}
+						{/if}
+
+						{#if c.id === 'performance'}
+							{@render timing(result)}
+						{/if}
+
+						{#if c.rows.length}
+							<Accordion.Root type="multiple" class="mt-8 border-t border-border">
+								{#each c.rows as row (row.id)}
+									{@const key = `${c.id}:${row.id}`}
+									<Accordion.Item value={key}>
+										<Accordion.Trigger level={4} class="gap-3 py-3 hover:no-underline">
+											<span class="flex min-w-0 flex-1 items-center gap-3 text-left">
+												{@render mark(tones[c.id])}
+												<span class="truncate font-mono text-sm">{row.id}</span>
+												<span class="ml-auto shrink-0 text-xs font-normal text-muted-foreground">
+													{count(row.rules, 'rule')}
+												</span>
+											</span>
+										</Accordion.Trigger>
+										<Accordion.Content>
+											<ul class="divide-y divide-border rounded-lg border border-border">
+												{#each open[key] ? row.findings : row.findings.slice(0, FIRST) as f}
+													{@render finding(f)}
+												{/each}
+											</ul>
+											{#if row.findings.length > FIRST && !open[key]}
+												<Button
+													variant="link"
+													class="mt-2 h-auto p-0"
+													onclick={() => (open[key] = true)}
+												>
+													Show all {row.findings.length}
+												</Button>
+											{/if}
+										</Accordion.Content>
+									</Accordion.Item>
+								{/each}
+							</Accordion.Root>
+						{:else}
+							<p class="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+								{@render mark('pass')} Nothing to change.
+							</p>
 						{/if}
 					</section>
 				{/each}
-			{/if}
+			</article>
+
 			{#if result.findings.some((f) => f.kind === 'upgrade' || f.kind === 'correctness')}
-				<section class="mt-10 rounded-lg border border-border p-4">
+				<section class="mt-10 rounded-xl border border-border p-6">
 					<h3 class="flex items-center gap-2 font-semibold">
 						<Bot class="h-4 w-4 text-lime-600 dark:text-lime-400" aria-hidden="true" />
 						Fix it with an agent
@@ -554,17 +618,13 @@ gemini mcp add vale vale mcp</pre>
 
 					<div class="mt-4 flex items-center justify-between gap-3">
 						<p class="text-sm font-medium">2. Give it this</p>
-						<button
-							type="button"
-							onclick={copyPrompt}
-							class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:border-lime-500/40 hover:bg-muted/60"
-						>
+						<Button variant="outline" size="sm" onclick={copyPrompt}>
 							{#if copied}
-								<Check class="h-3.5 w-3.5" aria-hidden="true" /> Copied
+								<Check aria-hidden="true" /> Copied
 							{:else}
-								<Copy class="h-3.5 w-3.5" aria-hidden="true" /> Copy
+								<Copy aria-hidden="true" /> Copy
 							{/if}
-						</button>
+						</Button>
 					</div>
 					<pre
 						class="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-mono text-xs leading-relaxed text-foreground">{prompt}</pre>
