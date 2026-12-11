@@ -1106,6 +1106,690 @@
     "valeVersion": ""
   },
   {
+    "name": "AvoidAIWriting",
+    "description": "Flags common AI-writing patterns, generated from the avoid-ai-writing detector's pattern tables, with per-rule coverage and a measured false-positive rate.",
+    "homepage": "https://github.com/conorbronsdon/avoid-ai-writing/tree/main/vale",
+    "url": "https://github.com/conorbronsdon/avoid-ai-writing/releases/latest/download/AvoidAIWriting.zip",
+    "logo": "https://github.com/conorbronsdon.png",
+    "tags": [
+      "style",
+      "ai"
+    ],
+    "host": "github",
+    "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
+    "repo": "conorbronsdon/avoid-ai-writing",
+    "rules": [
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase01",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase02",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase03",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase04",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase05",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase06",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase07",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase08",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase09",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "boilerplate.Phrase10",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Boilerplate phrase repeated %d times in the file.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "ChatbotArtifacts",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Chatbot artifact: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "CitationMarkup",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Chatbot citation markup leak: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "ConfidenceStacking",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Confidence stacking: %d calibration phrases in the file. The detector flags three or more.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "CrowdContrast",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Dramatized crowd contrast: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "CutoffDisclaimers",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Cutoff disclaimer: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "DevBlogBoilerplate",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Dev-blog boilerplate: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "EngagementBait",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Engagement-bait closer: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "FakeCasualProps",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Fake-casual prop: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "FalseConcession",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "False concession: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Fillers",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Filler phrase: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "FormulaicOpeners",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Formulaic opener: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "FutureNarrative",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Generic future narrative: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "GenericConclusions",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Generic conclusion: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "HedgeStack",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Hedge-stacked prediction: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "HollowIntensifiers",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Hollow intensifier: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "LaunchIntros",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Launch-copy introduction: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "LessMoreReframe",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "\"Less like X, more like Y\" reframe: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "LetsOpeners",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "\"Let's\" opener: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "LingeringAttention",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Lingering-attention claim: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "NegationChain",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Negation chain: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "NegativeParallelism",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Negative parallelism: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "NoveltyInflation",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Novelty inflation: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.BestInClass",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Compelling",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Dynamic",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Dynamics",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Effective",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Effectively",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Exceptional",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Exceptionally",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Innovation",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Innovative",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Instrumental",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Remarkable",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Remarkably",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Scalability",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Scalable",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Significant",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Significantly",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Sophisticated",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.StateOfTheArt",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Unprecedented",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.Verbatim",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "overuse.WorldClass",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "summary",
+        "message": "Overused word: this Tier 3 term appears %d times in the file. The detector flags it at three or more uses in a short text.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "ParentheticalHedges",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Parenthetical hedge: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "PerformedInsight",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Performed-insight phrase: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Placeholders",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Unfilled placeholder: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "RealActualInflation",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "\"Real/actual\" inflation: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "ReasoningArtifacts",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Reasoning artifact: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "RhetoricalQuestions",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Rhetorical question: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "SignificanceInflation",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Significance inflation: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "SpeculativeOpeners",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Speculative scenario opener: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "StockReactions",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Stock reaction framing: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Sycophancy",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Sycophantic tone: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "TemplatePhrases",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Template phrase: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Tier1Clarity",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Wordiness: try %s instead of '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Tier1Phrases",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "AI vocabulary: try %s instead of '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Tier1Vocabulary",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "AI vocabulary: try %s instead of '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Tier2Vocabulary",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Word cluster vocabulary: '%s'. The detector flags this only alongside another Tier 2 word in the same paragraph.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "TradeoffFreePromise",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tradeoff-free promise: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "Transitions",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "AI transition: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "UnnecessaryHyphenation",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Unnecessary hyphenation: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "UTMSource",
+        "extends": "existence",
+        "level": "error",
+        "scope": "raw",
+        "message": "AI-tool URL parameter: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
+        "name": "VagueAttribution",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Vague attribution: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.24.0"
+  },
+  {
     "name": "Changelog",
     "description": "Changelogs in the Keep a Changelog format: release headings, ISO dates, the six change types, and vague entries, with an opt-in style for release-note tone.",
     "homepage": "https://github.com/jdkato/changelog",
@@ -2888,6 +3572,167 @@
     "valeVersion": ""
   },
   {
+    "name": "Espanol",
+    "description": "Software documentation in Spanish: tú and usted mixed in one file, project glossaries (Kubernetes, MDN, OpenTelemetry), calques from English and filler phrases.",
+    "homepage": "https://github.com/juanfranbrv/vale-espanol",
+    "url": "https://github.com/juanfranbrv/vale-espanol/releases/latest/download/Espanol.zip",
+    "logo": "https://github.com/juanfranbrv.png",
+    "tags": [
+      "style",
+      "spanish",
+      "localization"
+    ],
+    "host": "github",
+    "site": "juanfranbrv/vale-espanol",
+    "repo": "juanfranbrv/vale-espanol",
+    "rules": [
+      {
+        "style": "Espanol",
+        "name": "Calcos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Posible calco del inglés: valora '%s' en vez de '%s'.",
+        "link": ""
+      },
+      {
+        "style": "Espanol",
+        "name": "MismoAnaforico",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "'%s' hace de pronombre: usa «su», «este» o repite el nombre.",
+        "link": ""
+      },
+      {
+        "style": "Espanol",
+        "name": "Relleno",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Relleno: la frase funciona sin '%s'.",
+        "link": ""
+      },
+      {
+        "style": "Espanol",
+        "name": "TitulosMayusculas",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "heading",
+        "message": "Título con mayúsculas al estilo inglés: '%s'. En español, solo la primera palabra y los nombres propios.",
+        "link": "https://www.rae.es/dpd/may%C3%BAsculas"
+      },
+      {
+        "style": "Espanol",
+        "name": "Tratamiento",
+        "extends": "consistency",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tratamiento mezclado: '%s' no es el tratamiento que el texto usa primero. Unifica según la norma del proyecto.",
+        "link": ""
+      },
+      {
+        "style": "Espanol",
+        "name": "VerbosOcultos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Usa el verbo: '%s' en vez de '%s'.",
+        "link": ""
+      },
+      {
+        "style": "Espanol",
+        "name": "YO",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Casi siempre basta '%s' en vez de '%s'. Si hacen falta las tres opciones, dilo: «A, B o las dos».",
+        "link": ""
+      },
+      {
+        "style": "EspanolKubernetes",
+        "name": "Objetos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Glosario de Kubernetes: el objeto se escribe '%s', no '%s'.",
+        "link": "https://kubernetes.io/es/docs/contribute/localization_es/"
+      },
+      {
+        "style": "EspanolKubernetes",
+        "name": "Terminos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Glosario de Kubernetes: '%s' en vez de '%s'.",
+        "link": "https://kubernetes.io/es/docs/contribute/localization_es/"
+      },
+      {
+        "style": "EspanolMDN",
+        "name": "Terminos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Glosario de MDN: '%s' en vez de '%s'.",
+        "link": "https://github.com/mdn/translated-content/blob/main/docs/es/README.md"
+      },
+      {
+        "style": "EspanolMDN",
+        "name": "Titulos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "heading",
+        "message": "Título de MDN: '%s' en vez de '%s'.",
+        "link": "https://github.com/mdn/translated-content/blob/main/docs/es/README.md"
+      },
+      {
+        "style": "EspanolOTel",
+        "name": "Terminos",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Glosario de OpenTelemetry: '%s' en vez de '%s'.",
+        "link": "https://opentelemetry.io/es/docs/concepts/glossary/"
+      },
+      {
+        "style": "EspanolTu",
+        "name": "FormasUsted",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tratamiento de tú: '%s' es una forma de usted.",
+        "link": ""
+      },
+      {
+        "style": "EspanolTu",
+        "name": "ImperativoUsted",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tratamiento de tú: '%s' es un imperativo de usted.",
+        "link": ""
+      },
+      {
+        "style": "EspanolUsted",
+        "name": "FormasTu",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tratamiento de usted: '%s' es una forma de tú.",
+        "link": ""
+      }
+    ],
+    "assets": [
+      {
+        "kind": "vocabulary",
+        "name": "Espanol",
+        "accept": 15,
+        "reject": 0
+      }
+    ],
+    "valeVersion": ">=3.30.0"
+  },
+  {
     "name": "Fiction",
     "description": "Fiction: filter words, told emotions, stock phrases, and dialogue punctuation, with the rules of Elmore Leonard, Chuck Palahniuk, and Strunk's 1918 Elements of Style.",
     "homepage": "https://github.com/jdkato/fiction",
@@ -3730,8 +4575,8 @@
       {
         "style": "Harper",
         "name": "Addicting",
-        "extends": "existence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "When used as an adjective, `addictive` is the traditional and more f form.",
         "link": ""
@@ -3739,10 +4584,19 @@
       {
         "style": "Harper",
         "name": "AdjectiveDoubleDegree",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Did you mean the adjective on its own?",
+        "message": "Using `more` and the comparative form of the adjective together is redundant.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AdjectiveOfA",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The word `of` is not needed here.",
         "link": ""
       },
       {
@@ -3752,6 +4606,15 @@
         "level": "error",
         "scope": "text",
         "message": "This phrase comes from Latin, where `ad` means `to`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Ado",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Don't confuse the French/German `adieu`, meaning `farewell`, with the English `ado`, meaning `fuss`.",
         "link": ""
       },
       {
@@ -3820,10 +4683,10 @@
       {
         "style": "Harper",
         "name": "AllIntentsAndPurposes",
-        "extends": "existence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "The idiom is `for all intents and purposes`.",
+        "message": "The correct form is 'for all intents and purposes'.",
         "link": ""
       },
       {
@@ -3856,7 +4719,7 @@
       {
         "style": "Harper",
         "name": "AllReady",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use `already` before adjectives instead of the two-word phrase.",
@@ -3900,11 +4763,29 @@
       },
       {
         "style": "Harper",
+        "name": "AmazonNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to the various products of Amazon.com, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "AMeansToAnEnd",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "The correct idiom is `a means to an end`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Americas",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to North, Central, and South America, make sure to treat them as a proper noun.",
         "link": ""
       },
       {
@@ -3927,11 +4808,29 @@
       },
       {
         "style": "Harper",
+        "name": "AnA",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Incorrect indefinite article.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "AnAnother",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "Use `another` on its own.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AndIn",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Did you mean `and in`?",
         "link": ""
       },
       {
@@ -3990,6 +4889,33 @@
       },
       {
         "style": "Harper",
+        "name": "Anybody",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `anybody`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Anyhow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `anyhow`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Anywhere",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `anywhere`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "AOkHyphen",
         "extends": "existence",
         "level": "suggestion",
@@ -3999,11 +4925,56 @@
       },
       {
         "style": "Harper",
+        "name": "APart",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean 'a part of' (a piece belonging to) or 'apart from' (except for)?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ApartFrom",
         "extends": "sequence",
         "level": "warning",
         "scope": "text",
         "message": "Use `from` to spell `apart from`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AppleNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to Apple products and services, make sure to treat them as proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ArgumentToBeMade",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The phrase `argument to be made` is correct.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ArriveOnWeekday",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Add 'on' after 'arrive' when it is immediately followed by a weekday.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ArriveTo",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "If the noun is a destination, use 'at' or 'in' instead of 'to'.",
         "link": ""
       },
       {
@@ -4022,6 +4993,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Did you mean `evidenced`? The correct phrase uses the past participle of the verb `evidence`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AsFarAsIKnow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -4125,6 +5105,15 @@
       },
       {
         "style": "Harper",
+        "name": "ASomeTime",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Remove the indefinite article `a` before `some`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "AsOpposedTo",
         "extends": "existence",
         "level": "warning",
@@ -4135,10 +5124,28 @@
       {
         "style": "Harper",
         "name": "AspireTo",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use `aspire to` instead of `aspire for`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AsSoonAsPossible",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AsToInterrogative",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This construction requires `as to` instead of just `to`.",
         "link": ""
       },
       {
@@ -4215,6 +5222,15 @@
       },
       {
         "style": "Harper",
+        "name": "Australia",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to states, territories, and cities in Australia, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "AvoidAndAlso",
         "extends": "existence",
         "level": "suggestion",
@@ -4229,6 +5245,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Try to avoid offensive language.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AwaitFor",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`Await` and `for` are redundant when used together - use one or the other",
         "link": ""
       },
       {
@@ -4261,10 +5286,37 @@
       {
         "style": "Harper",
         "name": "AWhile",
-        "extends": "sequence",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "When not used after a verb, spell this duration as `a while`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "AzureNames",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean `a while`?",
+        "message": "When referring to Azure cloud services, make sure to treat them as proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BackInTheDay",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use the more idiomatic version of this phrase.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Backplane",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `backplane`?",
         "link": ""
       },
       {
@@ -4296,6 +5348,15 @@
       },
       {
         "style": "Harper",
+        "name": "BarelyUn",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Using `barely` with a negative adjective is a kind of double negative",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "BatedBreath",
         "extends": "existence",
         "level": "error",
@@ -4314,11 +5375,29 @@
       },
       {
         "style": "Harper",
+        "name": "BeBiased",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the adjective 'biased' instead of the noun 'bias'.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "BeckAndCall",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `beck and call`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BeConcerned",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the adjective 'concerned' instead of the noun 'concern'.",
         "link": ""
       },
       {
@@ -4337,6 +5416,42 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Prefer the single-word adverb `beforehand`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BehindTheScenes",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This idiom uses the plural `scenes`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BePrejudiced",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the adjective 'prejudiced' instead of the noun 'prejudice'.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BeRightBack",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BeShocked",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the adjective 'shocked' instead of the noun 'shock'.",
         "link": ""
       },
       {
@@ -4368,26 +5483,8 @@
       },
       {
         "style": "Harper",
-        "name": "BetterOffPhrase1",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This expression usually takes `off` instead of `of`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "BetterOffPhrase2",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This expression usually takes `off` instead of `of`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "BetterOffPhrasePhrases",
-        "extends": "existence",
+        "name": "BetterOffPhrase",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "This expression usually takes `off` instead of `of`.",
@@ -4409,6 +5506,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Use `beware of` when naming the object you want readers to avoid.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BeWorried",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the adjective 'worried' instead of the verb 'worry'.",
         "link": ""
       },
       {
@@ -4449,11 +5555,47 @@
       },
       {
         "style": "Harper",
+        "name": "Bollocks",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The slang word for `nonsense` is `bollocks`. `Bullocks` are male cattle.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Bought",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Prefer the past-tense form `bought` here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BrandBrandish",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "`Brandish` means to wield a weapon. You probably mean `brand`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Brutality",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "This word has a more standard, more common synonym.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "BuiltIn",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Prefer the hyphenated compound `built-in`.",
         "link": ""
       },
       {
@@ -4485,11 +5627,29 @@
       },
       {
         "style": "Harper",
+        "name": "Bypass",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `bypass`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ByTheBook",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "Did you mean the idiom `by the book`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ByTheWay",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -4503,11 +5663,38 @@
       },
       {
         "style": "Harper",
+        "name": "CallThem",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "`as` is redundant in this context.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Canada",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to provinces, territories, and cities in Canada, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "CanBeSeen",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `can be seen`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Cant",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "`Cant` is secret language or jargon. If that's not what you mean you should use `can't` here.",
         "link": ""
       },
       {
@@ -4526,6 +5713,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Did you mean %[1]s?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CapitalizePersonalPronouns",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "The first-person singular subject pronoun must be capitalized.",
         "link": ""
       },
       {
@@ -4549,8 +5745,8 @@
       {
         "style": "Harper",
         "name": "Catch22",
-        "extends": "substitution",
-        "level": "warning",
+        "extends": "script",
+        "level": "error",
         "scope": "text",
         "message": "This idiom uses 'catch' instead of 'cache' or 'cash'.",
         "link": ""
@@ -4575,11 +5771,47 @@
       },
       {
         "style": "Harper",
+        "name": "Chalkboard",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `chalkboard`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ChampAtTheBit",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct idiom is `champ at the bit`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ChangeTack",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "Did you mean `tack`, as in a sailing heading?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ChineseCommunistParty",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to the political party, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ChockFull",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The standard term is \"chock-full\".",
         "link": ""
       },
       {
@@ -4602,6 +5834,15 @@
       },
       {
         "style": "Harper",
+        "name": "ClientOrServerSide",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`Client-side` and `server-side` do not use an apostrophe.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "CloseTightKnit",
         "extends": "existence",
         "level": "warning",
@@ -4612,7 +5853,7 @@
       {
         "style": "Harper",
         "name": "CodeInWriteIn",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "For writing code, the preposition should be `in` rather than `on`.",
@@ -4620,8 +5861,8 @@
       },
       {
         "style": "Harper",
-        "name": "ColdModalTypo1",
-        "extends": "sequence",
+        "name": "ColdModalTypo",
+        "extends": "script",
         "level": "error",
         "scope": "text",
         "message": "This looks like a modal typo.",
@@ -4629,38 +5870,56 @@
       },
       {
         "style": "Harper",
-        "name": "ColdModalTypo2",
-        "extends": "sequence",
-        "level": "error",
+        "name": "CommaFixes",
+        "extends": "script",
+        "level": "warning",
         "scope": "text",
-        "message": "This looks like a modal typo.",
+        "message": "Use a space after a comma.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "ColdModalTypoPhrases",
-        "extends": "existence",
-        "level": "error",
+        "name": "CommitmentTo",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "This looks like a modal typo.",
+        "message": "The correct preposition to use with `commitment` is `to`, not `toward` or `towards`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CompaniesProductsAndTrademarks",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of companies, products, and trademarks.",
         "link": ""
       },
       {
         "style": "Harper",
         "name": "ComplainAsNoun",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean the noun `complaint`?",
+        "message": "The noun form is `complaint`.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "ComplainAsNoun2",
-        "extends": "sequence",
+        "name": "CompoundNouns",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean the closed compound noun?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CompoundSubjectI",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean the noun `complaints`?",
+        "message": "Use `I` when this pronoun is part of a compound subject.",
         "link": ""
       },
       {
@@ -4670,6 +5929,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Avoid `comprises of`; let `comprises` stand on its own or choose `consists of`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CompulseToCompel",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `compel` rather than the obsolete or archaic (and non-standard) `compulse`?",
         "link": ""
       },
       {
@@ -4684,10 +5952,64 @@
       {
         "style": "Harper",
         "name": "Confident",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "Use the adjective.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ConfirmThat",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `confirm` rather than `conform`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ConstituteAs",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`As` is extraneous after forms of `constitute`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ConvenientStore",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Did you mean `convenience store`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Copyright",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `copyright`? `Copywrite` means to write copy (advertising text), while `copyright` is the legal right to control use of creative works.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CorrectNumberSuffix",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This number needs a different suffix to sound right.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Countries",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to Countries, make sure to treat it as a proper noun.",
         "link": ""
       },
       {
@@ -4710,6 +6032,15 @@
       },
       {
         "style": "Harper",
+        "name": "CriteriaPhenomena",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "You used a plural noun as singular.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "CrossPlatform",
         "extends": "existence",
         "level": "warning",
@@ -4720,10 +6051,19 @@
       {
         "style": "Harper",
         "name": "CureFor",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Prefer `cure for` when describing a treatment target.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "CurrencyPlacement",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The position of the currency symbol matters.",
         "link": ""
       },
       {
@@ -4746,6 +6086,15 @@
       },
       {
         "style": "Harper",
+        "name": "Damages",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Singular `damage` is correct when not referring to a court case.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "DampSquib",
         "extends": "existence",
         "level": "error",
@@ -4755,11 +6104,56 @@
       },
       {
         "style": "Harper",
+        "name": "Dashes",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Replace these two hyphens with an en dash (–).",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DateBackFrom",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `date from` or `date back to`, not `date back from`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "DayAndAge",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "The correct idiom is `in this day and age`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DayOneNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of Day One and Day One Premium as brand names.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Deadlift",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `deadlift`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DefiniteArticle",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct term for `the` is `definite article`.",
         "link": ""
       },
       {
@@ -4782,6 +6176,15 @@
       },
       {
         "style": "Harper",
+        "name": "Desktop",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `desktop`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "DespiteItIs",
         "extends": "existence",
         "level": "warning",
@@ -4800,6 +6203,15 @@
       },
       {
         "style": "Harper",
+        "name": "Devops",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `devops`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Didnt",
         "extends": "sequence",
         "level": "warning",
@@ -4809,11 +6221,56 @@
       },
       {
         "style": "Harper",
+        "name": "DidPast",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the base form of the verb with \"did\".",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DigestiveTract",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct term is digestive `tract`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "DiscourseMarkers",
         "extends": "existence",
         "level": "suggestion",
         "scope": "sentence",
         "message": "A discourse marker needs a comma after it.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Discuss",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`About` is redundant",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DisjointPrefixes",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "This looks like a prefix that can be joined with the rest of the word.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DoesOrDose",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "This may be a typo for `does`.",
         "link": ""
       },
       {
@@ -4828,19 +6285,10 @@
       {
         "style": "Harper",
         "name": "DoMistake",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Use `make` with `mistake`, not `do`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "DoMistake2",
-        "extends": "existence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use `make` with `mistake`, not `do`.",
+        "message": "In English we `make` mistakes, not `do` them",
         "link": ""
       },
       {
@@ -4864,10 +6312,19 @@
       {
         "style": "Harper",
         "name": "DotInitialisms",
-        "extends": "substitution",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Initialisms should have dot-separated letters.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DoToDueTo",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `due to`?",
         "link": ""
       },
       {
@@ -4877,6 +6334,33 @@
         "level": "warning",
         "scope": "text",
         "message": "Use the hyphenated form in this compound.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DoubleClick",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Add a hyphen to this command.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DoubleEdgedSword",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `double-edged sword`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DoubleModal",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Two modal verbs in a row are rarely grammatical; remove one.",
         "link": ""
       },
       {
@@ -4895,6 +6379,15 @@
         "level": "warning",
         "scope": "text",
         "message": "If this phrase should function as a noun it should be `due diligence`. If it should function as a verb it should be `do due diligence",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "DuringAges",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `for ages` instead of `during ages` when referring to a vague stretch of time.",
         "link": ""
       },
       {
@@ -4926,11 +6419,29 @@
       },
       {
         "style": "Harper",
+        "name": "EasyGoingCompoundAdjective",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Hyphenate this compound modifier.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "EggYolk",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Use `egg yolk` when you mean the yellow portion of an egg.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "EllipsisLength",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Horizontal ellipsis must have 3 dots.",
         "link": ""
       },
       {
@@ -4953,6 +6464,15 @@
       },
       {
         "style": "Harper",
+        "name": "EnMasse",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Did you mean `en masse`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "EnRoute",
         "extends": "existence",
         "level": "error",
@@ -4967,6 +6487,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Did you mean %[1]s?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "EverEvery",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Is this `every` a typo that should be `ever`?",
         "link": ""
       },
       {
@@ -4989,20 +6518,20 @@
       },
       {
         "style": "Harper",
-        "name": "Everyday",
-        "extends": "sequence",
+        "name": "Everybody",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "You probably mean the adverb `every day` here.",
+        "message": "Did you mean the closed compound `everybody`?",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "Everyday2",
-        "extends": "sequence",
-        "level": "warning",
+        "name": "Everyday",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "You probably mean the adjective `everyday` here.",
+        "message": "You probably mean the adverb `every day` here.",
         "link": ""
       },
       {
@@ -5012,6 +6541,15 @@
         "level": "warning",
         "scope": "text",
         "message": "For things that happen only occasionaly use `every once in a while. For things that persistently happen use `once again`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Everyone",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `everyone`?",
         "link": ""
       },
       {
@@ -5034,6 +6572,15 @@
       },
       {
         "style": "Harper",
+        "name": "Everywhere",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `everywhere`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Excellent",
         "extends": "existence",
         "level": "suggestion",
@@ -5043,8 +6590,17 @@
       },
       {
         "style": "Harper",
-        "name": "ExitedExcitedContext1",
-        "extends": "sequence",
+        "name": "ExceptOf",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `except for` instead of `except of`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExitedExcitedContext",
+        "extends": "script",
         "level": "error",
         "scope": "text",
         "message": "This word choice looks off for this meaning.",
@@ -5052,74 +6608,29 @@
       },
       {
         "style": "Harper",
-        "name": "ExitedExcitedContext2",
-        "extends": "sequence",
-        "level": "error",
+        "name": "ExpandAlgorithm",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "This word choice looks off for this meaning.",
+        "message": "Use `algorithm` instead of `algo`",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "ExitedExcitedContext3",
-        "extends": "sequence",
-        "level": "error",
+        "name": "ExpandAlloc",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "This word choice looks off for this meaning.",
+        "message": "Use `allocate` or `allocation` instead of `alloc`",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "ExitedExcitedContext4",
-        "extends": "sequence",
-        "level": "error",
+        "name": "ExpandArgument",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "This word choice looks off for this meaning.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ExitedExcitedContext5",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "This word choice looks off for this meaning.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ExitedExcitedContext6",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "This word choice looks off for this meaning.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ExitedExcitedContext7",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "This word choice looks off for this meaning.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ExitedExcitedContext8",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "This word choice looks off for this meaning.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ExitedExcitedContextPhrases",
-        "extends": "existence",
-        "level": "error",
-        "scope": "text",
-        "message": "This word choice looks off for this meaning.",
+        "message": "Use `argument` instead of `arg`",
         "link": ""
       },
       {
@@ -5151,6 +6662,51 @@
       },
       {
         "style": "Harper",
+        "name": "ExpandCoordinate",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `coordinate` instead of `coord`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandDecl",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `declaration` or `declarator` instead of `decl`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandDependencies",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `dependencies` instead of `deps`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandDereference",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `dereference` instead of `deref`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandDirectory",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `directory` instead of `dir`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ExpandForward",
         "extends": "existence",
         "level": "suggestion",
@@ -5160,11 +6716,20 @@
       },
       {
         "style": "Harper",
-        "name": "ExpandMemoryShorthands",
+        "name": "ExpandGovt",
         "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `government` instead of `govt` or `govt.`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandMemoryShorthands",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
-        "message": "Prose usually spells out the unit.",
+        "message": "Did you mean the unit spelled out?",
         "link": ""
       },
       {
@@ -5178,11 +6743,47 @@
       },
       {
         "style": "Harper",
+        "name": "ExpandNotification",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `notification` instead of `notif`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandParameter",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `parameter` instead of `param`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandPeople",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `people` instead of `ppl`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ExpandPerformance",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "Use `performance` instead of `perf`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandPointer",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `pointer` instead of `ptr`",
         "link": ""
       },
       {
@@ -5201,6 +6802,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Use `previous` instead of `prev`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandStandardInputAndOutput",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `standard input`, `standard output`, and `standard error` instead of `stdin`, `stdout`, and `stderr`",
         "link": ""
       },
       {
@@ -5224,10 +6834,28 @@
       {
         "style": "Harper",
         "name": "ExpandTimeShorthands",
-        "extends": "substitution",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
-        "message": "Prose usually spells out the unit.",
+        "message": "Did you mean the full unit?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandVulnerability",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `vulnerability` instead of `vuln`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExpandWith",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `with` instead of `w/`",
         "link": ""
       },
       {
@@ -5237,6 +6865,51 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Use `without` instead of `w/o`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Expat",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct spelling is `expat` with no hyphen or space.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Expatriate",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the correct term for someone living abroad.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExplainLikeImFive",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExplanationMark",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct names for the `!` punctuation are `exclamation mark` and `exclamation point`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ExtendOrExtent",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `extent` for the noun and `extend` for the verb.",
         "link": ""
       },
       {
@@ -5277,6 +6950,15 @@
       },
       {
         "style": "Harper",
+        "name": "FarBeIt",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "`Far be it for` is a common error for `far be it from`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "FascinatedBy",
         "extends": "existence",
         "level": "warning",
@@ -5300,6 +6982,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Consider using `death` for clarity.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FedUpWith",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "`Fed up of` is not accepted outside of British English.",
         "link": ""
       },
       {
@@ -5331,6 +7022,24 @@
       },
       {
         "style": "Harper",
+        "name": "FewUnitsOfTimeAgo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "In this construction you need to use `a few` instead of just `few`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FillerWords",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Remove this unnecessary filler word.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "FindFine",
         "extends": "sequence",
         "level": "warning",
@@ -5341,7 +7050,7 @@
       {
         "style": "Harper",
         "name": "FindOut",
-        "extends": "sequence",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
         "message": "Use `find` instead of `find out` when you mean to discover something directly.",
@@ -5358,11 +7067,47 @@
       },
       {
         "style": "Harper",
-        "name": "FleshOutVsFullFledged",
+        "name": "FirstPersonModifierHyphen",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Hyphenate this compound modifier.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FishNorFowl",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "The correct spelling is `fowl`, meaning `bird`. `Foul` is an adjective meaning `dirty` or `offensive`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FlauntForFlout",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean the other word?",
+        "message": "`Flaunt` means to show off. Use `flout` when you mean to openly disregard rules or conventions.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FleshOutVsFullFledged",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Perhaps you're confusing `fully fledged` and `fleshed out`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FoamAtTheMouth",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct idiom is `foam at the mouth`.",
         "link": ""
       },
       {
@@ -5377,10 +7122,19 @@
       {
         "style": "Harper",
         "name": "FootInchMinuteSecondSymbols",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "For feet and inches or minutes and seconds, use the correct prime and double prime symbols (′ and ″) rather than apostrophes or quotes.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "FootTheBill",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean %s?",
+        "message": "The standard expression is `foot the bill`.",
         "link": ""
       },
       {
@@ -5430,6 +7184,15 @@
       },
       {
         "style": "Harper",
+        "name": "ForNoun",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "`For` is more common in this context.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ForTheMostPart",
         "extends": "existence",
         "level": "warning",
@@ -5440,10 +7203,28 @@
       {
         "style": "Harper",
         "name": "ForTheNthTime",
-        "extends": "existence",
+        "extends": "script",
         "level": "warning",
-        "scope": "sentence",
+        "scope": "text",
         "message": "The standard form of this construction requires the word 'the' to precede the ordinal.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ForWhatItsWorth",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ForYourInformation",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -5493,6 +7274,42 @@
       },
       {
         "style": "Harper",
+        "name": "FullToTheBrim",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct preposition with this idiom is 'with', not 'of'",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Furthermore",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `furthermore`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "GetRidOf",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The idiom is `to get rid of`, not `off` or `ride`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "GetUsedTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `used to` instead of `used of`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "GildedAge",
         "extends": "existence",
         "level": "error",
@@ -5521,7 +7338,7 @@
       {
         "style": "Harper",
         "name": "GoodAt",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use 'good at' to describe proficiency with a skill.",
@@ -5529,8 +7346,17 @@
       },
       {
         "style": "Harper",
-        "name": "GoSoFarAsTo1",
-        "extends": "sequence",
+        "name": "GoogleNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to Google products and services, make sure to treat them as proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "GoSoFarAsTo",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "If this is intended to express going beyond what's expected, the standard idiom is `go so far as to`",
@@ -5543,6 +7369,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Use `to` instead of `at`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "GrindToAHalt",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "You are missing the indefinite article `a` before `halt`.",
         "link": ""
       },
       {
@@ -5583,6 +7418,15 @@
       },
       {
         "style": "Harper",
+        "name": "HandfulOfMore",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Using `of` in this construction is not standard.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Haphazard",
         "extends": "existence",
         "level": "error",
@@ -5601,8 +7445,8 @@
       },
       {
         "style": "Harper",
-        "name": "HaveNegNoAny1",
-        "extends": "sequence",
+        "name": "HaveNegNoAny",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
@@ -5610,56 +7454,29 @@
       },
       {
         "style": "Harper",
-        "name": "HaveNegNoAny2",
-        "extends": "sequence",
+        "name": "HavePassed",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
+        "message": "Did you mean the verb `passed`?",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "HaveNegNoAny3",
-        "extends": "sequence",
+        "name": "HavePronoun",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
+        "message": "Use `have` with first-person singular or plural pronouns.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "HaveNegNoAny4",
-        "extends": "sequence",
-        "level": "warning",
+        "name": "HaveTakeALook",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HaveNegNoAny5",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HaveNegNoAny6",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HaveNegNoAny7",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This negative form sounds nonstandard; use `any` after the negated auxiliary.",
+        "message": "American English prefers `take a look` over `have a look`.",
         "link": ""
       },
       {
@@ -5673,8 +7490,8 @@
       },
       {
         "style": "Harper",
-        "name": "HeartToHeard1",
-        "extends": "sequence",
+        "name": "HeartToHeard",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
@@ -5682,89 +7499,17 @@
       },
       {
         "style": "Harper",
-        "name": "HeartToHeard2",
-        "extends": "sequence",
-        "level": "warning",
+        "name": "Hedging",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
+        "message": "You're hedging.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "HeartToHeard3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeartToHeard4",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeartToHeard5",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeartToHeard6",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeartToHeardPhrases",
-        "extends": "existence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Did you mean the verb `heard` (= past tense of `hear`)?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeDos1",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "Did you mean `does`?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeDos2",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "Did you mean `does`?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeDos3",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "Did you mean `does`?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "HeDosPhrases",
-        "extends": "existence",
+        "name": "HeDos",
+        "extends": "script",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `does`?",
@@ -5777,6 +7522,24 @@
         "level": "warning",
         "scope": "text",
         "message": "Prefer `hello` as a greeting; `halo` refers to the optical effect.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HelpedPast",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the base form of the verb after \"helped\".",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Henceforth",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `henceforth`?",
         "link": ""
       },
       {
@@ -5799,11 +7562,92 @@
       },
       {
         "style": "Harper",
+        "name": "HitTheNailOnTheHead",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct preposition in this idiom is `on`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Holidays",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to holidays, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HolyWar",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Literally for religious conflicts and metaphorically for tech preference debats, the correct spelling is `holy war`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HomeInOn",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `home in on` rather than `hone in on`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HopHope",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean to use 'hope' instead of 'hop' in this context?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "HowDoesCompared",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "Use the base form of the verb `compare`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "However",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `however`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HowItLooksLike",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Don't use both `how` and `like` together to express similarity.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HowMach",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Use `how much` when you're asking about quantity, not the brand name or verb.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "HowTo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Insert `to` after `how` (e.g., `how to clone`).",
         "link": ""
       },
       {
@@ -5835,11 +7679,29 @@
       },
       {
         "style": "Harper",
+        "name": "HyphenateNumberDay",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use a hyphen in `X-day` when forming an adjectival compound.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "IAm",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `I am`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "IAmAgreement",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The first-person singular pronoun `I` requires the verb form `am`; `are` belongs to second-person or plural contexts.",
         "link": ""
       },
       {
@@ -5853,11 +7715,47 @@
       },
       {
         "style": "Harper",
+        "name": "IDontKnow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "IfIRecallCorrectly",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "IfIUnderstandCorrectly",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "IfWouldve",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "If this is counterfactual or hypothetical, use `had` after `if` rather than `would have` or `had have`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "IfYouKnowYouKnow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -5916,11 +7814,47 @@
       },
       {
         "style": "Harper",
+        "name": "InCaseYouMissedIt",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "IncidentReport",
         "extends": "substitution",
         "level": "suggestion",
         "scope": "text",
         "message": "Did you mean %[1]s?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "IncludingButNotLimitedToPunctuation",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Add punctuation around `including, but not limited to,`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InDemandInDepth",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "When used as adjectives, `in-demand` and `in-depth` should be hyphenated.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InDetail",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use singular `in detail` for referring to a detailed description.",
         "link": ""
       },
       {
@@ -5939,6 +7873,24 @@
         "level": "warning",
         "scope": "text",
         "message": "The word `of` is missing.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InflectedVerbAfterTo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The base form of the verb is needed here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InflectionPoint",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "To refer to a significant change in a trend, `inflection point` is the correct term.",
         "link": ""
       },
       {
@@ -5970,6 +7922,24 @@
       },
       {
         "style": "Harper",
+        "name": "InMyHumbleOpinion",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InMyOpinion",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "InNeedOf",
         "extends": "existence",
         "level": "warning",
@@ -5988,11 +7958,47 @@
       },
       {
         "style": "Harper",
+        "name": "InOnTheCards",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `in the cards` instead of `on the cards` in American English.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InRealLife",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InRetaliationTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `in retaliation for` or `in response to`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Insensitive",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "This word has a more standard, more common synonym.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Insofar",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `insofar`?",
         "link": ""
       },
       {
@@ -6006,11 +8012,29 @@
       },
       {
         "style": "Harper",
+        "name": "Instead",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `instead`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "InsteadOf",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Use the modern single word `instead of` to indicate a replacement.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InStock",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct usage is `in stock` not `on stock`.",
         "link": ""
       },
       {
@@ -6024,11 +8048,20 @@
       },
       {
         "style": "Harper",
-        "name": "InterestedIn",
-        "extends": "existence",
+        "name": "Intact",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Use `interested in`.",
+        "message": "Did you mean the closed compound `intact`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InterestedIn",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct preposition to use with `interested` is `in`.",
         "link": ""
       },
       {
@@ -6038,6 +8071,15 @@
         "level": "error",
         "scope": "text",
         "message": "Did you mean `in the`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InThisThatRegard",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `in this/that regard` with singular `regard`.",
         "link": ""
       },
       {
@@ -6056,6 +8098,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Set off `no` with a comma in the response phrase `no, thanks`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "InvestIn",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Traditionally `invest` uses the preposition `in`.",
         "link": ""
       },
       {
@@ -6087,38 +8138,38 @@
       },
       {
         "style": "Harper",
+        "name": "ItLooksLikeThat",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "`that` is redundant and ungrammatical here",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ItsContraction",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `it's` (short for `it has` or `it is`) here, not the possessive `its`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Itself",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `itself`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ItsPossessive",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Use the possessive `its` here.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ItsPossessive2",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive `its` here.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ItsPossessive3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive `its` here.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ItsPossessive4",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive `its` here.",
+        "message": "Use the possessive pronoun `its` (without an apostrophe) to show ownership. The word `it's` (with an apostrophe) is a contraction of 'it is' or 'it has' and should not be used to indicate possession.",
         "link": ""
       },
       {
@@ -6150,6 +8201,33 @@
       },
       {
         "style": "Harper",
+        "name": "JealousOf",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `of` after `jealous`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "JetpackNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of Jetpack-related terms.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "JohnsHopkins",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `Johns Hopkins` for this name.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "JumpTheGun",
         "extends": "existence",
         "level": "warning",
@@ -6164,6 +8242,24 @@
         "level": "error",
         "scope": "text",
         "message": "Use the correct phrase for receiving what one deserves.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Keystroke",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `keystroke`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Keystrokes",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `keystrokes`?",
         "link": ""
       },
       {
@@ -6186,11 +8282,47 @@
       },
       {
         "style": "Harper",
+        "name": "KindSortOf",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Use `of` after `kind` or `sort` when you mean the softening filler instead of the typo.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "KnowNothingVerb",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "This looks like a misspelled verb in this phrase.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Koreas",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to the nations, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Laos",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to provinces and cities in Laos, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Laptop",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `laptop`?",
         "link": ""
       },
       {
@@ -6240,6 +8372,15 @@
       },
       {
         "style": "Harper",
+        "name": "LayoutVerb",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`layouted` and `layouting` are non-standard verb forms. Use `laid out` and `laying out` instead.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "LeadRiseTo",
         "extends": "sequence",
         "level": "warning",
@@ -6250,7 +8391,7 @@
       {
         "style": "Harper",
         "name": "LeaveToFor",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use `for` when pointing a departure toward a place.",
@@ -6277,10 +8418,10 @@
       {
         "style": "Harper",
         "name": "LessWorse",
-        "extends": "substitution",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Suggests alternatives to `less/least worse/worst` for more standard, clearer comparisons.",
+        "message": "The standard way to compare bad options is `less bad`.",
         "link": ""
       },
       {
@@ -6294,8 +8435,26 @@
       },
       {
         "style": "Harper",
-        "name": "LetToDo1",
-        "extends": "sequence",
+        "name": "LetMeKnow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LetsConfusion",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "To suggest an action, use 'let's' or 'let us'.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LetToDo",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "The word `to` should not be used with `let` in this way.",
@@ -6303,20 +8462,11 @@
       },
       {
         "style": "Harper",
-        "name": "LetToDo2",
-        "extends": "sequence",
+        "name": "LevelOfDetails",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "The word `to` should not be used with `let` in this way.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "LetToDo3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "The word `to` should not be used with `let` in this way.",
+        "message": "For multiple levels, pluralize `level` instead of `detail`. `Detail` remains singular whether one or multiple levels.",
         "link": ""
       },
       {
@@ -6357,6 +8507,15 @@
       },
       {
         "style": "Harper",
+        "name": "Likewise",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean the closed compound `likewise`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "LinesOfCode",
         "extends": "existence",
         "level": "warning",
@@ -6371,6 +8530,15 @@
         "level": "warning",
         "scope": "text",
         "message": "If you mean the low-level data structure, use %[1]s instead of %[2]s.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LitotesDirectPositive",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Consider the direct form.",
         "link": ""
       },
       {
@@ -6393,11 +8561,47 @@
       },
       {
         "style": "Harper",
+        "name": "LongSentences",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This sentence is more than 40 words long.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LongTimeAgo",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct phrase is `a long time ago`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "LookDownOnesNose",
         "extends": "sequence",
         "level": "warning",
         "scope": "text",
         "message": "The correct idiom is `look down one's nose`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LookForwardTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct preposition in this phrase is `to`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "LookingForwardTo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The verb must be in the gerund form (verb + -ing) after 'looking forward to'.",
         "link": ""
       },
       {
@@ -6429,6 +8633,51 @@
       },
       {
         "style": "Harper",
+        "name": "MakeDoWith",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `do` instead of `due` when referring to a resource scarcity.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MakeItSeem",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Don't inflect `seem` in `make it seem`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MakeSense",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `sense` instead of `senses`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MakeupCompoundNoun",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use the closed compound for this cosmetics noun form.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Malaysia",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to the states of Malaysia and their capitals, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ManagerialReins",
         "extends": "existence",
         "level": "error",
@@ -6443,6 +8692,15 @@
         "level": "error",
         "scope": "text",
         "message": "Corrects `max exodues` to `mass exodus`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MassNouns",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This is a mass noun.",
         "link": ""
       },
       {
@@ -6465,6 +8723,15 @@
       },
       {
         "style": "Harper",
+        "name": "Meanwhile",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `meanwhile`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "MercedesBenzHyphen",
         "extends": "existence",
         "level": "error",
@@ -6474,89 +8741,179 @@
       },
       {
         "style": "Harper",
-        "name": "Misspell",
-        "extends": "sequence",
+        "name": "MergeWords",
+        "extends": "script",
         "level": "warning",
+        "scope": "text",
+        "message": "It seems these words would go better together.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MetaNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to Meta products and services, make sure to treat them as proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MicrosoftNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to Microsoft products and services, make sure to treat them as proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Middleware",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `middleware`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MissingDeterminer",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Add a determiner before this noun phrase.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MissingPreposition",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "You may be missing a preposition here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MissingTo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Insert `to` to complete the infinitive (e.g., `need to talk`).",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Misspell",
+        "extends": "script",
+        "level": "error",
         "scope": "text",
         "message": "Write `misspell` and its inflections as a single word.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MixedBag",
-        "extends": "sequence",
+        "name": "Misunderstand",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean `mixed bag`?",
+        "message": "Did you mean the closed compound `misunderstand`?",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective1",
+        "name": "Misunderstood",
         "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `misunderstood`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Misuse",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `misuse`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Misused",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `misused`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MixedBag",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Corrects the eggcorn `mixed bad` to `mixed bag`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ModalBeAdjective",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
+        "message": "You may be missing the word `be` between this modal verb and adjective.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective2",
-        "extends": "substitution",
+        "name": "ModalOf",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
+        "message": "Use `have` rather than `of` here.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective3",
-        "extends": "substitution",
+        "name": "ModalSeem",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Swap `seen` for a linking verb when it follows a modal before an adjective.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Months",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
+        "message": "Months should be written with a capital letter.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective4",
+        "name": "Monumentous",
         "extends": "substitution",
-        "level": "suggestion",
+        "level": "warning",
         "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
+        "message": "Retain `monumentous` for jocular effect. Otherwise `momentous` indicates great signifcance while `monumental` indicates imposing size.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective5",
+        "name": "MootPoint",
         "extends": "substitution",
-        "level": "suggestion",
+        "level": "warning",
         "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
+        "message": "Use `moot` instead of `mute` when referring to a debatable or irrelevant point.",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "MoreAdjective6",
-        "extends": "substitution",
-        "level": "suggestion",
-        "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "MoreAdjective7",
-        "extends": "substitution",
-        "level": "suggestion",
-        "scope": "text",
-        "message": "This is not an error, but an inflected form of this adjective also exists",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "MoreAdjective8",
-        "extends": "substitution",
+        "name": "MoreAdjective",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
         "message": "This is not an error, but an inflected form of this adjective also exists",
@@ -6601,10 +8958,55 @@
       {
         "style": "Harper",
         "name": "MostOfTheTimes",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Singular `time` is usually the correct form in this context.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Multicore",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Singular `time` is usually the correct form in this phrase.",
+        "message": "Did you mean the closed compound `multicore`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Multimedia",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `multimedia`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MultipleFrequencyAdverbs",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "These adverbs of frequency are either redundant or contradictory",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "MultipleSequentialPronouns",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "There are too many personal pronouns in sequence here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Multithreading",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `multithreading`?",
         "link": ""
       },
       {
@@ -6618,6 +9020,15 @@
       },
       {
         "style": "Harper",
+        "name": "Myself",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `myself`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "NailOnTheHead",
         "extends": "sequence",
         "level": "warning",
@@ -6627,11 +9038,38 @@
       },
       {
         "style": "Harper",
+        "name": "NakedEye",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This idiom usually requires a different preposition.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NationalCapitals",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to national capitals, make sure to treat it as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "NeedHelp",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `need help`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NeedToNoun",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "`need to` should be followed by a verb, not a noun or pronoun.",
         "link": ""
       },
       {
@@ -6654,11 +9092,47 @@
       },
       {
         "style": "Harper",
+        "name": "NervousWreck",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `nervous wreck` when referring to a person who is extremely anxious or upset. `Nerve wreck` is non-standard but sometimes used for events or situations.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NeverMind",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "NobelPeacePrize",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Spell the name of the international peace award as Nobel Peace Prize.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Nobody",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean the closed compound `nobody`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NoFrenchSpaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "French spaces are generally not recommended.",
         "link": ""
       },
       {
@@ -6672,11 +9146,20 @@
       },
       {
         "style": "Harper",
-        "name": "NoLongerPronoun",
-        "extends": "substitution",
+        "name": "NoLonger",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Put the subject before `no longer`.",
+        "message": "The correct expression is `no longer`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NoLongerPronoun",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Consider moving the pronoun to before `no longer`.",
         "link": ""
       },
       {
@@ -6691,10 +9174,19 @@
       {
         "style": "Harper",
         "name": "NominalWants",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean `want`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Nonetheless",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "Did you mean %[1]s?",
+        "message": "Did you mean the closed compound `nonetheless`?",
         "link": ""
       },
       {
@@ -6708,8 +9200,17 @@
       },
       {
         "style": "Harper",
-        "name": "NotBeAfterNot1",
-        "extends": "sequence",
+        "name": "NotablePlaces",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of notable places that are significant regional centers, travel destinations, or have international importance.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NotBeAfterNot",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
@@ -6717,83 +9218,11 @@
       },
       {
         "style": "Harper",
-        "name": "NotBeAfterNot2",
-        "extends": "sequence",
+        "name": "Nothing",
+        "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot4",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot5",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot6",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot7",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot8",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNot9",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "NotBeAfterNotPhrases",
-        "extends": "existence",
-        "level": "warning",
-        "scope": "text",
-        "message": "When a negative clause already uses `be`, drop the extra `be` that follows `not`.",
+        "message": "Did you mean the closed compound `nothing`?",
         "link": ""
       },
       {
@@ -6816,6 +9245,15 @@
       },
       {
         "style": "Harper",
+        "name": "NotOnly",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `not only` instead of `no only` in this expression.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "NotOnlyInversion",
         "extends": "existence",
         "level": "warning",
@@ -6830,6 +9268,42 @@
         "level": "error",
         "scope": "text",
         "message": "Did you mean `not to`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Notwithstanding",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `notwithstanding`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "NounVerbConfusion",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `affect` for the verb meaning to influence; `effect` usually names the result.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Nowadays",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `nowadays` instead of common misspellings.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Nowhere",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `nowhere`?",
         "link": ""
       },
       {
@@ -6852,11 +9326,38 @@
       },
       {
         "style": "Harper",
+        "name": "NumberSuffixCapitalization",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This suffix should be lowercase",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "NumericRangeEnDash",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "Use an en dash (–) in ranges of numbers. Ignore this if it is math.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ObsessPreposition",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "For `excessively preoccupied with` use `obsessed with`. For `paid close attention to details` use `obsessed over`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OceansAndSeas",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to the world's oceans and seas, ensure they are treated as proper nouns.",
         "link": ""
       },
       {
@@ -6875,6 +9376,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Use the hyphenated form for `off-the-cuff`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OhMyGod",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -6916,10 +9426,19 @@
       {
         "style": "Harper",
         "name": "OnceOrTwice",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "Did you mean “or”?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OneAndTheSame",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The actual idiom is with the word `and`.",
         "link": ""
       },
       {
@@ -6933,8 +9452,26 @@
       },
       {
         "style": "Harper",
+        "name": "OneHanded",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Keep the numeral and 'handed' joined as a hyphenated modifier when they describe a noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OneOfTheSingular",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The construction `one of the ...` should use a plural noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "OnesOwnAccord",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "The correct preposition is `of`.",
@@ -6956,6 +9493,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Use `at first glance` instead of `on first glance` when describing an immediate impression.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OnFloor",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Corrects `in` to `on` when talking about position inside a building",
         "link": ""
       },
       {
@@ -6988,10 +9534,37 @@
       {
         "style": "Harper",
         "name": "OpenCompounds",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "`%s` should be written as two words.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OpenTheLight",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Are you accessing the device's internals or `turning` it `on`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OperatingSystem",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "%[1]s should be written as two words.",
+        "message": "Did you mean `operating system`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OrthographicConsistency",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The canonical dictionary spelling is `%s`.",
         "link": ""
       },
       {
@@ -7005,6 +9578,15 @@
       },
       {
         "style": "Harper",
+        "name": "OutOfDate",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean the compound adjective?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "OutOfSync",
         "extends": "existence",
         "level": "error",
@@ -7014,18 +9596,90 @@
       },
       {
         "style": "Harper",
-        "name": "OverPlus",
-        "extends": "existence",
+        "name": "OutOfTheWindow",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "If this is the idiom about abandoning a plan, it's more usual to leave out `of` in American English",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Overall",
+        "extends": "substitution",
         "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `overall`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Overclocking",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `overclocking`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Overload",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `overload`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Overnight",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `overnight`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OverPlus",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "It's redundant to use both `over` and `plus`.",
         "link": ""
       },
       {
         "style": "Harper",
+        "name": "OvertimeCompoundNoun",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `overtime` as one word when referring to extra paid work hours.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "OxfordComma",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "An Oxford comma is necessary here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Oxymorons",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This phrase is an oxymoron.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "PaleByComparison",
-        "extends": "substitution",
-        "level": "warning",
+        "extends": "script",
+        "level": "error",
         "scope": "text",
         "message": "In this idiom, the word `pale` is correctly a verb, not an adjective.",
         "link": ""
@@ -7041,8 +9695,17 @@
       },
       {
         "style": "Harper",
-        "name": "PassionateAbout",
+        "name": "PassersBy",
         "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct plural is `passersby` or `passers-by`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PassionateAbout",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use `about` instead of `of` with `passionate`",
@@ -7055,6 +9718,24 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Hyphenate `password-protected` when the phrase modifies a following resource.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Payed",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `paid` or `overpaid` here. `Payed` is a rare nautical spelling.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PayForPrice",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "You `pay for` things or services, but just `pay prices/fees`, etc with no preposition.",
         "link": ""
       },
       {
@@ -7077,11 +9758,56 @@
       },
       {
         "style": "Harper",
+        "name": "PeekBehindTheCurtain",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct idiom is `peek behind the curtain`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "PerSe",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "The correct spelling is `per se` (with no hyphen)",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PhrasalVerbAsCompoundNoun",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This word should be a phrasal verb, not a compound noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Piggyback",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `piggyback`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PiqueInterest",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean `pique`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PleaseTakeALook",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -7095,11 +9821,29 @@
       },
       {
         "style": "Harper",
+        "name": "PluralDecades",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Plural decades do not use an apostrophe before the `s`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "PluralWrongWordOfPhrase",
-        "extends": "substitution",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "This phrase is pluralized on the main noun, not on the last noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PocketCastsNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of Pocket Casts and Pocket Casts Plus as brand names.",
         "link": ""
       },
       {
@@ -7132,10 +9876,28 @@
       {
         "style": "Harper",
         "name": "PossessiveYour",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The possessive version of this word is more common in this context.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PostItNoteHyphen",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use a hyphen in this compound term.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Postpone",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
-        "message": "The possessive version of this word is more common in this context.",
+        "message": "Did you mean the closed compound `postpone`?",
         "link": ""
       },
       {
@@ -7159,19 +9921,10 @@
       {
         "style": "Harper",
         "name": "ProgressiveNeedsBe",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "A progressive verb after `have` needs `been`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ProgressiveNeedsBeContracted",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "A progressive verb after `have` needs `been`.",
+        "message": "Use present progressive (`…'re/…'m …`) or present perfect progressive (`… have been …`/`…'ve been …`) instead of `… have …ing` or `…'ve …ing`.",
         "link": ""
       },
       {
@@ -7185,11 +9938,74 @@
       },
       {
         "style": "Harper",
-        "name": "QuantifierNeedsOf",
-        "extends": "sequence",
+        "name": "PronounContraction",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use the contraction or separate the words instead.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PronounInflectionBe",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
+        "message": "Make the verb agree with its subject.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PronounKnew",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean “knew” (the past tense of “know”)?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "PronounVerbAgreement",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "The form of the verb must agree in grammatical number with the pronoun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Proofread",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `proofread`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ProperNouns",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of proper nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "QuantifierNeedsOf",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
         "message": "Add `of` in this quantity phrase.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "QuantifierNumeralConflict",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This quantifier should not be used before a number.",
         "link": ""
       },
       {
@@ -7199,6 +10015,42 @@
         "level": "warning",
         "scope": "text",
         "message": "Use `quite a few` instead of `quite many`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "QuiteQuiet",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "‘Quiet’ might be a typo here. It means ‘not noisy’ but you might be trying to say ‘quite’ (rather).",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "QuoteSpacing",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "A quote must be preceded or succeeded by a space.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RainbowColoredHyphen",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Keep these compound color modifiers hyphenated before their nouns.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RallyToReally",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Replace `rally` with `really` whenever a form of `be` introduces a progressive verb.",
         "link": ""
       },
       {
@@ -7221,6 +10073,15 @@
       },
       {
         "style": "Harper",
+        "name": "Really",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "RealTrouper",
         "extends": "existence",
         "level": "error",
@@ -7231,16 +10092,7 @@
       {
         "style": "Harper",
         "name": "ReasonForDoing",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use 'for' instead of 'of' with 'reason' and progressive verbs.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ReasonForDoing2",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use 'for' instead of 'of' with 'reason' and progressive verbs.",
@@ -7249,17 +10101,8 @@
       {
         "style": "Harper",
         "name": "RedundantAcronyms",
-        "extends": "substitution",
-        "level": "warning",
-        "scope": "text",
-        "message": "The acronym's last letter already stands for the last word. Use just the acronym or the full phrase.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "RedundantAcronyms2",
-        "extends": "substitution",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "The acronym's last letter already stands for the last word. Use just the acronym or the full phrase.",
         "link": ""
@@ -7267,10 +10110,10 @@
       {
         "style": "Harper",
         "name": "RedundantAdditiveAdverbs",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Two additive adverbs together say the same thing twice.",
+        "message": "Use just one of these adverbs.",
         "link": ""
       },
       {
@@ -7320,11 +10163,56 @@
       },
       {
         "style": "Harper",
+        "name": "RedundantSuperlatives",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Avoid redundant degree modifiers; prefer the base adjective.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "RedundantThat",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "Consider whether the second `that` adds meaning in this context.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Regardless",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `regardless`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RegimenRegiment",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean `regimen` (a routine)? A `regiment` is a military unit.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Regionalisms",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This term isn't used in American English.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RegularIrregulars",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the irregular form instead",
         "link": ""
       },
       {
@@ -7338,11 +10226,56 @@
       },
       {
         "style": "Harper",
+        "name": "RepeatedWords",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean to repeat this word?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Respond",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use the verb `respond` here.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ResponsibilityFor",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct preposition is `for`, not `of`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "RifeWith",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Use the correct phrase for something abundant.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RightClick",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Hyphenate this mouse command.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "RiseTheQuestion",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `raise` instead of `rise` when referring to the act of asking a question.",
         "link": ""
       },
       {
@@ -7366,18 +10299,9 @@
       {
         "style": "Harper",
         "name": "RollerSkated",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
-        "message": "Hyphenate this verb as `roller-skated`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "RollerSkated2",
-        "extends": "existence",
-        "level": "warning",
-        "scope": "sentence",
         "message": "Hyphenate this verb as `roller-skated`.",
         "link": ""
       },
@@ -7401,11 +10325,29 @@
       },
       {
         "style": "Harper",
+        "name": "SafeToSave",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The word `safe` is an adjective. Did you mean the verb `save`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SameAs",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "Did you mean `same as`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SaveToSafe",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean `safe to`?",
         "link": ""
       },
       {
@@ -7419,11 +10361,38 @@
       },
       {
         "style": "Harper",
+        "name": "ScapeGoat",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "If you're referring someone is being blamed unfairly, write it as a single word: `scapegoat`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SeamToSeem",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `seem`? `Seam` refers to a line where two pieces of material are sewn together.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SendAnEmailTo",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "Use the shorter verb form.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SentenceCapitalization",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This sentence does not start with a capital letter",
         "link": ""
       },
       {
@@ -7437,11 +10406,38 @@
       },
       {
         "style": "Harper",
+        "name": "Shortcoming",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `shortcoming`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Shortcomings",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `shortcomings`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ShutdownVerb",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "Use the verbal phrase `shut down` when an auxiliary pulls it into a predicate.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SideTangent",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The word `side` is redundant in this phrase.",
         "link": ""
       },
       {
@@ -7482,6 +10478,24 @@
       },
       {
         "style": "Harper",
+        "name": "SingleBe",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Drop the repeated verb form so only one instance of `be` remains.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SneakedSnuck",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `sneaked` instead of `snuck`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SneakingSuspicion",
         "extends": "existence",
         "level": "error",
@@ -7500,6 +10514,15 @@
       },
       {
         "style": "Harper",
+        "name": "Somebody",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `somebody`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SomebodyElses",
         "extends": "existence",
         "level": "warning",
@@ -7509,11 +10532,29 @@
       },
       {
         "style": "Harper",
+        "name": "Somehow",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `somehow`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SomeOfThe",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Add `of` to form the partitive phrase: `some of the`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Someone",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `someone`?",
         "link": ""
       },
       {
@@ -7532,6 +10573,15 @@
         "level": "warning",
         "scope": "text",
         "message": "Consider using `something of a` in more formal writing.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Somewhere",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `somewhere`?",
         "link": ""
       },
       {
@@ -7555,26 +10605,8 @@
       {
         "style": "Harper",
         "name": "SoonToBe",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use hyphens when `soon to be` modifies a noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "SoonToBe2",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use hyphens when `soon to be` modifies a noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "SoonToBe3",
-        "extends": "sequence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
         "message": "Use hyphens when `soon to be` modifies a noun.",
         "link": ""
@@ -7599,6 +10631,24 @@
       },
       {
         "style": "Harper",
+        "name": "Spaces",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "There are several spaces where there should be only one.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Spaces2",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Unnecessary space at the end of the sentence.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "SpecialAttention",
         "extends": "existence",
         "level": "error",
@@ -7613,6 +10663,15 @@
         "level": "error",
         "scope": "text",
         "message": "Drop the `h` after these anatomical or wiring descriptors; the structure is a `cord`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SplitWords",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "`%s` has a missing space between words.",
         "link": ""
       },
       {
@@ -7654,10 +10713,19 @@
       {
         "style": "Harper",
         "name": "SubjectPronoun",
-        "extends": "substitution",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Put the other person first and use `I` in this compound subject.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "SubjunctiveWasToWere",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the subjunctive mood with `if only` or `I wish`. The correct form is `were`, not `was`.",
         "link": ""
       },
       {
@@ -7680,11 +10748,38 @@
       },
       {
         "style": "Harper",
+        "name": "TakeALookTo",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This phrase uses `to` rather than `at`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "TakeItPersonally",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "The more standard, less colloquial form is `take it personally`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TakeMedicine",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use a verb like `take` or `swallow` with medicine instead of `eat`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TalkToYouLater",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -7707,11 +10802,29 @@
       },
       {
         "style": "Harper",
+        "name": "ThatThan",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "This looks like a comparison that should use `than` rather than `that`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ThatThis",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `that this`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ThatWhich",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "“that that” sometimes means “that which”, which is clearer.",
         "link": ""
       },
       {
@@ -7752,6 +10865,42 @@
       },
       {
         "style": "Harper",
+        "name": "TheHowWhy",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Remove `the` before this word. In most contexts, the word alone is clearer.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TheirToThere",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `there`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TheirToTheyre",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `they're`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TheLastDays",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "To speak about recent time use `the last few` rather than just `the last`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "TheMy",
         "extends": "sequence",
         "level": "warning",
@@ -7771,19 +10920,10 @@
       {
         "style": "Harper",
         "name": "ThenThan",
-        "extends": "existence",
-        "level": "warning",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Use `than` for comparisons.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThenThanMoreLess",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use `than` for comparisons.",
+        "message": "Did you mean `than`?",
         "link": ""
       },
       {
@@ -7797,8 +10937,26 @@
       },
       {
         "style": "Harper",
+        "name": "TheProperNounPossessive",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The definite article `the` is redundant before a proper noun in the possessive.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "There",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `there`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ThereAfterCompound",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "This two-word form is likely intended as the single adverb.",
@@ -7815,53 +10973,17 @@
       },
       {
         "style": "Harper",
+        "name": "Therefore",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `therefore`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ThereIsAgreement",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "There is disagreement in number between the verb and the noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThereIsAgreementContracted",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "There is disagreement in number between the verb and the noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThereIsAgreementInverted",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "There is disagreement in number between the verb and the noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThereIsAgreementInvertedPast",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "There is disagreement in number between the verb and the noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThereIsAgreementPluralBe",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "There is disagreement in number between the verb and the noun.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThereIsAgreementPluralBeInverted",
-        "extends": "sequence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "There is disagreement in number between the verb and the noun.",
@@ -7914,6 +11036,42 @@
       },
       {
         "style": "Harper",
+        "name": "Theres",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `there's`—the contraction of “there is”—for this construction.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ThereToTheir",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `their`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Thereupon",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `thereupon`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ThesesThese",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Did you mean `these`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "TheTheToThatThe",
         "extends": "sequence",
         "level": "warning",
@@ -7928,6 +11086,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "This phrase likely uses the noun for atmospheric conditions.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TheyreConfusions",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `there`?",
         "link": ""
       },
       {
@@ -7951,16 +11118,7 @@
       {
         "style": "Harper",
         "name": "ThieveNoun",
-        "extends": "sequence",
-        "level": "error",
-        "scope": "text",
-        "message": "Use `thief` for a single person who steals.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThieveNounPhrases",
-        "extends": "existence",
+        "extends": "script",
         "level": "error",
         "scope": "text",
         "message": "Use `thief` for a single person who steals.",
@@ -7977,17 +11135,8 @@
       },
       {
         "style": "Harper",
-        "name": "ThinkKnowOff1",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "This collocation usually takes `of` rather than `off`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThinkKnowOff2",
-        "extends": "sequence",
+        "name": "ThinkKnowOff",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "This collocation usually takes `of` rather than `off`.",
@@ -8004,6 +11153,15 @@
       },
       {
         "style": "Harper",
+        "name": "ThoughThought",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Is this a typo for `thought`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ThoughtProcess",
         "extends": "existence",
         "level": "error",
@@ -8013,53 +11171,8 @@
       },
       {
         "style": "Harper",
-        "name": "ThreatenVerb1",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThreatenVerb2",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThreatenVerb3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThreatenVerb4",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThreatenVerb5",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "ThreatenVerbPhrases",
-        "extends": "existence",
+        "name": "ThreatenVerb",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Modal verbs followed by `threat` almost always intend the verb `threaten`.",
@@ -8085,6 +11198,24 @@
       },
       {
         "style": "Harper",
+        "name": "ThrowBabyWithBathwater",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This idiom requires `throw out` rathern than just `throw`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ThrowRubbish",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "To dispose of rubbish we don't just throw it, we throw it away",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "TickingTimeClock",
         "extends": "existence",
         "level": "warning",
@@ -8094,11 +11225,38 @@
       },
       {
         "style": "Harper",
+        "name": "TillDate",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Outside Indian English, prefer `to date`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ToAdverb",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Remove the repeated `to` in this infinitive.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "ToBackOut",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "Separate `backout` into the verb `back out` after `to`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ToBeHonest",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Try expanding this initialism.",
         "link": ""
       },
       {
@@ -8130,44 +11288,8 @@
       },
       {
         "style": "Harper",
-        "name": "TomorrowPossessiveModifier1",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive form when this time word modifies a following noun phrase.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "TomorrowPossessiveModifier3",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive form when this time word modifies a following noun phrase.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "TomorrowPossessiveModifier4",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive form when this time word modifies a following noun phrase.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "TomorrowPossessiveModifier5",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the possessive form when this time word modifies a following noun phrase.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "TomorrowPossessiveModifier6",
-        "extends": "sequence",
+        "name": "TomorrowPossessiveModifier",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use the possessive form when this time word modifies a following noun phrase.",
@@ -8180,6 +11302,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Use `tongue in cheek` for the idiom.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TooTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `to` rather than `too` in this expression.",
         "link": ""
       },
       {
@@ -8198,6 +11329,33 @@
         "level": "error",
         "scope": "text",
         "message": "Use the correct phrase for being naturally suited to something.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ToTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean to write `do` instead of a second `to`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ToTooIdioms",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use `too` rather than `to` in this expression.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "ToTwoToo",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use `too` here to mean ‘also’ or an excessive degree.",
         "link": ""
       },
       {
@@ -8225,6 +11383,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Did you mean the progressive form?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "TransposedSpace",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "Is the space between these words one character out of place?",
         "link": ""
       },
       {
@@ -8283,6 +11450,15 @@
       },
       {
         "style": "Harper",
+        "name": "TumblrNames",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of Tumblr-related terms.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "TurnItOff",
         "extends": "existence",
         "level": "error",
@@ -8292,11 +11468,119 @@
       },
       {
         "style": "Harper",
+        "name": "UnclosedQuotes",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This quote has no termination.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Underclock",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `underclock`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "UnitedOrganizations",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "When referring to national or international organizations, make sure to treat them as a proper noun.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "Unless",
         "extends": "existence",
         "level": "warning",
         "scope": "text",
         "message": "`Unless if` is not idiomatic English. `Unless`, `except if`, and `except when` express a condition that is true in all cases except one.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "UpdatePlaceNames",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "This place is now officially known by another name",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Upset",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `upset`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Upward",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `upward`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "UseEllipsisCharacter",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "Use the Unicode ellipsis character (…).",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "UseTitleCase",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "heading",
+        "message": "Try to use title case in headings.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "UseToUsedTo",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "The correct form is `used to`, not `use to`.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "USUniversities",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Ensure proper capitalization of major universities in the United States.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "VerbToAdjective",
+        "extends": "script",
+        "level": "error",
+        "scope": "text",
+        "message": "This phrase more likely needs an adjective than an adverb.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "VerseAsVerb",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "`Verse` is not a verb meaning to compete. Use `play against` or `compete against` instead.",
         "link": ""
       },
       {
@@ -8337,6 +11621,15 @@
       },
       {
         "style": "Harper",
+        "name": "ViciousCircle",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "This idiom originally used `circle`, not `cycle`",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WantBe",
         "extends": "existence",
         "level": "suggestion",
@@ -8369,6 +11662,15 @@
         "level": "suggestion",
         "scope": "text",
         "message": "Did you mean `wave function`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "WayTooAdjective",
+        "extends": "script",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Did you mean “too”?",
         "link": ""
       },
       {
@@ -8427,6 +11729,15 @@
       },
       {
         "style": "Harper",
+        "name": "Whereupon",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `whereupon`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WhetYourAppetite",
         "extends": "existence",
         "level": "error",
@@ -8436,11 +11747,38 @@
       },
       {
         "style": "Harper",
+        "name": "WholeEntire",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Avoid redundancy. Use either `whole` or `entire` for referring to the complete amount or extent.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "WhomSubjectOfVerb",
+        "extends": "script",
+        "level": "warning",
+        "scope": "text",
+        "message": "“Whom” is used for the object of a verb and “who” is used for the subject of a verb.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WidelyAccepted",
         "extends": "sequence",
         "level": "warning",
         "scope": "text",
         "message": "Use the adverb `widely` in this context. For example, `widely accepted` or `widely used` is standard usage.",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "Widespread",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `widespread`?",
         "link": ""
       },
       {
@@ -8490,6 +11828,15 @@
       },
       {
         "style": "Harper",
+        "name": "Without",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `without`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WithoutOut",
         "extends": "existence",
         "level": "error",
@@ -8499,8 +11846,8 @@
       },
       {
         "style": "Harper",
-        "name": "WokVerbTypo1",
-        "extends": "sequence",
+        "name": "WokVerbTypo",
+        "extends": "script",
         "level": "error",
         "scope": "text",
         "message": "Did you mean `work`?",
@@ -8508,38 +11855,29 @@
       },
       {
         "style": "Harper",
-        "name": "WokVerbTypo2",
-        "extends": "sequence",
-        "level": "error",
+        "name": "WordPressDotcom",
+        "extends": "script",
+        "level": "suggestion",
         "scope": "text",
-        "message": "Did you mean `work`?",
+        "message": "The WordPress hosting provider should be stylized as `WordPress.com`",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "WokVerbTypo3",
-        "extends": "sequence",
-        "level": "error",
+        "name": "Worldwide",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "Did you mean `work`?",
+        "message": "Did you mean the closed compound `worldwide`?",
         "link": ""
       },
       {
         "style": "Harper",
-        "name": "WokVerbTypo4",
-        "extends": "sequence",
-        "level": "error",
+        "name": "WorseOrWorst",
+        "extends": "substitution",
+        "level": "warning",
         "scope": "text",
-        "message": "Did you mean `work`?",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "WokVerbTypoPhrases",
-        "extends": "existence",
-        "level": "error",
-        "scope": "text",
-        "message": "Did you mean `work`?",
+        "message": "`Worse` is for comparing and `worst` is for the extreme case.",
         "link": ""
       },
       {
@@ -8562,6 +11900,15 @@
       },
       {
         "style": "Harper",
+        "name": "Worthwhile",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean the closed compound `worthwhile`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WouldNeverHave",
         "extends": "substitution",
         "level": "warning",
@@ -8571,11 +11918,29 @@
       },
       {
         "style": "Harper",
+        "name": "WreakHavoc",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `wreak havoc`?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
         "name": "WrongApostrophe",
         "extends": "substitution",
         "level": "warning",
         "scope": "text",
         "message": "Did you mean %[1]s?",
+        "link": ""
+      },
+      {
+        "style": "Harper",
+        "name": "WroteToRote",
+        "extends": "substitution",
+        "level": "warning",
+        "scope": "text",
+        "message": "Did you mean `rote` (mechanical memorization) instead of `wrote`?",
         "link": ""
       },
       {
@@ -8608,16 +11973,7 @@
       {
         "style": "Harper",
         "name": "YourOutClauseAgreement",
-        "extends": "sequence",
-        "level": "warning",
-        "scope": "text",
-        "message": "Use the contraction for `you are` in this clause.",
-        "link": ""
-      },
-      {
-        "style": "Harper",
-        "name": "YourOutClauseAgreementPhrases",
-        "extends": "existence",
+        "extends": "script",
         "level": "warning",
         "scope": "text",
         "message": "Use the contraction for `you are` in this clause.",
@@ -8635,7 +11991,7 @@
       {
         "style": "Harper",
         "name": "Yourself",
-        "extends": "sequence",
+        "extends": "script",
         "level": "suggestion",
         "scope": "text",
         "message": "Did you mean the closed compound `yourself`?",
@@ -14568,6 +17924,68 @@
       }
     ],
     "valeVersion": ">=3.23.0"
+  },
+  {
+    "name": "WriteSimply",
+    "description": "Flags wordy substitutions, empty framing, and long sentences.",
+    "homepage": "https://github.com/edmundmiller/WriteSimply",
+    "url": "https://github.com/edmundmiller/WriteSimply/releases/latest/download/WriteSimply.zip",
+    "logo": "https://github.com/edmundmiller.png",
+    "tags": [
+      "style"
+    ],
+    "host": "github",
+    "site": "edmundmiller/WriteSimply",
+    "repo": "edmundmiller/WriteSimply",
+    "rules": [
+      {
+        "style": "WriteSimply",
+        "name": "DirectVerbs",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use the direct verb '%s' instead of '%s'.",
+        "link": ""
+      },
+      {
+        "style": "WriteSimply",
+        "name": "Filler",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Cut '%s' and state the point directly.",
+        "link": ""
+      },
+      {
+        "style": "WriteSimply",
+        "name": "PlainWords",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use '%s' instead of '%s'.",
+        "link": ""
+      },
+      {
+        "style": "WriteSimply",
+        "name": "Redundancy",
+        "extends": "substitution",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Cut the redundant word: use '%s' instead of '%s'.",
+        "link": ""
+      },
+      {
+        "style": "WriteSimply",
+        "name": "SentenceLength",
+        "extends": "occurrence",
+        "level": "suggestion",
+        "scope": "sentence",
+        "message": "This sentence has %d words; split or simplify it.",
+        "link": ""
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.15.1"
   },
   {
     "name": "ai-tells",
