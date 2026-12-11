@@ -1,4 +1,29 @@
 {
+	"v3.31.0": {
+		"highlights": [
+			"**[`vale mcp`](https://docs.vale.sh/guides/mcp).** Vale includes a Model Context Protocol server, so an assistant can lint what it wrote with your configuration and compile, run, and check a rule before saving it. The server is experimental.",
+			"**[Script setup](https://docs.vale.sh/checks/script#setup).** A `script` rule's `setup` runs once, and what it declares is there for the script on every block.",
+			"**[Patterns over tokens](https://docs.vale.sh/checks/script#patterns-over-tokens).** `vale.pattern` and `vale.finder` match a pattern over a list of tokens, and `vale.keep`, `vale.kept`, and `vale.needs` let the rules that read one block share their work.",
+			"**[Functions and modules](https://docs.vale.sh/checks/script#functions).** A script can define functions, import its style's own modules, fill a message with `args`, and offer a `fix` on each match.",
+			"**[Links, anchors, and definitions](https://docs.vale.sh/checks/script#links-anchors-and-definitions).** A script on `raw` reads the links a page writes, the ids they can point at, and the labels it defines, in every markup format.",
+			"**[Module tests](https://docs.vale.sh/topics/testing).** `vale test` runs the cases kept beside a style's module.",
+			"**[QDoc](https://docs.vale.sh/topics/markup#formats).** QDoc's blocks and spans are read as written, and every markup format has the same `meta` classes and layout counts."
+		],
+		"packages": [
+			{
+				"name": "AsciiDocLint",
+				"url": "https://github.com/vale-cli/AsciiDoc",
+				"summary": "Markup rules for AsciiDoc as a Vale style: Asciidoctor's recommended practices, and structural checks."
+			},
+			{
+				"name": "reStructuredText",
+				"url": "https://github.com/vale-cli/reStructuredText",
+				"summary": "Markup rules for reStructuredText as a Vale style: the checks `doc8` makes, the mistakes docutils warns about, and the conventions Sphinx projects keep."
+			},
+			"Harper"
+		],
+		"links": []
+	},
 	"v3.30.0": {
 		"highlights": [
 			"**[Markup linting](https://docs.vale.sh/topics/markup).** A rule can read a page as it is written. `raw & doc(...)` selects a page's blocks with their markers and indentation, and a `metric` formula reads counts such as a block's indentation, the blank lines around it, and a heading's level. Blocks are read in Markdown, AsciiDoc, reStructuredText, Org, HTML, and Typst.",

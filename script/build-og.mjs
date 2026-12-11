@@ -274,6 +274,24 @@ function onboard() {
 	]);
 }
 
+function scriptRule() {
+	// The pattern from the post's a/an rule, and the alert it raises. Mirrors
+	// PostBanner.
+	return runLines([
+		[['setup: |', C.muted]],
+		[['  wrong := vale.pattern(["first", [', C.fg]],
+		[['    ["seq", [["is", "t", "a"], ["is", "vowel", true]]],', C.lime]],
+		[['    ["seq", [["is", "t", "an"], ["is", "vowel", false]]]', C.lime]],
+		[['  ]])', C.fg]],
+		[],
+		[
+			['3:26  ', C.muted],
+			['error', C.rose],
+			["  Write 'an' before 'hour'.", C.fg]
+		]
+	]);
+}
+
 // Lines of [text, color] runs, one row each; an empty line is a gap.
 function runLines(lines) {
 	const rowH = PANE.h / lines.length;
@@ -525,6 +543,8 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 								? 'vale docs/'
 								: meta.motif === 'onboard'
 									? '/vale:onboard'
+									: meta.motif === 'script'
+										? 'vale guide.md'
 									: meta.motif === 'spelling' || meta.motif === 'markup'
 										? 'vale docs/'
 										: `vale ${slug}.md`;
@@ -547,6 +567,8 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 										? gate()
 										: meta.motif === 'onboard'
 											? onboard()
+											: meta.motif === 'script'
+												? scriptRule()
 											: meta.motif === 'spelling'
 												? spelling()
 												: meta.motif === 'markup'

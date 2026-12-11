@@ -32,6 +32,7 @@
 		// 'test': a failing `vale test` case, expected against actual.
 		// 'gate': a rule being written on the left, the alerts it raised on the right.
 		// 'onboard': an agent's setup proposal, errors before and after the baseline.
+		// 'script': a rule's setup with its token pattern, and the alert it raises.
 		motif?: string;
 		alt?: string;
 		class?: string;
@@ -209,6 +210,22 @@
 			{ text: '  creating-plugin.md:16', tone: 'muted' }
 		],
 		[{ text: 'Apply this as a pull request?', tone: 'got' }]
+	];
+
+	// The 'script' motif: the pattern from the post's a/an rule, and the
+	// alert it raises on the example page.
+	const scriptLines: TestRun[][] = [
+		[{ text: 'setup: |', tone: 'muted' }],
+		[{ text: '  wrong := vale.pattern(["first", [', tone: 'name' }],
+		[{ text: '    ["seq", [["is", "t", "a"], ["is", "vowel", true]]],', tone: 'got' }],
+		[{ text: '    ["seq", [["is", "t", "an"], ["is", "vowel", false]]]', tone: 'got' }],
+		[{ text: '  ]])', tone: 'name' }],
+		[],
+		[
+			{ text: '3:26  ', tone: 'muted' },
+			{ text: 'error', tone: 'fail' },
+			{ text: "  Write 'an' before 'hour'.", tone: 'name' }
+		]
 	];
 
 	const toneClass = {
@@ -423,6 +440,8 @@
 										? 'vale docs/'
 										: motif === 'onboard'
 											? '/vale:onboard'
+											: motif === 'script'
+												? 'vale guide.md'
 											: `vale ${seed}.md`
 	);
 </script>
@@ -560,11 +579,11 @@
 						</div>
 					{/each}
 				</div>
-			{:else if motif === 'test' || motif === 'onboard'}
+			{:else if motif === 'test' || motif === 'onboard' || motif === 'script'}
 				<div
 					class="flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-4 py-2 font-mono text-[10px] leading-[1.6] sm:text-[11px]"
 				>
-					{#each motif === 'test' ? testLines : onboardLines as runs, i (i)}
+					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : onboardLines as runs, i (i)}
 						<div class="truncate whitespace-pre">
 							{#each runs as run, j (j)}<span class={toneClass[run.tone]}>{run.text}</span
 								>{:else}{' '}{/each}

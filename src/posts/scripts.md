@@ -1,0 +1,263 @@
+---
+title: 'Rules that are programs'
+description: 'Script rules in Vale v3.31.0 get a setup that runs once, patterns over tokens, the links a page writes, and modules that a style shares between its rules.'
+date: '2026-12-11'
+release: 'v3.31.0'
+draft: true
+tags: ['tutorials', 'releases']
+motif: 'script'
+imageAlt: "A rule's setup with a two-part token pattern, and the alert it raises: write 'an' before 'hour'."
+---
+
+The v3.31.0 release of Vale includes a significant update to `script` rules: the ability to run a setup once, match patterns over tokens, read the links a page writes, and share code with the rest of a style.
+
+Until now, a script was the last resort: the extension point you used when no other could express the rule, at a cost you paid on every block of every file.
+
+In order to gain a better understanding of what has changed, we're going to write a small style called `House` and improve it throughout this article.
+
+## A rule a pattern can't write
+
+Our first rule checks the article before a word: "a hour" should be "an hour," and "an unique" should be "a unique."
+
+The problem is that the choice goes by sound, not by spelling, so a regular expression can only list the cases. A script can keep a table of the exceptions and work the rest out:
+
+```yaml
+# styles/House/Article.yml
+extends: script
+message: "Write '%s' before '%s'."
+level: error
+scope: text
+script: |
+  text := import("text")
+  sounds := {hour: true, honest: true, unique: false, user: false}
+  matches := []
+  words := text.re_find("[A-Za-z]+", scope, -1)
+  for i := 0; i + 1 < len(words); i++ {
+    art := text.to_lower(words[i][0].text)
+    next := text.to_lower(words[i+1][0].text)
+    if art != "a" && art != "an" { continue }
+    vowel := sounds[next]
+    if is_undefined(vowel) { vowel = text.contains("aeiou", next[:1]) }
+    want := vowel ? "an" : "a"
+    if art != want {
+      matches = append(matches, {begin: words[i][0].begin, end: words[i][0].end, fix: want, args: [want, next]})
+    }
+  }
+```
+
+Two of the keys on a match are new. `args` fills each `%s` of the rule's message (in place of the matched text), and `fix` is the replacement an editor offers.
+
+We'll run it on a short page with a few mistakes in it:
+
+```markdown
+# Setup
+
+Open a terminal and wait a hour for the first sync. Each run needs an unique
+token, which a user gets from [the dashboard][dash].
+
+Read [the reference][api] for an example of a honest mistake.
+
+[dash]: https://example.com/dashboard
+[old]: https://example.com/v1
+```
+
+When we run Vale on this page, we get the three alerts we expect:
+
+```console
+$ vale guide.md
+
+ guide.md
+ 3:26  error  Write 'an' before 'hour'.    House.Article
+ 3:68  error  Write 'a' before 'unique'.   House.Article
+ 6:45  error  Write 'an' before 'honest'.  House.Article
+
+✖ 3 errors, 0 warnings and 0 suggestions in 1 file.
+```
+
+The rule works, but it repeats all of its preparation on every block: it imports a module, builds the table, and splits the text into individual words. The next rule that needs words will then split exactly the same text again.
+
+## A module for the style
+
+We'll start by moving the part that other rules will want into a module. A module is a `.tengo` file inside the style, and a rule imports it by its place under the `StylesPath`:
+
+```go
+// styles/House/lib/words.tengo
+text := import("text")
+vale := import("vale")
+
+sounds := {hour: true, honest: true, unique: false, user: false}
+
+read := func(s) {
+  toks := []
+  for m in text.re_find("[A-Za-z]+", s, -1) {
+    w := text.to_lower(m[0].text)
+    vowel := sounds[w]
+    if is_undefined(vowel) { vowel = text.contains("aeiou", w[:1]) }
+    toks = append(toks, {t: w, vowel: vowel, begin: m[0].begin, end: m[0].end})
+  }
+  return toks
+}
+
+export {
+  tokens: func(s) {
+    toks := vale.kept("words", s)
+    if is_undefined(toks) { toks = vale.keep("words", s, read(s)) }
+    return toks
+  }
+}
+```
+
+A token here is a map of whatever we decide to put in it: the word in lowercase, where it begins and ends, and whether it starts with a vowel sound.
+
+The two calls at the bottom are what stop the repeated work. `vale.keep` leaves a value for the rules that read the same text after this one, and `vale.kept` reads it back, so a block is split into words once however many rules ask for them.
+
+## Setup, and a pattern
+
+Now we can write the rule again. The `setup` key holds the part that doesn't change from block to block, and Vale runs it once:
+
+```yaml
+# styles/House/Article.yml
+extends: script
+message: "Write '%s' before '%s'."
+level: error
+scope: text
+setup: |
+  vale := import("vale")
+  words := import("House/lib/words")
+  wrong := vale.pattern(["first", [
+    ["seq", [["is", "t", "a"], ["is", "vowel", true]]],
+    ["seq", [["is", "t", "an"], ["is", "vowel", false]]]
+  ]])
+script: |
+  toks := words.tokens(scope)
+  matches := []
+  for m in vale.finder(toks, wrong, 0, len(toks))() {
+    art := toks[m[0]]
+    next := toks[m[0]+1]
+    want := next.vowel ? "an" : "a"
+    matches = append(matches, {begin: art.begin, end: art.end, fix: want, args: [want, next.t]})
+  }
+```
+
+The loop over pairs of words is gone, and a pattern has taken its place. A pattern is a list headed by its kind: `seq` matches each of its parts in turn, `first` takes the first of its parts that matches, and `is` asks one token for the value of a field.
+
+As you can see above, the pattern has two alternatives, and each one is a sequence of two tokens: an "a" followed by a vowel sound, or an "an" followed by anything else.
+
+`vale.finder` does the matching inside Vale and returns each match as the tokens where it starts and ends. There are patterns for optional parts, repeats, and "anything but this" (among others), and the [`script` documentation](https://docs.vale.sh/checks/script) lists all of them.
+
+## The page as written
+
+The page we linted has two more mistakes, and neither is in its prose. It uses a link label, `api`, that it never defines, and it defines one, `old`, that nothing uses.
+
+A script on the `raw` scope can now read the page's `links`, `anchors`, and `definitions` by name. This is all the rule we need:
+
+```yaml
+# styles/House/Definitions.yml
+extends: script
+message: "%s '%s'."
+level: warning
+scope: raw
+script: |
+  matches := []
+  for d in definitions {
+    if !d.used {
+      matches = append(matches, {begin: d.begin, end: d.end, args: ["Nothing uses", d.label]})
+    }
+  }
+  for l in links {
+    if l.kind == "reference" && l.target == "" {
+      matches = append(matches, {begin: l.begin, end: l.end, args: ["Nothing defines", l.text]})
+    }
+  }
+```
+
+When we run Vale again, both rules report:
+
+```console
+$ vale guide.md
+
+ guide.md
+ 3:26  error    Write 'an' before 'hour'.    House.Article
+ 3:68  error    Write 'a' before 'unique'.   House.Article
+ 6:22  warning  Nothing defines 'api'.       House.Definitions
+ 6:45  error    Write 'an' before 'honest'.  House.Article
+ 9:2   warning  Nothing uses 'old'.          House.Definitions
+
+✖ 3 errors, 2 warnings and 0 suggestions in 1 file.
+```
+
+The script contains nothing specific to Markdown, though, because Vale reads the links as each format writes them. Here is the same kind of mistake in a reStructuredText document:
+
+```rst
+Setup
+=====
+
+Read `the reference`_ for an example.
+
+.. _dashboard: https://example.com/dashboard
+```
+
+The same rule, without a change, reports both problems:
+
+```console
+$ vale --output=line guide.rst
+guide.rst:4:7:House.Definitions:Nothing defines 'the reference'.
+guide.rst:6:5:House.Definitions:Nothing uses 'dashboard'.
+```
+
+## Testing a script
+
+A rule that depends on a table of exceptions will eventually be wrong about a particular word. We can keep [test cases](/blog/testing-rules) beside it, and `vale test` loads the style's modules as a lint run would:
+
+```yaml
+tests:
+  - name: goes by the sound
+    input: Wait a hour for an unique token.
+    want: |
+      1:6:House.Article:Write 'an' before 'hour'.
+      1:17:House.Article:Write 'a' before 'unique'.
+  - name: leaves the right ones alone
+    input: An hour is a unit of time.
+    want: ''
+```
+
+I wrote the second case expecting it to pass, and it didn't:
+
+```console
+$ vale test
+
+✗ leaves the right ones alone — output does not match
+
+  from  styles/House/Article.yml
+
+    + 1:12:House.Article:Write 'an' before 'unit'.
+
+    - expected   + actual
+
+  ERROR   1 file — 1 passed, 1 failed
+```
+
+The table was missing "unit," which starts with a vowel and sounds like "you." We add `unit: false` to the module and run the cases again:
+
+```console
+$ vale test
+ SUCCESS  1 file — 2 passed, 0 failed
+```
+
+## At scale
+
+Two rules don't say much about performance, so we'll finish with an example that has hundreds of them.
+
+[Harper](https://github.com/vale-cli/Harper) is a Vale package that ports the linters of Harper, an open-source grammar checker, into a style of more than 800 rules. Over 200 of them are scripts, because a grammar rule is a pattern over tagged words and not over characters.
+
+Each of those scripts shares one module, which reads a paragraph into tokens with their parts of speech. Before this release, every rule built its pattern again on every block and matched it in the script itself.
+
+With `setup` and `vale.finder`, linting a 300 KB Markdown document with the whole style went from 24.7 seconds to 5.6 seconds on the same machine (an Apple M1), and the alerts were identical.
+
+## Conclusion
+
+Script rules started as a way out for the rule nothing else could express. With a setup, modules, patterns, and the page's own structure, they're now a reasonable way to write a whole style.
+
+The [`script` documentation](https://docs.vale.sh/checks/script) covers each of the features above in more detail, including the ones we skipped here.
+
+If you run into any problems using them, please [open an issue](https://github.com/vale-cli/vale/issues/new/choose) on GitHub.
