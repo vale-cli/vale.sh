@@ -292,6 +292,30 @@ function scriptRule() {
 	]);
 }
 
+function npmInstall() {
+	// The install and the run from the post's example. Mirrors PostBanner.
+	return runLines([
+		[
+			['$ ', C.lime],
+			['npm install --save-dev @vale-cli/vale', C.fg]
+		],
+		[['added 2 packages, and audited 3 packages in 1s', C.muted]],
+		[],
+		[
+			['$ ', C.lime],
+			['npx vale docs/', C.fg]
+		],
+		[
+			[' 3:1  ', C.muted],
+			['error', C.rose],
+			["  'the' is repeated!", C.fg],
+			['  Vale.Repetition', C.muted]
+		],
+		[],
+		[['✖ 1 error, 2 warnings and 1 suggestion in 1 file.', C.rose]]
+	]);
+}
+
 // Lines of [text, color] runs, one row each; an empty line is a gap.
 function runLines(lines) {
 	const rowH = PANE.h / lines.length;
@@ -545,6 +569,8 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 									? '/vale:onboard'
 									: meta.motif === 'script'
 										? 'vale guide.md'
+										: meta.motif === 'npm'
+											? 'npm install'
 									: meta.motif === 'spelling' || meta.motif === 'markup'
 										? 'vale docs/'
 										: `vale ${slug}.md`;
@@ -569,6 +595,8 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 											? onboard()
 											: meta.motif === 'script'
 												? scriptRule()
+												: meta.motif === 'npm'
+													? npmInstall()
 											: meta.motif === 'spelling'
 												? spelling()
 												: meta.motif === 'markup'

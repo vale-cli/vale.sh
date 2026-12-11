@@ -252,7 +252,7 @@ Two rules don't say much about performance, so we'll finish with an example that
 
 Each of those scripts shares one module, which reads a paragraph into tokens with their parts of speech. Before this release, every rule built its pattern again on every block and matched it in the script itself.
 
-With `setup` and `vale.finder`, linting a 300 KB Markdown document with the whole style went from 24.7 seconds to 5.6 seconds on the same machine (an Apple M1), and the alerts were identical.
+With `setup` and `vale.finder`, linting a 300 KB Markdown document with the whole style went from about 25 seconds to about 7 seconds on the same machine (an Apple M1), and the alerts were identical.
 
 ## Conclusion
 

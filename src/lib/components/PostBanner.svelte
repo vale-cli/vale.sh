@@ -33,6 +33,7 @@
 		// 'gate': a rule being written on the left, the alerts it raised on the right.
 		// 'onboard': an agent's setup proposal, errors before and after the baseline.
 		// 'script': a rule's setup with its token pattern, and the alert it raises.
+		// 'npm': the package installed as a dev dependency, then run with npx.
 		motif?: string;
 		alt?: string;
 		class?: string;
@@ -226,6 +227,28 @@
 			{ text: 'error', tone: 'fail' },
 			{ text: "  Write 'an' before 'hour'.", tone: 'name' }
 		]
+	];
+
+	// The 'npm' motif: the install and the run from the post's example.
+	const npmLines: TestRun[][] = [
+		[
+			{ text: '$ ', tone: 'got' },
+			{ text: 'npm install --save-dev @vale-cli/vale', tone: 'name' }
+		],
+		[{ text: 'added 2 packages, and audited 3 packages in 1s', tone: 'muted' }],
+		[],
+		[
+			{ text: '$ ', tone: 'got' },
+			{ text: 'npx vale docs/', tone: 'name' }
+		],
+		[
+			{ text: ' 3:1  ', tone: 'muted' },
+			{ text: 'error', tone: 'fail' },
+			{ text: "  'the' is repeated!", tone: 'name' },
+			{ text: '  Vale.Repetition', tone: 'muted' }
+		],
+		[],
+		[{ text: '✖ 1 error, 2 warnings and 1 suggestion in 1 file.', tone: 'fail' }]
 	];
 
 	const toneClass = {
@@ -442,6 +465,8 @@
 											? '/vale:onboard'
 											: motif === 'script'
 												? 'vale guide.md'
+												: motif === 'npm'
+													? 'npm install'
 											: `vale ${seed}.md`
 	);
 </script>
@@ -579,11 +604,11 @@
 						</div>
 					{/each}
 				</div>
-			{:else if motif === 'test' || motif === 'onboard' || motif === 'script'}
+			{:else if motif === 'test' || motif === 'onboard' || motif === 'script' || motif === 'npm'}
 				<div
 					class="flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-4 py-2 font-mono text-[10px] leading-[1.6] sm:text-[11px]"
 				>
-					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : onboardLines as runs, i (i)}
+					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : motif === 'npm' ? npmLines : onboardLines as runs, i (i)}
 						<div class="truncate whitespace-pre">
 							{#each runs as run, j (j)}<span class={toneClass[run.tone]}>{run.text}</span
 								>{:else}{' '}{/each}
