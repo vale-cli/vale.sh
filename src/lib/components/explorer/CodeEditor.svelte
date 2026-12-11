@@ -13,7 +13,8 @@
 		type DecorationSet
 	} from '@codemirror/view';
 	import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-	import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+	import { HighlightStyle, StreamLanguage, syntaxHighlighting } from '@codemirror/language';
+	import { properties } from '@codemirror/legacy-modes/mode/properties';
 	import { yaml } from '@codemirror/lang-yaml';
 	import { markdown } from '@codemirror/lang-markdown';
 	import { tags as t } from '@lezer/highlight';
@@ -30,14 +31,17 @@
 		rows = 8,
 		maxRows = 22,
 		label,
+		readonly = false,
 		oninput
 	}: {
 		value?: string;
-		lang: 'yaml' | 'markdown';
+		lang: 'yaml' | 'markdown' | 'ini';
 		marks?: Mark[] | null;
 		rows?: number;
 		maxRows?: number;
 		label: string;
+		/** Shown with its alerts, and not edited. */
+		readonly?: boolean;
 		oninput?: () => void;
 	} = $props();
 
@@ -93,7 +97,13 @@
 					drawSelection(),
 					keymap.of([...defaultKeymap, ...historyKeymap]),
 					EditorView.lineWrapping,
-					lang === 'yaml' ? yaml() : markdown(),
+					lang === 'yaml'
+						? yaml()
+						: lang === 'ini'
+							? StreamLanguage.define(properties)
+							: markdown(),
+					EditorState.readOnly.of(readonly),
+					EditorView.editable.of(!readonly),
 					syntaxHighlighting(colors),
 					drawn,
 					EditorView.contentAttributes.of({ 'aria-label': label, spellcheck: 'false' }),
