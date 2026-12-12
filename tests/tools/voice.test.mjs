@@ -13,7 +13,7 @@ import {
 	evidence,
 	excerpt,
 	heldOut,
-	keepRanges,
+	keepFloors,
 	keepRule,
 	measureRule,
 	opposed,
@@ -239,11 +239,20 @@ test('differences put a measure out of range first, then the clearest habits', (
 	assert.equal(out[0].theirs, 40);
 });
 
-test('a habit is kept only when every piece has it', () => {
-	const steady = [8, 10, 12].map((you) => ({ ...piece(50, 18, 2, 20), counted: { You: you } }));
-	assert.deepEqual(keepRanges(steady).You, { min: 6, max: 14 });
-	const patchy = [0, 0, 24].map((you) => ({ ...piece(50, 18, 2, 20), counted: { You: you } }));
-	assert.ok(keepRanges(patchy).You.min <= 0);
+test('a habit is kept when four in five pieces have it, at its 20th-percentile rate where it turns up', () => {
+	const of = (rates) => rates.map((x) => ({ ...piece(50, 18, 2, 20), counted: { Semicolon: x } }));
+	// jdkato.io/stories: nine of eleven posts have a semicolon.
+	const blog = of([0, 2.3, 0, 4.9, 8.9, 2.4, 2.3, 0.9, 1.1, 1, 6.7]);
+	assert.equal(keepFloors(blog).Semicolon, 1.1);
+	// Seven of eleven is too few, however high the rest run.
+	const patchy = of([0, 0.9, 15.8, 4.9, 3, 14.8, 0, 0, 0, 1, 20]);
+	assert.equal(keepFloors(patchy).Semicolon, 0);
+	// A habit in every piece keeps the low end of the writer's own rates.
+	assert.equal(keepFloors(of([8, 10, 12, 9, 11])).Semicolon, 8.8);
+	// The settings: seven of eleven passes three in five, and the typical rate is the median.
+	assert.equal(keepFloors(patchy, 0.6).Semicolon, 1.4);
+	assert.equal(keepFloors(blog, 0.8, 0.5).Semicolon, 2.3);
+	assert.equal(keepFloors(blog, 1).Semicolon, 0);
 });
 
 test('a kept habit asks only a draft long enough to expect two', () => {

@@ -9,7 +9,8 @@
 	import X from 'lucide-svelte/icons/x';
 	import ToolPage from '$lib/components/tools/ToolPage.svelte';
 	import { Checkbox } from '$lib/components/ui/checkbox';
-	import CopyButton from '$lib/components/tools/CopyButton.svelte';
+	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import { highlight } from '$lib/highlight-client';
 	import Formats from '$lib/components/tools/Formats.svelte';
 	import Shell from '$lib/components/term/Shell.svelte';
 	import Draft from './Draft.svelte';
@@ -25,7 +26,9 @@
 		MIN_PIECES,
 		archive,
 		heldOut,
-		keepRanges,
+		keepFloors,
+		KEEP_FLOORS,
+		KEEP_SHARES,
 		opposed,
 		probeConfig,
 		probeFiles,
@@ -411,20 +414,38 @@
 	);
 
 	// A habit of the writer's own, kept: the style reports a long draft that lacks it.
-	const keepRange = $derived(enough ? keepRanges(readings, k) : {});
-	const keepable = (name: string) => (keepRange[name]?.min ?? 0) > 0;
+	let keepShare = $state(0.8);
+	let keepAt = $state(0.2);
+	const keepFloor = $derived<Record<string, number>>(
+		enough ? keepFloors(readings, keepShare, keepAt) : {}
+	);
+	const keepable = (name: string) => (keepFloor[name] ?? 0) > 0;
 	let keepChoice = $state<Record<string, boolean>>({});
 	const kept = $derived<Keep[]>(
 		rows
 			.filter((r) => r.verdict?.kind === 'require' && keepable(r.habit.name))
 			.filter((r) => keepChoice[r.habit.name] ?? true)
-			.map((r) => ({ name: r.habit.name, min: keepRange[r.habit.name].min }))
+			.map((r) => ({ name: r.habit.name, min: keepFloor[r.habit.name] }))
 	);
 
 	let named = $state('House');
 	const name = $derived(styleName(named));
 	const files = $derived(range ? styleFiles(name, range, banned, kept) : null);
 	const ini = $derived(styleConfig(name));
+
+	// The blog's highlighter, run here as the name changes; plain text until it loads.
+	let highlighted = $state<{ text: string; html: string } | null>(null);
+	$effect(() => {
+		const text = ini.trimEnd();
+		highlight(text, 'ini').then((html) => {
+			if (text === ini.trimEnd()) highlighted = { text, html };
+		});
+	});
+	const iniHtml = $derived(
+		highlighted?.text === ini.trimEnd()
+			? highlighted.html
+			: `<pre class="shiki"><code>${ini.trimEnd().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`
+	);
 
 	function download() {
 		if (!files) return;
@@ -924,6 +945,35 @@
 					)}. Open one to see where.
 				</p>
 
+				<div
+					class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-border bg-card px-4 py-3 text-xs"
+				>
+					<span class="font-medium uppercase tracking-[0.08em] text-muted-foreground">
+						Keeping yours
+					</span>
+					{#each [{ label: 'Keep a habit found in', options: KEEP_SHARES.map( (o) => ({ value: o.share, label: o.label }) ), get: () => keepShare, set: (v: number) => (keepShare = v) }, { label: 'Ask a draft for', options: KEEP_FLOORS.map( (o) => ({ value: o.at, label: o.label }) ), get: () => keepAt, set: (v: number) => (keepAt = v) }] as setting (setting.label)}
+						<div
+							class="flex flex-wrap items-center gap-1.5"
+							role="group"
+							aria-label={setting.label}
+						>
+							<span class="mr-1 text-foreground/85">{setting.label}</span>
+							{#each setting.options as o (o.value)}
+								<button
+									type="button"
+									onclick={() => setting.set(o.value)}
+									aria-pressed={setting.get() === o.value}
+									class="rounded-lg border px-2.5 py-1 transition-colors {setting.get() === o.value
+										? 'border-lime-500/60 bg-lime-500/15 font-medium text-foreground'
+										: 'border-border bg-background text-foreground/80 hover:border-lime-500/40'}"
+								>
+									{o.label}
+								</button>
+							{/each}
+						</div>
+					{/each}
+				</div>
+
 				<div class="mt-4 space-y-6">
 					{#each GROUPS as g (g.id)}
 						{@const list = grouped[g.id]}
@@ -958,12 +1008,12 @@
 														{#if row.verdict?.kind === 'ban' && row.verdict.says.includes('opposite')}
 															Your writing does the opposite
 														{:else if g.id === 'require' && keepable(row.habit.name)}
-															At least {one(keepRange[row.habit.name].min)} per 1,000 words
+															At least {one(keepFloor[row.habit.name])} per 1,000 words
 														{:else if g.id === 'require' && info?.opposite}
 															Kept by banning its opposite
 														{:else if g.id === 'require'}
 															{info?.count
-																? 'Not steady enough across your pieces for a rule'
+																? 'Not in enough of your pieces for a rule'
 																: 'No rule: Vale doesn’t count this one'}
 														{:else}
 															{info?.example}
@@ -1016,7 +1066,7 @@
 													<span
 														class="h-4 w-4 shrink-0"
 														title={info?.count
-															? 'Not steady enough across your pieces to ask a draft for'
+															? 'Not in enough of your pieces to ask a draft for'
 															: info?.opposite
 																? 'Kept by banning its opposite'
 																: 'Vale has no count for this one yet'}
@@ -1151,12 +1201,8 @@
 
 						<div role="tabpanel" class="pt-4">
 							{#if tab === 'editor'}
-								<div class="flex items-center justify-between gap-3">
-									<span class="font-mono text-sm text-foreground">.vale.ini</span>
-									<CopyButton text={ini} />
-								</div>
-								<pre
-									class="mt-3 overflow-x-auto rounded-lg bg-muted/50 p-3 text-xs leading-5 text-foreground/90">{ini}</pre>
+								<p class="font-mono text-sm text-foreground">.vale.ini</p>
+								<CodeBlock html={iniHtml} code={ini} class="mt-3" />
 								<p class="mt-3 text-sm leading-6 text-foreground/85">
 									Unzip the download into a project and run <code>vale draft.md</code>, in a
 									terminal, in your editor, or in CI. In a project that already has a
@@ -1245,9 +1291,9 @@
 			A habit is a small choice you make the same way every time: a contraction, a serial comma, a
 			sentence that opens with “But.” The table counts {habits.length} of them. A habit you never have
 			is worth a rule only when other writers do have it, which is what “Compared with” is for. Until
-			you give it other writing, the page uses a draft from an AI assistant. A habit that is yours, and
-			that Vale counts itself, such as semicolons or “you,” is kept the other way: the style reports
-			a draft long enough to have it that doesn’t.
+			you give it other writing, the page uses a draft from an AI assistant. A habit that is yours, that
+			Vale counts itself, such as semicolons or “you,” and that turns up in enough of your pieces is
+			kept the other way: the style reports a draft long enough to have it that doesn’t.
 		</p>
 
 		<Formats verb="Add" />

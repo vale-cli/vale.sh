@@ -216,19 +216,40 @@ export function ranges(readings: Reading[], k = 2): Ranges {
 	return out;
 }
 
+/** How many pieces a habit must turn up in to be kept, as a share. */
+export const KEEP_SHARES = [
+	{ share: 0.6, label: '3 of 5' },
+	{ share: 0.8, label: '4 of 5' },
+	{ share: 1, label: 'Every piece' }
+] as const;
+
+/** Which of the writer's rates a kept habit asks a draft for. */
+export const KEEP_FLOORS = [
+	{ at: 0.2, label: 'Your low end' },
+	{ at: 0.5, label: 'Your typical rate' }
+] as const;
+
+/** The value below which `p` of the sorted values fall, interpolated. */
+function percentile(sorted: number[], p: number): number {
+	const at = p * (sorted.length - 1);
+	const lo = Math.floor(at);
+	const hi = Math.min(lo + 1, sorted.length - 1);
+	return sorted[lo] + (sorted[hi] - sorted[lo]) * (at - lo);
+}
+
 /**
- * The range of each counted habit's rate across the pieces, taken as `ranges`
- * takes a measure's. A habit whose range reaches zero is not steady enough to
- * ask a draft for.
+ * The least rate to ask a draft for, for each counted habit: its rate at
+ * percentile `at` among the pieces that have it, by default the 20th. A count
+ * is never below zero and runs lopsided, so a standard deviation would put a
+ * real habit's floor under zero. A habit missing from more pieces than `share`
+ * allows is not kept, and gets 0.
  */
-export function keepRanges(readings: Reading[], k = 2): Record<string, Range> {
-	const out: Record<string, Range> = {};
+export function keepFloors(readings: Reading[], share = 0.8, at = 0.2): Record<string, number> {
+	const out: Record<string, number> = {};
 	for (const name of COUNTED) {
-		const v = readings.map((p) => p.counted?.[name] ?? 0);
-		const mean = v.reduce((a, b) => a + b, 0) / v.length;
-		const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1));
-		const half = Math.max(sd * k, mean / 10);
-		out[name] = { min: r(mean - half), max: r(mean + half) };
+		const v = readings.map((p) => p.counted?.[name] ?? 0).sort((a, b) => a - b);
+		const have = v.filter((x) => x > 0);
+		out[name] = have.length && have.length / v.length >= share ? r(percentile(have, at)) : 0;
 	}
 	return out;
 }
