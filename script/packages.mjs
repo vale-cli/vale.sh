@@ -39,6 +39,10 @@ const LIBRARY =
 const OUT = 'src/lib/data/packages.json';
 // What the audits on the package pages were measured with.
 const AUDIT_OUT = 'src/lib/data/audit.json';
+// The engine the stored timings were taken with. Timings jitter from run to
+// run, so they are kept until the engine or a package's audit changes.
+const timedWith = existsSync(AUDIT_OUT) ? JSON.parse(readFileSync(AUDIT_OUT, 'utf8')).vale : '';
+const TIMES = ['compileMs', 'lintMs', 'times'];
 
 /** Repairs the UTF-8 mojibake present in some upstream library.json entries. */
 const fixEncoding = (s = '') =>
@@ -453,6 +457,9 @@ for (const pkg of library) {
 				try {
 					entry.audit = auditSummary(auditFiles(vale, files));
 					Object.assign(entry.audit, await costOf(files));
+					if (timedWith === VALE_REF && sameAudit(last?.audit, entry.audit)) {
+						for (const k of TIMES) entry.audit[k] = last.audit[k];
+					}
 				} catch (err) {
 					console.warn(`packages: ${pkg.name}: audit: ${reason(err)}`);
 				}
@@ -479,9 +486,16 @@ for (const pkg of library) {
 	);
 }
 
+/** Whether two audits agree on everything but their timings. */
+function sameAudit(a, b) {
+	if (!a || !b) return false;
+	const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+	return [...keys].every((k) => TIMES.includes(k) || a[k] === b[k]);
+}
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(packages, null, 2) + '\n');
-if (vale) {
+if (vale && timedWith !== VALE_REF) {
 	const stamp = {
 		vale: VALE_REF,
 		sample: sampleSize(),
