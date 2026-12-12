@@ -14,7 +14,7 @@
     "site": "jdkato/a11y",
     "repo": "jdkato/a11y",
     "stars": 0,
-    "downloads": 53775,
+    "downloads": 53809,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -197,8 +197,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.1,
-      "lintMs": 31.1,
+      "compileMs": 3,
+      "lintMs": 29.9,
       "times": 3.4
     }
   },
@@ -216,7 +216,7 @@
     "site": "jdkato/apidocs",
     "repo": "jdkato/apidocs",
     "stars": 0,
-    "downloads": 218,
+    "downloads": 230,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -377,8 +377,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.3,
-      "lintMs": 9.1,
+      "compileMs": 1.4,
+      "lintMs": 8.7,
       "times": 1
     }
   },
@@ -396,7 +396,7 @@
     "site": "krishnasunkam/vale-ai-tells",
     "repo": "krishnasunkam/vale-ai-tells",
     "stars": 2,
-    "downloads": 60577,
+    "downloads": 60640,
     "version": "v1.0.0",
     "released": "2026-08-25",
     "rules": [
@@ -561,9 +561,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 6,
-      "compileMs": 0.7,
-      "lintMs": 25,
-      "times": 2.8
+      "compileMs": 1.2,
+      "lintMs": 27.8,
+      "times": 3.2
     }
   },
   {
@@ -580,7 +580,7 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 200219,
+    "downloads": 200265,
     "version": "v688",
     "released": "2026-11-27",
     "rules": [
@@ -718,9 +718,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 0.8,
-      "lintMs": 41.1,
-      "times": 4.5
+      "compileMs": 1,
+      "lintMs": 45.2,
+      "times": 5.2
     }
   },
   {
@@ -737,7 +737,7 @@
     "site": "jhradilek/asciidoctor-dita-vale",
     "repo": "jhradilek/asciidoctor-dita-vale",
     "stars": 7,
-    "downloads": 88511,
+    "downloads": 88523,
     "version": "v1.1.16",
     "released": "2026-10-27",
     "rules": [
@@ -1145,9 +1145,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 5,
-      "compileMs": 5.1,
-      "lintMs": 59.2,
-      "times": 6.5
+      "compileMs": 7.8,
+      "lintMs": 65.4,
+      "times": 7.5
     }
   },
   {
@@ -1167,7 +1167,7 @@
     "site": "vale-cli/AsciiDoc",
     "repo": "vale-cli/AsciiDoc",
     "stars": 0,
-    "downloads": 83,
+    "downloads": 95,
     "version": "v0.1.0",
     "released": "2026-12-11",
     "rules": [
@@ -1359,9 +1359,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.6,
-      "lintMs": 26.9,
-      "times": 3
+      "compileMs": 2.1,
+      "lintMs": 28.2,
+      "times": 3.2
     }
   },
   {
@@ -1377,8 +1377,8 @@
     "host": "github",
     "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
     "repo": "conorbronsdon/avoid-ai-writing",
-    "stars": 6684,
-    "downloads": 288,
+    "stars": 6688,
+    "downloads": 307,
     "version": "v3.41.0",
     "released": "2026-11-29",
     "rules": [
@@ -2056,9 +2056,9 @@
       "score": 86,
       "defects": 10,
       "upgrades": 35,
-      "compileMs": 4.7,
-      "lintMs": 49.4,
-      "times": 5.5
+      "compileMs": 6.5,
+      "lintMs": 57.5,
+      "times": 6.6
     }
   },
   {
@@ -2075,7 +2075,7 @@
     "site": "jdkato/changelog",
     "repo": "jdkato/changelog",
     "stars": 0,
-    "downloads": 826,
+    "downloads": 838,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -2231,9 +2231,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 1.6,
-      "lintMs": 25.9,
-      "times": 2.9
+      "compileMs": 2.6,
+      "lintMs": 26.8,
+      "times": 3.1
     }
   },
   {
@@ -2250,7 +2250,7 @@
     "site": "jdkato/comments",
     "repo": "jdkato/comments",
     "stars": 0,
-    "downloads": 2324,
+    "downloads": 2338,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -2388,8 +2388,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 0.8,
-      "lintMs": 9.1,
+      "compileMs": 0.7,
+      "lintMs": 8.7,
       "times": 1
     }
   },
@@ -2407,7 +2407,7 @@
     "site": "jdkato/commits",
     "repo": "jdkato/commits",
     "stars": 2,
-    "downloads": 14353,
+    "downloads": 14427,
     "version": "v0.2.0",
     "released": "2026-09-10",
     "rules": [
@@ -3328,9 +3328,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 7.2,
-      "lintMs": 50.5,
-      "times": 5.6
+      "compileMs": 8.9,
+      "lintMs": 54.9,
+      "times": 6.3
     }
   },
   {
@@ -3347,7 +3347,7 @@
     "site": "jdkato/diataxis",
     "repo": "jdkato/diataxis",
     "stars": 3,
-    "downloads": 56279,
+    "downloads": 56347,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -3539,9 +3539,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.4,
-      "lintMs": 13.1,
-      "times": 1.4
+      "compileMs": 2.2,
+      "lintMs": 13,
+      "times": 1.5
     }
   },
   {
@@ -3558,7 +3558,7 @@
     "site": "elastic/vale-rules",
     "repo": "elastic/vale-rules",
     "stars": 12,
-    "downloads": 58891,
+    "downloads": 58905,
     "version": "v1.7.3",
     "released": "2026-10-20",
     "rules": [
@@ -3883,9 +3883,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 3.8,
-      "lintMs": 61,
-      "times": 6.7
+      "compileMs": 3.6,
+      "lintMs": 63.1,
+      "times": 7.2
     }
   },
   {
@@ -3903,7 +3903,7 @@
     "site": "juanfranbrv/vale-espanol",
     "repo": "juanfranbrv/vale-espanol",
     "stars": 0,
-    "downloads": 72,
+    "downloads": 84,
     "version": "v0.1.0",
     "released": "2026-12-08",
     "rules": [
@@ -4058,7 +4058,7 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 1.6,
-      "lintMs": 14.3,
+      "lintMs": 13.9,
       "times": 1.6
     }
   },
@@ -4076,7 +4076,7 @@
     "site": "jdkato/fiction",
     "repo": "jdkato/fiction",
     "stars": 2,
-    "downloads": 1273,
+    "downloads": 1286,
     "version": "v0.1.0",
     "released": "2026-09-18",
     "rules": [
@@ -4304,9 +4304,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 2.8,
-      "lintMs": 20.6,
-      "times": 2.3
+      "compileMs": 3.7,
+      "lintMs": 22.2,
+      "times": 2.5
     }
   },
   {
@@ -4591,9 +4591,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.8,
-      "lintMs": 137.1,
-      "times": 15.1
+      "compileMs": 4.5,
+      "lintMs": 157.7,
+      "times": 18
     }
   },
   {
@@ -5072,9 +5072,9 @@
       "score": 98,
       "defects": 1,
       "upgrades": 2,
-      "compileMs": 2.8,
-      "lintMs": 50.1,
-      "times": 5.5
+      "compileMs": 2.9,
+      "lintMs": 52.2,
+      "times": 6
     }
   },
   {
@@ -12542,9 +12542,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 96.9,
-      "lintMs": 714.2,
-      "times": 78.9
+      "compileMs": 97.7,
+      "lintMs": 755.7,
+      "times": 86.4
     }
   },
   {
@@ -12748,9 +12748,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.7,
-      "lintMs": 18.9,
-      "times": 2.1
+      "compileMs": 0.8,
+      "lintMs": 19.2,
+      "times": 2.2
     }
   },
   {
@@ -13883,9 +13883,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 8.2,
-      "lintMs": 74.4,
-      "times": 8.2
+      "compileMs": 13.2,
+      "lintMs": 78.5,
+      "times": 9
     }
   },
   {
@@ -14292,9 +14292,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 3.3,
-      "lintMs": 95.9,
-      "times": 10.6
+      "compileMs": 1.3,
+      "lintMs": 89.1,
+      "times": 10.2
     }
   },
   {
@@ -15364,9 +15364,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 7.4,
-      "lintMs": 20.7,
-      "times": 2.3
+      "compileMs": 5.7,
+      "lintMs": 21.3,
+      "times": 2.4
     }
   },
   {
@@ -15570,7 +15570,7 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 0.6,
-      "lintMs": 11.3,
+      "lintMs": 11.1,
       "times": 1.3
     }
   },
@@ -16104,9 +16104,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 5.7,
-      "lintMs": 76.7,
-      "times": 8.5
+      "compileMs": 5.5,
+      "lintMs": 77.3,
+      "times": 8.8
     }
   },
   {
@@ -16604,9 +16604,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 7.4,
-      "lintMs": 79.3,
-      "times": 8.8
+      "compileMs": 7.9,
+      "lintMs": 80.9,
+      "times": 9.2
     }
   },
   {
@@ -16779,9 +16779,9 @@
       "score": 94,
       "defects": 1,
       "upgrades": 3,
-      "compileMs": 1.2,
-      "lintMs": 15.6,
-      "times": 1.7
+      "compileMs": 1.6,
+      "lintMs": 15.4,
+      "times": 1.8
     }
   },
   {
@@ -17014,9 +17014,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 6.1,
-      "lintMs": 46.6,
-      "times": 5.1
+      "compileMs": 4.8,
+      "lintMs": 47.6,
+      "times": 5.4
     }
   },
   {
@@ -17288,9 +17288,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 4.9,
-      "lintMs": 136.3,
-      "times": 15.1
+      "compileMs": 5.3,
+      "lintMs": 138.7,
+      "times": 15.9
     }
   },
   {
@@ -17436,9 +17436,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 1,
-      "lintMs": 49.6,
-      "times": 5.5
+      "compileMs": 0.9,
+      "lintMs": 51.7,
+      "times": 5.9
     }
   },
   {
@@ -17539,9 +17539,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.3,
-      "lintMs": 26.1,
-      "times": 2.9
+      "compileMs": 0.4,
+      "lintMs": 28.3,
+      "times": 3.2
     }
   },
   {
@@ -17903,9 +17903,9 @@
       "score": 86,
       "defects": 5,
       "upgrades": 1,
-      "compileMs": 8.8,
-      "lintMs": 89.8,
-      "times": 9.9
+      "compileMs": 10.7,
+      "lintMs": 91.2,
+      "times": 10.4
     }
   },
   {
@@ -18187,8 +18187,8 @@
       "defects": 0,
       "upgrades": 2,
       "compileMs": 0.8,
-      "lintMs": 12.2,
-      "times": 1.3
+      "lintMs": 11.9,
+      "times": 1.4
     }
   },
   {
@@ -18380,8 +18380,8 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 3.2,
-      "lintMs": 28.9,
-      "times": 3.2
+      "lintMs": 29.5,
+      "times": 3.4
     }
   },
   {
@@ -18762,9 +18762,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.2,
-      "lintMs": 96.8,
-      "times": 10.7
+      "compileMs": 2.1,
+      "lintMs": 101.4,
+      "times": 11.6
     }
   },
   {
@@ -18837,8 +18837,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.5,
-      "lintMs": 12.4,
+      "compileMs": 1.3,
+      "lintMs": 12.2,
       "times": 1.4
     }
   },
@@ -20079,9 +20079,9 @@
       "score": 98,
       "defects": 3,
       "upgrades": 2,
-      "compileMs": 23.7,
-      "lintMs": 401.1,
-      "times": 44.3
+      "compileMs": 23.1,
+      "lintMs": 410.1,
+      "times": 46.9
     }
   },
   {
@@ -20272,9 +20272,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 45.5,
-      "lintMs": 316.4,
-      "times": 34.9
+      "compileMs": 41.7,
+      "lintMs": 324.3,
+      "times": 37.1
     }
   },
   {
@@ -20421,9 +20421,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 1.9,
+      "compileMs": 1.6,
       "lintMs": 14.8,
-      "times": 1.6
+      "times": 1.7
     }
   },
   {
@@ -21532,9 +21532,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 27.8,
-      "lintMs": 152.2,
-      "times": 16.8
+      "compileMs": 27.9,
+      "lintMs": 157.3,
+      "times": 18
     }
   },
   {
@@ -21683,9 +21683,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 0.7,
-      "lintMs": 12,
-      "times": 1.3
+      "compileMs": 1.4,
+      "lintMs": 12.3,
+      "times": 1.4
     }
   },
   {
@@ -21795,9 +21795,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 10.4,
-      "lintMs": 28.3,
-      "times": 3.1
+      "compileMs": 10.7,
+      "lintMs": 28.4,
+      "times": 3.2
     }
   }
 ]
