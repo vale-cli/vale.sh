@@ -96,15 +96,119 @@ export const readable = (name: string) =>
 
 type Reply = { id: number; audit?: Audit; error?: string };
 
+/** What the page asks of a worker, and of the stand-in for one. */
+type Host = {
+	onmessage: ((event: { data: Reply }) => void) | null;
+	onerror: ((event: { message?: string }) => void) | null;
+	postMessage: (data: unknown) => void;
+	terminate: () => void;
+};
+
+type Port = { postMessage: (data: Reply) => void; onmessage?: (event: { data: unknown }) => void };
+
+const script = (src: string) =>
+	new Promise<void>((resolve, reject) => {
+		const el = document.createElement('script');
+		el.src = src;
+		el.onload = () => resolve();
+		el.onerror = () => reject(new Error(`${src} is unavailable`));
+		document.head.append(el);
+	});
+
+/**
+ * The worker's script, run on the page's own thread.
+ *
+ * WebKit gives a worker a smaller stack than a page, and on a phone the engine
+ * overflows it as it starts. The page's thread has room. An audit holds
+ * the page still while it runs, which is a second or two.
+ */
+function inline(): Host {
+	const port: Port = { postMessage: (data) => host.onmessage?.({ data }) };
+	const ready = script('/wasm/wasm_exec.js').then(() => {
+		(window as unknown as { valePort: Port }).valePort = port;
+		return script('/workers/vale.js');
+	});
+	const host: Host = {
+		onmessage: null,
+		onerror: null,
+		postMessage(data) {
+			ready.then(
+				// After a frame, so the page shows that it is reading first.
+				() => setTimeout(() => port.onmessage?.({ data }), 50),
+				(err: Error) => host.onerror?.({ message: err.message })
+			);
+		},
+		// The script can't be unloaded or loaded twice, so the one copy stays.
+		terminate() {}
+	};
+	return host;
+}
+
+const OVERFLOW = /call stack|too much recursion/i;
+const REMEMBER = 'vale-engine-inline';
+
+// Whether this browser's workers have overflowed, kept for the session so a
+// later page doesn't wait for the same failure.
+let overflowed = false;
+let onPage: Host | null = null;
+
+function host(): Host {
+	try {
+		overflowed ||= sessionStorage.getItem(REMEMBER) === '1';
+	} catch {
+		// Storage can be off; the answer is then learned again.
+	}
+	if (overflowed) return (onPage ??= inline());
+	return new Worker('/workers/vale.js') as unknown as Host;
+}
+
 // The engine, kept between audits. Compiling it is the page's largest cost
 // in memory, and a phone that pays it once per audit runs out.
-let worker: Worker | null = null;
+let worker: Host | null = null;
 let ids = 0;
-let pending: { id: number; resolve: (a: Audit) => void; reject: (e: Error) => void } | null = null;
+let pending: {
+	id: number;
+	subject: Subject;
+	resolve: (a: Audit) => void;
+	reject: (e: Error) => void;
+} | null = null;
 
 function drop() {
 	worker?.terminate();
 	worker = null;
+}
+
+function send() {
+	if (!pending) return;
+	if (!worker) {
+		worker = host();
+		worker.onmessage = (event) => {
+			const job = pending;
+			if (!job || event.data.id !== job.id) return;
+			const { audit: result, error } = event.data;
+			// The worker's stack was too small for the engine: ask again, on the page.
+			if (!result && !overflowed && OVERFLOW.test(error ?? '')) {
+				overflowed = true;
+				try {
+					sessionStorage.setItem(REMEMBER, '1');
+				} catch {
+					// As above.
+				}
+				drop();
+				return send();
+			}
+			pending = null;
+			if (result) job.resolve(result);
+			else job.reject(new Error(error ?? 'no answer'));
+		};
+		worker.onerror = (event) => {
+			const job = pending;
+			pending = null;
+			drop();
+			job?.reject(new Error(event.message || 'the worker failed'));
+		};
+	}
+	worker.postMessage({ id: pending.id, audit: pending.subject });
 }
 
 /** Audits a style in the page's worker. A later call replaces one still running. */
@@ -117,26 +221,8 @@ export function audit(subject: Subject): Promise<Audit> {
 		drop();
 	}
 	return new Promise((resolve, reject) => {
-		const id = ++ids;
-		pending = { id, resolve, reject };
-		if (!worker) {
-			worker = new Worker('/workers/vale.js');
-			worker.onmessage = (event: MessageEvent<Reply>) => {
-				const job = pending;
-				if (!job || event.data.id !== job.id) return;
-				pending = null;
-				const { audit: result, error } = event.data;
-				if (result) job.resolve(result);
-				else job.reject(new Error(error ?? 'no answer'));
-			};
-			worker.onerror = (event) => {
-				const job = pending;
-				pending = null;
-				drop();
-				job?.reject(new Error(event.message || 'the worker failed'));
-			};
-		}
-		worker.postMessage({ id, audit: subject });
+		pending = { id: ++ids, subject, resolve, reject };
+		send();
 	});
 }
 

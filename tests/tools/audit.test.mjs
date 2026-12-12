@@ -153,3 +153,60 @@ test('audits share one worker, and a later audit replaces one still running', as
 		globalThis.Worker = real;
 	}
 });
+
+test('a worker whose stack overflows hands the audit to the page', async () => {
+	const { audit: run, release } = await import('../../src/lib/tools/audit.ts');
+	release();
+	let workers = 0;
+	class Overflowing {
+		constructor() {
+			workers++;
+		}
+		postMessage({ id }) {
+			queueMicrotask(() =>
+				this.onmessage({
+					data: { id, error: 'the engine failed as it started: Maximum call stack size exceeded.' }
+				})
+			);
+		}
+		terminate() {}
+	}
+	// The page's side: two scripts, the second of which takes the port.
+	const loaded = [];
+	const names = ['Worker', 'window', 'document', 'sessionStorage'];
+	const real = names.map((n) => Object.getOwnPropertyDescriptor(globalThis, n));
+	const kept = new Map();
+	Object.assign(globalThis, {
+		Worker: Overflowing,
+		window: globalThis,
+		sessionStorage: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) },
+		document: {
+			createElement: () => ({}),
+			head: {
+				append(el) {
+					loaded.push(el.src);
+					if (el.src === '/workers/vale.js') {
+						const port = globalThis.valePort;
+						port.onmessage = ({ data }) => port.postMessage({ id: data.id, audit: audit([]) });
+					}
+					queueMicrotask(el.onload);
+				}
+			}
+		}
+	});
+	try {
+		assert.equal((await run({ packages: ['a.zip'] })).count, 0);
+		assert.deepEqual(loaded, ['/wasm/wasm_exec.js', '/workers/vale.js']);
+		assert.equal(kept.get('vale-engine-inline'), '1');
+
+		// The next audit goes straight to the page, and the scripts load once.
+		await run({ packages: ['b.zip'] });
+		assert.equal(workers, 1);
+		assert.equal(loaded.length, 2);
+	} finally {
+		names.forEach((n, i) =>
+			real[i] ? Object.defineProperty(globalThis, n, real[i]) : delete globalThis[n]
+		);
+		delete globalThis.valePort;
+	}
+});

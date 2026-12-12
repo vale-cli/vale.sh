@@ -18,12 +18,17 @@
 
 /* global Go, ValeLint, ValeAddPackage, ValeAddFile, ValeAudit, ValeCompare, ValeResetFS */
 
+// A worker's own scope, or the port a page gives the script when it runs the
+// engine on its own thread: WebKit gives a worker too little stack for it.
+const port = self.valePort ?? self;
+
 let engine;
 const added = new Set();
 
 function start() {
 	engine ??= (async () => {
-		importScripts('/wasm/wasm_exec.js');
+		// A page has loaded Go's shim already.
+		if (typeof importScripts === 'function') importScripts('/wasm/wasm_exec.js');
 		const go = new Go();
 
 		const get = async () => {
@@ -160,12 +165,12 @@ async function audit(spec) {
 	return result;
 }
 
-self.onmessage = async (event) => {
+port.onmessage = async (event) => {
 	const { id, text, format, config, packages } = event.data;
 	try {
 		await start();
 		if (event.data.audit) {
-			self.postMessage({ id, audit: await audit(event.data.audit) });
+			port.postMessage({ id, audit: await audit(event.data.audit) });
 			return;
 		}
 		for (const pkg of packages) await add(pkg);
@@ -173,11 +178,11 @@ self.onmessage = async (event) => {
 		const out = await modeling(stylesPath(config), () => ValeLint(text, format, config));
 		if (out.error) throw new Error(out.error);
 
-		self.postMessage({ id, alerts: Object.values(JSON.parse(out.result)).flat() });
+		port.postMessage({ id, alerts: Object.values(JSON.parse(out.result)).flat() });
 	} catch (err) {
 		const message = err instanceof Error ? err.message : String(err);
 		// Vale colors its errors for a terminal; a page shows the text.
 		// eslint-disable-next-line no-control-regex
-		self.postMessage({ id, error: message.replace(/\x1b\[[0-9;]*m/g, '').trim() });
+		port.postMessage({ id, error: message.replace(/\x1b\[[0-9;]*m/g, '').trim() });
 	}
 };
