@@ -82,3 +82,60 @@ test('bands', () => {
 		'pass'
 	]);
 });
+
+test('audits share one worker, and a later audit replaces one still running', async () => {
+	const { audit: run, release } = await import('../../src/lib/tools/audit.ts');
+	const made = [];
+	class FakeWorker {
+		constructor() {
+			this.sent = [];
+			this.ended = false;
+			made.push(this);
+		}
+		postMessage(data) {
+			this.sent.push(data);
+		}
+		terminate() {
+			this.ended = true;
+		}
+		answer(data) {
+			this.onmessage({ data: { id: this.sent.at(-1).id, ...data } });
+		}
+	}
+	const real = globalThis.Worker;
+	globalThis.Worker = FakeWorker;
+	try {
+		const first = run({ packages: ['a.zip'] });
+		made[0].answer({ audit: audit([]) });
+		assert.equal((await first).count, 0);
+
+		// The engine is compiled once: the second audit goes to the same worker,
+		// and a style that fails to read doesn't cost the engine.
+		const second = run({ packages: ['b.zip'] });
+		made[0].answer({ error: 'no rules' });
+		await assert.rejects(second, /no rules/);
+		assert.equal(made.length, 1);
+		assert.equal(made[0].ended, false);
+
+		// One that is still running is ended, with its worker, by the next.
+		const slow = run({ packages: ['c.zip'] });
+		const next = run({ packages: ['d.zip'] });
+		await assert.rejects(slow, /replaced/);
+		assert.equal(made[0].ended, true);
+		assert.equal(made.length, 2);
+		made[1].answer({ audit: audit([]) });
+		await next;
+
+		// A worker that dies is not kept.
+		const dying = run({ packages: ['e.zip'] });
+		made[1].onerror({ message: '' });
+		await assert.rejects(dying, /the worker failed/);
+		run({ packages: ['f.zip'] }).catch(() => {});
+		assert.equal(made.length, 3);
+
+		release();
+		assert.equal(made[2].ended, true);
+	} finally {
+		globalThis.Worker = real;
+	}
+});
