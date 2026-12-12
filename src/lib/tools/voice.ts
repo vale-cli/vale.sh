@@ -77,7 +77,16 @@ export type Habit = { name: string; yaml: string };
  * What each candidate looks for, in a reader's words, and its opposite where
  * it has one: the skill's habits.json, copied beside the rules.
  */
-export const HABITS: Record<string, { label: string; example: string; opposite?: string }> = habits;
+export const HABITS: Record<
+	string,
+	{ label: string; example: string; opposite?: string; count?: string }
+> = habits;
+
+/** The habits Vale counts itself, which a style can ask a draft to keep. */
+export const COUNTED = Object.keys(HABITS).filter((name) => HABITS[name].count);
+
+// A probe's name for a counted habit's rate.
+const RATE = 'Rate';
 
 /** The style a piece is measured with. It is never part of what is built. */
 export const PROBE = 'Probe';
@@ -91,6 +100,9 @@ export function probeFiles(habits: Habit[]): Record<string, string> {
 	const files: Record<string, string> = { [`${PROBE}/Words.yml`]: probe('words') };
 	for (const m of MEASURES) files[`${PROBE}/${m.rule}.yml`] = probe(m.formula);
 	for (const h of habits) files[`${PROBE}/${h.name}.yml`] = h.yaml;
+	for (const name of COUNTED) {
+		files[`${PROBE}/${RATE}${name}.yml`] = probe(rateOf(HABITS[name].count!));
+	}
 	return files;
 }
 
@@ -107,7 +119,12 @@ export type Reading = {
 	long: number;
 	/** How many times each candidate rule reported it. */
 	habits: Record<string, number>;
+	/** Each counted habit's rate per 1,000 words, as Vale counts it. */
+	counted: Record<string, number>;
 };
+
+/** A habit count as a rate per 1,000 words, to a tenth. */
+const rateOf = (count: string) => `round(10000 * ${count} / words) / 10`;
 
 /**
  * Reads the probes' alerts for one piece. Null when Vale found no prose to
@@ -116,13 +133,16 @@ export type Reading = {
 export function read(alerts: ValeAlert[]): Reading | null {
 	const values: Record<string, number> = {};
 	const habits: Record<string, number> = {};
+	const counted: Record<string, number> = {};
 	const rules = new Set(['Words', ...MEASURES.map((m) => m.rule)]);
 	for (const alert of alerts) {
 		const name = alert.Check.slice(alert.Check.indexOf('.') + 1);
 		if (rules.has(name)) values[name] = Number(alert.Message);
-		else habits[name] = (habits[name] ?? 0) + 1;
+		else if (name.startsWith(RATE) && HABITS[name.slice(RATE.length)]?.count) {
+			counted[name.slice(RATE.length)] = Number(alert.Message);
+		} else habits[name] = (habits[name] ?? 0) + 1;
 	}
-	const out = { words: values.Words, habits } as Reading;
+	const out = { words: values.Words, habits, counted } as Reading;
 	for (const m of MEASURES) out[m.id] = values[m.rule];
 	const all = [out.words, ...MEASURES.map((m) => out[m.id])];
 	return all.every((v) => Number.isFinite(v)) && out.words > 0 ? out : null;
@@ -194,6 +214,37 @@ export function ranges(readings: Reading[], k = 2): Ranges {
 		out[id] = { min: r(mean - half), max: r(mean + half) };
 	}
 	return out;
+}
+
+/**
+ * The range of each counted habit's rate across the pieces, taken as `ranges`
+ * takes a measure's. A habit whose range reaches zero is not steady enough to
+ * ask a draft for.
+ */
+export function keepRanges(readings: Reading[], k = 2): Record<string, Range> {
+	const out: Record<string, Range> = {};
+	for (const name of COUNTED) {
+		const v = readings.map((p) => p.counted?.[name] ?? 0);
+		const mean = v.reduce((a, b) => a + b, 0) / v.length;
+		const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (v.length - 1));
+		const half = Math.max(sd * k, mean / 10);
+		out[name] = { min: r(mean - half), max: r(mean + half) };
+	}
+	return out;
+}
+
+/** A habit the style asks a draft to keep, and the least rate it asks for. */
+export type Keep = { name: string; min: number };
+
+/**
+ * A kept habit as a metric rule. It asks only of a draft long enough to
+ * expect two at the writer's lowest rate, so a short reply is left alone.
+ */
+export function keepRule({ name, min }: Keep): string {
+	const h = HABITS[name];
+	const label = h.label.replace(/^./, (c) => c.toLowerCase()).replace(/"/g, '\\"');
+	const words = Math.ceil(2000 / min);
+	return `extends: metric\nmessage: "This draft has %s ${label} per 1,000 words, and your writing has at least ${f(min)}."\nlevel: suggestion\nformula: ${rateOf(h.count!)}\ncondition: "< ${f(min)} && words >= ${words}"\n`;
 }
 
 /**
@@ -360,9 +411,15 @@ export function measureRule(m: Measure, range: Range): string {
  * The built style's files, by path under a StylesPath: the four measures,
  * and each banned habit's rule with its test cases renamed to the style.
  */
-export function styleFiles(name: string, range: Ranges, bans: Habit[]): Record<string, string> {
+export function styleFiles(
+	name: string,
+	range: Ranges,
+	bans: Habit[],
+	keeps: Keep[] = []
+): Record<string, string> {
 	const files: Record<string, string> = {};
 	for (const m of MEASURES) files[`${name}/${m.rule}.yml`] = measureRule(m, range[m.id]);
+	for (const k of keeps) files[`${name}/${k.name}.yml`] = keepRule(k);
 	for (const h of bans) {
 		files[`${name}/${h.name}.yml`] = h.yaml.replaceAll(`Voice.${h.name}`, `${name}.${h.name}`);
 	}

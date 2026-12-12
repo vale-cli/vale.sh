@@ -25,6 +25,7 @@
 		MIN_PIECES,
 		archive,
 		heldOut,
+		keepRanges,
 		opposed,
 		probeConfig,
 		probeFiles,
@@ -39,6 +40,7 @@
 		styleName,
 		verdict,
 		type Excerpt,
+		type Keep,
 		type Habit,
 		type Reading
 	} from '$lib/tools/voice';
@@ -271,6 +273,18 @@
 	*/
 	let other = $state('');
 	let editingOther = $state(false);
+	let draftOpen = $state(false);
+
+	// The AI draft as a reader sees it: headings, paragraphs, and list items, without the marks.
+	const draftBlocks = AI_DRAFT.split('\n')
+		.filter((line) => line.trim())
+		.map((line) => {
+			const text = line.replace(/^(#+|-)\s+/, '').replace(/\*\*/g, '');
+			if (line.startsWith('## ')) return { kind: 'h2', text };
+			if (line.startsWith('# ')) return { kind: 'h1', text };
+			if (line.startsWith('- ')) return { kind: 'li', text };
+			return { kind: 'p', text };
+		});
 	const otherInput = settled(() => other, 400);
 	const otherText = $derived(otherInput.value.trim() ? otherInput.value : AI_DRAFT);
 	const ownOther = $derived(otherText !== AI_DRAFT);
@@ -343,7 +357,11 @@
 	// The habits by what they say about the voice; a habit and its opposite sit together.
 	const GROUPS = [
 		{ id: 'ban', label: 'Never in yours', hint: 'Banned in the style unless you untick them.' },
-		{ id: 'require', label: 'Yours', hint: 'Far more common in your writing.' },
+		{
+			id: 'require',
+			label: 'Yours',
+			hint: 'Kept in the style: a long draft without them is reported.'
+		},
 		{ id: 'consider', label: 'Rare in yours', hint: 'Tick one to ban it too.' },
 		{ id: 'none', label: 'No clear difference', hint: '' }
 	] as const;
@@ -386,12 +404,26 @@
 	// What the writer ticked or unticked; the rest follow the verdicts.
 	let choice = $state<Record<string, boolean>>({});
 	const banned = $derived(
-		rows.filter((r) => choice[r.habit.name] ?? r.verdict?.kind === 'ban').map((r) => r.habit)
+		rows
+			.filter((r) => r.verdict?.kind !== 'require')
+			.filter((r) => choice[r.habit.name] ?? r.verdict?.kind === 'ban')
+			.map((r) => r.habit)
+	);
+
+	// A habit of the writer's own, kept: the style reports a long draft that lacks it.
+	const keepRange = $derived(enough ? keepRanges(readings, k) : {});
+	const keepable = (name: string) => (keepRange[name]?.min ?? 0) > 0;
+	let keepChoice = $state<Record<string, boolean>>({});
+	const kept = $derived<Keep[]>(
+		rows
+			.filter((r) => r.verdict?.kind === 'require' && keepable(r.habit.name))
+			.filter((r) => keepChoice[r.habit.name] ?? true)
+			.map((r) => ({ name: r.habit.name, min: keepRange[r.habit.name].min }))
 	);
 
 	let named = $state('House');
 	const name = $derived(styleName(named));
-	const files = $derived(range ? styleFiles(name, range, banned) : null);
+	const files = $derived(range ? styleFiles(name, range, banned, kept) : null);
 	const ini = $derived(styleConfig(name));
 
 	function download() {
@@ -641,20 +673,37 @@
 				></textarea>
 			{:else}
 				<div
-					class="relative mt-3 max-h-56 flex-1 overflow-hidden rounded-xl border border-border bg-muted/30 p-3 text-xs leading-5 text-foreground/80"
+					class="relative mt-3 flex-1 overflow-hidden rounded-xl border border-border bg-background px-4 py-3 {draftOpen
+						? ''
+						: 'max-h-64'}"
 				>
-					<pre class="whitespace-pre-wrap font-sans">{AI_DRAFT}</pre>
-					<div
-						class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card to-transparent"
-					></div>
+					<div class="space-y-2 text-sm leading-6 text-foreground/85">
+						{#each draftBlocks as b, i (i)}
+							{#if b.kind === 'h1'}
+								<p class="text-base font-semibold text-foreground">{b.text}</p>
+							{:else if b.kind === 'h2'}
+								<p class="pt-1 font-medium text-foreground">{b.text}</p>
+							{:else if b.kind === 'li'}
+								<p class="pl-4 -indent-3">• {b.text}</p>
+							{:else}
+								<p>{b.text}</p>
+							{/if}
+						{/each}
+					</div>
+					{#if !draftOpen}
+						<div
+							class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent"
+						></div>
+					{/if}
 				</div>
-				<button
-					type="button"
-					class="{button} mt-3 self-start"
-					onclick={() => (editingOther = true)}
-				>
-					Paste other writing
-				</button>
+				<div class="mt-3 flex flex-wrap gap-2">
+					<button type="button" class={button} onclick={() => (draftOpen = !draftOpen)}>
+						{draftOpen ? 'Show less' : 'Read it all'}
+					</button>
+					<button type="button" class={button} onclick={() => (editingOther = true)}>
+						Paste other writing
+					</button>
+				</div>
 			{/if}
 			<p class="mt-2 text-xs leading-5 text-muted-foreground" aria-live="polite">
 				{#if ownOther && !demo && !otherReading && otherMeasured?.text === otherText}
@@ -908,6 +957,14 @@
 													<span class="block truncate text-xs text-muted-foreground">
 														{#if row.verdict?.kind === 'ban' && row.verdict.says.includes('opposite')}
 															Your writing does the opposite
+														{:else if g.id === 'require' && keepable(row.habit.name)}
+															At least {one(keepRange[row.habit.name].min)} per 1,000 words
+														{:else if g.id === 'require' && info?.opposite}
+															Kept by banning its opposite
+														{:else if g.id === 'require'}
+															{info?.count
+																? 'Not steady enough across your pieces for a rule'
+																: 'No rule: Vale doesn’t count this one'}
 														{:else}
 															{info?.example}
 														{/if}
@@ -943,11 +1000,28 @@
 														>
 													{/if}
 												</div>
-												<Checkbox
-													checked={on}
-													onCheckedChange={(v) => (choice[row.habit.name] = v)}
-													aria-label="Ban {info?.label ?? row.habit.name}"
-												/>
+												{#if g.id !== 'require'}
+													<Checkbox
+														checked={on}
+														onCheckedChange={(v) => (choice[row.habit.name] = v)}
+														aria-label="Ban {info?.label ?? row.habit.name}"
+													/>
+												{:else if keepable(row.habit.name)}
+													<Checkbox
+														checked={keepChoice[row.habit.name] ?? true}
+														onCheckedChange={(v) => (keepChoice[row.habit.name] = v)}
+														aria-label="Keep {info?.label ?? row.habit.name}"
+													/>
+												{:else}
+													<span
+														class="h-4 w-4 shrink-0"
+														title={info?.count
+															? 'Not steady enough across your pieces to ask a draft for'
+															: info?.opposite
+																? 'Kept by banning its opposite'
+																: 'Vale has no count for this one yet'}
+													></span>
+												{/if}
 											</div>
 											{#if isOpen}
 												<div
@@ -1023,7 +1097,9 @@
 						<h2 id="style" class={heading}>Your style</h2>
 						<p class="mt-1 text-sm text-foreground/85">
 							{files ? Object.keys(files).length : 0} rules for Vale: the four measures{banned.length
-								? `, and ${banned.length === 1 ? 'one habit' : `${banned.length} habits`} to keep out`
+								? `, ${banned.length === 1 ? 'one habit' : `${banned.length} habits`} to keep out`
+								: ''}{kept.length
+								? `, and ${kept.length === 1 ? 'one' : kept.length} of your own to keep`
 								: ''}.
 						</p>
 						<label for="named" class="mt-5 block text-sm font-medium text-foreground">Name</label>
@@ -1169,7 +1245,9 @@
 			A habit is a small choice you make the same way every time: a contraction, a serial comma, a
 			sentence that opens with “But.” The table counts {habits.length} of them. A habit you never have
 			is worth a rule only when other writers do have it, which is what “Compared with” is for. Until
-			you give it other writing, the page uses a draft from an AI assistant.
+			you give it other writing, the page uses a draft from an AI assistant. A habit that is yours, and
+			that Vale counts itself, such as semicolons or “you,” is kept the other way: the style reports
+			a draft long enough to have it that doesn’t.
 		</p>
 
 		<Formats verb="Add" />

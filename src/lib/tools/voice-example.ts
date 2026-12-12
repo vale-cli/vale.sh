@@ -23,6 +23,17 @@ export const example: { name: string; reading: Reading }[] = [
 				We: 27,
 				You: 5
 			},
+			counted: {
+				Contracted: 23.7,
+				EmDash: 0,
+				Exclamation: 0,
+				FirstPerson: 0,
+				Parenthetical: 0,
+				Question: 4.3,
+				Semicolon: 0,
+				We: 58.1,
+				You: 10.8
+			},
 			ease: 62.6,
 			sentence: 17.9,
 			paragraph: 1.4,
@@ -49,6 +60,17 @@ export const example: { name: string; reading: Reading }[] = [
 				Spelled: 1,
 				You: 21
 			},
+			counted: {
+				Contracted: 4.6,
+				EmDash: 6.1,
+				Exclamation: 1.5,
+				FirstPerson: 1.5,
+				Parenthetical: 13.7,
+				Question: 0,
+				Semicolon: 4.6,
+				We: 0,
+				You: 29
+			},
 			ease: 43.7,
 			sentence: 20.5,
 			paragraph: 1.8,
@@ -68,6 +90,17 @@ export const example: { name: string; reading: Reading }[] = [
 				SerialComma: 3,
 				Uncontracted: 1,
 				You: 11
+			},
+			counted: {
+				Contracted: 13.8,
+				EmDash: 0,
+				Exclamation: 0,
+				FirstPerson: 3.5,
+				Parenthetical: 6.9,
+				Question: 0,
+				Semicolon: 0,
+				We: 0,
+				You: 38.1
 			},
 			ease: 58.4,
 			sentence: 17,
@@ -96,6 +129,17 @@ export const example: { name: string; reading: Reading }[] = [
 				We: 6,
 				You: 30
 			},
+			counted: {
+				Contracted: 29.8,
+				EmDash: 1.4,
+				Exclamation: 0,
+				FirstPerson: 2.7,
+				Parenthetical: 20.3,
+				Question: 0,
+				Semicolon: 0,
+				We: 8.1,
+				You: 39.2
+			},
 			ease: 44.3,
 			sentence: 23.1,
 			paragraph: 1.4,
@@ -119,6 +163,17 @@ export const example: { name: string; reading: Reading }[] = [
 				SerialComma: 4,
 				We: 4,
 				You: 10
+			},
+			counted: {
+				Contracted: 3.4,
+				EmDash: 15.4,
+				Exclamation: 0,
+				FirstPerson: 0,
+				Parenthetical: 6.9,
+				Question: 0,
+				Semicolon: 0,
+				We: 6.9,
+				You: 17.2
 			},
 			ease: 48.1,
 			sentence: 18.8,
@@ -150,6 +205,17 @@ export const exampleContrast: Reading = {
 		Uncontracted: 3,
 		We: 2,
 		You: 8
+	},
+	counted: {
+		Contracted: 24.8,
+		EmDash: 14.2,
+		Exclamation: 3.5,
+		FirstPerson: 0,
+		Parenthetical: 0,
+		Question: 0,
+		Semicolon: 0,
+		We: 7.1,
+		You: 28.4
 	},
 	ease: 46.5,
 	sentence: 12.8,

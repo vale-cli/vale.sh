@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parse } from 'yaml';
 import {
+	COUNTED,
 	HABITS,
 	MEASURES,
 	archive,
@@ -12,6 +13,8 @@ import {
 	evidence,
 	excerpt,
 	heldOut,
+	keepRanges,
+	keepRule,
 	measureRule,
 	opposed,
 	portrait,
@@ -81,7 +84,8 @@ test('read takes the measures from the probes and counts the habits', () => {
 		alert('Probe.LongWords', '19.30'),
 		alert('Probe.You', ''),
 		alert('Probe.You', ''),
-		alert('Probe.Semicolon', '')
+		alert('Probe.Semicolon', ''),
+		alert('Probe.RateYou', '4.10')
 	]);
 	assert.deepEqual(out, {
 		words: 487,
@@ -89,7 +93,8 @@ test('read takes the measures from the probes and counts the habits', () => {
 		sentence: 18,
 		paragraph: 1.4,
 		long: 19.3,
-		habits: { You: 2, Semicolon: 1 }
+		habits: { You: 2, Semicolon: 1 },
+		counted: { You: 4.1 }
 	});
 });
 
@@ -234,6 +239,24 @@ test('differences put a measure out of range first, then the clearest habits', (
 	assert.equal(out[0].theirs, 40);
 });
 
+test('a habit is kept only when every piece has it', () => {
+	const steady = [8, 10, 12].map((you) => ({ ...piece(50, 18, 2, 20), counted: { You: you } }));
+	assert.deepEqual(keepRanges(steady).You, { min: 6, max: 14 });
+	const patchy = [0, 0, 24].map((you) => ({ ...piece(50, 18, 2, 20), counted: { You: you } }));
+	assert.ok(keepRanges(patchy).You.min <= 0);
+});
+
+test('a kept habit asks only a draft long enough to expect two', () => {
+	const rule = parse(keepRule({ name: 'Semicolon', min: 4 }));
+	assert.equal(rule.extends, 'metric');
+	assert.equal(rule.formula, 'round(10000 * semicolons / words) / 10');
+	assert.equal(rule.condition, '< 4.0 && words >= 500');
+	assert.match(
+		rule.message,
+		/has %s semicolons per 1,000 words, and your writing has at least 4\.0/
+	);
+});
+
 test('a style name is letters and digits, and never the probe’s', () => {
 	assert.equal(styleName('My House!'), 'MyHouse');
 	assert.equal(styleName('2fast'), 'House');
@@ -264,6 +287,8 @@ test('a built style has the four measures and the banned habits, under its name'
 		'House/StartsSo.yml'
 	]);
 	assert.match(files['House/StartsSo.yml'], /absent: House\.StartsSo/);
+	const kept = styleFiles('House', range, [], [{ name: 'You', min: 6 }]);
+	assert.match(kept['House/You.yml'], /second_person/);
 	for (const text of Object.values(files)) assert.ok(parse(text).extends);
 	assert.match(styleConfig('House'), /BasedOnStyles = House/);
 });
@@ -319,6 +344,9 @@ test(
 			assert.equal(reading.sentence, 9.7);
 			assert.equal(reading.paragraph, 1.5);
 			assert.deepEqual(reading.habits, { You: 1, StartsSo: 1, Semicolon: 1 });
+			// Every counted habit is a count this engine has.
+			assert.deepEqual(Object.keys(reading.counted).sort(), [...COUNTED].sort());
+			assert.equal(reading.counted.Semicolon, 34.5);
 
 			// A sentence broken across lines is still one sentence.
 			const wrapped = read(
@@ -367,6 +395,22 @@ test(
 				/^Sentences average 9\.70? words, and the voice runs from 12\.0/
 			);
 			assert.ok(alerts.some((a) => a.Check === 'House.StartsSo'));
+
+			// A kept habit reports a long draft without it, and leaves a short one alone.
+			zips.set(
+				'blob:keep',
+				archive(styleFiles('House', range, [], [{ name: 'Semicolon', min: 10 }]))
+			);
+			const keep = (t) => lint(t, styleConfig('House', '/keep'), 'blob:keep', '/keep');
+			const long = 'The parser reads the file once and keeps a list of every block. '.repeat(20);
+			const kept = (await keep(long)).filter((a) => a.Check === 'House.Semicolon');
+			assert.equal(kept.length, 1);
+			assert.match(kept[0].Message, /^This draft has 0\.00? semicolons per 1,000 words/);
+			assert.equal(
+				(await keep('The parser reads the file once.')).filter((a) => a.Check === 'House.Semicolon')
+					.length,
+				0
+			);
 			assert.ok(!alerts.some((a) => a.Check === 'House.Semicolon'));
 		} finally {
 			globalThis.fetch = realFetch;

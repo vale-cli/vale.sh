@@ -48,17 +48,21 @@ But is it faster? Yes! A full build now takes forty seconds.`;
 	);
 
 	const rule = (check: string) => check.slice(check.indexOf('.') + 1);
-	const measured = new Set(MEASURES.map((m) => m.rule));
-
-	// A measure describes the whole draft, so it is a line beside the editor
-	// and not a mark in it.
+	// A metric rule (a measure, or a habit kept) describes the whole draft,
+	// so it is a line beside the editor and not a mark in it.
+	const measured = $derived(
+		new Set(
+			Object.entries(files)
+				.filter(([, yaml]) => yaml.startsWith('extends: metric'))
+				.map(([path]) => path.slice(path.indexOf('/') + 1, -'.yml'.length))
+		)
+	);
+	const labelOf = (name: string) =>
+		MEASURES.find((m) => m.rule === name)?.label ?? HABITS[name]?.label ?? name;
 	const off = $derived(
 		placed
 			.filter((p) => measured.has(rule(p.alert.Check)))
-			.map((p) => ({
-				label: MEASURES.find((m) => m.rule === rule(p.alert.Check))!.label,
-				message: p.alert.Message
-			}))
+			.map((p) => ({ label: labelOf(rule(p.alert.Check)), message: p.alert.Message }))
 	);
 	const highlights = $derived<Highlight[]>(
 		placed

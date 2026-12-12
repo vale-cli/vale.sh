@@ -14,7 +14,8 @@
 	"Contracted": {
 		"label": "Contractions",
 		"example": "doesn’t, it’s, we’ll",
-		"opposite": "Uncontracted"
+		"opposite": "Uncontracted",
+		"count": "contractions"
 	},
 	"Ellipsis": {
 		"label": "Ellipses",
@@ -22,7 +23,8 @@
 	},
 	"EmDash": {
 		"label": "Em dashes",
-		"example": "The parser knows — and says so."
+		"example": "The parser knows — and says so.",
+		"count": "em_dashes"
 	},
 	"Emoji": {
 		"label": "Emoji",
@@ -30,11 +32,13 @@
 	},
 	"Exclamation": {
 		"label": "Exclamation marks",
-		"example": "It works on every site!"
+		"example": "It works on every site!",
+		"count": "exclamations"
 	},
 	"FirstPerson": {
 		"label": "“I” and “my”",
-		"example": "When I launched it…"
+		"example": "When I launched it…",
+		"count": "first_person"
 	},
 	"Hedge": {
 		"label": "Hedges",
@@ -64,7 +68,8 @@
 	},
 	"Parenthetical": {
 		"label": "Parentheses",
-		"example": "The file (JSON or YAML) is read once."
+		"example": "The file (JSON or YAML) is read once.",
+		"count": "parentheses"
 	},
 	"Passive": {
 		"label": "Passive voice",
@@ -72,11 +77,13 @@
 	},
 	"Question": {
 		"label": "Questions",
-		"example": "But what happened, exactly?"
+		"example": "But what happened, exactly?",
+		"count": "questions"
 	},
 	"Semicolon": {
 		"label": "Semicolons",
-		"example": "The parser knows; it says so."
+		"example": "The parser knows; it says so.",
+		"count": "semicolons"
 	},
 	"SerialComma": {
 		"label": "A comma before “and” in a list",
@@ -115,10 +122,12 @@
 	},
 	"We": {
 		"label": "“We” and “our”",
-		"example": "When we run it…"
+		"example": "When we run it…",
+		"count": "first_person_plural"
 	},
 	"You": {
 		"label": "“You” and “your”",
-		"example": "When you run it…"
+		"example": "When you run it…",
+		"count": "second_person"
 	}
 }
