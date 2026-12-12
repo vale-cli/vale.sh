@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { DOMParser } from 'linkedom';
 import {
 	FeedError,
+	articleHtml,
 	feedLinks,
 	fromBlog,
 	guesses,
@@ -119,7 +120,12 @@ test('a blog’s posts come from the feed its page links to', async () => {
 	const blog = await fromBlog('https://example.com/', get);
 	assert.equal(blog.feed, 'https://example.com/rss');
 	assert.equal(blog.posts.length, 2);
-	assert.deepEqual(asked, ['https://example.com/', 'https://example.com/rss']);
+	// Both posts are short, so each one's page is asked for too.
+	assert.deepEqual(asked.slice(0, 2), ['https://example.com/', 'https://example.com/rss']);
+	assert.deepEqual(asked.slice(2).sort(), [
+		'https://example.com/first',
+		'https://example.com/second'
+	]);
 });
 
 test('a blog with no linked feed is found at a usual path, and one with none says so', async () => {
@@ -136,4 +142,65 @@ test('a blog with no linked feed is found at a usual path, and one with none say
 		throw new FeedError('404');
 	};
 	await assert.rejects(fromBlog('https://example.com/', none), /No feed was found/);
+});
+
+const PAGE = `<!doctype html><html><body>
+	<nav><a href="/">All stories</a></nav>
+	<main>
+		<article class="teaser"><p>A related story.</p></article>
+		<article>
+			<header><h1>Title</h1><p>By Someone, December 11</p></header>
+			<p>${'The whole post goes on. '.repeat(60)}</p>
+			<figure><svg><text>42%</text></svg><figcaption>A chart.</figcaption></figure>
+			<table><tr><td>1</td></tr></table>
+			<script>track()</script>
+			<p>The end.</p>
+		</article>
+	</main>
+	<footer>Subscribe</footer>
+</body></html>`;
+
+test('a post’s page gives its longest article, without the page’s furniture', () => {
+	const doc = new DOMParser().parseFromString(
+		`<!doctype html><html><body>${articleHtml(PAGE)}</body></html>`,
+		'text/html'
+	);
+	const text = doc.body.textContent;
+	assert.match(text, /The whole post goes on\./);
+	assert.match(text, /The end\./);
+	for (const gone of [
+		'All stories',
+		'By Someone',
+		'related story',
+		'42%',
+		'A chart',
+		'track()',
+		'Subscribe'
+	]) {
+		assert.ok(!text.includes(gone), gone);
+	}
+});
+
+test('a feed of summaries is filled from each post’s page, and a failed page keeps its summary', async () => {
+	const feed = `<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
+		<item><title>One</title><link>https://example.com/one</link><description>A summary of one.</description></item>
+		<item><title>Two</title><link>https://example.com/two</link><description>A summary of two.</description></item>
+		<item><title>Long</title><link>https://example.com/long</link><description>${'word '.repeat(200)}</description></item>
+	</channel></rss>`;
+	const asked = [];
+	const get = async (url) => {
+		asked.push(url);
+		if (url === 'https://example.com/feed.xml')
+			return { url, type: 'application/rss+xml', body: feed };
+		if (url === 'https://example.com/one') return { url, type: 'text/html', body: PAGE };
+		throw new FeedError('404');
+	};
+	const blog = await fromBlog('https://example.com/feed.xml', get);
+	assert.match(blog.posts[0].html, /The whole post goes on/);
+	assert.equal(blog.posts[1].html, 'A summary of two.');
+	// A post the feed already holds in full is not fetched again.
+	assert.ok(!asked.includes('https://example.com/long'));
+
+	// Only as many posts as there is room for are read.
+	assert.equal((await fromBlog('https://example.com/feed.xml', get, 1)).posts.length, 1);
 });

@@ -213,7 +213,7 @@
 		if (!/^https?:\/\//i.test(address)) address = `https://${address}`;
 		fetching = true;
 		try {
-			const blog = await fromBlog(address, get);
+			const blog = await fromBlog(address, get, MAX_PIECES - pieces.length);
 			let short = 0;
 			let added = 0;
 			for (const post of blog.posts) {
@@ -229,7 +229,7 @@
 			}
 			blogUrl = '';
 			if (added && short > added / 2) {
-				problem = `The feed has only a summary of most posts, so these ${added} pieces are short. Open the posts’ files for a truer reading.`;
+				problem = `Only a summary of most posts could be read, so these ${added} pieces are short. Open the posts’ files for a truer reading.`;
 			}
 		} catch (e) {
 			problem = e instanceof FeedError ? e.message : 'That address couldn’t be read.';
@@ -480,7 +480,7 @@
 				disabled={!blogUrl.trim() || fetching || pieces.length >= MAX_PIECES}
 			>
 				<Rss class="h-3.5 w-3.5" aria-hidden="true" />
-				{fetching ? 'Reading the feed…' : 'Add its posts'}
+				{fetching ? 'Reading the posts…' : 'Add its posts'}
 			</button>
 		</form>
 

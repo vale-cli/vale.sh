@@ -111,13 +111,70 @@ export function readFeed(xml: string, base: string): { title: string; posts: Pos
 	return { title: text(child(channel, 'title')), posts: posts.filter((p) => p.html) };
 }
 
+// What a post's page holds besides the post: navigation, the byline, charts.
+const FURNITURE =
+	'script, style, noscript, template, svg, nav, aside, header, footer, form, button, figure, table, iframe';
+
+/** The text of an HTML fragment. */
+const textOf = (html: string) =>
+	parse(`<!doctype html><html><body>${html}</body></html>`, 'text/html').body?.textContent ?? '';
+
+/**
+ * A post's own text from its page: the longest `article`, or else `main`,
+ * without the page's furniture.
+ */
+export function articleHtml(html: string): string {
+	const doc = parse(html, 'text/html');
+	const articles = [...doc.querySelectorAll('article')];
+	const root =
+		articles.sort((a, b) => (b.textContent ?? '').length - (a.textContent ?? '').length)[0] ??
+		doc.querySelector('main') ??
+		doc.body;
+	if (!root) return '';
+	for (const el of [...root.querySelectorAll(FURNITURE)]) el.remove();
+	return (root.innerHTML ?? '').trim();
+}
+
+/**
+ * The feed's posts, with a summary replaced by the post from its own page.
+ * Pages are read a few at a time; one that fails keeps its summary.
+ */
+async function filled(
+	posts: Post[],
+	get: (url: string) => Promise<Fetched>,
+	limit: number
+): Promise<Post[]> {
+	const out = posts.slice(0, limit);
+	let next = 0;
+	const work = async () => {
+		while (next < out.length) {
+			const i = next++;
+			const post = out[i];
+			const words = wordCount(textOf(post.html));
+			if (!post.link || words >= SUMMARY_WORDS) continue;
+			try {
+				const page = await get(post.link);
+				if (isFeed(page)) continue;
+				const html = articleHtml(page.body);
+				if (wordCount(textOf(html)) > words) out[i] = { ...post, html };
+			} catch {
+				// The summary stands.
+			}
+		}
+	};
+	await Promise.all(Array.from({ length: 4 }, work));
+	return out;
+}
+
 /**
  * A blog's posts from the address of the blog, a post, or the feed itself.
  * `get` fetches through the server; it throws on a refused or failed fetch.
+ * At most `limit` posts are returned.
  */
 export async function fromBlog(
 	address: string,
-	get: (url: string) => Promise<Fetched>
+	get: (url: string) => Promise<Fetched>,
+	limit = 40
 ): Promise<Blog> {
 	const first = await get(address);
 	const tried = new Set<string>();
@@ -128,7 +185,7 @@ export async function fromBlog(
 			const f = fetched ?? (await get(url));
 			if (!isFeed(f)) return null;
 			const { title, posts } = readFeed(f.body, f.url);
-			return posts.length ? { feed: f.url, title, posts } : null;
+			return posts.length ? { feed: f.url, title, posts: await filled(posts, get, limit) } : null;
 		} catch {
 			return null;
 		}
