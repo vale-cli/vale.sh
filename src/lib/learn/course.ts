@@ -7,7 +7,7 @@
  * hands over one file of a small Vale project to edit until linting its
  * document reports exactly the alerts the exercise expects.
  */
-import type { ValeAlert } from '../tools/vale';
+import { fixFor, type ValeAlert } from '../tools/vale';
 
 type Base = {
 	/** Unique in the course: progress is kept by it. */
@@ -34,6 +34,9 @@ export type Expected = {
 	match: string;
 	check?: string;
 	severity?: 'suggestion' | 'warning' | 'error';
+	message?: string;
+	/** What the alert's action puts in place of the match; empty for a removal. */
+	fix?: string;
 };
 
 export type Code = Base & {
@@ -124,7 +127,9 @@ const meets = (alert: ValeAlert, want: Expected) =>
 	alert.Line === want.line &&
 	alert.Match === want.match &&
 	(want.check === undefined || alert.Check === want.check) &&
-	(want.severity === undefined || alert.Severity === want.severity);
+	(want.severity === undefined || alert.Severity === want.severity) &&
+	(want.message === undefined || alert.Message === want.message) &&
+	(want.fix === undefined || fixFor(alert)?.replacement === want.fix);
 
 /** Compares a run's alerts with what the exercise expects. */
 export function judge(ex: Code, alerts: ValeAlert[], edited: string): Verdict {

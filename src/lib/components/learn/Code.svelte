@@ -8,7 +8,7 @@
 	import LoaderCircle from 'lucide-svelte/icons/loader-circle';
 	import CodeEditor, { type Mark } from '$lib/components/explorer/CodeEditor.svelte';
 	import { fileName, judge, starter, type Code } from '$lib/learn/course';
-	import { place, type ValeAlert } from '$lib/tools/vale';
+	import { fixFor, place, type ValeAlert } from '$lib/tools/vale';
 
 	/**
 	 * A code exercise: one file of a small project to edit, and the document
@@ -41,7 +41,9 @@
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let run = 0;
 
-	const edits = $derived(ex.edit === 'config' ? 'ini' : ex.edit === 'text' ? 'markdown' : 'yaml');
+	const edits = $derived(
+		ex.edit === 'config' ? 'ini' : ex.edit.endsWith('.yml') ? 'yaml' : 'markdown'
+	);
 	const text = $derived(ex.edit === 'text' ? value : ex.text);
 	// The project's other files, to read.
 	const others = $derived(
@@ -179,6 +181,9 @@
 							<span class={tone[a.Severity] ?? ''}>{a.Severity}</span>
 							{a.Message}
 							<span class="text-muted-foreground">{a.Check}</span>
+							{#if fixFor(a)}<span class="text-lime-700 dark:text-lime-300"
+									>fix: {fixFor(a)?.label}</span
+								>{/if}
 						</li>
 					{/each}
 				</ul>
@@ -220,10 +225,17 @@
 								/>
 							{/if}
 							<span class="min-w-0 break-words">
-								Line {want.line}: <span class="font-mono">{want.match}</span>
+								Line {want.line}{#if want.match}: <span class="font-mono">{want.match}</span>{/if}
 								{#if want.severity}
 									as <span class={tone[want.severity]}>{want.severity}</span>{/if}
 								{#if want.check}<span class="text-muted-foreground">{want.check}</span>{/if}
+								{#if want.message}<span class="block text-muted-foreground">{want.message}</span
+									>{/if}
+								{#if want.fix !== undefined}
+									<span class="block text-muted-foreground">
+										with a fix: {want.fix === '' ? 'remove it' : `use “${want.fix}”`}
+									</span>
+								{/if}
 							</span>
 						</li>
 					{/each}

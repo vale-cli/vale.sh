@@ -51,6 +51,17 @@ test('judge passes on exactly the expected alerts', () => {
 	assert.equal(more.extra.length, 1);
 });
 
+test('judge reads an expected message and fix', () => {
+	const ex = { ...sample, expect: [{ line: 1, match: 'One', message: 'Say it.', fix: '' }] };
+	const found = { ...alert(1, 'One'), Message: 'Say it.' };
+	assert.equal(judge(ex, [found], '').pass, false);
+	assert.equal(judge(ex, [{ ...found, Action: { Name: 'remove', Params: null } }], '').pass, true);
+	assert.equal(
+		judge(ex, [{ ...found, Message: 'No.', Action: { Name: 'remove', Params: null } }], '').pass,
+		false
+	);
+});
+
 test('judge holds an edited document to the phrases it keeps', () => {
 	const ex = { ...sample, edit: 'text', expect: [], keep: ['two'] };
 	assert.equal(judge(ex, [], 'One two.').pass, true);
