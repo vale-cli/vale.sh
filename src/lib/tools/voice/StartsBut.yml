@@ -4,11 +4,17 @@ level: warning
 scope: sentence
 nonword: true
 tokens:
-  - '^But\b'
+  - '\ABut\b'
 tests:
   - name: flags the opener
     input: The run finished. But the report was empty.
     contains: "'But'"
   - name: leaves it inside a sentence
     input: The run finished but the report was empty.
+    absent: Voice.StartsBut
+  - name: leaves a line that wraps onto it alone
+    input: |
+      The talk was called Nothing
+      But Net
+      and ran an hour.
     absent: Voice.StartsBut

@@ -4,11 +4,17 @@ level: warning
 scope: sentence
 nonword: true
 tokens:
-  - '^So\b'
+  - '\ASo\b'
 tests:
   - name: flags the opener
     input: The run finished. So the report was empty.
     contains: "'So'"
   - name: leaves it inside a sentence
     input: The run finished so the report was empty.
+    absent: Voice.StartsSo
+  - name: leaves a line that wraps onto it alone
+    input: |
+      The talk was called Simon
+      So Lazy
+      and ran an hour.
     absent: Voice.StartsSo

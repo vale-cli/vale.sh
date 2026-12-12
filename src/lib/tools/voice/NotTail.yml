@@ -5,11 +5,16 @@ level: warning
 scope: sentence
 nonword: true
 tokens:
-  - ', not (?:[^\s.,;:—]+ ){0,4}[^\s.,;:—]+(?=\.$)'
+  - ', not (?:[^\s.,;:—]+ ){0,4}[^\s.,;:—]+(?=\.\z)'
 tests:
   - name: flags the tail
     input: Matching another tool was the test, not the goal.
     contains: ", not the goal"
   - name: leaves a plain negation alone
     input: The hook does not run on your own edits.
+    absent: Voice.NotTail
+  - name: leaves a line that wraps after a period alone
+    input: |
+      Ask the vendor, not Acme Inc.
+      directly, for the key.
     absent: Voice.NotTail
