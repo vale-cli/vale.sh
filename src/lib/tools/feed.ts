@@ -50,12 +50,19 @@ export function feedLinks(html: string, base: string): string[] {
 	return [...new Set(out)];
 }
 
+/** A Medium writer's or publication's feed, for an address on medium.com. */
+function mediumFeed(url: URL): string | null {
+	if (url.hostname !== 'medium.com') return null;
+	const name = /^\/(@?[^/]+)/.exec(url.pathname)?.[1];
+	return name && name !== 'feed' ? `${url.origin}/feed/${name}` : null;
+}
+
 /** Where to look when a page links no feed: beside it, then at the root. */
 export function guesses(address: string): string[] {
 	const url = new URL(address);
-	// Medium serves a writer's feed at /feed/@name.
-	const medium = /^\/(@[^/]+)/.exec(url.pathname);
-	if (url.hostname === 'medium.com' && medium) return [`${url.origin}/feed/${medium[1]}`];
+	// Medium serves a writer's feed at /feed/@name, and a publication's at /feed/name.
+	const medium = mediumFeed(url);
+	if (medium) return [medium];
 
 	const dir = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
 	const bases = [...new Set([`${url.origin}${dir}`, `${url.origin}/`])];
@@ -176,7 +183,6 @@ export async function fromBlog(
 	get: (url: string) => Promise<Fetched>,
 	limit = 40
 ): Promise<Blog> {
-	const first = await get(address);
 	const tried = new Set<string>();
 	const tryFeed = async (url: string, fetched?: Fetched): Promise<Blog | null> => {
 		if (tried.has(url)) return null;
@@ -191,6 +197,20 @@ export async function fromBlog(
 		}
 	};
 
+	// Medium refuses a server its pages, and serves it the feed.
+	let url: URL | null = null;
+	try {
+		url = new URL(address);
+	} catch {
+		// get() says what is wrong with it.
+	}
+	const medium = url && mediumFeed(url);
+	if (medium) {
+		const blog = await tryFeed(medium);
+		if (blog) return blog;
+	}
+
+	const first = await get(address);
 	if (isFeed(first)) {
 		const blog = await tryFeed(first.url, first);
 		if (blog) return blog;

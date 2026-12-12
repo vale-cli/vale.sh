@@ -125,15 +125,20 @@ export async function fetchPublic(
 
 		const type = res.headers.get('content-type') ?? '';
 		if (!TYPES.test(type)) throw new FetchError('That address isn’t a web page or a feed.', 415);
-		if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) {
+		// A feed past the limit is read in part: its newest posts come first.
+		const feed = !/html/i.test(type);
+		if (!feed && Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) {
 			throw new FetchError('That page is too large to read.', 413);
 		}
-		return { url: url.href, type, body: await capped(res) };
+		return { url: url.href, type, body: await capped(res, feed) };
 	}
 }
 
-/** The body as text, refused past MAX_BYTES. */
-async function capped(res: Response): Promise<string> {
+/**
+ * The body as text, refused past MAX_BYTES; a feed is cut there instead, after
+ * its last whole post.
+ */
+async function capped(res: Response, feed = false): Promise<string> {
 	if (!res.body) return '';
 	const reader = res.body.getReader();
 	const chunks: Uint8Array[] = [];
@@ -141,13 +146,22 @@ async function capped(res: Response): Promise<string> {
 	for (;;) {
 		const { done, value } = await reader.read();
 		if (done) break;
-		size += value.byteLength;
-		if (size > MAX_BYTES) {
+		if (size + value.byteLength > MAX_BYTES) {
 			await reader.cancel();
-			throw new FetchError('That page is too large to read.', 413);
+			if (!feed) throw new FetchError('That page is too large to read.', 413);
+			chunks.push(value.subarray(0, MAX_BYTES - size));
+			size = MAX_BYTES;
+			const cut = cutFeed(join(chunks, size));
+			if (cut === null) throw new FetchError('That feed is too large to read.', 413);
+			return cut;
 		}
+		size += value.byteLength;
 		chunks.push(value);
 	}
+	return join(chunks, size);
+}
+
+function join(chunks: Uint8Array[], size: number): string {
 	const all = new Uint8Array(size);
 	let at = 0;
 	for (const c of chunks) {
@@ -155,4 +169,14 @@ async function capped(res: Response): Promise<string> {
 		at += c.byteLength;
 	}
 	return new TextDecoder().decode(all);
+}
+
+/** A feed cut after its last whole post and closed, or null when none is whole. */
+export function cutFeed(text: string): string | null {
+	const item = text.lastIndexOf('</item>');
+	const entry = text.lastIndexOf('</entry>');
+	if (item < 0 && entry < 0) return null;
+	if (entry > item) return `${text.slice(0, entry + '</entry>'.length)}</feed>`;
+	const close = /<rdf:RDF\b/.test(text) ? '</rdf:RDF>' : '</channel></rss>';
+	return `${text.slice(0, item + '</item>'.length)}${close}`;
 }

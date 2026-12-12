@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_BYTES, checkAddress, fetchPublic, isPrivate } from '../src/lib/server/public-fetch.ts';
+import {
+	MAX_BYTES,
+	checkAddress,
+	cutFeed,
+	fetchPublic,
+	isPrivate
+} from '../src/lib/server/public-fetch.ts';
 
 const publicDns = async () => ['93.184.215.14'];
 
@@ -96,5 +102,31 @@ test('endless redirects, other types, errors, and large bodies are refused', asy
 	await assert.rejects(
 		fetchPublic('https://example.com/', { resolve: publicDns, get: big }),
 		/too large/
+	);
+});
+
+test('a feed past the limit is cut after its last whole post, and closed', async () => {
+	const item = (n) =>
+		`<item><title>Post ${n}</title><description>${'x'.repeat(4000)}</description></item>`;
+	const items = Array.from({ length: 700 }, (_, i) => item(i)).join('');
+	const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>Big</title>${items}</channel></rss>`;
+	assert.ok(xml.length > MAX_BYTES);
+	const get = async () => respond(xml, { headers: { 'content-type': 'application/xml' } });
+	const out = await fetchPublic('https://example.com/atom.xml', { resolve: publicDns, get });
+	assert.ok(out.body.length <= MAX_BYTES + 20);
+	assert.ok(out.body.includes('<title>Post 0</title>'));
+	assert.ok(!out.body.includes('<title>Post 699</title>'));
+	assert.ok(out.body.endsWith('</item></channel></rss>'));
+
+	// A page that large is still refused, and so is a feed with no whole post in reach.
+	const page = async () => respond(xml, { headers: { 'content-type': 'text/html' } });
+	await assert.rejects(
+		fetchPublic('https://example.com/', { resolve: publicDns, get: page }),
+		/too large/
+	);
+	assert.equal(cutFeed('<rss><channel><item><title>Half'), null);
+	assert.equal(
+		cutFeed('<feed><entry>A</entry><entry>B</entry><entry>Ha'),
+		'<feed><entry>A</entry><entry>B</entry></feed>'
 	);
 });

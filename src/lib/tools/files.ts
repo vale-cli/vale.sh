@@ -261,9 +261,13 @@ function html(source: string): string {
 		if (SKIP.has(tag)) return;
 		const block = BLOCKS.has(tag);
 		const heading = /^h([1-6])$/.exec(tag);
+		// Bold stays bold, as a heading stays a heading: it is part of how a piece reads.
+		const bold = !heading && (tag === 'strong' || tag === 'b');
 		if (block) out += '\n\n';
 		if (heading) out += '#'.repeat(Number(heading[1])) + ' ';
+		if (bold) out += '**';
 		for (const child of node.childNodes) walk(child);
+		if (bold) out += '**';
 		if (block) out += '\n\n';
 	};
 	walk(doc.body ?? doc.documentElement);

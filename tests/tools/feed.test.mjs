@@ -101,6 +101,22 @@ test('without a link, the usual feed paths are tried beside the page and at the 
 	assert.ok(out.includes('https://example.com/blog/index.xml'));
 	assert.ok(out.includes('https://example.com/rss.xml'));
 	assert.deepEqual(guesses('https://medium.com/@valelint'), ['https://medium.com/feed/@valelint']);
+	assert.deepEqual(guesses('https://medium.com/valelint'), ['https://medium.com/feed/valelint']);
+});
+
+test('a Medium address is read from its feed, since Medium refuses a server its pages', async () => {
+	const asked = [];
+	const get = async (url) => {
+		asked.push(url);
+		if (url === 'https://medium.com/feed/valelint') {
+			return { url, type: 'text/xml', body: RSS };
+		}
+		throw new FeedError('medium.com answered 403.');
+	};
+	const blog = await fromBlog('https://medium.com/valelint', get);
+	assert.equal(blog.feed, 'https://medium.com/feed/valelint');
+	assert.equal(asked[0], 'https://medium.com/feed/valelint');
+	assert.ok(!asked.includes('https://medium.com/valelint'));
 });
 
 test('a blog’s posts come from the feed its page links to', async () => {
