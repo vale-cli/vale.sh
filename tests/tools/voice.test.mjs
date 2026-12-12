@@ -9,10 +9,13 @@ import {
 	HABITS,
 	MEASURES,
 	archive,
+	brief,
 	differences,
 	evidence,
+	usage,
 	excerpt,
 	heldOut,
+	keepCeilings,
 	keepFloors,
 	keepRule,
 	measureRule,
@@ -26,7 +29,9 @@ import {
 	styleConfig,
 	styleFiles,
 	styleName,
-	verdict
+	unquoted,
+	verdict,
+	withKeeps
 } from '../../src/lib/tools/voice.ts';
 import { example, exampleContrast } from '../../src/lib/tools/voice-example.ts';
 import { AI_DRAFT } from '../../src/lib/tools/voice-contrast.ts';
@@ -255,15 +260,104 @@ test('a habit is kept when four in five pieces have it, at its 20th-percentile r
 	assert.equal(keepFloors(blog, 1).Semicolon, 0);
 });
 
+test("a habit kept from the pieces is the writer's whatever the other writing does", () => {
+	// jdkato.io/stories: em dashes in nine of eleven posts, and the AI draft has them too.
+	const out = withKeeps(
+		{ EmDash: null, Contracted: verdict(6.2, 20), Emoji: verdict(0, 7), You: verdict(20, 0) },
+		{ EmDash: 7.6, Contracted: 1.9, Emoji: 0, You: 1.9, Semicolon: 0 }
+	);
+	assert.equal(out.EmDash.kind, 'require');
+	assert.equal(out.Contracted.kind, 'require');
+	assert.equal(out.Emoji.kind, 'ban');
+	assert.equal(out.You.says, verdict(20, 0).says);
+	assert.equal(out.Semicolon, undefined);
+});
+
 test('a kept habit asks only a draft long enough to expect two', () => {
-	const rule = parse(keepRule({ name: 'Semicolon', min: 4 }));
+	const rule = parse(keepRule({ name: 'Semicolon', min: 4, max: 9 }));
 	assert.equal(rule.extends, 'metric');
 	assert.equal(rule.formula, 'round(10000 * semicolons / words) / 10');
-	assert.equal(rule.condition, '< 4.0 && words >= 500');
+	assert.equal(rule.condition, '< 4.0 && words >= 500 || result > 9.0 && words >= 500');
 	assert.match(
 		rule.message,
-		/has %s semicolons per 1,000 words, and your writing has at least 4\.0/
+		/has %s semicolons per 1,000 words, and your writing has 4\.0 to 9\.0/
 	);
+});
+
+test("a kept habit tops out at the writer's highest rate", () => {
+	const of = (rates) => rates.map((x) => ({ ...piece(50, 18, 2, 20), counted: { Contracted: x } }));
+	// jdkato.io/stories: contractions in eight of eleven posts.
+	const blog = of([6.6, 12.8, 2.3, 0, 20.7, 0, 1.1, 6.6, 0, 15.2, 1.7]);
+	assert.equal(keepCeilings(blog, 0.6).Contracted, 20.7);
+	assert.equal(keepCeilings(blog).Contracted, 0);
+});
+
+test('a pronoun habit is never kept, since its rate follows the subject', () => {
+	const every = [5, 6, 7, 8, 9].map((x) => ({
+		...piece(50, 18, 2, 20),
+		counted: { FirstPerson: x, We: x, You: x, EmDash: x }
+	}));
+	const floors = keepFloors(every);
+	assert.equal(floors.EmDash, 5.8);
+	for (const name of ['FirstPerson', 'We', 'You']) {
+		assert.equal(floors[name], undefined);
+		assert.equal(keepCeilings(every)[name], undefined);
+	}
+});
+
+test('a piece leaves out the lines it quotes', () => {
+	const text =
+		'The rule reads:\n\n> The traffic; the surface;\n>\n> the weather.\n\nMine — and only mine.\n';
+	assert.equal(unquoted(text), 'The rule reads:\n\n\nMine — and only mine.\n');
+});
+
+test("a kept habit's example comes from prose, not a heading", () => {
+	const heading = { before: '## Science moved first', match: ';', after: ' GitHub moved more' };
+	const prose = {
+		before: 'having due regard to all of the following: the traffic',
+		match: ';',
+		after: ' the surface and width of the highway; the hazard at intersections'
+	};
+	const title = { before: 'Pay me to send you less', match: '!', after: '' };
+	assert.equal(usage([title, prose]), prose);
+	assert.equal(usage([heading, prose]), prose);
+	assert.equal(usage([heading]), undefined);
+	assert.equal(usage(), undefined);
+});
+
+test('a kept habit quotes the writer using it, escaped for the message', () => {
+	const example = { before: '…a 50% "rule" ', match: '—', after: ' the same\none…' };
+	const rule = parse(keepRule({ name: 'EmDash', min: 4, max: 9, example }));
+	assert.equal(
+		rule.message,
+		'This draft has %s em dashes per 1,000 words, and your writing has 4.0 to 9.0, as in “…a 50%% "rule" — the same one…”.'
+	);
+});
+
+test("a brief says how the voice reads, with the writer's own sentences", () => {
+	const readings = [piece(60, 16, 3, 18), piece(64, 18, 3, 20), piece(62, 17, 3, 19)];
+	const prose = {
+		before: 'The instrument is the same one ',
+		match: '—',
+		after: ' the 176 flagged words from a style package for Vale — and it reads the same'
+	};
+	const text = brief(
+		'House',
+		readings,
+		ranges(readings),
+		{ You: 8 },
+		[{ name: 'Emoji', yaml: '' }],
+		[{ name: 'EmDash', min: 4, max: 9 }],
+		{ EmDash: [{ before: '## A title ', match: '—', after: ' short' }, prose] }
+	);
+	assert.match(text, /^# House\n\nWrite in this voice: mid-length sentences of about 17 words/);
+	assert.match(text, /\*\*Words per sentence\*\* — about 17 \(words\)\. Keep a draft between/);
+	assert.match(
+		text,
+		/\*\*Em dashes\*\* — 4\.0 to 9\.0 per 1,000 words\.\n  - “The instrument is the same one — the 176/
+	);
+	assert.doesNotMatch(text, /A title/);
+	assert.match(text, /## Habits to leave out\n\n- \*\*Emoji/);
 });
 
 test('a style name is letters and digits, and never the probe’s', () => {
@@ -296,7 +390,7 @@ test('a built style has the four measures and the banned habits, under its name'
 		'House/StartsSo.yml'
 	]);
 	assert.match(files['House/StartsSo.yml'], /absent: House\.StartsSo/);
-	const kept = styleFiles('House', range, [], [{ name: 'You', min: 6 }]);
+	const kept = styleFiles('House', range, [], [{ name: 'You', min: 6, max: 12 }]);
 	assert.match(kept['House/You.yml'], /second_person/);
 	for (const text of Object.values(files)) assert.ok(parse(text).extends);
 	assert.match(styleConfig('House'), /BasedOnStyles = House/);
@@ -408,7 +502,7 @@ test(
 			// A kept habit reports a long draft without it, and leaves a short one alone.
 			zips.set(
 				'blob:keep',
-				archive(styleFiles('House', range, [], [{ name: 'Semicolon', min: 10 }]))
+				archive(styleFiles('House', range, [], [{ name: 'Semicolon', min: 10, max: 20 }]))
 			);
 			const keep = (t) => lint(t, styleConfig('House', '/keep'), 'blob:keep', '/keep');
 			const long = 'The parser reads the file once and keeps a list of every block. '.repeat(20);
@@ -421,6 +515,11 @@ test(
 				0
 			);
 			assert.ok(!alerts.some((a) => a.Check === 'House.Semicolon'));
+			// And one that leans on it too hard.
+			const heavy = 'The parser reads the file; it keeps a list of every block. '.repeat(20);
+			const over = (await keep(heavy)).filter((a) => a.Check === 'House.Semicolon');
+			assert.equal(over.length, 1);
+			assert.match(over[0].Message, /^This draft has 83\.3/);
 		} finally {
 			globalThis.fetch = realFetch;
 		}

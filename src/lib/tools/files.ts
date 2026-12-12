@@ -263,6 +263,18 @@ function html(source: string): string {
 		const heading = /^h([1-6])$/.exec(tag);
 		// Bold stays bold, as a heading stays a heading: it is part of how a piece reads.
 		const bold = !heading && (tag === 'strong' || tag === 'b');
+		if (tag === 'blockquote') {
+			// A quote stays a quote, so a reader can tell it from the writer's own words.
+			const before = out;
+			out = '';
+			for (const child of node.childNodes) walk(child);
+			const quote = out
+				.replace(/\n[ \t]+/g, '\n')
+				.trim()
+				.split(/\n+/);
+			out = before + '\n\n' + quote.map((line) => `> ${line.trim()}`).join('\n>\n') + '\n\n';
+			return;
+		}
 		if (block) out += '\n\n';
 		if (heading) out += '#'.repeat(Number(heading[1])) + ' ';
 		if (bold) out += '**';

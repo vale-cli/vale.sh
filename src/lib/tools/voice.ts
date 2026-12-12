@@ -85,6 +85,13 @@ export const HABITS: Record<
 /** The habits Vale counts itself, which a style can ask a draft to keep. */
 export const COUNTED = Object.keys(HABITS).filter((name) => HABITS[name].count);
 
+/**
+ * The counted habits a style can keep. How often a piece says "I", "we", or
+ * "you" follows its subject, so asking a draft for a rate of them gets
+ * asides written to meet it.
+ */
+export const KEEPABLE = COUNTED.filter((name) => !['FirstPerson', 'We', 'You'].includes(name));
+
 // A probe's name for a counted habit's rate.
 const RATE = 'Rate';
 
@@ -176,6 +183,9 @@ export function excerpt(text: string, from: number, to: number, pad = 70): Excer
 	};
 }
 
+/** A piece without its quoted lines: someone else's words are not the writer's voice. */
+export const unquoted = (text: string) => text.replace(/^[ \t]*>.*(?:\r?\n|$)/gm, '');
+
 /** Where each habit turns up in a piece: its first few matches, as Vale placed them. */
 export function evidence(text: string, alerts: ValeAlert[], most = 3): Record<string, Excerpt[]> {
 	const measured = new Set(['Words', ...MEASURES.map((m) => m.rule)]);
@@ -246,7 +256,7 @@ function percentile(sorted: number[], p: number): number {
  */
 export function keepFloors(readings: Reading[], share = 0.8, at = 0.2): Record<string, number> {
 	const out: Record<string, number> = {};
-	for (const name of COUNTED) {
+	for (const name of KEEPABLE) {
 		const v = readings.map((p) => p.counted?.[name] ?? 0).sort((a, b) => a - b);
 		const have = v.filter((x) => x > 0);
 		out[name] = have.length && have.length / v.length >= share ? r(percentile(have, at)) : 0;
@@ -254,18 +264,63 @@ export function keepFloors(readings: Reading[], share = 0.8, at = 0.2): Record<s
 	return out;
 }
 
-/** A habit the style asks a draft to keep, and the least rate it asks for. */
-export type Keep = { name: string; min: number };
+/**
+ * The most rate to allow each kept habit: the writer's highest, so a draft
+ * that leans on a habit harder than any of their pieces is held back. A
+ * tighter top has an agent counting to land inside it. A habit not kept
+ * gets 0.
+ */
+export function keepCeilings(readings: Reading[], share = 0.8): Record<string, number> {
+	const out: Record<string, number> = {};
+	for (const name of KEEPABLE) {
+		const v = readings.map((p) => p.counted?.[name] ?? 0);
+		const have = v.filter((x) => x > 0);
+		out[name] = have.length && have.length / v.length >= share ? Math.max(...have) : 0;
+	}
+	return out;
+}
+
+/** A habit the style asks a draft to keep, the rates it allows, and one of the writer's own uses. */
+export type Keep = { name: string; min: number; max: number; example?: Excerpt };
 
 /**
- * A kept habit as a metric rule. It asks only of a draft long enough to
- * expect two at the writer's lowest rate, so a short reply is left alone.
+ * The excerpts that show how the writer uses a habit: the first few from
+ * prose, not a heading or a title line, which runs short.
  */
-export function keepRule({ name, min }: Keep): string {
+export const usages = (excerpts: Excerpt[] = [], most = 2) =>
+	excerpts
+		.filter(
+			(e) =>
+				!/^#/.test(e.before.trimStart()) &&
+				(e.before + e.match + e.after).split(/\s+/).filter(Boolean).length >= 15
+		)
+		.slice(0, most);
+
+/** The one a rule's message quotes. */
+export const usage = (excerpts: Excerpt[] = []): Excerpt | undefined => usages(excerpts, 1)[0];
+
+const flat = ({ before, match, after }: Excerpt) =>
+	(before + match + after).replace(/\s+/g, ' ').trim();
+
+/** An excerpt as a quote inside a rule's double-quoted message. */
+const quoted = ({ before, match, after }: Excerpt) =>
+	`“${flat({ before, match, after })}”`
+		.replace(/\\/g, '\\\\')
+		.replace(/"/g, '\\"')
+		.replace(/%/g, '%%');
+
+/**
+ * A kept habit as a metric rule, reporting a rate under `min` or over `max`.
+ * It asks only of a draft long enough to expect two at the writer's lowest
+ * rate, so a short reply is left alone. A rate says how many but not where,
+ * so the message quotes the writer using it.
+ */
+export function keepRule({ name, min, max, example }: Keep): string {
 	const h = HABITS[name];
 	const label = h.label.replace(/^./, (c) => c.toLowerCase()).replace(/"/g, '\\"');
 	const words = Math.ceil(2000 / min);
-	return `extends: metric\nmessage: "This draft has %s ${label} per 1,000 words, and your writing has at least ${f(min)}."\nlevel: suggestion\nformula: ${rateOf(h.count!)}\ncondition: "< ${f(min)} && words >= ${words}"\n`;
+	const top = Math.max(max, min);
+	return `extends: metric\nmessage: "This draft has %s ${label} per 1,000 words, and your writing has ${f(min)} to ${f(top)}${example ? `, as in ${quoted(example)}` : ''}."\nlevel: suggestion\nformula: ${rateOf(h.count!)}\ncondition: "< ${f(min)} && words >= ${words} || result > ${f(top)} && words >= ${words}"\n`;
 }
 
 /**
@@ -412,6 +467,24 @@ export function opposed(verdicts: Record<string, Verdict | null>): Record<string
 	return out;
 }
 
+/**
+ * The verdicts, with each habit the writer keeps marked as theirs: a habit in
+ * most of their pieces is theirs, whatever the other writing does.
+ */
+export function withKeeps(
+	verdicts: Record<string, Verdict | null>,
+	floors: Record<string, number>
+): Record<string, Verdict | null> {
+	const out = { ...verdicts };
+	for (const [name, min] of Object.entries(floors)) {
+		const kind = out[name]?.kind;
+		if (min > 0 && kind !== 'ban' && kind !== 'require') {
+			out[name] = { kind: 'require', says: 'Yours: in most of your pieces' };
+		}
+	}
+	return out;
+}
+
 /** A style's name as Vale and a folder can both take it. */
 export function styleName(input: string): string {
 	const name = input.replace(/[^A-Za-z0-9]/g, '');
@@ -426,6 +499,65 @@ const f = (n: number) => n.toFixed(1);
 export function measureRule(m: Measure, range: Range): string {
 	const [min, max] = [f(range.min), f(range.max)];
 	return `extends: metric\nmessage: "${m.message(min, max)}"\nlevel: suggestion\nformula: ${m.formula}\ncondition: "> ${max} || ${m.formula} < ${min}"\n`;
+}
+
+/**
+ * The voice as a brief for an agent to read before it writes: what the
+ * measures and habits say, with the writer's own sentences. A draft written
+ * toward the voice needs less repair than one pushed into it afterward.
+ */
+export function brief(
+	name: string,
+	readings: Reading[],
+	range: Ranges,
+	rate: Record<string, number>,
+	bans: Habit[],
+	keeps: Keep[],
+	found: Record<string, Excerpt[]> = {}
+): string {
+	const lines = [
+		`# ${name}`,
+		'',
+		`Write in this voice: ${portrait(readings, rate)
+			.join(', ')
+			.replace(/^./, (c) => c.toLowerCase())}.`,
+		'',
+		'`vale` checks each draft against the rules beside this file. Read this before you write, so the draft starts in the voice, and expect an alert where it drifts.',
+		'',
+		'## How it reads',
+		''
+	];
+	for (const m of MEASURES) {
+		const { min, max } = range[m.id];
+		lines.push(
+			`- **${m.label}** — about ${r(mean(readings, m.id))} (${m.unit}). Keep a draft between ${min} and ${max}.`
+		);
+	}
+	if (keeps.length) {
+		lines.push(
+			'',
+			'## Habits to keep',
+			'',
+			'Use each one the way the quoted sentences do, as you draft. A habit added afterward to reach a count reads as padding.',
+			''
+		);
+		for (const k of keeps) {
+			lines.push(
+				`- **${HABITS[k.name].label}** — ${f(k.min)} to ${f(Math.max(k.max, k.min))} per 1,000 words.`
+			);
+			for (const e of usages(found[k.name])) lines.push(`  - “${flat(e)}”`);
+		}
+	}
+	if (bans.length) {
+		lines.push('', '## Habits to leave out', '');
+		for (const h of bans) {
+			const info = HABITS[h.name];
+			lines.push(
+				`- **${info?.label ?? h.name}**${info?.example ? ` — as in “${info.example}”` : ''}`
+			);
+		}
+	}
+	return lines.join('\n') + '\n';
 }
 
 /**
@@ -447,9 +579,13 @@ export function styleFiles(
 	return files;
 }
 
-/** The .vale.ini that applies a built style, beside a `styles` folder. */
-export const styleConfig = (name: string, stylesPath = 'styles') =>
-	`StylesPath = ${stylesPath}\nMinAlertLevel = suggestion\n\n[*.{md,txt}]\nBasedOnStyles = ${name}\n`;
+/**
+ * The .vale.ini that applies a built style, beside a `styles` folder. With
+ * `voices`, the Voices package rides along: its rules point at the phrases
+ * machine-written drafts lean on, which a style built from rates cannot.
+ */
+export const styleConfig = (name: string, stylesPath = 'styles', voices = false) =>
+	`StylesPath = ${stylesPath}\nMinAlertLevel = suggestion\n${voices ? 'Packages = Voices\n' : ''}\n[*.{md,txt}]\nBasedOnStyles = ${voices ? 'Voices, ' : ''}${name}\n`;
 
 /** Files as a zip archive, for the engine or for a download. */
 export const archive = (files: Record<string, string>): Uint8Array =>

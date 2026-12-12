@@ -26,10 +26,16 @@
 		MIN_PIECES,
 		archive,
 		heldOut,
+		keepCeilings,
 		keepFloors,
 		KEEP_FLOORS,
 		KEEP_SHARES,
+		KEEPABLE,
+		unquoted,
+		brief,
+		usage,
 		opposed,
+		withKeeps,
 		probeConfig,
 		probeFiles,
 		differences,
@@ -95,9 +101,10 @@
 				config: probeConfig('/probe')
 			};
 			engine ??= createEngine(spec);
-			const alerts = await engine.lint(text);
+			const own = unquoted(text);
+			const alerts = await engine.lint(own);
 			return alerts
-				? { reading: read(alerts), found: evidence(text, alerts) }
+				? { reading: read(alerts), found: evidence(own, alerts) }
 				: { reading: null, found: {} };
 		});
 		queue = run.catch((e) => {
@@ -332,7 +339,18 @@
 
 	const rate = $derived(rates(readings));
 	const contrast = $derived(otherReading ? rates([otherReading]) : null);
-	const verdicts = $derived(
+	// A habit of the writer's own, kept: the style reports a long draft with too few or too many.
+	let keepShare = $state(0.6);
+	let keepAt = $state(0.5);
+	const keepFloor = $derived<Record<string, number>>(
+		enough ? keepFloors(readings, keepShare, keepAt) : {}
+	);
+	const keepCeiling = $derived<Record<string, number>>(
+		enough ? keepCeilings(readings, keepShare) : {}
+	);
+	const keepable = (name: string) => (keepFloor[name] ?? 0) > 0;
+	// What sets the two apart, before the writer's kept habits join it.
+	const apartVerdicts = $derived(
 		contrast
 			? opposed(
 					Object.fromEntries(
@@ -341,6 +359,7 @@
 				)
 			: {}
 	);
+	const verdicts = $derived(contrast ? withKeeps(apartVerdicts, keepFloor) : {});
 	const rows = $derived(
 		habits
 			.map((habit) => ({
@@ -363,7 +382,7 @@
 		{
 			id: 'require',
 			label: 'Yours',
-			hint: 'Kept in the style: a long draft without them is reported.'
+			hint: 'Kept in the style: a long draft with too few or too many is reported.'
 		},
 		{ id: 'consider', label: 'Rare in yours', hint: 'Tick one to ban it too.' },
 		{ id: 'none', label: 'No clear difference', hint: '' }
@@ -398,11 +417,11 @@
 	const words_ = $derived(range ? portrait(readings, rate) : []);
 	const apart = $derived(
 		range && otherReading && contrast
-			? differences(readings, range, otherReading, rate, contrast, verdicts)
+			? differences(readings, range, otherReading, rate, contrast, apartVerdicts)
 			: []
 	);
 	let showNumbers = $state(false);
-	let tab = $state<'editor' | 'agent'>('editor');
+	let tab = $state<'editor' | 'agent'>('agent');
 
 	// What the writer ticked or unticked; the rest follow the verdicts.
 	let choice = $state<Record<string, boolean>>({});
@@ -413,25 +432,40 @@
 			.map((r) => r.habit)
 	);
 
-	// A habit of the writer's own, kept: the style reports a long draft that lacks it.
-	let keepShare = $state(0.8);
-	let keepAt = $state(0.2);
-	const keepFloor = $derived<Record<string, number>>(
-		enough ? keepFloors(readings, keepShare, keepAt) : {}
-	);
-	const keepable = (name: string) => (keepFloor[name] ?? 0) > 0;
 	let keepChoice = $state<Record<string, boolean>>({});
 	const kept = $derived<Keep[]>(
 		rows
 			.filter((r) => r.verdict?.kind === 'require' && keepable(r.habit.name))
 			.filter((r) => keepChoice[r.habit.name] ?? true)
-			.map((r) => ({ name: r.habit.name, min: keepFloor[r.habit.name] }))
+			.map((r) => ({
+				name: r.habit.name,
+				min: keepFloor[r.habit.name],
+				max: keepCeiling[r.habit.name],
+				example: usage(mineFound[r.habit.name]?.map((m) => m.excerpt))
+			}))
 	);
 
 	let named = $state('House');
 	const name = $derived(styleName(named));
 	const files = $derived(range ? styleFiles(name, range, banned, kept) : null);
-	const ini = $derived(styleConfig(name));
+	let withVoices = $state(true);
+	const ini = $derived(styleConfig(name, 'styles', withVoices));
+	// The voice in words, for the agent to read before it writes.
+	const briefText = $derived(
+		range
+			? brief(
+					name,
+					readings,
+					range,
+					rate,
+					banned,
+					kept,
+					Object.fromEntries(
+						Object.entries(mineFound).map(([habit, list]) => [habit, list.map((m) => m.excerpt)])
+					)
+				)
+			: null
+	);
 
 	// The blog's highlighter, run here as the name changes; plain text until it loads.
 	let highlighted = $state<{ text: string; html: string } | null>(null);
@@ -451,6 +485,7 @@
 		if (!files) return;
 		const all: Record<string, string> = { '.vale.ini': ini };
 		for (const [path, text] of Object.entries(files)) all[`styles/${path}`] = text;
+		if (briefText) all[`styles/${name}/Brief.md`] = briefText;
 		const url = URL.createObjectURL(
 			new Blob([archive(all) as BlobPart], { type: 'application/zip' })
 		);
@@ -487,7 +522,7 @@
 		},
 		{
 			q: 'What do I do with the style?',
-			a: 'The download is a style for Vale, an open-source linter for prose. Unzip it into a project and run Vale on a draft, in your editor, in CI, or on what an agent writes: the tabs under “Your style” have the steps. Each rule says what is off and which way to move it.'
+			a: 'Give it to the agent that writes for you. The download is a style for Vale, an open-source linter for prose. Vale runs on each draft the agent writes, and each rule says what is off and which way to move it, so the agent revises until the draft sounds like you. The tabs under “Your style” have the steps. The same style runs in your editor and in CI.'
 		},
 		{
 			q: 'Is my writing uploaded?',
@@ -1008,13 +1043,17 @@
 														{#if row.verdict?.kind === 'ban' && row.verdict.says.includes('opposite')}
 															Your writing does the opposite
 														{:else if g.id === 'require' && keepable(row.habit.name)}
-															At least {one(keepFloor[row.habit.name])} per 1,000 words
+															{one(keepFloor[row.habit.name])} to {one(
+																Math.max(keepCeiling[row.habit.name], keepFloor[row.habit.name])
+															)} per 1,000 words
 														{:else if g.id === 'require' && info?.opposite}
 															Kept by banning its opposite
 														{:else if g.id === 'require'}
-															{info?.count
-																? 'Not in enough of your pieces for a rule'
-																: 'No rule: Vale doesn’t count this one'}
+															{!info?.count
+																? 'No rule: Vale doesn’t count this one'
+																: KEEPABLE.includes(row.habit.name)
+																	? 'Not in enough of your pieces for a rule'
+																	: 'No rule: how often follows the subject'}
 														{:else}
 															{info?.example}
 														{/if}
@@ -1065,11 +1104,13 @@
 												{:else}
 													<span
 														class="h-4 w-4 shrink-0"
-														title={info?.count
-															? 'Not in enough of your pieces to ask a draft for'
-															: info?.opposite
-																? 'Kept by banning its opposite'
-																: 'Vale has no count for this one yet'}
+														title={info?.count && !KEEPABLE.includes(row.habit.name)
+															? 'How often follows the subject, so no draft is asked for it'
+															: info?.count
+																? 'Not in enough of your pieces to ask a draft for'
+																: info?.opposite
+																	? 'Kept by banning its opposite'
+																	: 'Vale has no count for this one yet'}
 													></span>
 												{/if}
 											</div>
@@ -1162,6 +1203,20 @@
 						<p class="mt-2 text-xs leading-5 text-muted-foreground">
 							Name it for yourself or your publication. Letters and digits only.
 						</p>
+						<label class="mt-4 flex items-start gap-2.5 text-sm text-foreground">
+							<Checkbox
+								checked={withVoices}
+								onCheckedChange={(v) => (withVoices = v)}
+								class="mt-0.5"
+							/>
+							<span>
+								Add <a href="/blog/voices" class="underline">Voices</a>
+								<span class="block text-xs leading-5 text-muted-foreground">
+									Your style holds an agent’s draft to how you write. Voices holds it to general
+									rules: the phrases AI drafts lean on, like “It isn’t X. It’s Y.”
+								</span>
+							</span>
+						</label>
 						<button
 							type="button"
 							onclick={download}
@@ -1172,6 +1227,7 @@
 						</button>
 						<ul class="mt-4 space-y-1 font-mono text-xs text-muted-foreground">
 							<li>.vale.ini</li>
+							<li>styles/{name}/Brief.md</li>
 							{#each Object.keys(files ?? {}) as path (path)}
 								<li>styles/{path}</li>
 							{/each}
@@ -1184,7 +1240,7 @@
 							role="tablist"
 							aria-label="Where to use it"
 						>
-							{#each [{ id: 'editor', label: 'Editor and CI' }, { id: 'agent', label: 'An agent' }] as t (t.id)}
+							{#each [{ id: 'agent', label: 'An agent' }, { id: 'editor', label: 'Editor and CI' }] as t (t.id)}
 								<button
 									type="button"
 									role="tab"
@@ -1204,15 +1260,28 @@
 								<p class="font-mono text-sm text-foreground">.vale.ini</p>
 								<CodeBlock html={iniHtml} code={ini} class="mt-3" />
 								<p class="mt-3 text-sm leading-6 text-foreground/85">
-									Unzip the download into a project and run <code>vale draft.md</code>, in a
-									terminal, in your editor, or in CI. In a project that already has a
+									Unzip the download into a project{#if withVoices}, run <code>vale sync</code> once
+										to fetch Voices,{/if} and run <code>vale draft.md</code>, in a terminal, in your
+									editor, or in CI. In a project that already has a
 									<code>.vale.ini</code>, copy the <code>{name}</code> folder into its styles and
 									add
 									<code>{name}</code> to <code>BasedOnStyles</code>.
 								</p>
 							{:else}
 								<ol class="list-decimal space-y-2 pl-5 text-sm leading-6 text-foreground/85">
-									<li>Unzip the download at the root of the project the agent writes in.</li>
+									<li>
+										Unzip the download at the root of the project the agent writes in{#if withVoices},
+											and run <code>vale sync</code> there once to fetch Voices{/if}.
+									</li>
+									<li>
+										Add the brief to the file your agent reads, such as <code>CLAUDE.md</code> or
+										<code>AGENTS.md</code>:
+										<code
+											>cat {withVoices ? 'styles/Voices/Brief.md ' : ''}styles/{name}/Brief.md
+											&gt;&gt; CLAUDE.md</code
+										>. It describes your voice in words, with your own sentences as examples, so the
+										first draft starts close.
+									</li>
 									<li>
 										In Claude Code, install the Vale plugin with
 										<code>/plugin marketplace add vale-cli/agent-tools</code> and
@@ -1293,7 +1362,34 @@
 			is worth a rule only when other writers do have it, which is what “Compared with” is for. Until
 			you give it other writing, the page uses a draft from an AI assistant. A habit that is yours, that
 			Vale counts itself, such as semicolons or “you,” and that turns up in enough of your pieces is
-			kept the other way: the style reports a draft long enough to have it that doesn’t.
+			kept the other way: the style reports a draft long enough to have it that has too few or too many.
+		</p>
+
+		<h2 id="agent">How it guides an agent</h2>
+		<p>
+			The style isn’t for checking your own writing. It’s for a draft an agent writes for you. Vale
+			runs on the draft, and each rule that reports tells the agent which way to move it: shorter
+			sentences, more contractions, fewer long words. The agent revises and Vale runs again, until
+			nothing is reported.
+		</p>
+		<p>
+			The download has two parts. <code>Brief.md</code> describes your voice in words, with your own
+			sentences as examples, and the agent reads it before it writes. The rules check what it wrote.
+			A draft written toward a voice needs less repair than one pushed into it afterward, and a habit
+			added to reach a count reads as padding.
+		</p>
+		<p>
+			A kept habit asks a draft for your typical rate, and for no more than your heaviest pieces
+			have. Its message quotes a sentence of yours with the habit in it, so the agent sees how you
+			use it and not only how often. How often you say “I,” “we,” or “you” is left out, since that
+			follows the subject.
+		</p>
+		<p>
+			Your style covers what is yours. <a href="/blog/voices">Voices</a> covers what is nobody’s:
+			the phrases a machine-written draft leans on, such as “It isn’t X. It’s Y.” With
+			<strong>Add Voices</strong> ticked, both run on every draft. The
+			<a href="/blog/voices">Voices post</a> runs one draft through each of its voices, and shows the
+			loop an agent works in.
 		</p>
 
 		<Formats verb="Add" />
