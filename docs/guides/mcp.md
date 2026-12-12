@@ -119,6 +119,7 @@ Examples check a rule against the cases its author thought of. `stress_rule` bui
 * Scripts that repeat each other, which a module holds once.
 * A script that spends time it no longer has to: tables and functions rebuilt on every block that `setup` builds once, patterns compiled again inside two loops that `vale.regex` compiles once, and several rules splitting the same block that `vale.keep` splits once.
 * A template that counts its own alerts.
+* A pattern that joins two words with `\s+`, which an older Vale lets cross a blank line in [plain text](../formats/text.md#paragraphs).
 * Rules with no [test case](../topics/testing.md).
 
 For a package, it reads `meta.json` as well. It reports a `vale_version` below what the rules use, and a package that names no earlier releases, since that is what lets an older Vale [keep a release that works for it](../keys/packages.md#the-version-vale-supports) when the floor goes up.

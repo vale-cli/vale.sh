@@ -45,7 +45,7 @@ script: |
   }
 ```
 
-Two of the keys on a match are new. `args` fills each `%s` of the rule's message (in place of the matched text), and `fix` is the replacement an editor offers.
+Two of the keys on a match arrived in v3.31.0. `args` fills each `%s` of the rule's message (in place of the matched text), and `fix` is the replacement an editor offers.
 
 We'll run it on a short page with a few mistakes in it:
 
@@ -313,9 +313,9 @@ Two rules don't say much about performance, so we'll finish with an example that
 
 [Harper](https://github.com/vale-cli/Harper) is a Vale package that ports the linters of Harper, an open-source grammar checker, into a style of more than 800 rules. Over 200 of them are scripts, because a grammar rule is a pattern over tagged words and not over characters.
 
-Each of those scripts shares one module, which reads a paragraph into tokens with their parts of speech. Before this release, every rule built its pattern again on every block and matched it in the script itself.
+Each of those scripts shares one module, which reads a paragraph into tokens with their parts of speech and keeps them with `vale.keep`, so the paragraph is read once for every rule. Each rule builds its pattern once in its `setup` and matches it with `vale.finder`.
 
-With `setup` and `vale.finder`, linting a 300 KB Markdown document with the whole style went from about 25 seconds to about 7 seconds on the same machine (an Apple M1), and the alerts were identical.
+Linting a 300 KB Markdown document with the whole style takes about 3 seconds on an Apple M1, and about 6 seconds of CPU time, since Vale runs a block's rules across its cores.
 
 ## Conclusion
 
