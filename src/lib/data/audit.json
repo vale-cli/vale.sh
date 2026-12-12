@@ -5,7 +5,7 @@
     "bytes": 75460
   },
   "baseline": {
-    "compileMs": 0.107,
-    "lintMs": 9.3
+    "compileMs": 0.329,
+    "lintMs": 9.1
   }
 }
