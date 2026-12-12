@@ -94,21 +94,56 @@ export const readable = (name: string) =>
 	// A vocabulary says which unknown words the style means.
 	/(^|\/)vocabularies\/[^/]+\/accept\.txt$/.test(name);
 
-/** Audits a style in a worker of its own, which is ended when it answers. */
+type Reply = { id: number; audit?: Audit; error?: string };
+
+// The engine, kept between audits. Compiling it is the page's largest cost
+// in memory, and a phone that pays it once per audit runs out.
+let worker: Worker | null = null;
+let ids = 0;
+let pending: { id: number; resolve: (a: Audit) => void; reject: (e: Error) => void } | null = null;
+
+function drop() {
+	worker?.terminate();
+	worker = null;
+}
+
+/** Audits a style in the page's worker. A later call replaces one still running. */
 export function audit(subject: Subject): Promise<Audit> {
+	// The engine runs one call at a time and can't be interrupted, so an audit
+	// nobody is waiting for is ended with its worker.
+	if (pending) {
+		pending.reject(new Error('replaced by a later audit'));
+		pending = null;
+		drop();
+	}
 	return new Promise((resolve, reject) => {
-		const worker = new Worker('/workers/vale.js');
-		const done = (settle: () => void) => {
-			worker.terminate();
-			settle();
-		};
-		worker.onmessage = (event: MessageEvent<{ audit?: Audit; error?: string }>) => {
-			const { audit: result, error } = event.data;
-			done(() => (result ? resolve(result) : reject(new Error(error ?? 'no answer'))));
-		};
-		worker.onerror = (event) => done(() => reject(new Error(event.message || 'the worker failed')));
-		worker.postMessage({ id: 1, audit: subject });
+		const id = ++ids;
+		pending = { id, resolve, reject };
+		if (!worker) {
+			worker = new Worker('/workers/vale.js');
+			worker.onmessage = (event: MessageEvent<Reply>) => {
+				const job = pending;
+				if (!job || event.data.id !== job.id) return;
+				pending = null;
+				const { audit: result, error } = event.data;
+				if (result) job.resolve(result);
+				else job.reject(new Error(error ?? 'no answer'));
+			};
+			worker.onerror = (event) => {
+				const job = pending;
+				pending = null;
+				drop();
+				job?.reject(new Error(event.message || 'the worker failed'));
+			};
+		}
+		worker.postMessage({ id, audit: subject });
 	});
+}
+
+/** Ends the engine, for a page that is done with it. */
+export function release() {
+	pending = null;
+	drop();
 }
 
 /** The report's categories, in the order it shows them. */

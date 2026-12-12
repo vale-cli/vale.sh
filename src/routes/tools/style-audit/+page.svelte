@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import FolderUp from 'lucide-svelte/icons/folder-up';
 	import FileArchive from 'lucide-svelte/icons/file-archive';
 	import ExternalLink from 'lucide-svelte/icons/external-link';
@@ -17,6 +17,7 @@
 	import {
 		audit,
 		readable,
+		release,
 		report,
 		type Audit,
 		type Finding,
@@ -52,6 +53,8 @@
 	let baselineName = $state('');
 	let baselinePick = $state('');
 
+	let turns = 0;
+
 	async function run(name: string, what: Subject) {
 		last = what;
 		subject = name;
@@ -59,14 +62,20 @@
 		failure = '';
 		result = null;
 		open = {};
+		// A second choice made while the first is read replaces it.
+		const turn = ++turns;
 		try {
-			result = await audit(what);
+			const answer = await audit(what);
+			if (turn === turns) result = answer;
 		} catch (err) {
-			failure = err instanceof Error ? err.message : String(err);
+			if (turn === turns) failure = err instanceof Error ? err.message : String(err);
 		} finally {
-			running = false;
+			if (turn === turns) running = false;
 		}
 	}
+
+	// The engine stays loaded between audits and goes with the page.
+	onDestroy(release);
 
 	function time() {
 		if (!last || !sample.trim()) return;

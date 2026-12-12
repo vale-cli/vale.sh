@@ -26,15 +26,23 @@ function start() {
 		importScripts('/wasm/wasm_exec.js');
 		const go = new Go();
 
-		const res = await fetch('/wasm/vale-tools.wasm');
-		if (!res.ok) throw new Error(`the engine is unavailable (${res.status})`);
+		const get = async () => {
+			const res = await fetch('/wasm/vale-tools.wasm');
+			if (!res.ok) throw new Error(`the engine is unavailable (${res.status})`);
+			return res;
+		};
 
+		// The engine is tens of megabytes, and a phone ends a page that holds
+		// too much: it is compiled as it arrives, with no copy kept beside it.
+		const res = await get();
 		let instance;
 		try {
-			({ instance } = await WebAssembly.instantiateStreaming(res.clone(), go.importObject));
+			({ instance } = await WebAssembly.instantiateStreaming(res, go.importObject));
 		} catch {
-			// A server that doesn't send application/wasm can't be streamed.
-			({ instance } = await WebAssembly.instantiate(await res.arrayBuffer(), go.importObject));
+			// A server that doesn't send application/wasm can't be streamed, and
+			// the attempt used the response up.
+			const bytes = await (await get()).arrayBuffer();
+			({ instance } = await WebAssembly.instantiate(bytes, go.importObject));
 		}
 
 		// Never resolves: the module stays resident and installs its functions.
@@ -47,7 +55,11 @@ function start() {
 			if (performance.now() > deadline) throw new Error('the engine did not start');
 			await new Promise((r) => setTimeout(r, 10));
 		}
-	})();
+	})().catch((err) => {
+		// Let the next message try again: a dropped connection isn't permanent.
+		engine = undefined;
+		throw err;
+	});
 	return engine;
 }
 
