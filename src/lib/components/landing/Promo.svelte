@@ -3,9 +3,9 @@
 
 	/*
 		The one-minute walkthrough, rendered from video/ (Remotion) and
-		committed under static/media. The band is the video's own ground, in
-		both themes, so the frame reads as part of the page and not a dark
-		hole in a light one. Nothing loads until the visitor presses play or
+		committed under static/media. The band follows the theme; in dark it
+		is the video's own ground, so the frame reads as part of the page.
+		The frame is dark in both. Nothing loads until the visitor presses play or
 		picks a chapter: the poster is the only request, and the video has no
 		sound, so the on-screen text is the whole of it.
 
@@ -49,14 +49,19 @@
 		class="mx-auto grid max-w-[1152px] gap-x-12 gap-y-8 px-6 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center"
 	>
 		<div class="lg:col-span-2">
-			<p class="font-mono text-[11px] uppercase tracking-[0.13em] text-lime-400">Watch</p>
-			<h2 id="promo-title" class="mt-3 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+			<p class="font-mono text-[11px] uppercase tracking-[0.13em] text-lime-600 dark:text-lime-400">
+				Watch
+			</p>
+			<h2
+				id="promo-title"
+				class="mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl"
+			>
 				Vale in a minute.
 			</h2>
 		</div>
 
 		<div
-			class="relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-[#101310] shadow-2xl shadow-black/40"
+			class="relative aspect-video overflow-hidden rounded-xl border border-border bg-[#101310] shadow-xl shadow-black/15 dark:border-white/10 dark:shadow-2xl dark:shadow-black/40"
 		>
 			<!-- svelte-ignore a11y_media_has_caption -->
 			<video
@@ -93,7 +98,7 @@
 		<!-- Chapters: each starts the video at its scene. A row that scrolls on
 		     a phone, a column beside the frame from lg up. -->
 		<ol
-			class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-white/10 lg:p-0"
+			class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-border lg:p-0"
 			aria-label="Chapters"
 		>
 			{#each chapters as chapter, i (chapter.at)}
@@ -102,13 +107,14 @@
 						type="button"
 						onclick={() => play(chapter.at)}
 						aria-current={i === current ? 'true' : undefined}
-						class="chapter group flex w-full items-baseline gap-3 rounded-full border border-white/10 px-4 py-2 text-left transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:border-transparent lg:py-2 lg:pl-5 lg:hover:border-white/40"
+						class="chapter group flex w-full items-baseline gap-3 rounded-full border border-border px-4 py-2 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:border-transparent lg:py-2 lg:pl-5 lg:hover:border-foreground/40"
 					>
-						<span class="font-mono text-[11px] tabular-nums text-white/45">{stamp(chapter.at)}</span
+						<span class="font-mono text-[11px] tabular-nums text-muted-foreground"
+							>{stamp(chapter.at)}</span
 						>
 						<span class="min-w-0">
 							<span
-								class="block whitespace-nowrap text-sm font-medium text-white/85 group-hover:text-white"
+								class="block whitespace-nowrap text-sm font-medium text-foreground/85 group-hover:text-foreground"
 								>{chapter.title}</span
 							>
 						</span>
@@ -120,8 +126,8 @@
 </section>
 
 <style>
-	/* The video's ground and its corner wash, from video/src/Promo.tsx. */
-	.promo {
+	/* Dark: the video's ground and its corner wash, from video/src/Promo.tsx. */
+	:global(.dark) .promo {
 		background: radial-gradient(
 				ellipse 45% 60% at 12% 0%,
 				rgba(144, 212, 84, 0.1),
@@ -130,9 +136,9 @@
 			#101310;
 	}
 	.chapter[aria-current='true'] {
-		border-color: #a3e635;
+		border-color: #84cc16;
 	}
 	.chapter[aria-current='true'] :global(span) {
-		color: #fff;
+		color: hsl(var(--foreground));
 	}
 </style>

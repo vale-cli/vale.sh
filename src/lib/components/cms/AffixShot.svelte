@@ -1,8 +1,5 @@
 <script lang="ts">
-	// A product shot of the dictionary tooling. Always dark, matching EditorShot,
-	// so it reads as a screenshot of an application rather than as a region of
-	// this page — and for the same reason it uses scoped custom properties rather
-	// than the site's theme tokens.
+	// A product shot of the dictionary tooling, themed like EditorShot.
 	//
 	// The data is real: these are expand_dictionary's actual expansions for the
 	// affix file shown, not an illustration. The point it makes only works
@@ -32,9 +29,8 @@
 </script>
 
 <div
-	class="overflow-hidden rounded-2xl border shadow-xl"
-	style="background: var(--a-bg); border-color: var(--a-line); color: var(--a-fg);
-	       --a-bg:#16180f; --a-line:#2a2e1f; --a-fg:#d7d6c8; --a-dim:#8a8d78; --a-faint:#62654f; --a-panel:#14160e;"
+	class="shot overflow-hidden rounded-2xl border shadow-xl"
+	style="background: var(--a-bg); border-color: var(--a-line); color: var(--a-fg)"
 >
 	<div
 		class="flex items-center gap-2 border-b px-4 py-2"
@@ -47,9 +43,9 @@
 
 	<div class="p-4 font-mono text-[12.5px] leading-[1.7]">
 		<div class="mb-3 flex flex-wrap gap-x-4 gap-y-1" style="color: var(--a-faint)">
-			<span><b style="color:#e3b168">S</b> plural</span>
-			<span><b style="color:#e3b168">D</b> past</span>
-			<span><b style="color:#e3b168">G</b> progressive</span>
+			<span><b style="color: var(--a-str)">S</b> plural</span>
+			<span><b style="color: var(--a-str)">D</b> past</span>
+			<span><b style="color: var(--a-str)">G</b> progressive</span>
 		</div>
 
 		<div class="flex flex-col gap-3">
@@ -58,19 +54,19 @@
 					<div>
 						<span style="color: var(--a-fg)">{e.word}</span><span style="color: var(--a-faint)"
 							>/</span
-						><span style="color:#e3b168">{e.flags}</span>
+						><span style="color: var(--a-str)">{e.flags}</span>
 					</div>
 					<div class="mt-1.5 flex flex-wrap gap-1.5">
 						{#each e.got as form (form)}
 							<span
 								class="rounded px-1.5 py-0.5 text-[11.5px]"
-								style="background:#243016; color:#a8d861">{form}</span
+								style="background: var(--a-ok-bg); color: var(--a-ok)">{form}</span
 							>
 						{/each}
 						{#each e.missing as form (form)}
 							<span
 								class="rounded px-1.5 py-0.5 text-[11.5px] line-through"
-								style="background:#33201c; color:#e08a78">{form}</span
+								style="background: var(--a-bad-bg); color: var(--a-bad)">{form}</span
 							>
 						{/each}
 					</div>
@@ -82,9 +78,39 @@
 			class="mt-4 border-t pt-3 text-[11.5px]"
 			style="border-color: var(--a-line); color: var(--a-dim)"
 		>
-			Same three flags on all three words. <span style="color:#e08a78"
+			Same three flags on all three words. <span style="color: var(--a-bad)"
 				>Struck-through forms are never generated</span
 			> — the affix conditions exclude them, and the spell-checker will flag every one as a misspelling.
 		</div>
 	</div>
 </div>
+
+<style>
+	/* Light follows the site's light theme; dark is the app's own palette. */
+	.shot {
+		--a-bg: #ffffff;
+		--a-panel: #f5f7f0;
+		--a-line: #e0e4d8;
+		--a-fg: #12150e;
+		--a-dim: #5c6454;
+		--a-faint: #8a917f;
+		--a-str: #a16207;
+		--a-ok: #376115;
+		--a-ok-bg: #e8f4db;
+		--a-bad: #b91c1c;
+		--a-bad-bg: #fde8e4;
+	}
+	:global(.dark) .shot {
+		--a-bg: #16180f;
+		--a-panel: #14160e;
+		--a-line: #2a2e1f;
+		--a-fg: #d7d6c8;
+		--a-dim: #8a8d78;
+		--a-faint: #62654f;
+		--a-str: #e3b168;
+		--a-ok: #a8d861;
+		--a-ok-bg: #243016;
+		--a-bad: #e08a78;
+		--a-bad-bg: #33201c;
+	}
+</style>

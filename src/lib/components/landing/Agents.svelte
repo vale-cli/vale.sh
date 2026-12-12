@@ -48,27 +48,27 @@
 			check mark.
 		-->
 		<div
-			class="overflow-hidden rounded-2xl border font-mono text-[13px] leading-[1.75]"
-			style="background:#16180f; border-color:#2a2e1f; color:#d7d6c8"
+			class="overflow-hidden rounded-2xl border border-border bg-card font-mono text-[13px] leading-[1.75] text-foreground"
 			role="img"
 			aria-label="The edit hook at work: the assistant edits docs/install.md, Vale reports a House.Terms error on line 4, use allowlist instead of whitelist, the assistant edits the file again, and the hook has nothing left to report."
 		>
-			<div
-				class="border-b px-4 py-2 text-[11px]"
-				style="border-color:#2a2e1f; background:#14160e; color:#8a8d78"
-			>
+			<div class="border-b border-border bg-muted/50 px-4 py-2 text-[11px] text-muted-foreground">
 				edit hook · docs/install.md
 			</div>
 			<div class="overflow-x-auto whitespace-nowrap p-4">
-				<div><span class="text-lime-400">assistant</span> › Edit docs/install.md</div>
-				<div class="mt-2" style="color:#8a8d78">
+				<div>
+					<span class="text-lime-600 dark:text-lime-400">assistant</span> › Edit docs/install.md
+				</div>
+				<div class="mt-2 text-muted-foreground">
 					Vale reports 1 alert(s) at error level or above in this file:
 				</div>
-				<div class="text-[#f0745a]">
+				<div class="text-red-600 dark:text-red-400">
 					&nbsp;&nbsp;line 4: House.Terms [error] — Use 'allowlist' instead of 'whitelist'.
 				</div>
-				<div class="mt-2"><span class="text-lime-400">assistant</span> › Edit docs/install.md</div>
-				<div style="color:#6c7059">&nbsp;&nbsp;↳ no output: nothing left to fix</div>
+				<div class="mt-2">
+					<span class="text-lime-600 dark:text-lime-400">assistant</span> › Edit docs/install.md
+				</div>
+				<div class="text-muted-foreground/70">&nbsp;&nbsp;↳ no output: nothing left to fix</div>
 			</div>
 		</div>
 

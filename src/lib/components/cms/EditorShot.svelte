@@ -1,8 +1,5 @@
 <!--
-	A product shot of the Vale CMS editor. Deliberately always dark, even in the
-	site's light theme — it reads as a screenshot of an application, not as a
-	region of this page, and a light-surface version would just be a worse copy
-	of a real editor.
+	A product shot of the Vale CMS editor, in the site's light or dark theme.
 
 	The rule on screen is a `sequence` check with part-of-speech tags, chosen
 	deliberately over something like `repetition`. A four-line repetition rule
@@ -11,14 +8,12 @@
 	know what the engine will do, which is the whole argument for the product.
 	If you simplify this rule, the screenshot stops making the point.
 
-	The palette is scoped to this component via inline custom properties rather
-	than the site's shadcn tokens, for the same reason as the dark treatment:
-	those tokens follow the visitor's theme, and this must not.
+	The palette is scoped custom properties, set per theme below, so the syntax
+	colors have a light counterpart too.
 -->
 <div
-	class="overflow-hidden rounded-2xl border shadow-2xl"
-	style="background: var(--e-bg); border-color: var(--e-line); color: var(--e-fg);
-	       --e-bg:#16180f; --e-line:#2a2e1f; --e-fg:#d7d6c8; --e-dim:#8a8d78; --e-faint:#62654f; --e-panel:#14160e;"
+	class="shot overflow-hidden rounded-2xl border shadow-2xl"
+	style="background: var(--e-bg); border-color: var(--e-line); color: var(--e-fg)"
 >
 	<!-- Title bar -->
 	<div
@@ -54,8 +49,8 @@
 				Styles / House
 			</div>
 			<div
-				class="flex items-center gap-1.5 py-1 pl-7 pr-4 text-lime-50"
-				style="background: rgb(98 165 39 / 0.14); box-shadow: inset 2px 0 0 #62a527"
+				class="flex items-center gap-1.5 py-1 pl-7 pr-4"
+				style="color: var(--e-fg); background: rgb(98 165 39 / 0.14); box-shadow: inset 2px 0 0 #62a527"
 			>
 				<span class="text-lime-600 dark:text-lime-400">▸</span> Passive.yml
 			</div>
@@ -109,47 +104,52 @@
 				<div class="whitespace-pre">
 					<span style="color: var(--e-faint)">1</span><span
 						class="ml-4 italic"
-						style="color:#6c7059"># "be" + optional adverb + past participle.</span
+						style="color: var(--e-comment)"># "be" + optional adverb + past participle.</span
 					>
 				</div>
 				<div class="whitespace-pre">
-					<span style="color: var(--e-faint)">2</span><span class="ml-4 text-lime-400">extends</span
-					>: <span style="color:#e3b168">sequence</span>
+					<span style="color: var(--e-faint)">2</span><span class="ml-4" style="color: var(--e-key)"
+						>extends</span
+					>: <span style="color: var(--e-str)">sequence</span>
 				</div>
 				<div class="whitespace-pre">
-					<span style="color: var(--e-faint)">3</span><span class="ml-4 text-lime-400">message</span
-					>: <span style="color:#e3b168">"'%s' looks like passive voice."</span>
+					<span style="color: var(--e-faint)">3</span><span class="ml-4" style="color: var(--e-key)"
+						>message</span
+					>: <span style="color: var(--e-str)">"'%s' looks like passive voice."</span>
 				</div>
 				<div class="whitespace-pre">
-					<span style="color: var(--e-faint)">4</span><span class="ml-4 text-lime-400">level</span>:
-					<span style="color:#e3b168">warning</span>
+					<span style="color: var(--e-faint)">4</span><span class="ml-4" style="color: var(--e-key)"
+						>level</span
+					>:
+					<span style="color: var(--e-str)">warning</span>
 				</div>
 				<div class="whitespace-pre">
-					<span style="color: var(--e-faint)">5</span><span class="ml-4 text-lime-400">tokens</span
+					<span style="color: var(--e-faint)">5</span><span class="ml-4" style="color: var(--e-key)"
+						>tokens</span
 					>:
 				</div>
 				<div class="whitespace-pre">
 					<span style="color: var(--e-faint)">6</span><span class="ml-4"
-						>&nbsp;&nbsp;- <span class="text-lime-400">pattern</span>:
-						<span style="color:#c9a6f2">'(?:is|are|was|were|been)'</span></span
+						>&nbsp;&nbsp;- <span style="color: var(--e-key)">pattern</span>:
+						<span style="color: var(--e-re)">'(?:is|are|was|were|been)'</span></span
 					>
 				</div>
 				<div class="whitespace-pre">
 					<span style="color: var(--e-faint)">7</span><span class="ml-4"
-						>&nbsp;&nbsp;- <span class="text-lime-400">tag</span>:
-						<span style="color:#e3b168">RB</span></span
+						>&nbsp;&nbsp;- <span style="color: var(--e-key)">tag</span>:
+						<span style="color: var(--e-str)">RB</span></span
 					>
 				</div>
 				<div class="whitespace-pre">
 					<span style="color: var(--e-faint)">8</span><span class="ml-4"
-						>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-lime-400">optional</span>:
-						<span style="color:#7cc7f2">true</span></span
+						>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: var(--e-key)">optional</span>:
+						<span style="color: var(--e-bool)">true</span></span
 					>
 				</div>
 				<div class="whitespace-pre">
 					<span style="color: var(--e-faint)">9</span><span class="ml-4"
-						>&nbsp;&nbsp;- <span class="text-lime-400">tag</span>:
-						<span style="color:#e3b168">VBN</span></span
+						>&nbsp;&nbsp;- <span style="color: var(--e-key)">tag</span>:
+						<span style="color: var(--e-str)">VBN</span></span
 					>
 				</div>
 			</div>
@@ -160,12 +160,12 @@
 				style="border-color: var(--e-line); background: var(--e-panel); color: var(--e-dim)"
 			>
 				<span class="text-lime-600 dark:text-lime-400">compiled</span>
-				<span style="color:#c9a6f2">(?:is|are|was|were|been)</span>
+				<span style="color: var(--e-re)">(?:is|are|was|were|been)</span>
 				<span style="color: var(--e-faint)">→</span>
-				<span style="color:#e3b168">RB?</span>
+				<span style="color: var(--e-str)">RB?</span>
 				<span style="color: var(--e-faint)">→</span>
-				<span style="color:#e3b168">VBN</span>
-				<span style="color:#6c7059">— exactly what the engine runs</span>
+				<span style="color: var(--e-str)">VBN</span>
+				<span style="color: var(--e-comment)">— exactly what the engine runs</span>
 			</div>
 		</div>
 
@@ -191,7 +191,7 @@
 			<div class="flex flex-col gap-2 border-t pt-3" style="border-color: var(--e-line)">
 				<div class="flex items-start gap-2">
 					<span
-						class="mt-px shrink-0 rounded bg-[#e0a63c]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#e0a63c]"
+						class="mt-px shrink-0 rounded bg-[#e0a63c]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[color:var(--e-warn)]"
 						>warning</span
 					>
 					<span class="text-[12.5px] leading-tight" style="color: var(--e-fg)">
@@ -201,7 +201,7 @@
 				</div>
 				<div class="flex items-start gap-2">
 					<span
-						class="mt-px shrink-0 rounded bg-[#e0a63c]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#e0a63c]"
+						class="mt-px shrink-0 rounded bg-[#e0a63c]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[color:var(--e-warn)]"
 						>warning</span
 					>
 					<span class="text-[12.5px] leading-tight" style="color: var(--e-fg)">
@@ -211,7 +211,7 @@
 				</div>
 				<div class="flex items-start gap-2">
 					<span
-						class="mt-px shrink-0 rounded bg-[#6ea0ff]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#6ea0ff]"
+						class="mt-px shrink-0 rounded bg-[#6ea0ff]/15 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[color:var(--e-sugg)]"
 						>suggestion</span
 					>
 					<span class="text-[12.5px] leading-tight" style="color: var(--e-fg)">
@@ -238,3 +238,37 @@
 		<span class="ml-auto">saved · main</span>
 	</div>
 </div>
+
+<style>
+	/* Light follows the site's light theme; dark is the app's own palette. */
+	.shot {
+		--e-bg: #ffffff;
+		--e-panel: #f5f7f0;
+		--e-line: #e0e4d8;
+		--e-fg: #12150e;
+		--e-dim: #5c6454;
+		--e-faint: #8a917f;
+		--e-key: #4d7c0f;
+		--e-str: #a16207;
+		--e-re: #7e22ce;
+		--e-bool: #0369a1;
+		--e-comment: #8a917f;
+		--e-warn: #b45309;
+		--e-sugg: #2563eb;
+	}
+	:global(.dark) .shot {
+		--e-bg: #16180f;
+		--e-panel: #14160e;
+		--e-line: #2a2e1f;
+		--e-fg: #d7d6c8;
+		--e-dim: #8a8d78;
+		--e-faint: #62654f;
+		--e-key: #a3e635;
+		--e-str: #e3b168;
+		--e-re: #c9a6f2;
+		--e-bool: #7cc7f2;
+		--e-comment: #6c7059;
+		--e-warn: #e0a63c;
+		--e-sugg: #6ea0ff;
+	}
+</style>

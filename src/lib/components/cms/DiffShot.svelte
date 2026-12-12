@@ -27,16 +27,18 @@
 </script>
 
 <div
-	class="overflow-hidden rounded-2xl border shadow-xl"
-	style="background: var(--d-bg); border-color: var(--d-line); color: var(--d-fg);
-	       --d-bg:#16180f; --d-line:#2a2e1f; --d-fg:#d7d6c8; --d-dim:#8a8d78; --d-faint:#62654f; --d-panel:#14160e;"
+	class="shot overflow-hidden rounded-2xl border shadow-xl"
+	style="background: var(--d-bg); border-color: var(--d-line); color: var(--d-fg)"
 >
 	<div
 		class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-2 font-mono text-[11px]"
 		style="border-color: var(--d-line); background: var(--d-panel); color: var(--d-dim)"
 	>
 		<span><b class="font-semibold" style="color: var(--d-fg)">Wordy.yml</b> · before → after</span>
-		<span class="ml-auto rounded px-1.5 py-0.5" style="background:#243016; color:#a8d861">
+		<span
+			class="ml-auto rounded px-1.5 py-0.5"
+			style="background: var(--d-ok-bg); color: var(--d-ok)"
+		>
 			coverage: exercised
 		</span>
 	</div>
@@ -44,12 +46,13 @@
 	<div class="p-4 font-mono text-[12.5px] leading-[1.7]">
 		<div style="color: var(--d-faint)">the edit</div>
 		<div class="mt-1">
-			<span style="color:#a8d861">+ </span>nonword: <span style="color:#e3b168">true</span>
+			<span style="color: var(--d-ok)">+ </span>nonword:
+			<span style="color: var(--d-str)">true</span>
 		</div>
 
 		<div class="mt-4" style="color: var(--d-faint)">what it changed</div>
 		<div class="mt-1">
-			<span style="color:#e08a78">+2 alerts</span>
+			<span style="color: var(--d-bad)">+2 alerts</span>
 			<span style="color: var(--d-dim)">· −0 · 2 of 2 files</span>
 		</div>
 
@@ -60,8 +63,9 @@
 						{row.file}<span style="color: var(--d-faint)">:{row.line}:{row.span}</span>
 					</div>
 					<div class="mt-0.5">
-						{row.text}<span class="rounded px-0.5" style="background:#4a2420; color:#f0a08e"
-							>{row.hit}</span
+						{row.text}<span
+							class="rounded px-0.5"
+							style="background: var(--d-hit-bg); color: var(--d-hit)">{row.hit}</span
 						>{row.tail}
 					</div>
 				</div>
@@ -78,3 +82,35 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	/* Light follows the site's light theme; dark is the app's own palette. */
+	.shot {
+		--d-bg: #ffffff;
+		--d-panel: #f5f7f0;
+		--d-line: #e0e4d8;
+		--d-fg: #12150e;
+		--d-dim: #5c6454;
+		--d-faint: #8a917f;
+		--d-ok: #376115;
+		--d-ok-bg: #e8f4db;
+		--d-str: #a16207;
+		--d-bad: #b91c1c;
+		--d-hit: #991b1b;
+		--d-hit-bg: #fde2dd;
+	}
+	:global(.dark) .shot {
+		--d-bg: #16180f;
+		--d-panel: #14160e;
+		--d-line: #2a2e1f;
+		--d-fg: #d7d6c8;
+		--d-dim: #8a8d78;
+		--d-faint: #62654f;
+		--d-ok: #a8d861;
+		--d-ok-bg: #243016;
+		--d-str: #e3b168;
+		--d-bad: #e08a78;
+		--d-hit: #f0a08e;
+		--d-hit-bg: #4a2420;
+	}
+</style>
