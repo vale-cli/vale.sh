@@ -236,7 +236,7 @@ action:
     - '*'
 ```
 
-### [`prefix`](edit.md#prefix) and [`suffix`](edit.md#suffix)
+### [`prefix` and `suffix`](edit.md#prefix-and-suffix)
 
 Put the given string before, or after, the match. Together they wrap in a pair that differs on each side:
 

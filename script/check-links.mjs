@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const DOCS_URL = /https?:\/\/docs\.vale\.sh(\/[^\s"'`)<>\]}]*)?/g;
 const MD_LINK = /\]\(([^)\s]+)\)/g;
+// fields.ts builds docs URLs with a docs('path') helper.
+const DOCS_HELPER = /\bdocs\(\s*'([^']*)'\s*\)/g;
 const SOURCE_EXT = /\.(svelte|ts|js|mjs|json|md|svx|html)$/;
 // Files GitBook serves itself rather than from a page.
 const GITBOOK_FILES = new Set(['llms.txt', 'llms-full.txt', 'sitemap.xml']);
@@ -41,12 +43,8 @@ export function anchorsOf(text) {
 		const heading = line.match(/^#{1,6}\s+(.*)$/);
 		if (heading) {
 			const linked = heading[1].match(/^\[(.*)\]\([^)#]*#([^)]+)\)\s*$/);
-			if (linked) {
-				anchors.add(linked[2]);
-				anchors.add(slugify(linked[1]));
-			} else {
-				anchors.add(slugify(heading[1]));
-			}
+			if (linked) anchors.add(linked[2]);
+			anchors.add(slugify(heading[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')));
 		}
 		for (const [, id] of line.matchAll(/\sid="([^"]+)"/g)) anchors.add(id);
 	}
@@ -98,8 +96,15 @@ export function checkLinks({ root, docsDir = join(root, 'docs'), sourceDirs = []
 	// docs.vale.sh URLs anywhere in the site, docs included.
 	for (const file of [...sourceDirs.flatMap((dir) => walk(dir)), ...walk(docsDir)]) {
 		const text = readFileSync(file, 'utf8');
-		for (const match of text.matchAll(DOCS_URL)) {
+		const urls = [
+			...text.matchAll(DOCS_URL),
+			...[...text.matchAll(DOCS_HELPER)].map((m) =>
+				Object.assign([m[0], `/${m[1]}`], { index: m.index })
+			)
+		];
+		for (const match of urls) {
 			const url = match[0].replace(/[.,;:]+$/, '');
+			if (url.includes('${')) continue;
 			const [pathAndQuery, anchor] = (match[1] ?? '/').split('#');
 			let path = pathAndQuery.split('?')[0].replace(/^\/+|\/+$/g, '');
 			if (GITBOOK_FILES.has(path)) continue;

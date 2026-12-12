@@ -12,6 +12,7 @@
 		"lint": "prettier --check . && eslint .",
 		"test": "node --import ./tests/resolve.mjs --test \"tests/*.test.mjs\" \"tests/tools/*.test.mjs\"",
 		"validate": "node script/adopters.mjs",
+		"links": "node script/check-links.mjs",
 		"posts": "node script/lint-posts.mjs && node script/build-og.mjs && node script/build-og-brand.mjs",
 		"og:adopters": "node script/build-og-adopters.mjs",
 		"og:home": "node script/build-og-home.mjs",

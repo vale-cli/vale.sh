@@ -27,3 +27,4 @@ jobs:
           node-version: 22
       - run: corepack enable && pnpm install --frozen-lockfile
       - run: node script/adopters.mjs
+      - run: node script/check-links.mjs

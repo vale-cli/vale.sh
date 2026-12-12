@@ -12,7 +12,7 @@ BasedOnStyles = Vale
 
 The `MinAlertLevel` key allows you to set the minimum alert level that Vale will report. The supported levels are `suggestion` (default), `warning`, and `error`.
 
-`error`-level alerts will result in a [non-zero exit code](../topics/cli.md#return-codes), while `warning`- and `suggestion`-level alerts will not. This is useful for controlling which rules will fail CI builds.
+`error`-level alerts will result in a [non-zero exit code](../topics/cli.md#exit-codes), while `warning`- and `suggestion`-level alerts will not. This is useful for controlling which rules will fail CI builds.
 
 ## [Overriding](minalertlevel.md#overriding)
 

@@ -64,7 +64,7 @@ Because each block has a place in the file, a rule on one behaves like any other
 
 * The alert is reported on the line and column the match is written on.
 * A line belongs to the innermost block written on it, so code inside a list item is left out with the rest of the code.
-* A [comment](.vale.ini.md#markup-based-configuration) switches the rule off from where it is written until one switches it back on.
+* A [comment](../guides/faq.md#how-do-i-turn-a-rule-off-for-one-paragraph) switches the rule off from where it is written until one switches it back on.
 * Front matter is not one of a page's blocks. A rule reads it with [`raw & frontmatter`](markup.md#front-matter-and-footnotes).
 
 A pattern on a block as written is used as it is: `^` and `$` match at each line, and `\A` and `\z` at the block's ends.
