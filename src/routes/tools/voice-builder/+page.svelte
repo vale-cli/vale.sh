@@ -540,7 +540,7 @@
 	lede="Add three or more pieces you wrote. Vale measures how they read and which habits they have, then writes the rules that hold a new draft to them."
 	{faq}
 >
-	<div class="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+	<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 		<!-- 1. The writer's own pieces. -->
 		<section
 			class="rounded-2xl border bg-card p-5 shadow-sm transition-colors {dragging
