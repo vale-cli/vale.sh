@@ -141,6 +141,21 @@
 		</div>
 	</div>
 
+	{#if data.deprecated}
+		<div class="mt-6 rounded-lg border border-amber-500/40 bg-amber-500/5 p-4 text-sm" role="note">
+			<p class="font-medium text-foreground">This package is deprecated.</p>
+			<p class="mt-1 text-muted-foreground">
+				Its rules are now in
+				<a
+					href="/explorer/{data.deprecated.by}"
+					class="font-medium text-lime-600 hover:underline dark:text-lime-400"
+					>{data.deprecated.by}</a
+				>. <code>vale sync</code> still installs it, but it gets no further changes: name
+				<code>{data.deprecated.by}</code> under <code>Packages</code> instead.
+			</p>
+		</div>
+	{/if}
+
 	<div class="mt-4 flex flex-wrap items-center gap-4 text-sm">
 		<!-- Where it lives, then how it has traveled, then what it is. -->
 		<a

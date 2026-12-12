@@ -16,7 +16,13 @@
 	let { active }: { active: 'packages' | 'assets' | 'rules' } = $props();
 
 	const tabs = [
-		{ id: 'packages', href: '/explorer', icon: Package, title: 'Packages', count: packages.length },
+		{
+			id: 'packages',
+			href: '/explorer',
+			icon: Package,
+			title: 'Packages',
+			count: packages.filter((p) => !('deprecated' in p)).length
+		},
 		{
 			id: 'assets',
 			href: '/explorer/assets',

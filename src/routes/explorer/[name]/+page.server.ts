@@ -31,8 +31,11 @@ export const load: PageServerLoad = async ({ params }) => {
 		const archive = pkg.url.split('/').pop();
 		pin = `Packages = https://github.com/${pkg.repo}/releases/download/${pkg.version}/${archive}`;
 	}
+	// The package that replaces this one, when the library says so.
+	const { deprecated } = pkg as { deprecated?: { by: string } };
 	return {
 		pkg,
+		deprecated,
 		snippet,
 		snippetHtml: await highlight(snippet, 'ini'),
 		pin,

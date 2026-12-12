@@ -15,6 +15,7 @@
 	import BrandIcon from '$lib/components/landing/BrandIcon.svelte';
 	import { Icons } from '$lib/components/icons';
 	import Tabs from '$lib/components/explorer/Tabs.svelte';
+	import { listed, replacements } from '$lib/explorer/deprecated';
 
 	type Pkg = {
 		name: string;
@@ -46,6 +47,8 @@
 			link: string;
 		}[];
 		assets?: { kind: string; name: string }[];
+		/** The package that replaces this one, when the library says so. */
+		deprecated?: { by: string };
 	};
 
 	const addURL = 'https://github.com/vale-cli/vale.sh#share-a-package-or-configuration';
@@ -82,15 +85,14 @@
 		{ id: 'library', label: 'Library order' }
 	];
 
+	const replaces = replacements(packages);
+
 	const tags = $derived(['all', ...Array.from(new Set(packages.flatMap((p) => p.tags))).sort()]);
 
 	const filtered = $derived.by(() => {
 		const list = packages.filter((p) => {
 			const matchesTag = activeTag === 'all' || p.tags.includes(activeTag);
-			const q = query.trim().toLowerCase();
-			const matchesQuery =
-				!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-			return matchesTag && matchesQuery;
+			return matchesTag && listed(p, query);
 		});
 		if (sort === 'library') return list;
 		const key = sort;
@@ -263,6 +265,12 @@
 									</a>
 								</h3>
 								<div class="mt-1.5 flex flex-wrap gap-1">
+									{#if pkg.deprecated}
+										<span
+											class="rounded-full border border-amber-500/40 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400"
+											>Deprecated</span
+										>
+									{/if}
 									{#each pkg.tags as t}
 										<span
 											class="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
@@ -291,8 +299,21 @@
 						</div>
 
 						<p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+							{#if pkg.deprecated}
+								Replaced by
+								<a
+									href="/explorer/{pkg.deprecated.by}"
+									class="relative z-10 font-medium text-lime-600 hover:underline dark:text-lime-400"
+									>{pkg.deprecated.by}</a
+								>.
+							{/if}
 							{pkg.description}
 						</p>
+						{#if replaces.get(pkg.name)}
+							<p class="mt-2 text-xs text-muted-foreground">
+								Replaces {replaces.get(pkg.name)?.join(', ')}
+							</p>
+						{/if}
 
 						<!-- Counts: what's in the package, then how it has traveled. -->
 						<p
