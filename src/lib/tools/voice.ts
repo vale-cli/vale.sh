@@ -226,6 +226,26 @@ export function verdict(corpus: number, contrast: number): Verdict | null {
 	return null;
 }
 
+/** Habits that are each other's opposite. */
+export const OPPOSITE: Record<string, string> = {
+	Contracted: 'Uncontracted',
+	Uncontracted: 'Contracted',
+	SerialComma: 'NoSerialComma',
+	NoSerialComma: 'SerialComma'
+};
+
+/** The verdicts, with a ban on each habit whose opposite is required. */
+export function opposed(verdicts: Record<string, Verdict | null>): Record<string, Verdict | null> {
+	const out = { ...verdicts };
+	for (const [name, other] of Object.entries(OPPOSITE)) {
+		const own = verdicts[name]?.kind;
+		if (own !== 'ban' && own !== 'require' && verdicts[other]?.kind === 'require') {
+			out[name] = { kind: 'ban', says: 'Ban: your writing does the opposite' };
+		}
+	}
+	return out;
+}
+
 /** A style's name as Vale and a folder can both take it. */
 export function styleName(input: string): string {
 	const name = input.replace(/[^A-Za-z0-9]/g, '');

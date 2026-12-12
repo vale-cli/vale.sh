@@ -2,6 +2,8 @@
 	import { onDestroy } from 'svelte';
 	import Download from 'lucide-svelte/icons/download';
 	import FileUp from 'lucide-svelte/icons/file-up';
+	import FolderOpen from 'lucide-svelte/icons/folder-open';
+	import Rss from 'lucide-svelte/icons/rss';
 	import Plus from 'lucide-svelte/icons/plus';
 	import TextQuote from 'lucide-svelte/icons/text-quote';
 	import X from 'lucide-svelte/icons/x';
@@ -12,7 +14,8 @@
 	import Shell from '$lib/components/term/Shell.svelte';
 	import Draft from './Draft.svelte';
 	import { tool } from '$lib/tools';
-	import { accept, FileError, readFile } from '$lib/tools/files';
+	import { accept, FileError, formatOf, readFile } from '$lib/tools/files';
+	import { FeedError, SUMMARY_WORDS, fromBlog, wordCount, type Fetched } from '$lib/tools/feed';
 	import { settled } from '$lib/tools/settle.svelte';
 	import { createEngine, type Engine, type ValeSpec } from '$lib/tools/vale';
 	import {
@@ -21,6 +24,7 @@
 		MIN_PIECES,
 		archive,
 		heldOut,
+		opposed,
 		probeConfig,
 		probeFiles,
 		ranges,
@@ -136,6 +140,104 @@
 		}
 	}
 
+	// A folder's files, in the order they're named; files Vale can't read are skipped.
+	let folderPicker: HTMLInputElement;
+	async function openAll(files: File[]) {
+		problem = '';
+		const readable = files
+			.filter(
+				(f) =>
+					!(f.webkitRelativePath || f.name).split('/').some((part) => part.startsWith('.')) &&
+					formatOf(f.name)
+			)
+			.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+		if (!readable.length) {
+			problem = 'That folder has no files this can read.';
+			return;
+		}
+		for (const file of readable) {
+			if (pieces.length >= MAX_PIECES) break;
+			try {
+				const loaded = await readFile(file);
+				add(loaded.name, loaded.text);
+			} catch {
+				// One unreadable file in a folder doesn't stop the rest.
+			}
+		}
+		if (readable.length > MAX_PIECES) problem = `Only the first ${MAX_PIECES} pieces were added.`;
+	}
+
+	// Everything under a dropped folder, leaving out hidden ones.
+	async function entries(entry: FileSystemEntry): Promise<File[]> {
+		if (entry.name.startsWith('.')) return [];
+		if (entry.isFile) {
+			return new Promise((ok) =>
+				(entry as FileSystemFileEntry).file(
+					(f) => ok([f]),
+					() => ok([])
+				)
+			);
+		}
+		const reader = (entry as FileSystemDirectoryEntry).createReader();
+		const out: File[] = [];
+		for (;;) {
+			const batch = await new Promise<FileSystemEntry[]>((ok) =>
+				reader.readEntries(ok, () => ok([]))
+			);
+			if (!batch.length) break;
+			for (const e of batch) out.push(...(await entries(e)));
+		}
+		return out;
+	}
+
+	function drop(data: DataTransfer | null) {
+		const dropped = [...(data?.items ?? [])]
+			.map((item) => item.webkitGetAsEntry?.())
+			.filter((e): e is FileSystemEntry => !!e);
+		if (!dropped.some((e) => e.isDirectory)) return open(data?.files);
+		return Promise.all(dropped.map(entries)).then((all) => openAll(all.flat()));
+	}
+
+	// A blog's posts, read from its feed through vale.sh.
+	let blogUrl = $state('');
+	let fetching = $state(false);
+	async function get(url: string): Promise<Fetched> {
+		const res = await fetch(`/tools/voice-builder/fetch?url=${encodeURIComponent(url)}`);
+		const body = await res.json().catch(() => ({}));
+		if (!res.ok) throw new FeedError(body.message ?? 'That address couldn’t be read.');
+		return body as Fetched;
+	}
+	async function addBlog() {
+		problem = '';
+		let address = blogUrl.trim();
+		if (!/^https?:\/\//i.test(address)) address = `https://${address}`;
+		fetching = true;
+		try {
+			const blog = await fromBlog(address, get);
+			let short = 0;
+			let added = 0;
+			for (const post of blog.posts) {
+				if (pieces.length >= MAX_PIECES) break;
+				const file = new File([post.html], `${post.title || 'Untitled'}.html`, {
+					type: 'text/html'
+				});
+				const loaded = await readFile(file).catch(() => null);
+				if (!loaded) continue;
+				if (wordCount(loaded.text) < SUMMARY_WORDS) short++;
+				add(post.title || 'Untitled', loaded.text);
+				added++;
+			}
+			blogUrl = '';
+			if (added && short > added / 2) {
+				problem = `The feed has only a summary of most posts, so these ${added} pieces are short. Open the posts’ files for a truer reading.`;
+			}
+		} catch (e) {
+			problem = e instanceof FeedError ? e.message : 'That address couldn’t be read.';
+		} finally {
+			fetching = false;
+		}
+	}
+
 	async function sample() {
 		const { samples } = await import('$lib/tools/voice-samples');
 		pieces = [];
@@ -184,13 +286,23 @@
 
 	const rate = $derived(rates(readings));
 	const contrast = $derived(otherReading?.reading ? rates([otherReading.reading]) : null);
+	const verdicts = $derived(
+		contrast
+			? opposed(
+					Object.fromEntries(
+						habits.map((h) => [h.name, verdict(rate[h.name] ?? 0, contrast[h.name] ?? 0)])
+					)
+				)
+			: {}
+	);
 	const rows = $derived(
 		habits
-			.map((habit) => {
-				const mine = rate[habit.name] ?? 0;
-				const theirs = contrast ? (contrast[habit.name] ?? 0) : null;
-				return { habit, mine, theirs, verdict: theirs === null ? null : verdict(mine, theirs) };
-			})
+			.map((habit) => ({
+				habit,
+				mine: rate[habit.name] ?? 0,
+				theirs: contrast ? (contrast[habit.name] ?? 0) : null,
+				verdict: verdicts[habit.name] ?? null
+			}))
 			.sort((a, b) => b.mine - a.mine || a.habit.name.localeCompare(b.habit.name))
 	);
 
@@ -249,7 +361,7 @@
 		},
 		{
 			q: 'Is my writing uploaded?',
-			a: 'No. Vale runs in your browser, and the style is built there too. Your writing is not sent to a server, stored, or read by any model.'
+			a: 'No. Vale runs in your browser, and the style is built there too. Files and pasted writing are not sent to a server, stored, or read by any model. A blog’s address is the one exception: vale.sh fetches its public feed for the page, since a browser can’t read another site itself, and stores nothing.'
 		}
 	];
 </script>
@@ -274,7 +386,7 @@
 		ondrop={(e) => {
 			e.preventDefault();
 			dragging = 0;
-			open(e.dataTransfer?.files);
+			drop(e.dataTransfer);
 		}}
 	>
 		<div class="flex flex-wrap items-center justify-between gap-2">
@@ -283,6 +395,10 @@
 				<button type="button" class={button} onclick={() => picker.click()}>
 					<FileUp class="h-3.5 w-3.5" aria-hidden="true" />
 					Open files
+				</button>
+				<button type="button" class={button} onclick={() => folderPicker.click()}>
+					<FolderOpen class="h-3.5 w-3.5" aria-hidden="true" />
+					Open a folder
 				</button>
 				<button type="button" class={button} onclick={sample}>
 					<TextQuote class="h-3.5 w-3.5" aria-hidden="true" />
@@ -296,6 +412,16 @@
 					class="hidden"
 					onchange={(e) => {
 						open(e.currentTarget.files);
+						e.currentTarget.value = '';
+					}}
+				/>
+				<input
+					bind:this={folderPicker}
+					type="file"
+					webkitdirectory
+					class="hidden"
+					onchange={(e) => {
+						openAll([...(e.currentTarget.files ?? [])]);
 						e.currentTarget.value = '';
 					}}
 				/>
@@ -331,8 +457,35 @@
 			</ul>
 		{/if}
 
+		<form
+			class="mt-4 flex flex-wrap items-center gap-2"
+			onsubmit={(e) => {
+				e.preventDefault();
+				addBlog();
+			}}
+		>
+			<label for="blog" class="sr-only">A blog’s address</label>
+			<input
+				id="blog"
+				type="text"
+				inputmode="url"
+				bind:value={blogUrl}
+				spellcheck="false"
+				placeholder="Your blog’s address, such as example.com/blog"
+				class="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-lime-500/60 focus:outline-none focus:ring-2 focus:ring-lime-500/30"
+			/>
+			<button
+				type="submit"
+				class={button}
+				disabled={!blogUrl.trim() || fetching || pieces.length >= MAX_PIECES}
+			>
+				<Rss class="h-3.5 w-3.5" aria-hidden="true" />
+				{fetching ? 'Reading the feed…' : 'Add its posts'}
+			</button>
+		</form>
+
 		<label for="paste" class="mt-4 block text-sm font-medium text-foreground">
-			Paste a piece, or drop files here
+			Paste a piece, or drop files or a folder here
 		</label>
 		<textarea
 			id="paste"
@@ -350,13 +503,13 @@
 					{problem}
 				{:else if demo}
 					Add {MIN_PIECES} pieces to start. Each one should be a few hundred words. For a whole blog,
-					<a href="#local" class="underline">run it on a folder</a>.
+					open its folder or give its address.
 				{:else if enough}
 					{readings.length} pieces, {words.toLocaleString('en-US')} words. More pieces make a steadier
 					voice.
 				{:else}
 					{readings.length} of {MIN_PIECES} pieces. Each one should be a few hundred words. For a whole
-					blog, <a href="#local" class="underline">run it on a folder</a>.
+					blog, open its folder or give its address.
 				{/if}
 			</p>
 			<button

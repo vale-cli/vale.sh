@@ -9,6 +9,7 @@ import {
 	archive,
 	heldOut,
 	measureRule,
+	opposed,
 	probeConfig,
 	probeFiles,
 	ranges,
@@ -118,6 +119,26 @@ test('a verdict needs the habit to set the two apart', () => {
 	assert.equal(verdict(0.4, 2.1).kind, 'consider');
 	assert.equal(verdict(0, 0.2), null);
 	assert.equal(verdict(3, 2), null);
+});
+
+test('a required habit bans its opposite, and only a habit with one', () => {
+	const out = opposed({
+		Uncontracted: verdict(43.8, 0),
+		Contracted: null,
+		SerialComma: verdict(0.4, 2.1),
+		NoSerialComma: verdict(3, 2),
+		Latin: null
+	});
+	assert.equal(out.Contracted.kind, 'ban');
+	assert.equal(out.Uncontracted.kind, 'require');
+	assert.equal(out.SerialComma.kind, 'consider');
+	assert.equal(out.NoSerialComma, null);
+	assert.equal(out.Latin, null);
+
+	// A habit's own verdict stands over its opposite's.
+	const both = opposed({ SerialComma: verdict(5, 0), NoSerialComma: verdict(4, 0) });
+	assert.equal(both.SerialComma.kind, 'require');
+	assert.equal(both.NoSerialComma.kind, 'require');
 });
 
 test('a style name is letters and digits, and never the probe’s', () => {
