@@ -54,6 +54,30 @@ The table below summarizes all available variables:
 | `sentence_length_sd` | The standard deviation of words per sentence, in words: how much the sentences vary in length (Vale v3.23.0 or later). |
 |        `words`       |                               The number of words.                               |
 
+The habit counts measure the marks and words that tell one writer from another, in prose only: a semicolon in code isn't counted (Vale v3.32.0 or later):
+
+| Variable | Description |
+| :------: | :---------: |
+| `semicolons` | The number of semicolons. |
+| `em_dashes` | The number of em dashes (`—`). |
+| `parentheses` | The number of parentheticals, such as "(JSON or YAML)"; not a list marker such as "1)". |
+| `exclamations` | The number of exclamation marks that end a sentence. |
+| `questions` | The number of question marks that end a sentence. |
+| `first_person` | The number of "I", "me", "my", "mine", and "myself". |
+| `first_person_plural` | The number of "we", "us", "our", "ours", and "ourselves". |
+| `second_person` | The number of "you", "your", "yours", "yourself", and "yourselves". |
+| `contractions` | The number of contractions, such as "doesn't" and "it's"; not a possessive such as "page's". |
+
+With `words`, a habit count is a rate. This rule reports a draft with more than one semicolon in every 100 words:
+
+```yaml
+extends: metric
+message: "Semicolons run %s per 1,000 words."
+level: suggestion
+formula: round(1000 * semicolons / words)
+condition: "> 10"
+```
+
 The readability scores are variables too, computed from the counts above (Vale v3.23.0 or later):
 
 | Variable | Description |
