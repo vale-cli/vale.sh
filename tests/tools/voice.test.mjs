@@ -135,6 +135,10 @@ test('a required habit bans its opposite, and only a habit with one', () => {
 	assert.equal(out.NoSerialComma, null);
 	assert.equal(out.Latin, null);
 
+	// Numbers have a side too.
+	const numbers = opposed({ Spelled: verdict(4, 0), Numeral: null });
+	assert.equal(numbers.Numeral.kind, 'ban');
+
 	// A habit's own verdict stands over its opposite's.
 	const both = opposed({ SerialComma: verdict(5, 0), NoSerialComma: verdict(4, 0) });
 	assert.equal(both.SerialComma.kind, 'require');

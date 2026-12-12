@@ -1,0 +1,14 @@
+extends: existence
+message: "Open with the subject in place of '%s'."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - "\\AThere(?: is| are| was| were|['’]s)\\b"
+tests:
+  - name: flags the opener
+    input: There is a list of every block.
+    contains: Voice.ThereIs
+  - name: leaves it inside a sentence
+    input: The parser keeps a list there, and it is fast.
+    absent: Voice.ThereIs

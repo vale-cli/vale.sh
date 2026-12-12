@@ -1,0 +1,14 @@
+extends: existence
+message: "Let the sentence carry the weight without bold."
+level: suggestion
+scope: raw
+nonword: true
+tokens:
+  - '\*\*[^*\n]+\*\*'
+tests:
+  - name: flags it
+    input: The cache is **always** on.
+    contains: Voice.Bold
+  - name: leaves the plain form alone
+    input: The cache is always on.
+    absent: Voice.Bold

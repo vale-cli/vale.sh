@@ -1,0 +1,13 @@
+extends: existence
+message: "Say who does it in place of '%s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - '(?:am|is|are|was|were|be|been|being) (?:\w+ly )?(?:\w+ed|built|done|found|given|known|made|seen|shown|taken|written)'
+tests:
+  - name: flags it
+    input: The file is read once and the list is built from it.
+    contains: Voice.Passive
+  - name: leaves the plain form alone
+    input: The parser builds the list from the file.
+    absent: Voice.Passive

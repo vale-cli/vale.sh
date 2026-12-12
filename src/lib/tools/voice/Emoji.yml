@@ -1,0 +1,13 @@
+extends: existence
+message: "Say it in words in place of the emoji."
+level: suggestion
+nonword: true
+tokens:
+  - '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]'
+tests:
+  - name: flags it
+    input: The release is out 🎉
+    contains: Voice.Emoji
+  - name: leaves the plain form alone
+    input: The release is out.
+    absent: Voice.Emoji

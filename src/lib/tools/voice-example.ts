@@ -12,10 +12,13 @@ export const example: { name: string; reading: Reading }[] = [
 		reading: {
 			words: 465,
 			habits: {
+				Colon: 2,
 				Contracted: 11,
 				Intensifier: 2,
+				Passive: 1,
 				Question: 2,
 				SerialComma: 3,
+				Spelled: 1,
 				StartsBut: 1,
 				We: 27,
 				You: 5
@@ -31,14 +34,19 @@ export const example: { name: string; reading: Reading }[] = [
 		reading: {
 			words: 655,
 			habits: {
+				Bold: 6,
+				Colon: 3,
 				Contracted: 3,
+				Ellipsis: 3,
 				EmDash: 5,
 				Exclamation: 3,
 				FirstPerson: 1,
 				Intensifier: 2,
 				Parenthetical: 9,
+				Passive: 5,
 				Semicolon: 3,
 				SerialComma: 1,
+				Spelled: 1,
 				You: 21
 			},
 			ease: 43.7,
@@ -52,6 +60,8 @@ export const example: { name: string; reading: Reading }[] = [
 		reading: {
 			words: 289,
 			habits: {
+				Bold: 1,
+				Colon: 3,
 				Contracted: 4,
 				FirstPerson: 1,
 				Parenthetical: 2,
@@ -70,13 +80,19 @@ export const example: { name: string; reading: Reading }[] = [
 		reading: {
 			words: 739,
 			habits: {
+				Colon: 8,
 				Contracted: 22,
 				EmDash: 1,
 				FirstPerson: 2,
+				Hedge: 4,
 				Intensifier: 5,
 				Latin: 4,
 				Parenthetical: 16,
+				Passive: 5,
 				SerialComma: 2,
+				Spelled: 1,
+				ThereIs: 1,
+				Transition: 2,
 				We: 6,
 				You: 30
 			},
@@ -91,10 +107,14 @@ export const example: { name: string; reading: Reading }[] = [
 		reading: {
 			words: 583,
 			habits: {
+				Bold: 2,
+				Colon: 1,
 				Contracted: 1,
 				EmDash: 9,
+				Hedge: 1,
 				Intensifier: 1,
 				Parenthetical: 4,
+				Passive: 6,
 				Question: 1,
 				SerialComma: 4,
 				We: 4,

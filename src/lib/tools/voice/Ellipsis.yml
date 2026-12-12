@@ -1,0 +1,13 @@
+extends: existence
+message: "Finish the thought in place of the ellipsis."
+level: suggestion
+nonword: true
+tokens:
+  - '\.\.\.|…'
+tests:
+  - name: flags it
+    input: And then the report was empty...
+    contains: Voice.Ellipsis
+  - name: leaves the plain form alone
+    input: And then the report was empty.
+    absent: Voice.Ellipsis

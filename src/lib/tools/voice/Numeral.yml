@@ -1,0 +1,13 @@
+extends: existence
+message: "Write '%s' as a word."
+level: suggestion
+nonword: true
+tokens:
+  - '(?<![\w.,$#-])[2-9](?= [a-z])'
+tests:
+  - name: flags a small numeral
+    input: The rule reports 3 files.
+    contains: Voice.Numeral
+  - name: leaves a version alone
+    input: The rule shipped in v3 and 3.2 runs it.
+    absent: Voice.Numeral

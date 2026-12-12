@@ -1,0 +1,14 @@
+extends: existence
+message: "Drop '%s' and let the sentences connect on their own."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - '\A(?:However|Moreover|Furthermore|Additionally|Therefore|Thus|Hence|Consequently|Nevertheless|Nonetheless|Ultimately|Overall)\b'
+tests:
+  - name: flags the opener
+    input: The run finished. Moreover, the report was empty.
+    contains: Voice.Transition
+  - name: leaves it inside a sentence
+    input: The run finished, and the report was empty, however.
+    absent: Voice.Transition

@@ -1,0 +1,20 @@
+extends: existence
+message: "Commit to it, or drop '%s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - might
+  - perhaps
+  - probably
+  - maybe
+  - possibly
+  - arguably
+  - seems?
+  - likely
+tests:
+  - name: flags it
+    input: The cache probably helps.
+    contains: Voice.Hedge
+  - name: leaves the plain form alone
+    input: The cache helps.
+    absent: Voice.Hedge

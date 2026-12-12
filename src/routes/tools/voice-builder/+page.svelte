@@ -357,7 +357,7 @@
 		},
 		{
 			q: 'What do I do with the style?',
-			a: 'The download is a style for Vale, an open-source linter for prose. Unzip it into a project and run Vale on a draft, in your editor, in CI, or on what a coding agent writes. Each rule says what is off and which way to move it.'
+			a: 'The download is a style for Vale, an open-source linter for prose. Unzip it into a project and run Vale on a draft, in your editor, in CI, or on what an agent writes: “Use it with an agent” below has the steps. Each rule says what is off and which way to move it.'
 		},
 		{
 			q: 'Is my writing uploaded?',
@@ -832,11 +832,48 @@
 			<code>/plugin install vale@agent-tools</code>, then ask for <code>/vale:voice</code>.
 		</p>
 
+		<h2 id="agent">Use it with an agent</h2>
+		<p>
+			An agent told to “write like me” works from a description, and a description drifts. The style
+			is a check: Vale runs it on each draft the agent writes, and the agent revises until the draft
+			is inside your ranges and free of the habits you banned.
+		</p>
+		<ol>
+			<li>
+				Unzip the download at the root of the project the agent writes in. Vale finds the
+				<code>.vale.ini</code> there, and runs the style on Markdown and text files.
+			</li>
+			<li>
+				Put Vale in the agent’s loop. In Claude Code, install the Vale plugin with
+				<code>/plugin marketplace add vale-cli/agent-tools</code> and
+				<code>/plugin install vale@agent-tools</code>. It lints each file the agent writes and hands
+				the alerts back in the same turn.
+			</li>
+			<li>
+				Report every level. The rules of a voice are suggestions and warnings, and the plugin’s hook
+				passes on only errors by default. Run <code>/plugin</code> and set
+				<strong>Alert level the edit hook reports</strong> to <code>suggestion</code>. Without that
+				step, the agent never sees the voice.
+			</li>
+		</ol>
+		<p>
+			In Codex, Gemini CLI, or any client that takes an MCP server, add Vale’s own (Vale 3.31.0 or
+			later). It gives the agent a <code>lint_text</code> tool to check a draft against the style before
+			it saves it:
+		</p>
+		<Shell code={data.agent} html={data.agentHtml} class="my-6" />
+		<p>
+			An agent with only a shell can do the same: tell it, in <code>AGENTS.md</code> or the prompt,
+			to run <code>vale</code> on each draft and fix what it reports before it hands the draft back.
+			The measures are averages over a whole piece, so a short reply may land outside a range that fits
+			your posts. Lint the drafts the voice was built for.
+		</p>
+
 		<h2>Use the style everywhere you write</h2>
 		<p>
-			The download is an ordinary Vale style, so the same rules run in your editor, in CI, and on
-			what a coding agent writes before you read it. To check a draft against a voice someone else
-			described, use the <a href="/tools/voice-checker">voice checker</a>.
+			The download is an ordinary Vale style, so the same rules run in your editor and in CI too. To
+			check a draft against a voice someone else described, use the
+			<a href="/tools/voice-checker">voice checker</a>.
 		</p>
 	{/snippet}
 </ToolPage>

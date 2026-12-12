@@ -1,0 +1,13 @@
+extends: existence
+message: "Use a period or a plain sentence in place of the colon."
+level: suggestion
+nonword: true
+tokens:
+  - '(?<=[a-z]):(?= [A-Za-z])'
+tests:
+  - name: flags it
+    input: "The answer is simple: the cache helps."
+    contains: Voice.Colon
+  - name: leaves a time alone
+    input: The run starts at 10:30 every day.
+    absent: Voice.Colon

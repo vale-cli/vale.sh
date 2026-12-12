@@ -18,7 +18,17 @@ sh scripts/voice.sh mine ~/blog/posts ~/other
 # Write the ranges as rules into a style of your own
 sh scripts/voice.sh rules ~/blog/posts ~/project/styles/House`;
 
+// The style in an agent's loop, for clients without the Vale plugin.
+const agent = `codex mcp add vale -- vale mcp
+gemini mcp add vale vale mcp
+claude mcp add vale -- vale mcp`;
+
 export const load = async () => {
 	if (!engineStaged) error(404, 'Not found');
-	return { local, localHtml: await highlight(local, 'bash') };
+	return {
+		local,
+		localHtml: await highlight(local, 'bash'),
+		agent,
+		agentHtml: await highlight(agent, 'bash')
+	};
 };

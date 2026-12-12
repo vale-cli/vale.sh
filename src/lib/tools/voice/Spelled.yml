@@ -1,0 +1,14 @@
+extends: existence
+message: "Write '%s' as a numeral."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:two|three|four|five|six|seven|eight|nine)(?= [a-z])'
+tests:
+  - name: flags a small number in words
+    input: The rule reports three files.
+    contains: Voice.Spelled
+  - name: leaves a numeral alone
+    input: The rule reports 3 files.
+    absent: Voice.Spelled
