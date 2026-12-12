@@ -9,6 +9,7 @@ import {
 	HABITS,
 	MEASURES,
 	archive,
+	asidesOf,
 	brief,
 	differences,
 	evidence,
@@ -358,6 +359,38 @@ test("a brief says how the voice reads, with the writer's own sentences", () => 
 	);
 	assert.doesNotMatch(text, /A title/);
 	assert.match(text, /## Habits to leave out\n\n- \*\*Emoji/);
+	assert.doesNotMatch(text, /## Asides/);
+});
+
+test('asides go in the brief with examples, never in a rule', () => {
+	const of = (x) => ({
+		...piece(60, 16, 3, 18),
+		counted: { Parenthetical: x, Question: 0, EmDash: 5 }
+	});
+	const readings = [of(4), of(6), of(0), of(8), of(5)];
+	assert.equal(keepFloors(readings, 0.6).Parenthetical, undefined);
+	assert.deepEqual(asidesOf(readings, 0.6), ['Parenthetical']);
+	assert.deepEqual(asidesOf(readings, 1), []);
+	const aside = {
+		before: 'I tried to avoid using LLMs ',
+		match: '(though I will not get into that)',
+		after: ', but I really had no idea how to figure out what the battery was'
+	};
+	const text = brief(
+		'House',
+		readings,
+		ranges(readings),
+		{ Parenthetical: 4.6 },
+		[],
+		[],
+		{ Parenthetical: [aside] },
+		['Parenthetical']
+	);
+	assert.match(
+		text,
+		/## Asides\n\n.*write them in as you draft.*\n\n- \*\*Parentheses\*\*, about one every 220 words\.\n  - “I tried to avoid/
+	);
+	assert.doesNotMatch(text, /Parentheses\*\* — /);
 });
 
 test('a style name is letters and digits, and never the probe’s', () => {

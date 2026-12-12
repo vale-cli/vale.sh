@@ -86,11 +86,28 @@ export const HABITS: Record<
 export const COUNTED = Object.keys(HABITS).filter((name) => HABITS[name].count);
 
 /**
- * The counted habits a style can keep. How often a piece says "I", "we", or
- * "you" follows its subject, so asking a draft for a rate of them gets
- * asides written to meet it.
+ * Habits that carry words of their own: a draft can't move an aside, a
+ * question, or an exclamation into a sentence it has, so a rate of them gets
+ * new ones written to meet it. The brief shows them instead.
  */
-export const KEEPABLE = COUNTED.filter((name) => !['FirstPerson', 'We', 'You'].includes(name));
+export const ASIDES = ['Parenthetical', 'Question', 'Exclamation'];
+
+/**
+ * The counted habits a style can keep. How often a piece says "I", "we", or
+ * "you" follows its subject, and asides read as padding when added to reach
+ * a count.
+ */
+export const KEEPABLE = COUNTED.filter(
+	(name) => !['FirstPerson', 'We', 'You', ...ASIDES].includes(name)
+);
+
+/** The asides in at least `share` of the pieces, for the brief to show. */
+export const asidesOf = (readings: Reading[], share = 0.6) =>
+	ASIDES.filter(
+		(name) =>
+			readings.length > 0 &&
+			readings.filter((p) => (p.counted?.[name] ?? 0) > 0).length / readings.length >= share
+	);
 
 // A probe's name for a counted habit's rate.
 const RATE = 'Rate';
@@ -513,7 +530,8 @@ export function brief(
 	rate: Record<string, number>,
 	bans: Habit[],
 	keeps: Keep[],
-	found: Record<string, Excerpt[]> = {}
+	found: Record<string, Excerpt[]> = {},
+	asides: string[] = []
 ): string {
 	const lines = [
 		`# ${name}`,
@@ -546,6 +564,22 @@ export function brief(
 				`- **${HABITS[k.name].label}** — ${f(k.min)} to ${f(Math.max(k.max, k.min))} per 1,000 words.`
 			);
 			for (const e of usages(found[k.name])) lines.push(`  - “${flat(e)}”`);
+		}
+	}
+	const shown = asides.filter((name) => usages(found[name]).length);
+	if (shown.length) {
+		lines.push(
+			'',
+			'## Asides',
+			'',
+			'These are part of the voice, so write them in as you draft: a thought the sentence is having on the side, a question the reader would ask, a beat of enthusiasm. No rule counts them, since one added afterward reads as padding.',
+			''
+		);
+		for (const name of shown) {
+			const per = rate[name] ?? 0;
+			const often = per > 0 ? `, about one every ${Math.round(1000 / per / 10) * 10} words` : '';
+			lines.push(`- **${HABITS[name].label}**${often}.`);
+			for (const e of usages(found[name])) lines.push(`  - “${flat(e)}”`);
 		}
 	}
 	if (bans.length) {

@@ -31,6 +31,8 @@
 		KEEP_FLOORS,
 		KEEP_SHARES,
 		KEEPABLE,
+		ASIDES,
+		asidesOf,
 		unquoted,
 		brief,
 		usage,
@@ -462,7 +464,8 @@
 					kept,
 					Object.fromEntries(
 						Object.entries(mineFound).map(([habit, list]) => [habit, list.map((m) => m.excerpt)])
-					)
+					),
+					asidesOf(readings, keepShare)
 				)
 			: null
 	);
@@ -1053,7 +1056,9 @@
 																? 'No rule: Vale doesn’t count this one'
 																: KEEPABLE.includes(row.habit.name)
 																	? 'Not in enough of your pieces for a rule'
-																	: 'No rule: how often follows the subject'}
+																	: ASIDES.includes(row.habit.name)
+																		? 'In the brief, with your examples: no rate to pad toward'
+																		: 'No rule: how often follows the subject'}
 														{:else}
 															{info?.example}
 														{/if}
@@ -1104,13 +1109,15 @@
 												{:else}
 													<span
 														class="h-4 w-4 shrink-0"
-														title={info?.count && !KEEPABLE.includes(row.habit.name)
-															? 'How often follows the subject, so no draft is asked for it'
-															: info?.count
-																? 'Not in enough of your pieces to ask a draft for'
-																: info?.opposite
-																	? 'Kept by banning its opposite'
-																	: 'Vale has no count for this one yet'}
+														title={ASIDES.includes(row.habit.name)
+															? 'Shown in the brief, with your examples, and not asked for as a rate'
+															: info?.count && !KEEPABLE.includes(row.habit.name)
+																? 'How often follows the subject, so no draft is asked for it'
+																: info?.count
+																	? 'Not in enough of your pieces to ask a draft for'
+																	: info?.opposite
+																		? 'Kept by banning its opposite'
+																		: 'Vale has no count for this one yet'}
 													></span>
 												{/if}
 											</div>
@@ -1382,7 +1389,8 @@
 			A kept habit asks a draft for your typical rate, and for no more than your heaviest pieces
 			have. Its message quotes a sentence of yours with the habit in it, so the agent sees how you
 			use it and not only how often. How often you say “I,” “we,” or “you” is left out, since that
-			follows the subject.
+			follows the subject. So are asides, questions, and exclamation marks: each carries words of
+			its own, and one added to reach a count reads as padding. The brief shows yours instead.
 		</p>
 		<p>
 			Your style covers what is yours. <a href="/blog/voices">Voices</a> covers what is nobody’s:

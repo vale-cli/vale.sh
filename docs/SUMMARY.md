@@ -88,6 +88,7 @@
 
 * [LSP](guides/lsp.md)
 * [Agents](guides/agents.md)
+* [Agent setup](guides/agent-setup.md)
 * [AI review](guides/ai-review.md)
 * [Commits](guides/commit-messages.md)
 * [MCP](guides/mcp.md)
