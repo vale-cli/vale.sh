@@ -45,15 +45,25 @@ function start() {
 			({ instance } = await WebAssembly.instantiate(bytes, go.importObject));
 		}
 
-		// Never resolves: the module stays resident and installs its functions.
+		// Never settles while the engine is healthy: the module stays resident
+		// and installs its functions. If it does settle, the engine stopped, and
+		// why it stopped is the only useful thing to say.
+		let stopped;
+		go.run(instance).then(
+			() => (stopped = 'the engine stopped as it started'),
+			(err) => (stopped = `the engine failed as it started: ${err?.message ?? err}`)
+		);
+
 		// A phone can take far longer than a laptop to get here, and timers in
 		// a busy worker fire late, so the deadline is wall-clock time, not a
 		// count of polls.
-		void go.run(instance);
-		const deadline = performance.now() + 30_000;
+		const began = performance.now();
 		while (typeof self.ValeLint !== 'function') {
-			if (performance.now() > deadline) throw new Error('the engine did not start');
-			await new Promise((r) => setTimeout(r, 10));
+			if (stopped) throw new Error(stopped);
+			if (performance.now() - began > 120_000) {
+				throw new Error('the engine did not start within two minutes');
+			}
+			await new Promise((r) => setTimeout(r, 25));
 		}
 	})().catch((err) => {
 		// Let the next message try again: a dropped connection isn't permanent.
