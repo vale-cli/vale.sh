@@ -3,4 +3,4 @@
  * /tools and the audits behind /explorer. Move it forward to pick up engine
  * changes.
  */
-export const VALE_REF = '87f3e8b0db23df294213fbf2aaf5b5786a9360b2';
+export const VALE_REF = '49346e9de11b6b09fdc3926da6f106f2df475e60';

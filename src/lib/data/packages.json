@@ -14,7 +14,7 @@
     "site": "jdkato/a11y",
     "repo": "jdkato/a11y",
     "stars": 0,
-    "downloads": 53650,
+    "downloads": 53766,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -198,8 +198,8 @@
       "defects": 0,
       "upgrades": 1,
       "compileMs": 1.2,
-      "lintMs": 27.8,
-      "times": 3
+      "lintMs": 28.7,
+      "times": 2.5
     }
   },
   {
@@ -216,7 +216,7 @@
     "site": "jdkato/apidocs",
     "repo": "jdkato/apidocs",
     "stars": 0,
-    "downloads": 192,
+    "downloads": 212,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -377,8 +377,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 2.4,
-      "lintMs": 9.3,
+      "compileMs": 2.2,
+      "lintMs": 11.3,
       "times": 1
     }
   },
@@ -396,7 +396,7 @@
     "site": "krishnasunkam/vale-ai-tells",
     "repo": "krishnasunkam/vale-ai-tells",
     "stars": 2,
-    "downloads": 60414,
+    "downloads": 60562,
     "version": "v1.0.0",
     "released": "2026-08-25",
     "rules": [
@@ -558,12 +558,12 @@
     "valeVersion": "",
     "audit": {
       "rules": 17,
-      "score": 71,
-      "defects": 5,
-      "upgrades": 1,
-      "compileMs": 0.9,
-      "lintMs": 27.8,
-      "times": 3
+      "score": 100,
+      "defects": 0,
+      "upgrades": 6,
+      "compileMs": 1,
+      "lintMs": 28.5,
+      "times": 2.5
     }
   },
   {
@@ -580,7 +580,7 @@
     "site": "redhat-documentation.github.io",
     "repo": "redhat-documentation/vale-at-red-hat",
     "stars": 56,
-    "downloads": 200065,
+    "downloads": 200200,
     "version": "v688",
     "released": "2026-11-27",
     "rules": [
@@ -719,8 +719,8 @@
       "defects": 0,
       "upgrades": 6,
       "compileMs": 0.9,
-      "lintMs": 41.2,
-      "times": 4.4
+      "lintMs": 43.2,
+      "times": 3.8
     }
   },
   {
@@ -737,7 +737,7 @@
     "site": "jhradilek/asciidoctor-dita-vale",
     "repo": "jhradilek/asciidoctor-dita-vale",
     "stars": 7,
-    "downloads": 88482,
+    "downloads": 88505,
     "version": "v1.1.16",
     "released": "2026-10-27",
     "rules": [
@@ -1145,9 +1145,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 3,
-      "compileMs": 5.4,
-      "lintMs": 62.5,
-      "times": 6.7
+      "compileMs": 5.5,
+      "lintMs": 62.9,
+      "times": 5.5
     }
   },
   {
@@ -1160,11 +1160,14 @@
       "style",
       "markup"
     ],
+    "deprecated": {
+      "by": "Markup"
+    },
     "host": "github",
     "site": "vale-cli/AsciiDoc",
     "repo": "vale-cli/AsciiDoc",
     "stars": 0,
-    "downloads": 44,
+    "downloads": 77,
     "version": "v0.1.0",
     "released": "2026-12-11",
     "rules": [
@@ -1357,8 +1360,8 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 1,
-      "lintMs": 27.3,
-      "times": 2.9
+      "lintMs": 29.6,
+      "times": 2.6
     }
   },
   {
@@ -1374,8 +1377,8 @@
     "host": "github",
     "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
     "repo": "conorbronsdon/avoid-ai-writing",
-    "stars": 6673,
-    "downloads": 251,
+    "stars": 6683,
+    "downloads": 280,
     "version": "v3.41.0",
     "released": "2026-11-29",
     "rules": [
@@ -2050,9 +2053,9 @@
     "valeVersion": ">=3.24.0",
     "audit": {
       "rules": 74,
-      "score": 41,
-      "defects": 44,
-      "upgrades": 1
+      "score": 100,
+      "defects": 0,
+      "upgrades": 45
     }
   },
   {
@@ -2069,7 +2072,7 @@
     "site": "jdkato/changelog",
     "repo": "jdkato/changelog",
     "stars": 0,
-    "downloads": 798,
+    "downloads": 820,
     "version": "v0.1.0",
     "released": "2026-11-23",
     "rules": [
@@ -2225,9 +2228,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 2,
-      "lintMs": 28.7,
-      "times": 3.1
+      "compileMs": 1.3,
+      "lintMs": 28.4,
+      "times": 2.5
     }
   },
   {
@@ -2244,7 +2247,7 @@
     "site": "jdkato/comments",
     "repo": "jdkato/comments",
     "stars": 0,
-    "downloads": 2292,
+    "downloads": 2318,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -2382,8 +2385,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 0.7,
-      "lintMs": 9.3,
+      "compileMs": 0.6,
+      "lintMs": 11.3,
       "times": 1
     }
   },
@@ -2401,7 +2404,7 @@
     "site": "jdkato/commits",
     "repo": "jdkato/commits",
     "stars": 2,
-    "downloads": 14127,
+    "downloads": 14330,
     "version": "v0.2.0",
     "released": "2026-09-10",
     "rules": [
@@ -3338,7 +3341,7 @@
     "site": "jdkato/diataxis",
     "repo": "jdkato/diataxis",
     "stars": 3,
-    "downloads": 56133,
+    "downloads": 56266,
     "version": "v0.1.0",
     "released": "2026-09-24",
     "rules": [
@@ -3531,7 +3534,7 @@
       "defects": 0,
       "upgrades": 1,
       "compileMs": 1.4,
-      "lintMs": 13.4,
+      "lintMs": 15.4,
       "times": 1.4
     }
   },
@@ -3549,7 +3552,7 @@
     "site": "elastic/vale-rules",
     "repo": "elastic/vale-rules",
     "stars": 12,
-    "downloads": 58832,
+    "downloads": 58884,
     "version": "v1.7.3",
     "released": "2026-10-20",
     "rules": [
@@ -3874,9 +3877,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 2.5,
-      "lintMs": 57.3,
-      "times": 6.2
+      "compileMs": 2.1,
+      "lintMs": 57.4,
+      "times": 5.1
     }
   },
   {
@@ -3894,7 +3897,7 @@
     "site": "juanfranbrv/vale-espanol",
     "repo": "juanfranbrv/vale-espanol",
     "stars": 0,
-    "downloads": 47,
+    "downloads": 66,
     "version": "v0.1.0",
     "released": "2026-12-08",
     "rules": [
@@ -4045,12 +4048,12 @@
     "valeVersion": ">=3.30.0",
     "audit": {
       "rules": 15,
-      "score": 87,
-      "defects": 2,
+      "score": 100,
+      "defects": 0,
       "upgrades": 1,
-      "compileMs": 3.5,
-      "lintMs": 14.2,
-      "times": 1.5
+      "compileMs": 1.7,
+      "lintMs": 16.2,
+      "times": 1.4
     }
   },
   {
@@ -4067,7 +4070,7 @@
     "site": "jdkato/fiction",
     "repo": "jdkato/fiction",
     "stars": 2,
-    "downloads": 1248,
+    "downloads": 1267,
     "version": "v0.1.0",
     "released": "2026-09-18",
     "rules": [
@@ -4295,9 +4298,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 4.2,
-      "lintMs": 21.1,
-      "times": 2.3
+      "compileMs": 4.5,
+      "lintMs": 23.6,
+      "times": 2.1
     }
   },
   {
@@ -4613,6 +4616,24 @@
       },
       {
         "style": "Google",
+        "name": "AltText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "alt",
+        "message": "Don't start alt text with '%s'.",
+        "link": "https://developers.google.com/style/images#alt-text"
+      },
+      {
+        "style": "Google",
+        "name": "AltTextLength",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "alt",
+        "message": "Keep alt text to 155 characters or fewer.",
+        "link": "https://developers.google.com/style/images#alt-text"
+      },
+      {
+        "style": "Google",
         "name": "AMPM",
         "extends": "existence",
         "level": "error",
@@ -4628,6 +4649,24 @@
         "scope": "text",
         "message": "Don't attribute human qualities to software or hardware ('%s').",
         "link": "https://developers.google.com/style/anthropomorphism"
+      },
+      {
+        "style": "Google",
+        "name": "CodeLineLength",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw & doc(pre)",
+        "message": "Wrap code sample lines at 80 characters.",
+        "link": "https://developers.google.com/style/code-samples"
+      },
+      {
+        "style": "Google",
+        "name": "CodeOmissions",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw & doc(pre)",
+        "message": "Mark omitted code with a comment, not an ellipsis.",
+        "link": "https://developers.google.com/style/code-samples"
       },
       {
         "style": "Google",
@@ -4694,6 +4733,15 @@
       },
       {
         "style": "Google",
+        "name": "FileTypes",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Name the file type, not its extension, in '%s'.",
+        "link": "https://developers.google.com/style/filenames#refer-to-file-types"
+      },
+      {
+        "style": "Google",
         "name": "FirstPerson",
         "extends": "existence",
         "level": "warning",
@@ -4754,6 +4802,24 @@
         "scope": "text",
         "message": "Use '%s' instead of '%s'.",
         "link": "https://developers.google.com/style/abbreviations"
+      },
+      {
+        "style": "Google",
+        "name": "LinkText",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "raw",
+        "message": "Use descriptive link text instead of '%s'.",
+        "link": "https://developers.google.com/style/link-text"
+      },
+      {
+        "style": "Google",
+        "name": "ListCapitalization",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "list",
+        "message": "Start the list item '%s' with a capital letter.",
+        "link": "https://developers.google.com/style/lists#capitalization-and-end-punctuation"
       },
       {
         "style": "Google",
@@ -4820,6 +4886,24 @@
       },
       {
         "style": "Google",
+        "name": "PhoneNumbers",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Separate the parts of the phone number '%s' with hyphens.",
+        "link": "https://developers.google.com/style/phone-numbers"
+      },
+      {
+        "style": "Google",
+        "name": "Placeholders",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Don't use a possessive in the placeholder '%s'.",
+        "link": "https://developers.google.com/style/placeholders"
+      },
+      {
+        "style": "Google",
         "name": "Quotes",
         "extends": "existence",
         "level": "error",
@@ -4856,6 +4940,15 @@
       },
       {
         "style": "Google",
+        "name": "Slashes",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Avoid the slash in '%s'; write out the words.",
+        "link": "https://developers.google.com/style/slashes"
+      },
+      {
+        "style": "Google",
         "name": "Spacing",
         "extends": "existence",
         "level": "error",
@@ -4874,12 +4967,48 @@
       },
       {
         "style": "Google",
+        "name": "TableHeadingPunctuation",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "table.header",
+        "message": "Don't end a table header with punctuation.",
+        "link": "https://developers.google.com/style/tables#column-heads"
+      },
+      {
+        "style": "Google",
+        "name": "TableHeadings",
+        "extends": "capitalization",
+        "level": "warning",
+        "scope": "table.header",
+        "message": "'%s' should use sentence-style capitalization.",
+        "link": "https://developers.google.com/style/tables#column-heads"
+      },
+      {
+        "style": "Google",
         "name": "Timeless",
         "extends": "existence",
         "level": "suggestion",
         "scope": "text",
         "message": "Avoid time-based words like '%s' in product documentation.",
         "link": "https://developers.google.com/style/timeless-documentation"
+      },
+      {
+        "style": "Google",
+        "name": "UIElements",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Don't use '%s' to describe a UI element.",
+        "link": "https://developers.google.com/style/ui-elements"
+      },
+      {
+        "style": "Google",
+        "name": "UILabels",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Refer to the UI element by its label alone in '%s'.",
+        "link": "https://developers.google.com/style/ui-elements"
       },
       {
         "style": "Google",
@@ -4930,13 +5059,13 @@
     "assets": [],
     "valeVersion": ">=1.0.0",
     "audit": {
-      "rules": 36,
-      "score": 100,
-      "defects": 0,
-      "upgrades": 1,
-      "compileMs": 2.6,
-      "lintMs": 38.1,
-      "times": 4.1
+      "rules": 50,
+      "score": 98,
+      "defects": 1,
+      "upgrades": 2,
+      "compileMs": 2.7,
+      "lintMs": 51.7,
+      "times": 4.6
     }
   },
   {
@@ -12401,8 +12530,8 @@
     "valeVersion": "",
     "audit": {
       "rules": 826,
-      "score": 99,
-      "defects": 5,
+      "score": 100,
+      "defects": 0,
       "upgrades": 4
     }
   },
@@ -12608,8 +12737,8 @@
       "defects": 0,
       "upgrades": 1,
       "compileMs": 0.8,
-      "lintMs": 19.1,
-      "times": 2.1
+      "lintMs": 21.6,
+      "times": 1.9
     }
   },
   {
@@ -14181,6 +14310,9 @@
       "style",
       "markup"
     ],
+    "deprecated": {
+      "by": "Markup"
+    },
     "host": "github",
     "site": "vale-cli/Markdown",
     "repo": "vale-cli/Markdown",
@@ -15214,10 +15346,27 @@
       "score": 100,
       "defects": 0,
       "upgrades": 7,
-      "compileMs": 8.4,
-      "lintMs": 23.4,
-      "times": 2.5
+      "compileMs": 7.7,
+      "lintMs": 24.5,
+      "times": 2.2
     }
+  },
+  {
+    "name": "Markup",
+    "description": "Markup rules for every format Vale reads: markdownlint and rumdl for Markdown, and AsciiDoc, reStructuredText, Org, Typst and LaTeX styles that share one core.",
+    "homepage": "https://github.com/vale-cli/Markup",
+    "url": "https://github.com/vale-cli/Markup/releases/latest/download/Markup.zip",
+    "logo": "https://github.com/vale-cli.png",
+    "tags": [
+      "style",
+      "markup"
+    ],
+    "host": "github",
+    "site": "vale-cli/Markup",
+    "repo": "vale-cli/Markup",
+    "rules": [],
+    "assets": [],
+    "valeVersion": ""
   },
   {
     "name": "Microcopy",
@@ -15402,9 +15551,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 0.6,
-      "lintMs": 11.8,
-      "times": 1.3
+      "compileMs": 1.2,
+      "lintMs": 13.6,
+      "times": 1.2
     }
   },
   {
@@ -15436,6 +15585,24 @@
       },
       {
         "style": "Microsoft",
+        "name": "AcronymArticles",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Check the article in '%s': use 'a' or 'an' by how the acronym sounds.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/acronyms#use-a-or-an-depending-on-pronunciation"
+      },
+      {
+        "style": "Microsoft",
+        "name": "AcronymPossessive",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Avoid the possessive '%s' unless the acronym names a person or organization.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/acronyms#avoid-the-possessive-form"
+      },
+      {
+        "style": "Microsoft",
         "name": "Acronyms",
         "extends": "conditional",
         "level": "suggestion",
@@ -15451,6 +15618,15 @@
         "scope": "text",
         "message": "Remove '%s' if it's not important to the meaning of the statement.",
         "link": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+      },
+      {
+        "style": "Microsoft",
+        "name": "AltText",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "raw",
+        "message": "Provide alt text for this image.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/accessibility/graphics-design-media"
       },
       {
         "style": "Microsoft",
@@ -15487,6 +15663,15 @@
         "scope": "text",
         "message": "Consider '%s' instead of '%s'.",
         "link": "https://learn.microsoft.com/en-us/style-guide/bias-free-communication"
+      },
+      {
+        "style": "Microsoft",
+        "name": "Color",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Don't convey information with color alone: '%s'.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/accessibility/colors-patterns-text-graphics-design"
       },
       {
         "style": "Microsoft",
@@ -15532,6 +15717,15 @@
         "scope": "text",
         "message": "Always spell out the name of the month.",
         "link": "https://learn.microsoft.com/en-us/style-guide/numbers#numbers-in-dates"
+      },
+      {
+        "style": "Microsoft",
+        "name": "Discouraged",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Don't use '%s'. See the A-Z word list for details.",
+        "link": "https://learn.microsoft.com/en-us/style-guide"
       },
       {
         "style": "Microsoft",
@@ -15670,6 +15864,15 @@
       },
       {
         "style": "Microsoft",
+        "name": "NumberCommas",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Use commas in '%s'.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/numbers#commas-in-numbers"
+      },
+      {
+        "style": "Microsoft",
         "name": "Ordinal",
         "extends": "existence",
         "level": "error",
@@ -15751,6 +15954,15 @@
       },
       {
         "style": "Microsoft",
+        "name": "SentenceCase",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "sentence",
+        "message": "Capitalize the first word of the sentence '%s...'.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/capitalization"
+      },
+      {
+        "style": "Microsoft",
         "name": "SentenceLength",
         "extends": "occurrence",
         "level": "suggestion",
@@ -15760,12 +15972,30 @@
       },
       {
         "style": "Microsoft",
+        "name": "Slashes",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Don't use a slash as a substitute for 'or' in '%s'.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/punctuation/slashes"
+      },
+      {
+        "style": "Microsoft",
         "name": "Spacing",
         "extends": "existence",
         "level": "error",
         "scope": "text",
         "message": "'%s' should have one space.",
         "link": "https://learn.microsoft.com/en-us/style-guide/punctuation/periods"
+      },
+      {
+        "style": "Microsoft",
+        "name": "SpelledNumbers",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "paragraph, list",
+        "message": "Spell out '%s' in body text: use words for zero through nine.",
+        "link": "https://learn.microsoft.com/en-us/style-guide/numbers#numerals-vs-words"
       },
       {
         "style": "Microsoft",
@@ -15852,13 +16082,13 @@
     "assets": [],
     "valeVersion": ">=1.0.0",
     "audit": {
-      "rules": 47,
+      "rules": 56,
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 5.5,
-      "lintMs": 49.7,
-      "times": 5.4
+      "compileMs": 5.6,
+      "lintMs": 82.1,
+      "times": 7.2
     }
   },
   {
@@ -16528,9 +16758,9 @@
       "score": 94,
       "defects": 1,
       "upgrades": 4,
-      "compileMs": 1.3,
-      "lintMs": 15.8,
-      "times": 1.7
+      "compileMs": 1.2,
+      "lintMs": 17.9,
+      "times": 1.6
     }
   },
   {
@@ -17179,9 +17409,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 1,
-      "lintMs": 50.9,
-      "times": 5.5
+      "compileMs": 0.9,
+      "lintMs": 54.1,
+      "times": 4.8
     }
   },
   {
@@ -17282,9 +17512,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.3,
-      "lintMs": 26.7,
-      "times": 2.9
+      "compileMs": 0.4,
+      "lintMs": 28.9,
+      "times": 2.5
     }
   },
   {
@@ -17643,8 +17873,8 @@
     "valeVersion": ">=2.20.0",
     "audit": {
       "rules": 37,
-      "score": 97,
-      "defects": 1,
+      "score": 100,
+      "defects": 0,
       "upgrades": 1
     }
   },
@@ -17923,12 +18153,12 @@
     "valeVersion": "",
     "audit": {
       "rules": 28,
-      "score": 96,
-      "defects": 1,
-      "upgrades": 1,
-      "compileMs": 1.4,
-      "lintMs": 12.5,
-      "times": 1.4
+      "score": 100,
+      "defects": 0,
+      "upgrades": 2,
+      "compileMs": 1.2,
+      "lintMs": 14.4,
+      "times": 1.3
     }
   },
   {
@@ -18119,9 +18349,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 3.2,
-      "lintMs": 31.5,
-      "times": 3.4
+      "compileMs": 3,
+      "lintMs": 31.6,
+      "times": 2.8
     }
   },
   {
@@ -18574,9 +18804,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 1.4,
-      "lintMs": 13,
-      "times": 1.4
+      "compileMs": 1.3,
+      "lintMs": 14.7,
+      "times": 1.3
     }
   },
   {
@@ -19816,9 +20046,9 @@
       "score": 98,
       "defects": 3,
       "upgrades": 2,
-      "compileMs": 24.6,
-      "lintMs": 428,
-      "times": 46.2
+      "compileMs": 25.5,
+      "lintMs": 426.5,
+      "times": 37.6
     }
   },
   {
@@ -20006,12 +20236,12 @@
     "valeVersion": ">=3.28.1",
     "audit": {
       "rules": 18,
-      "score": 94,
-      "defects": 1,
+      "score": 100,
+      "defects": 0,
       "upgrades": 1,
-      "compileMs": 47,
-      "lintMs": 320,
-      "times": 34.5
+      "compileMs": 46.3,
+      "lintMs": 329.4,
+      "times": 29
     }
   },
   {
@@ -20158,9 +20388,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 2.8,
-      "lintMs": 15.2,
-      "times": 1.6
+      "compileMs": 3.5,
+      "lintMs": 29.6,
+      "times": 2.6
     }
   },
   {
@@ -21266,12 +21496,12 @@
     "valeVersion": ">=3.28.1",
     "audit": {
       "rules": 120,
-      "score": 98,
-      "defects": 2,
+      "score": 100,
+      "defects": 0,
       "upgrades": 1,
-      "compileMs": 30.1,
-      "lintMs": 155.2,
-      "times": 16.7
+      "compileMs": 40,
+      "lintMs": 182,
+      "times": 16
     }
   },
   {
@@ -21284,6 +21514,9 @@
       "style",
       "markup"
     ],
+    "deprecated": {
+      "by": "Markup"
+    },
     "host": "github",
     "site": "vale-cli/reStructuredText",
     "repo": "vale-cli/reStructuredText",
@@ -21417,8 +21650,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 0.7,
-      "lintMs": 12.1,
+      "compileMs": 1.5,
+      "lintMs": 14.4,
       "times": 1.3
     }
   },
@@ -21529,9 +21762,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 8.8,
-      "lintMs": 28.2,
-      "times": 3
+      "compileMs": 10.8,
+      "lintMs": 33,
+      "times": 2.9
     }
   }
 ]
