@@ -2,6 +2,7 @@ import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { strToU8, zipSync } from 'fflate';
 import { config, place } from '../../src/lib/tools/vale.ts';
 
 /*
@@ -27,7 +28,18 @@ test('the worker lints with a staged package', { skip: !staged }, async () => {
 		got?.();
 	};
 	const realFetch = globalThis.fetch;
-	globalThis.fetch = async (url) => new Response(readFileSync(`static${url}`));
+	// A style with a rule that reads parts of speech, which the engine may
+	// have to fetch the English model for.
+	const tagging = zipSync({
+		'Tagging/Noun.yml': strToU8(
+			'extends: sequence\nmessage: "Noun after \'%s\'"\nlevel: warning\ntokens:\n  - pattern: fast\n  - tag: NN\n'
+		)
+	});
+	const fetched = [];
+	globalThis.fetch = async (url) => {
+		fetched.push(url);
+		return new Response(url === '/tagging.zip' ? tagging : readFileSync(`static${url}`));
+	};
 	const reply = () => new Promise((r) => (got = r));
 
 	try {
@@ -54,6 +66,24 @@ test('the worker lints with a staged package', { skip: !staged }, async () => {
 		await reply();
 		assert.equal(replies[1].id, 2);
 		assert.match(replies[1].error, /none\.zip/);
+
+		const tagged = {
+			text: 'A fast linter.\n',
+			format: 'md',
+			config: config(['Tagging']),
+			packages: [{ url: '/tagging.zip', prefix: '/styles' }]
+		};
+		for (const id of [3, 4]) {
+			globalThis.onmessage({ data: { id, ...tagged } });
+			await reply();
+			assert.equal(replies[id - 1].error, undefined, replies[id - 1].error);
+			assert.deepEqual(
+				replies[id - 1].alerts.map((a) => a.Check),
+				['Tagging.Noun']
+			);
+		}
+		// Fetched once at most: an engine with the model built in never asks.
+		assert.ok(fetched.filter((url) => url === '/wasm/models/en.zip').length <= 1);
 	} finally {
 		globalThis.fetch = realFetch;
 	}

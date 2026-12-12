@@ -82,6 +82,37 @@ async function add(pkg) {
 	added.add(pkg.url);
 }
 
+// The engine leaves out the English part-of-speech model, which few rules
+// use. One that does says so, and the model is fetched then.
+const MODEL = '/wasm/models/en.zip';
+const NO_MODEL = /no English model/;
+let model;
+const modeled = new Set();
+
+/** Puts the model on the StylesPath at `root`. */
+async function addModel(root) {
+	if (modeled.has(root)) return false;
+	model ??= fetch(MODEL).then(async (res) => {
+		if (!res.ok) throw new Error(`${MODEL} is unavailable (${res.status})`);
+		return new Uint8Array(await res.arrayBuffer());
+	});
+	model.catch(() => (model = undefined));
+	const out = ValeAddPackage(root, await model);
+	if (out.error) throw new Error(out.error);
+	modeled.add(root);
+	return true;
+}
+
+/** Runs `call`, and once more with the model when it asks for it. */
+async function modeling(root, call) {
+	const out = call();
+	if (out.error && NO_MODEL.test(out.error) && (await addModel(root))) return call();
+	return out;
+}
+
+/** The StylesPath a configuration names. */
+const stylesPath = (config) => /^\s*StylesPath\s*=\s*(.+?)\s*$/m.exec(config)?.[1] ?? '/styles';
+
 // Where a style under audit is unpacked, apart from what a lint has added.
 const ROOT = '/audit';
 
@@ -104,13 +135,11 @@ async function audit(spec) {
 	}
 	ValeResetFS();
 	added.clear();
+	modeled.clear();
 	await unpack(spec, ROOT);
 
-	const out = ValeAudit(
-		spec.checks ?? [],
-		ROOT,
-		spec.sample?.text ?? '',
-		spec.sample?.format ?? 'md'
+	const out = await modeling(ROOT, () =>
+		ValeAudit(spec.checks ?? [], ROOT, spec.sample?.text ?? '', spec.sample?.format ?? 'md')
 	);
 	if (out.error) throw new Error(out.error);
 	const result = JSON.parse(out.result);
@@ -122,7 +151,9 @@ async function audit(spec) {
 		}
 		added.clear();
 		await unpack(spec.baseline, BASELINE);
-		const compared = ValeCompare(BASELINE, ROOT, spec.sample.text, spec.sample.format ?? 'md');
+		const compared = await modeling(BASELINE, () =>
+			ValeCompare(BASELINE, ROOT, spec.sample.text, spec.sample.format ?? 'md')
+		);
 		if (compared.error) throw new Error(compared.error);
 		result.compared = JSON.parse(compared.result);
 	}
@@ -139,7 +170,7 @@ self.onmessage = async (event) => {
 		}
 		for (const pkg of packages) await add(pkg);
 
-		const out = ValeLint(text, format, config);
+		const out = await modeling(stylesPath(config), () => ValeLint(text, format, config));
 		if (out.error) throw new Error(out.error);
 
 		self.postMessage({ id, alerts: Object.values(JSON.parse(out.result)).flat() });

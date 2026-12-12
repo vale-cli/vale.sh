@@ -5,6 +5,7 @@
  *
  *   static/wasm/vale.wasm          the engine
  *   static/wasm/vale-tools.wasm    the engine the pages under /tools load
+ *   static/wasm/models/en.zip      the English model that engine leaves out
  *   static/wasm/packages/<x>.zip   each package's StylesPath
  *   static/wasm/wasm_exec.js       Go's loader shim
  *
@@ -18,7 +19,7 @@
  * lints against exactly what a reader would install.
  */
 
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, existsSync } from 'node:fs';
 import { mkdir, writeFile, readFile, stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { VALE_REF } from './vale-ref.mjs';
@@ -32,6 +33,8 @@ const LOCAL = process.env.VALE_WASM; // a locally built engine, for engine work
 // smaller build `make wasm-min` produces in the Vale repository. Without it
 // they keep the checks they run on their own.
 const TOOLS = process.env.VALE_TOOLS_WASM;
+// prose's tag/aptagmodel/en.bin, for a local engine built without it.
+const TOOLS_MODEL = process.env.VALE_TOOLS_MODEL;
 const OUT = 'static/wasm';
 const SHIM = `${OUT}/wasm_exec.js`;
 
@@ -103,7 +106,17 @@ async function toolsFromRelease() {
 // The site carries its own engine: built here from VALE_REF, so a deploy does
 // not wait on a Vale release.
 // The default dictionary stays in: the style audit checks rule text with it.
-const TOOLS_TAGS = 'vale_nocode vale_noconvert vale_noviews vale_noexpr';
+// The English part-of-speech model is left out, and the worker fetches it for
+// a rule that tags words; see static/workers/vale.js.
+const TOOLS_TAGS = 'vale_nocode vale_noconvert vale_noviews vale_noexpr prose_nomodel';
+const MODEL = `${OUT}/models/en.zip`;
+
+/** Stages the model as an archive that unpacks onto a StylesPath. */
+async function stageModel(path) {
+	const { zipSync } = await import('fflate');
+	await mkdir(`${OUT}/models`, { recursive: true });
+	await writeFile(MODEL, zipSync({ 'config/models/en/tagger.bin': await readFile(path) }));
+}
 
 /** Builds the tools' engine from VALE_REF. Needs git and Go. */
 async function toolsFromSource() {
@@ -120,10 +133,15 @@ async function toolsFromSource() {
 		run('git', ['init', '-q']);
 		run('git', ['fetch', '-q', '--depth', '1', 'https://github.com/vale-cli/vale', VALE_REF]);
 		run('git', ['checkout', '-q', 'FETCH_HEAD']);
+		// Vale's browser builds read their modules from a file its own script
+		// writes. A commit from before the script builds without it.
+		const mod = existsSync(`${dir}/cmd/valew/mod.sh`);
+		if (mod) run('sh', ['cmd/valew/mod.sh']);
 		run(
 			'go',
 			[
 				'build',
+				...(mod ? ['-modfile=bin/wasm.mod'] : []),
 				'-trimpath',
 				'-ldflags',
 				'-s -w',
@@ -135,6 +153,19 @@ async function toolsFromSource() {
 			],
 			{ env }
 		);
+		const prose = run(
+			'go',
+			[
+				'list',
+				...(mod ? ['-modfile=bin/wasm.mod'] : []),
+				'-m',
+				'-f',
+				'{{.Dir}}',
+				'github.com/jdkato/prose/v3'
+			],
+			{ env }
+		);
+		await stageModel(`${prose.toString().trim()}/tag/aptagmodel/en.bin`);
 		// The loader has to come from the toolchain that built the module.
 		const goroot = run('go', ['env', 'GOROOT'], { env }).toString().trim();
 		await writeFile(`${OUT}/vale-tools.wasm`, await readFile(`${dir}/vale-min.wasm`));
@@ -153,6 +184,7 @@ const { rm: unstamp } = await import('node:fs/promises');
 if (TOOLS) {
 	await writeFile(`${OUT}/vale-tools.wasm`, await readFile(TOOLS));
 	await unstamp(STAMP, { force: true });
+	if (TOOLS_MODEL) await stageModel(TOOLS_MODEL);
 	console.log(`  vale-tools.wasm from ${TOOLS}`);
 } else if ((await exists(`${OUT}/vale-tools.wasm`)) && stamped === VALE_REF) {
 	console.log('  vale-tools.wasm already present');
