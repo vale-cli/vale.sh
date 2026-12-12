@@ -30,6 +30,20 @@ test('correctness is scored as the share of rules with no defect', () => {
 	assert.deepEqual([performance.findings, performance.rules], [1, 1]);
 });
 
+test('a spelling note is listed under correctness but not scored', () => {
+	const [, correctness] = report(
+		audit([
+			finding('correctness', 'S.A', { check: 'misspelled-text' }),
+			finding('correctness', 'S.B', { check: 'misspelled-text' }),
+			finding('correctness', 'S.B', { check: 'no-op-group' })
+		])
+	);
+	assert.deepEqual(
+		[correctness.score, correctness.defects, correctness.findings, correctness.rules],
+		[90, 1, 3, 2]
+	);
+});
+
 test('a finding over several rules counts each of them', () => {
 	const [upgrade] = report(
 		audit([

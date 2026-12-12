@@ -16,6 +16,17 @@ test('the score is the share of rules with no correctness finding', () => {
 	assert.deepEqual(summarize(result), { rules: 10, score: 70, defects: 3, upgrades: 1 });
 });
 
+test('a spelling note does not lower the score', () => {
+	const result = {
+		rulesAudited: 4,
+		findings: [
+			{ kind: 'correctness', rule: 'A.One', check: 'misspelled-text' },
+			{ kind: 'correctness', rule: 'A.Two', check: 'no-op-group' }
+		]
+	};
+	assert.deepEqual(summarize(result), { rules: 4, score: 75, defects: 1, upgrades: 0 });
+});
+
 test('a package with no rules read scores 100', () => {
 	assert.equal(summarize({ rulesAudited: 0, findings: [] }).score, 100);
 });

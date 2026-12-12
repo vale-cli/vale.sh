@@ -171,9 +171,18 @@ export type Category = (typeof kinds)[number] & {
 	findings: number;
 	/** The rules its findings name. */
 	rules: number;
+	/** Correctness only: the rules with a defect in what they match. */
+	defects?: number;
 	/** Correctness only: the share of rules with no defect, out of 100. */
 	score?: number;
 };
+
+/**
+ * Checks listed under correctness but not scored. A spelling note reads the
+ * rule's message against an English dictionary that lacks many real words,
+ * and says nothing about what the rule matches.
+ */
+export const unscored = new Set(['misspelled-text']);
 
 /** The band a score falls in, at Lighthouse's thresholds. */
 export const grade = (score: number) => (score >= 90 ? 'pass' : score >= 50 ? 'average' : 'fail');
@@ -201,8 +210,9 @@ export function report(result: Audit): Category[] {
 			const rules = named(findings);
 			const category = { ...kind, rows, findings: findings.length, rules };
 			if (kind.id !== 'correctness') return category;
-			const clear = Math.max(0, total - rules);
-			return { ...category, score: total ? Math.round((100 * clear) / total) : 100 };
+			const defects = named(findings.filter((f) => !unscored.has(f.check ?? '')));
+			const clear = Math.max(0, total - defects);
+			return { ...category, defects, score: total ? Math.round((100 * clear) / total) : 100 };
 		})
 		.filter((c) => c.id !== 'audit' || c.rows.length);
 }

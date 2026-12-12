@@ -205,9 +205,11 @@
 					return {
 						...c,
 						figure: '',
-						takeaway: c.rules
-							? `${count(c.rules, 'rule')} ${c.rules === 1 ? 'doesn’t' : 'don’t'} match what ${c.rules === 1 ? 'it means' : 'they mean'} to.`
-							: 'No defects found.'
+						takeaway: c.defects
+							? `${count(c.defects, 'rule')} ${c.defects === 1 ? 'doesn’t' : 'don’t'} match what ${c.defects === 1 ? 'it means' : 'they mean'} to.`
+							: c.rules
+								? `No defects. ${count(c.rules, 'rule')} ${c.rules === 1 ? 'has' : 'have'} wording to check.`
+								: 'No defects found.'
 					};
 				}
 				if (c.id === 'upgrade') {

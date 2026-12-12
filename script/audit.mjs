@@ -103,7 +103,9 @@ export function summarize(result) {
 	const named = (findings) =>
 		new Set(findings.flatMap((f) => (f.rule ? [f.rule] : (f.rules ?? [])))).size;
 	const total = result.rulesAudited;
-	const defects = named(of('correctness'));
+	// A spelling note says nothing about what a rule matches. See unscored in
+	// src/lib/tools/audit.ts.
+	const defects = named(of('correctness').filter((f) => f.check !== 'misspelled-text'));
 	return {
 		rules: total,
 		score: total ? Math.round((100 * Math.max(0, total - defects)) / total) : 100,

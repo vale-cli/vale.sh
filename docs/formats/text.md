@@ -2,7 +2,15 @@
 
 Learn how Vale handles files with no markup.
 
-The supported extension is `.txt`. A file is read as prose: blank lines separate paragraphs, and the text is segmented into sentences. Rules scoped to `paragraph` or `sentence` work as they do in a markup file. The `text` scope is the whole file as one block, so a pattern with `\s+` in it can match across a blank line there. Vale doesn't ignore any of the text, since plain text has no markup for code or links.
+The supported extension is `.txt`. A file is read as prose: blank lines separate paragraphs, and the text is segmented into sentences. Rules scoped to `paragraph` or `sentence` work as they do in a markup file. Vale doesn't ignore any of the text, since plain text has no markup for code or links.
+
+## [Paragraphs](text.md#paragraphs)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+Each paragraph is its own block, as it is in a markup file. A pattern with `\s+` in it matches across a wrapped line but not across the blank line between two paragraphs. A rule scoped to `raw` still reads the whole file.
 
 ## [Manuscripts](text.md#manuscripts)
 
