@@ -127,3 +127,32 @@ export const example: { name: string; reading: Reading }[] = [
 		}
 	}
 ];
+
+/** What Vale reads in the AI draft of ./voice-contrast, which the example is compared with. */
+export const exampleContrast: Reading = {
+	words: 282,
+	habits: {
+		Bold: 4,
+		Clipped: 1,
+		Colon: 5,
+		Contracted: 7,
+		EmDash: 4,
+		Emoji: 2,
+		Exclamation: 1,
+		Hedge: 3,
+		Intensifier: 3,
+		Numeral: 2,
+		Passive: 12,
+		SerialComma: 3,
+		Spelled: 1,
+		ThereIs: 1,
+		Transition: 5,
+		Uncontracted: 3,
+		We: 2,
+		You: 8
+	},
+	ease: 46.5,
+	sentence: 12.8,
+	paragraph: 3.7,
+	long: 34
+};

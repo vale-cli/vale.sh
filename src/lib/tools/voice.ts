@@ -12,7 +12,7 @@
  * the candidate habit rules in ./voice/. Nothing here reads prose itself.
  */
 import { strToU8, zipSync } from 'fflate';
-import type { ValeAlert } from './vale';
+import { place, type ValeAlert } from './vale';
 import habits from './voice/habits.json' with { type: 'json' };
 
 export type MeasureId = 'ease' | 'sentence' | 'paragraph' | 'long';
@@ -128,6 +128,47 @@ export function read(alerts: ValeAlert[]): Reading | null {
 	return all.every((v) => Number.isFinite(v)) && out.words > 0 ? out : null;
 }
 
+/** A match and the words around it. */
+export type Excerpt = { before: string; match: string; after: string };
+
+/**
+ * The match at `from` to `to` with up to `pad` characters on each side, cut
+ * at a word and never past the match's own line.
+ */
+export function excerpt(text: string, from: number, to: number, pad = 70): Excerpt {
+	const start = text.lastIndexOf('\n', from - 1) + 1;
+	const next = text.indexOf('\n', to);
+	const end = next < 0 ? text.length : next;
+	let a = Math.max(start, from - pad);
+	if (a > start) {
+		const space = text.indexOf(' ', a);
+		if (space >= 0 && space < from) a = space + 1;
+	}
+	let b = Math.min(end, to + pad);
+	if (b < end) {
+		const space = text.lastIndexOf(' ', b);
+		if (space > to) b = space;
+	}
+	return {
+		before: (a > start ? '…' : '') + text.slice(a, from),
+		match: text.slice(from, to),
+		after: text.slice(to, b) + (b < end ? '…' : '')
+	};
+}
+
+/** Where each habit turns up in a piece: its first few matches, as Vale placed them. */
+export function evidence(text: string, alerts: ValeAlert[], most = 3): Record<string, Excerpt[]> {
+	const measured = new Set(['Words', ...MEASURES.map((m) => m.rule)]);
+	const out: Record<string, Excerpt[]> = {};
+	for (const p of place(text, alerts)) {
+		const name = p.alert.Check.slice(p.alert.Check.indexOf('.') + 1);
+		if (measured.has(name)) continue;
+		const list = (out[name] ??= []);
+		if (list.length < most) list.push(excerpt(text, p.from, p.to));
+	}
+	return out;
+}
+
 const r = (n: number) => Math.round(n * 10) / 10;
 
 export type Range = { min: number; max: number };
@@ -205,6 +246,81 @@ export function verdict(corpus: number, contrast: number): Verdict | null {
 		return { kind: 'consider', says: 'Consider a ban: rare in your writing' };
 	}
 	return null;
+}
+
+const mean = (readings: Reading[], id: MeasureId) =>
+	readings.reduce((a, p) => a + p[id], 0) / readings.length;
+
+/**
+ * The voice in a few words: what the measures and the commonest habits say,
+ * as phrases to join with commas.
+ */
+export function portrait(readings: Reading[], rate: Record<string, number>): string[] {
+	const sentence = mean(readings, 'sentence');
+	const ease = mean(readings, 'ease');
+	const paragraph = mean(readings, 'paragraph');
+	const out = [
+		`${sentence < 14 ? 'Short' : sentence <= 22 ? 'Mid-length' : 'Long'} sentences of about ${Math.round(sentence)} words`,
+		ease >= 60 ? 'easy to read' : ease >= 45 ? 'some effort to read' : 'dense',
+		paragraph < 2
+			? 'paragraphs of a sentence or two'
+			: paragraph <= 4
+				? 'short paragraphs'
+				: 'long paragraphs'
+	];
+	const who: [string, string][] = [
+		['You', 'talks to “you”'],
+		['We', 'speaks as “we”'],
+		['FirstPerson', 'speaks as “I”']
+	];
+	const [name, says] = who.reduce((a, b) => ((rate[b[0]] ?? 0) > (rate[a[0]] ?? 0) ? b : a));
+	if ((rate[name] ?? 0) >= 5) out.push(says);
+	const [short, full] = [rate.Contracted ?? 0, rate.Uncontracted ?? 0];
+	if (short >= 2 && short >= 3 * full) out.push('uses contractions');
+	else if (full >= 2 && full >= 3 * short) out.push('writes words out in full');
+	return out;
+}
+
+/** One thing that sets the pieces apart from the other writing. */
+export type Difference = { label: string; mine: number; theirs: number; unit: string };
+
+/**
+ * What sets the pieces apart, the largest first: the measures the other
+ * writing is outside the ranges of, then the habits with a verdict.
+ */
+export function differences(
+	readings: Reading[],
+	range: Ranges,
+	other: Reading,
+	rate: Record<string, number>,
+	contrast: Record<string, number>,
+	verdicts: Record<string, Verdict | null>,
+	most = 5
+): Difference[] {
+	const measures = MEASURES.map((m) => {
+		const { min, max } = range[m.id];
+		const beyond = Math.max(min - other[m.id], other[m.id] - max) / (max - min || 1);
+		return {
+			beyond,
+			label: m.label,
+			mine: r(mean(readings, m.id)),
+			theirs: other[m.id],
+			unit: m.unit
+		};
+	})
+		.filter((d) => d.beyond > 0)
+		.sort((a, b) => b.beyond - a.beyond)
+		.slice(0, 2);
+	const habits = Object.entries(verdicts)
+		.filter(([, v]) => v && v.kind !== 'consider')
+		.map(([name]) => ({
+			label: HABITS[name]?.label ?? name,
+			mine: rate[name] ?? 0,
+			theirs: contrast[name] ?? 0,
+			unit: 'per 1,000 words'
+		}))
+		.sort((a, b) => Math.abs(b.mine - b.theirs) - Math.abs(a.mine - a.theirs));
+	return [...measures.map(({ beyond: _, ...d }) => d), ...habits].slice(0, most);
 }
 
 /** Habits that are each other's opposite. */

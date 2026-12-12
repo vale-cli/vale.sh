@@ -8,9 +8,13 @@ import {
 	HABITS,
 	MEASURES,
 	archive,
+	differences,
+	evidence,
+	excerpt,
 	heldOut,
 	measureRule,
 	opposed,
+	portrait,
 	probeConfig,
 	probeFiles,
 	ranges,
@@ -21,7 +25,8 @@ import {
 	styleName,
 	verdict
 } from '../../src/lib/tools/voice.ts';
-import { example } from '../../src/lib/tools/voice-example.ts';
+import { example, exampleContrast } from '../../src/lib/tools/voice-example.ts';
+import { AI_DRAFT } from '../../src/lib/tools/voice-contrast.ts';
 import { samples } from '../../src/lib/tools/voice-samples.ts';
 import { AGENT_TOOLS_REF } from '../../script/agent-tools-ref.mjs';
 
@@ -159,6 +164,76 @@ test('a required habit bans its opposite, and only a habit with one', () => {
 	assert.equal(both.NoSerialComma.kind, 'require');
 });
 
+test('an excerpt cuts at a word and stays on the match’s line', () => {
+	const text =
+		'First line.\nThe parser reads the whole file once, and then it keeps a list.\nLast.';
+	const from = text.indexOf('keeps');
+	const out = excerpt(text, from, from + 5, 20);
+	assert.equal(out.match, 'keeps');
+	assert.equal(out.before, '…once, and then it ');
+	assert.equal(out.after, ' a list.');
+	assert.ok(!out.after.includes('Last'));
+});
+
+test('evidence keeps a few matches of each habit and none of the measures', () => {
+	const text = 'So it ran. So it ran again. So it ran a third time. So it stopped.\n';
+	const opener = (col) => ({ ...alert('Probe.StartsSo', ''), Span: [col, col + 1] });
+	const found = evidence(text, [
+		alert('Probe.Words', '17.00'),
+		opener(1),
+		opener(12),
+		opener(29),
+		opener(53)
+	]);
+	assert.deepEqual(Object.keys(found), ['StartsSo']);
+	assert.equal(found.StartsSo.length, 3);
+	assert.equal(found.StartsSo[0].match, 'So');
+});
+
+test('a portrait says the measures, and the habits only when they are clear', () => {
+	const pieces = [
+		piece(65, 12, 1.5, 20, 500, { You: 10, Contracted: 6 }),
+		piece(63, 13, 1.5, 20, 500, { You: 10, Contracted: 6 })
+	];
+	assert.deepEqual(portrait(pieces, rates(pieces)), [
+		'Short sentences of about 13 words',
+		'easy to read',
+		'paragraphs of a sentence or two',
+		'talks to “you”',
+		'uses contractions'
+	]);
+	const plain = [piece(40, 25, 5, 30), piece(40, 25, 5, 30)];
+	assert.deepEqual(portrait(plain, rates(plain)), [
+		'Long sentences of about 25 words',
+		'dense',
+		'long paragraphs'
+	]);
+});
+
+test('differences put a measure out of range first, then the clearest habits', () => {
+	const mine = [piece(60, 16, 2, 20), piece(60, 20, 2, 20), piece(60, 24, 2, 20)];
+	const range = ranges(mine);
+	const other = piece(60, 40, 2, 20);
+	const out = differences(
+		mine,
+		range,
+		other,
+		{ You: 20 },
+		{ Semicolon: 5 },
+		{
+			You: verdict(20, 0),
+			Semicolon: verdict(0, 5),
+			Latin: verdict(0.4, 2.1)
+		}
+	);
+	assert.deepEqual(
+		out.map((d) => d.label),
+		['Words per sentence', '“You” and “your”', 'Semicolons']
+	);
+	assert.equal(out[0].mine, 20);
+	assert.equal(out[0].theirs, 40);
+});
+
 test('a style name is letters and digits, and never the probe’s', () => {
 	assert.equal(styleName('My House!'), 'MyHouse');
 	assert.equal(styleName('2fast'), 'House');
@@ -256,6 +331,7 @@ test(
 				assert.equal(example[i].name, sample.name);
 				assert.deepEqual(read(await probe(sample.text)), example[i].reading, sample.name);
 			}
+			assert.deepEqual(read(await probe(AI_DRAFT)), exampleContrast, 'the AI draft');
 
 			// Each candidate's own cases, as the rule states them.
 			for (const habit of habits) {
