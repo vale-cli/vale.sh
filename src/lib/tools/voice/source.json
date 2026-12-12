@@ -1,7 +1,7 @@
 {
 	"repo": "vale-cli/agent-tools",
 	"path": "skills/voice/styles/Voice",
-	"ref": "3ed341f746adf5cb992c2e4eb264daac81567f18",
+	"ref": "f44ca741a427f4a0a7db92e1a942c1d21b4922eb",
 	"files": {
 		"Bold.yml": "91ed213afc1a48ee6140fbe052d80676ac524d58ffade5f136504d389e24d150",
 		"Clipped.yml": "329e1fd13e6c5237b7cbbedc4e00c4ded73b26217a39d6063b8f5cb901992f78",
@@ -31,6 +31,7 @@
 		"Transition.yml": "521f270aa7eeae28e556ba4240623288fe92886b399daa492f2836664df562dc",
 		"Uncontracted.yml": "6c70273d2f4881b1bcbf5afd81c66ec3be4c2d9457634f84dd9bb6a156d8d0a4",
 		"We.yml": "94cdeb30d3a1da1bcaff058f943d1be5c56726ce750099105ea76597a05ae755",
-		"You.yml": "5b6abf8f08cbbea7f8fba132c9fd078304c155e2b079bde948986344f0dc0311"
+		"You.yml": "5b6abf8f08cbbea7f8fba132c9fd078304c155e2b079bde948986344f0dc0311",
+		"habits.json": "261830021d4bfbb1380aeca2753db32915a8cd8bc1c9ec2faf9289ce81e8714d"
 	}
 }

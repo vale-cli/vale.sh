@@ -55,10 +55,12 @@ test('the rules are agent-tools’ own, at the pinned commit', () => {
 	// Edit them in vale-cli/agent-tools and run `make voice`, never here.
 	const source = JSON.parse(readFileSync(`${DIR}/source.json`, 'utf8'));
 	assert.equal(source.ref, AGENT_TOOLS_REF, 'the pin moved: run `make voice`');
-	const hashes = Object.fromEntries(
-		habits.map((h) => [`${h.name}.yml`, createHash('sha256').update(h.yaml).digest('hex')])
-	);
-	assert.deepEqual(hashes, source.files, 'a rule differs from agent-tools: run `make voice`');
+	const sha = (text) => createHash('sha256').update(text).digest('hex');
+	const hashes = Object.fromEntries([
+		...habits.map((h) => [`${h.name}.yml`, sha(h.yaml)]),
+		['habits.json', sha(readFileSync(`${DIR}/habits.json`, 'utf8'))]
+	]);
+	assert.deepEqual(hashes, source.files, 'a file differs from agent-tools: run `make voice`');
 });
 
 test('every candidate rule has a label, and every label a rule', () => {

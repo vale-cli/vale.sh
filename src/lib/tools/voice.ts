@@ -13,6 +13,7 @@
  */
 import { strToU8, zipSync } from 'fflate';
 import type { ValeAlert } from './vale';
+import habits from './voice/habits.json' with { type: 'json' };
 
 export type MeasureId = 'ease' | 'sentence' | 'paragraph' | 'long';
 
@@ -72,47 +73,11 @@ export const MEASURES: Measure[] = [
  */
 export type Habit = { name: string; yaml: string };
 
-/** What each candidate looks for, in a reader's words. */
-export const HABITS: Record<string, { label: string; eg: string }> = {
-	Bold: { label: 'Bold text', eg: 'The cache is **always** on.' },
-	Clipped: { label: 'Clipped sentences', eg: 'A statement of four words or fewer.' },
-	Colon: { label: 'Colons in a sentence', eg: 'The answer is simple: the cache helps.' },
-	Contracted: { label: 'Contractions', eg: 'doesn’t, it’s, we’ll' },
-	Uncontracted: { label: 'Full forms', eg: 'does not, it is, we will' },
-	Ellipsis: { label: 'Ellipses', eg: 'And then the report was empty…' },
-	EmDash: { label: 'Em dashes', eg: 'The parser knows — and says so.' },
-	Emoji: { label: 'Emoji', eg: 'The release is out 🎉' },
-	Exclamation: { label: 'Exclamation marks', eg: 'It works on every site!' },
-	FirstPerson: { label: '“I” and “my”', eg: 'When I launched it…' },
-	We: { label: '“We” and “our”', eg: 'When we run it…' },
-	You: { label: '“You” and “your”', eg: 'When you run it…' },
-	Hedge: { label: 'Hedges', eg: 'might, perhaps, probably, seems' },
-	Intensifier: { label: 'Intensifiers', eg: 'very, really, simply, just' },
-	Latin: { label: 'Latin abbreviations', eg: 'e.g., i.e., etc.' },
-	SerialComma: {
-		label: 'A comma before “and” in a list',
-		eg: 'the linter, the server, and the docs'
-	},
-	NoSerialComma: {
-		label: 'No comma before “and” in a list',
-		eg: 'the linter, the server and the docs'
-	},
-	Numeral: { label: 'Small numbers as numerals', eg: 'The rule reports 3 files.' },
-	Spelled: { label: 'Small numbers in words', eg: 'The rule reports three files.' },
-	NotTail: { label: '“, not …” endings', eg: 'It was the test, not the goal.' },
-	Parenthetical: { label: 'Parentheses', eg: 'The file (JSON or YAML) is read once.' },
-	Passive: { label: 'Passive voice', eg: 'The list is built from the file.' },
-	Question: { label: 'Questions', eg: 'But what happened, exactly?' },
-	Semicolon: { label: 'Semicolons', eg: 'The parser knows; it says so.' },
-	StartsAnd: { label: 'Sentences that open with “And”', eg: 'And the report was empty.' },
-	StartsBut: { label: 'Sentences that open with “But”', eg: 'But the report was empty.' },
-	StartsSo: { label: 'Sentences that open with “So”', eg: 'So the report was empty.' },
-	ThereIs: { label: 'Sentences that open with “There is”', eg: 'There is a list of every block.' },
-	Transition: {
-		label: 'Formal transitions',
-		eg: 'However, Moreover, Furthermore, Therefore'
-	}
-};
+/**
+ * What each candidate looks for, in a reader's words, and its opposite where
+ * it has one: the skill's habits.json, copied beside the rules.
+ */
+export const HABITS: Record<string, { label: string; example: string; opposite?: string }> = habits;
 
 /** The style a piece is measured with. It is never part of what is built. */
 export const PROBE = 'Probe';
@@ -243,14 +208,9 @@ export function verdict(corpus: number, contrast: number): Verdict | null {
 }
 
 /** Habits that are each other's opposite. */
-export const OPPOSITE: Record<string, string> = {
-	Contracted: 'Uncontracted',
-	Uncontracted: 'Contracted',
-	SerialComma: 'NoSerialComma',
-	NoSerialComma: 'SerialComma',
-	Numeral: 'Spelled',
-	Spelled: 'Numeral'
-};
+export const OPPOSITE: Record<string, string> = Object.fromEntries(
+	Object.entries(HABITS).flatMap(([name, h]) => (h.opposite ? [[name, h.opposite]] : []))
+);
 
 /** The verdicts, with a ban on each habit whose opposite is required. */
 export function opposed(verdicts: Record<string, Verdict | null>): Record<string, Verdict | null> {

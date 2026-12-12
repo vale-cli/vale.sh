@@ -654,7 +654,7 @@
 															: 'text-amber-600 dark:text-amber-400'}>{row.verdict.says}</span
 													>
 												{:else}
-													{info?.eg}
+													{info?.example}
 												{/if}
 											</span>
 										</th>

@@ -1,0 +1,124 @@
+{
+	"Bold": {
+		"label": "Bold text",
+		"example": "The cache is **always** on."
+	},
+	"Clipped": {
+		"label": "Clipped sentences",
+		"example": "A statement of four words or fewer."
+	},
+	"Colon": {
+		"label": "Colons in a sentence",
+		"example": "The answer is simple: the cache helps."
+	},
+	"Contracted": {
+		"label": "Contractions",
+		"example": "doesn’t, it’s, we’ll",
+		"opposite": "Uncontracted"
+	},
+	"Ellipsis": {
+		"label": "Ellipses",
+		"example": "And then the report was empty…"
+	},
+	"EmDash": {
+		"label": "Em dashes",
+		"example": "The parser knows — and says so."
+	},
+	"Emoji": {
+		"label": "Emoji",
+		"example": "The release is out 🎉"
+	},
+	"Exclamation": {
+		"label": "Exclamation marks",
+		"example": "It works on every site!"
+	},
+	"FirstPerson": {
+		"label": "“I” and “my”",
+		"example": "When I launched it…"
+	},
+	"Hedge": {
+		"label": "Hedges",
+		"example": "might, perhaps, probably, seems"
+	},
+	"Intensifier": {
+		"label": "Intensifiers",
+		"example": "very, really, simply, just"
+	},
+	"Latin": {
+		"label": "Latin abbreviations",
+		"example": "e.g., i.e., etc."
+	},
+	"NoSerialComma": {
+		"label": "No comma before “and” in a list",
+		"example": "the linter, the server and the docs",
+		"opposite": "SerialComma"
+	},
+	"NotTail": {
+		"label": "“, not …” endings",
+		"example": "It was the test, not the goal."
+	},
+	"Numeral": {
+		"label": "Small numbers as numerals",
+		"example": "The rule reports 3 files.",
+		"opposite": "Spelled"
+	},
+	"Parenthetical": {
+		"label": "Parentheses",
+		"example": "The file (JSON or YAML) is read once."
+	},
+	"Passive": {
+		"label": "Passive voice",
+		"example": "The list is built from the file."
+	},
+	"Question": {
+		"label": "Questions",
+		"example": "But what happened, exactly?"
+	},
+	"Semicolon": {
+		"label": "Semicolons",
+		"example": "The parser knows; it says so."
+	},
+	"SerialComma": {
+		"label": "A comma before “and” in a list",
+		"example": "the linter, the server, and the docs",
+		"opposite": "NoSerialComma"
+	},
+	"Spelled": {
+		"label": "Small numbers in words",
+		"example": "The rule reports three files.",
+		"opposite": "Numeral"
+	},
+	"StartsAnd": {
+		"label": "Sentences that open with “And”",
+		"example": "And the report was empty."
+	},
+	"StartsBut": {
+		"label": "Sentences that open with “But”",
+		"example": "But the report was empty."
+	},
+	"StartsSo": {
+		"label": "Sentences that open with “So”",
+		"example": "So the report was empty."
+	},
+	"ThereIs": {
+		"label": "Sentences that open with “There is”",
+		"example": "There is a list of every block."
+	},
+	"Transition": {
+		"label": "Formal transitions",
+		"example": "However, Moreover, Furthermore, Therefore"
+	},
+	"Uncontracted": {
+		"label": "Full forms",
+		"example": "does not, it is, we will",
+		"opposite": "Contracted"
+	},
+	"We": {
+		"label": "“We” and “our”",
+		"example": "When we run it…"
+	},
+	"You": {
+		"label": "“You” and “your”",
+		"example": "When you run it…"
+	}
+}
