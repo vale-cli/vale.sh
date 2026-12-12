@@ -9,7 +9,7 @@ define build_index
 	$(CURDIR)/bin/index-media
 endef
 
-.PHONY: all build preview index media configs brand tools guides test-guides
+.PHONY: all build preview index media configs brand tools voice guides test-guides
 
 all: build
 
@@ -37,6 +37,12 @@ media:
 # latest release.
 tools:
 	node script/tools.mjs
+
+# Copy the voice builder's habit rules from the Vale plugin's voice skill, at
+# the commit in script/agent-tools-ref.mjs. AGENT_TOOLS=<checkout> reads a
+# local one instead.
+voice:
+	node script/voice.mjs
 
 # Re-read the open style guides behind /guides from their repositories, and
 # measure each one's strictness on the sample in script/guides/corpus. That

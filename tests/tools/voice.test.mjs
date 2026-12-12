@@ -1,5 +1,6 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parse } from 'yaml';
@@ -22,6 +23,7 @@ import {
 } from '../../src/lib/tools/voice.ts';
 import { example } from '../../src/lib/tools/voice-example.ts';
 import { samples } from '../../src/lib/tools/voice-samples.ts';
+import { AGENT_TOOLS_REF } from '../../script/agent-tools-ref.mjs';
 
 // The engine holds a timer open for as long as it lives; see worker.test.mjs.
 after(() => setImmediate(() => process.exit()));
@@ -47,6 +49,16 @@ const alert = (Check, Message) => ({
 	Span: [1, 1],
 	Match: '',
 	Severity: 'suggestion'
+});
+
+test('the rules are agent-tools’ own, at the pinned commit', () => {
+	// Edit them in vale-cli/agent-tools and run `make voice`, never here.
+	const source = JSON.parse(readFileSync(`${DIR}/source.json`, 'utf8'));
+	assert.equal(source.ref, AGENT_TOOLS_REF, 'the pin moved: run `make voice`');
+	const hashes = Object.fromEntries(
+		habits.map((h) => [`${h.name}.yml`, createHash('sha256').update(h.yaml).digest('hex')])
+	);
+	assert.deepEqual(hashes, source.files, 'a rule differs from agent-tools: run `make voice`');
 });
 
 test('every candidate rule has a label, and every label a rule', () => {

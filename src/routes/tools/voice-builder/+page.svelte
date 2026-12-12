@@ -43,8 +43,8 @@
 
 	let { data } = $props();
 
-	// The candidate habit rules, as files: the same ones the Vale plugin's
-	// `voice` skill mines a corpus with.
+	// The candidate habit rules, as files: the Vale plugin's own, copied by
+	// `make voice` from the `voice` skill that mines a corpus with them.
 	const habits: Habit[] = Object.entries(
 		import.meta.glob<string>('$lib/tools/voice/*.yml', {
 			query: '?raw',

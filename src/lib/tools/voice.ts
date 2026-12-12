@@ -66,7 +66,10 @@ export const MEASURES: Measure[] = [
 	}
 ];
 
-/** A candidate habit rule: its name and its YAML, as it sits in ./voice/. */
+/**
+ * A candidate habit rule: its name and its YAML, as it sits in ./voice/, a copy
+ * of the plugin's skills/voice/styles/Voice/ made by `make voice`.
+ */
 export type Habit = { name: string; yaml: string };
 
 /** What each candidate looks for, in a reader's words. */
