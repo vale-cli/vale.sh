@@ -11,6 +11,7 @@ import {
 	summary
 } from '../../src/lib/terminal-session.ts';
 import { skipped } from '../../script/terminal/skips.mjs';
+import { real } from '../../script/terminal/real.mjs';
 
 const demo = JSON.parse(readFileSync('src/lib/data/terminal.json', 'utf8'));
 
@@ -208,6 +209,32 @@ test('each other format links to its page in docs/', () => {
 });
 
 // Each check that names near misses has one in some document.
+test('a packaged rule links to its row on its package page', () => {
+	const packages = [
+		{ name: 'Commits', rules: [{ style: 'SevenRules', name: 'Period' }] },
+		{ name: 'Google', rules: [{ style: 'Google', name: 'Headings' }] }
+	];
+	assert.deepEqual(real(['SevenRules.Period', 'Google.Headings'], packages), [
+		{ id: 'SevenRules.Period', href: '/explorer/Commits#SevenRules.Period' },
+		{ id: 'Google.Headings', href: '/explorer/Google#Google.Headings' }
+	]);
+	assert.throws(() => real(['Google.Nope'], packages), /Google\.Nope/);
+});
+
+test('the packaged rules each note links to are in the library', () => {
+	const packages = JSON.parse(readFileSync('src/lib/data/packages.json', 'utf8'));
+	const links = Object.values(demo.notes).flatMap((n) => n.real);
+	assert.ok(links.length > 0);
+	for (const { id, href } of links) {
+		const [pkg] = href.slice('/explorer/'.length).split('#');
+		const rules = packages.find((p) => p.name === pkg)?.rules ?? [];
+		assert.ok(
+			rules.some((r) => `${r.style}.${r.name}` === id),
+			`${id} on ${href}`
+		);
+	}
+});
+
 test('every near miss a note names is shown somewhere', () => {
 	for (const [check, note] of Object.entries(demo.notes)) {
 		if (note.skips.length)

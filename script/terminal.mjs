@@ -20,6 +20,7 @@ import { existsSync } from 'node:fs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 import { skipped } from './terminal/skips.mjs';
+import { real } from './terminal/real.mjs';
 
 const SRC = 'script/terminal';
 const OUT = 'src/lib/data/terminal.json';
@@ -39,6 +40,9 @@ const folder = async (dir, ext) => {
 };
 
 const notes = JSON.parse(await read('notes.json'));
+// Each demo rule links to the packaged rules it stands in for.
+const packages = JSON.parse(await readFile('src/lib/data/packages.json', 'utf8'));
+for (const note of Object.values(notes)) note.real = real(note.real, packages);
 const formats = JSON.parse(await read('formats.json'));
 const outputs = JSON.parse(await read('outputs.json'));
 const rules = {};
