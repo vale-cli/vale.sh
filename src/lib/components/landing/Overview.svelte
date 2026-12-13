@@ -5,27 +5,20 @@
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import type { Stats } from '$lib/types/stats';
 	import { assistants } from '$lib/assistants';
-	import type { AdopterBand } from '$lib/types/adopter-band';
 	import InstallCommand from '$lib/components/term/InstallCommand.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
 	import { installs, platform } from '$lib/platform.svelte';
-	import BrandIcon from './BrandIcon.svelte';
+	import ValeSession from './ValeSession.svelte';
+	import { fields } from '$lib/data/fields';
 
 	let {
 		stats,
-		adopters,
-		marks
+		adopters
 	}: {
 		stats: Stats;
 		/** How many teams the adopter list holds. */
 		adopters: number;
-		/** The adopter band's marks; the hero shows the first few. */
-		marks: AdopterBand['marks'];
 	} = $props();
-
-	// One row on a wide screen. The whole band, with its receipts, is the
-	// configs section the row links to.
-	const logos = $derived(marks.slice(0, 6));
 
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 	// Three figures beside the headline. Each is a fact with a page behind it.
@@ -106,21 +99,28 @@
 		</div>
 
 		<!--
-			Who runs it, before anything else is argued. Marks only: the
-			stories and the receipts are in the configs section this opens.
+			Vale at work, as a CLI's page shows its tool: a real run over three
+			files, with each alert's reason and the scopes Vale reads. It's the
+			answer to "isn't Vale just regular expressions?"
 		-->
-		<a class="logos" href="#configs">
-			<span class="logos-title">In production at</span>
-			<span class="logos-row">
-				{#each logos as mark (mark.name)}
-					<span class="logo">
-						<BrandIcon name={mark.name} slug={mark.slug} avatar={mark.avatar} size="h-6 w-6" />
-						{mark.name}
-					</span>
+		<div class="hero-terminal">
+			<ValeSession />
+		</div>
+
+		<!--
+			The hero's footer: a guide per kind of writing, each with the
+			packages, a starting config, and the teams who run it.
+		-->
+		<nav class="hero-footer" aria-label="Guides">
+			<span class="hero-footer-title">Guides for</span>
+			<ul>
+				{#each fields as f (f.id)}
+					<li>
+						<a href="/for/{f.id}"><f.icon class="h-4 w-4" aria-hidden="true" />{f.label}</a>
+					</li>
 				{/each}
-			</span>
-			<span class="logos-more">All {adopters} <span aria-hidden="true">→</span></span>
-		</a>
+			</ul>
+		</nav>
 	</div>
 </section>
 
@@ -180,6 +180,9 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 		gap: 20px 64px;
 		align-items: start;
+	}
+	.hero-terminal {
+		margin-top: 56px;
 	}
 	.eyebrow {
 		grid-column: 1 / -1;
@@ -311,25 +314,17 @@
 		outline: 2px solid hsl(var(--ring));
 		outline-offset: 4px;
 	}
-	/*
-		A band across the foot of the hero, ruled off from the copy: a label,
-		the marks, and the count that links on.
-	*/
-	.logos {
+	/* A band ruled off from the terminal: a label, then the guides. */
+	.hero-footer {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 16px 32px;
-		margin-top: 64px;
+		margin-top: 56px;
 		padding-top: 24px;
 		border-top: 1px solid hsl(var(--border));
-		color: hsl(var(--foreground));
 	}
-	.logos:hover {
-		text-decoration: none;
-	}
-	.logos-title,
-	.logos-more {
+	.hero-footer-title {
 		font:
 			500 11px/1.6 ui-monospace,
 			monospace;
@@ -337,23 +332,26 @@
 		text-transform: uppercase;
 		color: hsl(var(--muted-foreground));
 	}
-	.logos-row {
+	.hero-footer ul {
 		display: flex;
 		flex: 1;
 		flex-wrap: wrap;
-		align-items: center;
 		justify-content: space-between;
-		gap: 14px 28px;
+		gap: 12px 24px;
 	}
-	.logo {
+	.hero-footer a {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
+		gap: 8px;
 		font-size: 14px;
 		font-weight: 500;
 		white-space: nowrap;
+		color: hsl(var(--foreground));
 	}
-	.logos:hover .logos-more {
+	.hero-footer a :global(svg) {
+		color: hsl(var(--primary));
+	}
+	.hero-footer a:hover {
 		color: hsl(var(--primary));
 	}
 	.agent-strip {
@@ -428,6 +426,17 @@
 		.hero-grid {
 			padding-block: 40px 32px;
 		}
+		.hero-terminal {
+			margin-top: 32px;
+		}
+		.hero-footer {
+			margin-top: 40px;
+		}
+		.hero-footer ul {
+			display: grid;
+			flex-basis: 100%;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 		h1 {
 			font-size: clamp(3.5rem, 12vw, 5rem);
 		}
@@ -460,12 +469,6 @@
 		}
 		.intro {
 			font-size: 16px;
-		}
-		.logos {
-			margin-top: 40px;
-		}
-		.logos-row {
-			justify-content: flex-start;
 		}
 	}
 	@media (max-width: 400px) {

@@ -10,7 +10,6 @@
 	import Integrations from '$lib/components/landing/Integrations.svelte';
 	import Browser from '$lib/components/landing/Browser.svelte';
 	import Agents from '$lib/components/landing/Agents.svelte';
-	import WritingGuides from '$lib/components/landing/WritingGuides.svelte';
 	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
 	import Quotes from '$lib/components/landing/Quotes.svelte';
 	import { MetaTags } from 'svelte-meta-tags';
@@ -77,9 +76,9 @@
 	/adopters, recognition and infrastructure on /sponsor, events and press in
 	the library, and the agent toolchain's detail on /agents.
 
-	The order is the argument. The hero says what Vale is and who runs it,
-	and the video shows it. Then the ways in: a guide per kind of writing.
-	Then the proof, in three parts: the configs teams publish, the style
+	The order is the argument. The hero says what Vale is, shows a run in a
+	terminal, and ends on the ways in: a guide per kind of writing. The
+	video shows the rest. Then the proof, in three parts: the configs teams publish, the style
 	guides those configs come from, and what the teams wrote about it. The
 	sponsor band follows the proof, since that visibility is what a
 	sponsorship buys. The product sections come after, and Getting started
@@ -88,9 +87,8 @@
 -->
 <main>
 	{#if data.engine}<AuditBanner />{/if}
-	<Overview stats={data.stats} adopters={data.band.total} marks={data.band.marks} />
+	<Overview stats={data.stats} adopters={data.band.total} />
 	<Promo />
-	<WritingGuides />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />
 	<Quotes />
