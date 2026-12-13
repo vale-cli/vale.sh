@@ -7,7 +7,13 @@ import type { ValeAlert } from '$lib/tools/vale';
 
 export type Skip = { check: string; line: number; span: [number, number]; text: string };
 
-export type Note = { label: string; detail: string; skips: string[] };
+export type Note = {
+	label: string;
+	detail: string;
+	skips: string[];
+	/** The packaged rules this demo rule stands in for, on their Explorer pages. */
+	real: { id: string; href: string }[];
+};
 
 /** A word Vale reads, and the scopes it reads it in, outermost first. */
 export type Word = { line: number; span: [number, number]; scopes: string[] };

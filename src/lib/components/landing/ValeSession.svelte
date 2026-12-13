@@ -138,6 +138,16 @@
 	>
 		<span class="font-medium {level[severity].text}">{demo.notes[check].label}.</span>
 		<span class="text-foreground/85">{demo.notes[check].detail}</span>
+		{#if demo.notes[check].real.length}
+			<span class="mt-1.5 block text-xs text-muted-foreground">
+				In a package:
+				{#each demo.notes[check].real as r, i (r.id)}{i ? ', ' : ''}<a
+						href={r.href}
+						class="font-mono text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
+						>{r.id}</a
+					>{/each}
+			</span>
+		{/if}
 	</span>
 {/snippet}
 

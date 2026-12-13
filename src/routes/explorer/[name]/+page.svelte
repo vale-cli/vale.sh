@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { MetaTags } from 'svelte-meta-tags';
+	import { page } from '$app/state';
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import ExternalLink from 'lucide-svelte/icons/external-link';
 	import Star from 'lucide-svelte/icons/star';
@@ -32,6 +33,14 @@
 				})
 			: ''
 	);
+
+	// The rule a link named, as /explorer/Microsoft#Microsoft.Headings. The
+	// hash is read in the browser: a prerendered page has none, and :target
+	// doesn't follow a link the app opens itself.
+	let linked = $state('');
+	$effect(() => {
+		linked = decodeURIComponent(page.url.hash.slice(1));
+	});
 
 	// A package's meta.json can declare the Vale version its rules need.
 	// `>=1.0.0` is the legacy "any version" idiom, so only a real floor is
@@ -379,7 +388,12 @@
 						</li>
 					{/if}
 					{#each rules as rule}
-						<li class="flex flex-col gap-1 p-4">
+						<li
+							id="{rule.style}.{rule.name}"
+							class="flex scroll-mt-28 flex-col gap-1 p-4 {linked === `${rule.style}.${rule.name}`
+								? 'bg-lime-500/15 shadow-[inset_3px_0_0_theme(colors.lime.500)]'
+								: ''}"
+						>
 							<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 								<span class="font-mono text-sm font-medium">{rule.style}.{rule.name}</span>
 								<span class="text-xs {levelClass[rule.level]}">{rule.level}</span>
