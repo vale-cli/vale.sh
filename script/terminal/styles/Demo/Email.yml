@@ -1,0 +1,5 @@
+extends: consistency
+message: "Inconsistent spelling of '%s'."
+level: warning
+either:
+  email: e-mail

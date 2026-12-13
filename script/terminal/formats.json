@@ -1,0 +1,17 @@
+[
+	{
+		"id": "md",
+		"label": "Markdown",
+		"path": "getting-started.md"
+	},
+	{
+		"id": "commit",
+		"label": "Commit",
+		"path": "COMMIT_EDITMSG"
+	},
+	{
+		"id": "rs",
+		"label": "Rust",
+		"path": "lint.rs"
+	}
+]

@@ -9,7 +9,7 @@ define build_index
 	$(CURDIR)/bin/index-media
 endef
 
-.PHONY: all build preview index media configs brand tools voice guides test-guides
+.PHONY: all build preview index media configs brand tools voice guides test-guides terminal
 
 all: build
 
@@ -37,6 +37,14 @@ media:
 # latest release.
 tools:
 	node script/tools.mjs
+
+# Run Vale over script/terminal, the files, rules and templates the home page's
+# terminal shows, and record each run in src/lib/data/terminal.json. Runs the
+# `vale` on PATH, or VALE=<path> for another. `vale sync` installs the Rust
+# grammar first; a Vale built from source fetches it from VALE_GRAMMARS_URL.
+terminal:
+	cd script/terminal && $${VALE:-vale} sync
+	node script/terminal.mjs
 
 # Copy the voice builder's habit rules from the Vale plugin's voice skill, at
 # the commit in script/agent-tools-ref.mjs. AGENT_TOOLS=<checkout> reads a

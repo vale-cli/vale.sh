@@ -1,0 +1,8 @@
+# Matches every word in the paragraph scope, so the page can show what Vale reads.
+extends: existence
+message: "paragraph"
+level: suggestion
+scope: paragraph
+nonword: true
+tokens:
+  - '[^\s`]+'

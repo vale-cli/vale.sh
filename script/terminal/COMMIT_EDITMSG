@@ -1,0 +1,9 @@
+Simply lint the docs on every pull request.
+
+In Continuous Integration (CI), `just lint`
+now runs on each push. To login to the SDK
+dashboard, open the login page: CI sends an
+e-mail when a check fails, and another email
+when it passes.
+
+Signed-off-by: Sam Jones <sam@example.com>

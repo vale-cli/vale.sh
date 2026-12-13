@@ -1,0 +1,6 @@
+extends: sequence
+message: "Use 'log in' as a verb. 'Login' is the noun."
+level: error
+tokens:
+  - tag: MD|TO
+  - pattern: login

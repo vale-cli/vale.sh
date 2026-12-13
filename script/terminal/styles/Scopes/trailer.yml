@@ -1,0 +1,8 @@
+# Matches every word in the trailer scope, so the page can show what Vale reads.
+extends: existence
+message: "trailer"
+level: suggestion
+scope: trailer
+nonword: true
+tokens:
+  - '[^\s`]+'
