@@ -372,8 +372,8 @@
 	</TermWindow>
 	<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 		Vale also reads
-		{#each others as [name, page], i (page)}<a
-				href="https://docs.vale.sh/{page}"
+		{#each others as [name, href], i (href)}<a
+				{href}
 				class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
 				>{name}</a
 			>{i < others.length - 2 ? ', ' : i === others.length - 2 ? ', and ' : '.'}{/each}

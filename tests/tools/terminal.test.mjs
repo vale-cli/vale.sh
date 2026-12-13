@@ -201,7 +201,10 @@ test('a space between words in one scope is read with them', () => {
 });
 
 test('each other format links to its page in docs/', () => {
-	for (const [name, page] of others) assert.ok(existsSync(`docs/${page}.md`), name);
+	for (const [name, href] of others) {
+		const page = href.replace('https://docs.vale.sh/', '');
+		assert.ok(existsSync(`docs/${page}.md`), name);
+	}
 });
 
 // Each check that names near misses has one in some document.

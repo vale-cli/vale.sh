@@ -41,25 +41,27 @@ export type Demo = {
 	formats: Session[];
 };
 
+const docs = (path: string) => `https://docs.vale.sh/${path}`;
+
 /** The formats the demo doesn't show, each with its page on docs.vale.sh. */
 export const others: [string, string][] = [
-	['AsciiDoc', 'formats/asciidoc'],
-	['reStructuredText', 'formats/restructuredtext'],
-	['Typst', 'formats/typst'],
-	['Jupyter', 'formats/jupyter'],
-	['MDX', 'formats/mdx'],
-	['MyST', 'formats/myst'],
-	['Markdoc', 'formats/markdoc'],
-	['Quarto', 'formats/quarto'],
-	['R Markdown', 'formats/rmarkdown'],
-	['HTML', 'formats/html'],
-	['LaTeX', 'formats/latex'],
-	['XML', 'formats/xml'],
-	['DITA', 'formats/dita'],
-	['Org', 'formats/org'],
-	['QDoc', 'formats/qdoc'],
-	['plain text', 'formats/text'],
-	['comments in other languages', 'formats/code']
+	['AsciiDoc', docs('formats/asciidoc')],
+	['reStructuredText', docs('formats/restructuredtext')],
+	['Typst', docs('formats/typst')],
+	['Jupyter', docs('formats/jupyter')],
+	['MDX', docs('formats/mdx')],
+	['MyST', docs('formats/myst')],
+	['Markdoc', docs('formats/markdoc')],
+	['Quarto', docs('formats/quarto')],
+	['R Markdown', docs('formats/rmarkdown')],
+	['HTML', docs('formats/html')],
+	['LaTeX', docs('formats/latex')],
+	['XML', docs('formats/xml')],
+	['DITA', docs('formats/dita')],
+	['Org', docs('formats/org')],
+	['QDoc', docs('formats/qdoc')],
+	['plain text', docs('formats/text')],
+	['comments in other languages', docs('formats/code')]
 ];
 
 // What a shell takes without quotes.
