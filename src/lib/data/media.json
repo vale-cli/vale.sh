@@ -699,6 +699,16 @@
 		"site": "stuar.tc"
 	},
 	{
+		"title": "Vale (for Drupal) 1.1.0: prose checks while you type",
+		"url": "https://stuar.tc/writing/vale-110-drupal-prose-checks-while-you-type-20261201",
+		"author": "Stuart Clark",
+		"year": 2026,
+		"type": "post",
+		"description": "Runs Vale's WebAssembly build in the editor's browser, so a Drupal site shows the findings its save check would give while the author is still typing in CKEditor 5, and checks each translation in its own language and the text in Canvas pages.",
+		"image": "https://stuar.tc/images/writing/vale-110-drupal-prose-checks-while-you-type-20261201/vale-ckeditor-findings.png",
+		"site": "stuar.tc"
+	},
+	{
 		"title": "Checking Text with Vale",
 		"url": "https://seasidetesting.com/2025/10/15/checking-text-with-vale/",
 		"author": "Stephan",
