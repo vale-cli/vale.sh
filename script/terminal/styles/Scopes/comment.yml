@@ -1,0 +1,8 @@
+# Matches every word in the comment scope, so the page can show what Vale reads.
+extends: existence
+message: "comment"
+level: suggestion
+scope: comment
+nonword: true
+tokens:
+  - '[^\s`]+'

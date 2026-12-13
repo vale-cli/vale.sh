@@ -39,3 +39,5 @@ src/lib/data/tools/engine.local.json
 !.github/styles/config/
 !.github/styles/Blog/
 .github/styles/config/templates/ai-tells-agent.tmpl
+# Installed by `vale sync`: see the terminal target in the Makefile.
+/script/terminal/styles/config/grammars/

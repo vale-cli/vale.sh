@@ -1,0 +1,8 @@
+# Matches every word in the code scope, so the page can show what Vale reads.
+extends: existence
+message: "code"
+level: suggestion
+scope: code
+nonword: true
+tokens:
+  - '[^\s`]+'

@@ -1,0 +1,37 @@
+{
+	"Demo.Headings": {
+		"label": "Only in headings",
+		"detail": "The rule's scope is the heading, whether Markdown writes it or a Rust doc comment does. Body text is never checked for case, and CLI is kept in capitals as an exception.",
+		"skips": []
+	},
+	"Demo.Simply": {
+		"label": "Code is skipped",
+		"detail": "Vale parses the markup, even inside a comment. The same words in inline code, a code block, or the Rust itself aren't prose, so they aren't reported.",
+		"skips": ["just", "simply"]
+	},
+	"Demo.Login": {
+		"label": "A verb, not a noun",
+		"detail": "Vale tags each word's part of speech. After “To”, login is a verb; in “the login page” it's a noun, and that's fine.",
+		"skips": ["login page"]
+	},
+	"Demo.Acronyms": {
+		"label": "Reads the whole file",
+		"detail": "CI is spelled out the first time it's used, so it passes. SDK is never defined anywhere in the file.",
+		"skips": ["CI"]
+	},
+	"Demo.Email": {
+		"label": "Compares lines",
+		"detail": "The file says e-mail first and email later. Either is fine on its own; the rule reports the second spelling.",
+		"skips": []
+	},
+	"Demo.Anchors": {
+		"label": "Reads the links",
+		"detail": "The link points at #fixing-alerts, and no heading or anchor on the page makes that id.",
+		"skips": []
+	},
+	"Git.Period": {
+		"label": "Only the subject",
+		"detail": "A TextFSM View reads the message into its subject, body, and trailers. This rule's scope is the subject, and the body is read as Markdown, so `just lint` is code.",
+		"skips": []
+	}
+}

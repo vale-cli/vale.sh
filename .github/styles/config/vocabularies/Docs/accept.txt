@@ -1,4 +1,5 @@
 adocgo
+[bB]ackreferences?
 [bB]lockquotes?
 [bB]oolean
 [cC]allouts?
@@ -11,6 +12,7 @@ Grafana
 [lL]ookarounds?
 [lL]ookbehinds?
 [oO]rg(?:'s)?
+[pP]arentheticals?
 [pP]assthroughs?
 rstgo
 [sS]hortcodes?
@@ -75,7 +77,7 @@ QDoc
 Qt(?:'s)?
 regexes
 Repology
-Reviewdog
+[rR]eviewdog
 Shima
 Snapcraft
 softwares

@@ -1,0 +1,8 @@
+# Matches every word in the heading scope, so the page can show what Vale reads.
+extends: existence
+message: "heading"
+level: suggestion
+scope: heading
+nonword: true
+tokens:
+  - '[^\s`]+'

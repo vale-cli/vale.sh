@@ -1,0 +1,14 @@
+extends: script
+message: "Nothing on this page has the id '%s'."
+level: error
+scope: raw
+script: |
+  text := import("text")
+  ids := {}
+  for a in anchors { ids[a.id] = true }
+  matches := []
+  for l in links {
+    if l.kind == "link" && text.has_prefix(l.target, "#") && !ids[text.trim_prefix(l.target, "#")] {
+      matches = append(matches, {begin: l.begin, end: l.end, args: [text.trim_prefix(l.target, "#")]})
+    }
+  }

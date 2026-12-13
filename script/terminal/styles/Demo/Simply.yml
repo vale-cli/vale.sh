@@ -1,0 +1,7 @@
+extends: existence
+message: "Drop '%s': it tells the reader this is easy."
+level: suggestion
+ignorecase: true
+tokens:
+  - simply
+  - just

@@ -1,0 +1,9 @@
+{{- /* A checklist an agent can work through, quoting what each alert matched. */ -}}
+{{- range .Files -}}
+Revise {{ .Path }}. Change only what each item names:
+{{ range .Alerts }}
+- [ ] Line {{ .Line }}, “{{ .Match }}”: {{ .Message }}
+{{- end }}
+
+Then run Vale again, until it reports nothing.
+{{ end -}}

@@ -1,0 +1,28 @@
+[
+	{
+		"id": "cli",
+		"label": "CLI",
+		"args": []
+	},
+	{
+		"id": "github",
+		"label": "GitHub",
+		"about": "Annotations a GitHub Actions run puts on each line of a pull request.",
+		"args": ["--output=templates/github.tmpl"],
+		"template": "github.tmpl"
+	},
+	{
+		"id": "agent",
+		"label": "Agent",
+		"about": "A checklist for a coding agent, quoting what each alert matched.",
+		"args": ["--output=templates/agent.tmpl"],
+		"template": "agent.tmpl"
+	},
+	{
+		"id": "markdown",
+		"label": "Markdown",
+		"about": "A table to post as a pull request comment.",
+		"args": ["--output=templates/markdown.tmpl"],
+		"template": "markdown.tmpl"
+	}
+]

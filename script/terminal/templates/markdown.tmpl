@@ -1,0 +1,11 @@
+{{- /* A table for a pull request comment. */ -}}
+{{- range .Files -}}
+### {{ .Path }}
+
+| Line | Level | Message | Rule |
+| ---- | ----- | ------- | ---- |
+{{ range .Alerts -}}
+| {{ .Line }} | {{ .Severity }} | {{ .Message }} | `{{ .Check }}` |
+{{ end }}
+{{ end -}}
+**{{ .Errors }} {{ plural "error" "errors" .Errors }}, {{ .Warnings }} {{ plural "warning" "warnings" .Warnings }}, {{ .Suggestions }} {{ plural "suggestion" "suggestions" .Suggestions }}.**

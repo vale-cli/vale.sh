@@ -1,0 +1,8 @@
+extends: conditional
+message: "Spell out '%s' the first time you use it."
+level: warning
+ignorecase: false
+first: '\b([A-Z]{2,5})\b'
+second: '(?:\b[A-Z][a-z]+ )+\(([A-Z]{2,5})\)'
+exceptions:
+  - CLI
