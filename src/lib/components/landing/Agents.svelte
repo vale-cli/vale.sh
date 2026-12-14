@@ -6,27 +6,23 @@
 	import Section from './Section.svelte';
 
 	// The landing page's summary of /agents, in the order the loop meets the
-	// pieces. The cost chip is on every row: all three need nothing but the
-	// binary, and this is the page whose promise is that Vale is free.
+	// pieces.
 	const pieces = [
 		{
 			icon: Zap,
 			title: 'Hooks',
-			cost: 'Free',
 			href: '/agents#hook',
 			body: 'Lint each file the assistant writes and each commit it makes, and hand the alerts back in the same turn.'
 		},
 		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Free',
 			href: '/agents#mcp',
 			body: 'The engine as tools, built into Vale: the assistant lints a draft with your rules, and a rule it writes is compiled and tested before you see it.'
 		},
 		{
 			icon: Sparkles,
 			title: 'Skills',
-			cost: 'Free',
 			href: '/agents#skills',
 			body: 'One-prompt onboarding, style choices, rules from your style guide, fixes, CI, and commit messages, each run through the CLI in your repository.'
 		}
@@ -85,13 +81,7 @@
 							<piece.icon class="size-4" />
 						</span>
 						<span class="min-w-0 flex-1">
-							<span class="flex flex-wrap items-center gap-2">
-								<span class="text-sm font-semibold">{piece.title}</span>
-								<span
-									class="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-									>{piece.cost}</span
-								>
-							</span>
+							<span class="block text-sm font-semibold">{piece.title}</span>
 							<span class="mt-1 block text-sm leading-6 text-muted-foreground">{piece.body}</span>
 						</span>
 						<ArrowRight

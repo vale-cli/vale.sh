@@ -7,7 +7,6 @@
 	import Promo from '$lib/components/landing/Promo.svelte';
 	import HowItWorks from '$lib/components/landing/HowItWorks.svelte';
 	import Integrations from '$lib/components/landing/Integrations.svelte';
-	import Browser from '$lib/components/landing/Browser.svelte';
 	import Agents from '$lib/components/landing/Agents.svelte';
 	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
 	import Quotes from '$lib/components/landing/Quotes.svelte';
@@ -93,7 +92,6 @@
 	<Quotes />
 	<SponsorSpotlight editorial />
 	<Integrations />
-	<Browser />
 	<Agents />
 	<HowItWorks snippets={data.snippets} />
 </main>
