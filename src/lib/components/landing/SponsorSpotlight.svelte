@@ -35,7 +35,6 @@
 	<Section
 		id="spotlight"
 		{editorial}
-		eyebrow={editorial ? 'Supporting the project' : undefined}
 		accent={editorial}
 		title={many ? 'Sponsor spotlights' : 'Sponsor spotlight'}
 		lede="These companies support Vale's future — and put it to work in their own products today."

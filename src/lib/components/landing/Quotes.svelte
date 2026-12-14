@@ -2,30 +2,38 @@
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { quotes } from '$lib/data/quotes';
 	import Section from './Section.svelte';
+	import BrandIcon from './BrandIcon.svelte';
 
 	/*
-		The first quote is set large and the rest sit under it as cards. Each
+		The first quote is set large on a green field and the rest sit under it
+		as cards, each with the company's mark. Each
 		is a link to the post it was taken from: the quote is the claim and
 		the post is the receipt, the way a mark's tooltip is in the configs.
 	*/
 	const [lead, ...rest] = quotes;
 </script>
 
-<Section editorial id="quotes" eyebrow="In their words" title="What teams write after adopting it.">
-	<figure class="border-l-2 border-lime-500 pl-6 sm:pl-8">
+<Section editorial layout="center" id="quotes" title="What teams write after adopting it.">
+	<figure class="rounded-2xl bg-primary px-6 py-8 text-primary-foreground sm:px-10 sm:py-12">
+		<BrandIcon
+			name={lead.org}
+			slug={lead.mark.slug}
+			avatar={lead.mark.avatar}
+			mono
+			size="h-7 w-7"
+		/>
 		<blockquote
-			class="max-w-4xl text-pretty text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-3xl"
+			class="mt-6 max-w-4xl text-pretty text-2xl font-medium leading-snug tracking-tight sm:text-3xl"
 		>
 			“{lead.text}”
 		</blockquote>
-		<figcaption class="mt-5 text-sm text-muted-foreground">
-			<span class="font-medium text-foreground">{lead.org}</span> · {lead.by} ·
+		<figcaption class="mt-6 text-sm opacity-80">
+			<span class="font-semibold opacity-100">{lead.org}</span> · {lead.by} ·
 			<a
 				href={lead.url}
 				target="_blank"
 				rel="noreferrer"
-				class="font-medium text-lime-600 underline-offset-4 hover:underline dark:text-lime-400"
-				>Read the post</a
+				class="font-semibold underline underline-offset-4">Read the post</a
 			>
 		</figcaption>
 	</figure>
@@ -39,7 +47,15 @@
 					rel="noreferrer"
 					class="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime-500/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
 				>
-					<span class="grow text-pretty text-base leading-7 text-foreground">“{quote.text}”</span>
+					<BrandIcon
+						name={quote.org}
+						slug={quote.mark.slug}
+						avatar={quote.mark.avatar}
+						size="h-6 w-6"
+					/>
+					<span class="mt-4 grow text-pretty text-base leading-7 text-foreground"
+						>“{quote.text}”</span
+					>
 					<span class="mt-6 flex items-center justify-between gap-3 text-sm">
 						<span>
 							<span class="block font-medium text-foreground">{quote.by}</span>

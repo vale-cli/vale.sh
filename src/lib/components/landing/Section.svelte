@@ -9,6 +9,8 @@
 		lede,
 		accent = false,
 		editorial = false,
+		tone,
+		layout = 'split',
 		children
 	}: {
 		id?: string;
@@ -21,26 +23,46 @@
 		    should carry the accent; the rest stay monochrome. */
 		accent?: boolean;
 		editorial?: boolean;
+		/** `dark` sets the band at night whatever the theme: one per page,
+		    for the section the page most wants read. */
+		tone?: 'dark';
+		/** How an editorial heading sits: title and lede side by side, the
+		    lede under the title, or both centered. Rotating them keeps the
+		    sections from reading as one template repeated. */
+		layout?: 'split' | 'stack' | 'center';
 		children: Snippet;
 	} = $props();
 </script>
 
 <!--
 	The landing page's rhythm: full-bleed band, hairline rule underneath, one
-	container width. Sections differ in their body, never in their frame.
+	container width. Sections differ in their body and their heading's
+	layout; one is dark.
 
 	`scroll-mt` clears the sticky header: without it a jump to #id puts the
 	heading underneath the bar, which reads as having landed in the wrong
 	place.
 -->
-<section {id} class="scroll-mt-20 border-b border-border/60">
+<section
+	{id}
+	class={cn(
+		'relative isolate scroll-mt-20 border-b border-border/60',
+		tone === 'dark' && 'dark bg-background text-foreground'
+	)}
+>
+	{#if tone === 'dark'}
+		<div aria-hidden="true" class="glow"></div>
+	{/if}
 	<div
 		class={cn(
-			'mx-auto max-w-6xl border-border/60 px-6 py-12 sm:py-16 lg:px-8 lg:py-20',
+			'ticks relative mx-auto max-w-6xl border-border/60 px-6 py-12 sm:py-16 lg:px-8 lg:py-20',
 			!editorial && 'lg:border-x'
 		)}
 	>
-		<div class={editorial ? 'editorial-heading' : 'mx-auto max-w-2xl text-center'}>
+		<div
+			class={editorial ? 'editorial-heading' : 'mx-auto max-w-2xl text-center'}
+			data-layout={editorial ? layout : undefined}
+		>
 			{#if eyebrow}
 				<p
 					class="text-sm font-medium leading-7 {accent
@@ -95,6 +117,48 @@
 </section>
 
 <style>
+	/*
+		Registration ticks: a small cross where the section's bottom rule
+		meets each edge of the content column. Wide screens only, where
+		the column has visible edges to mark.
+	*/
+	.ticks::before,
+	.ticks::after {
+		content: none;
+	}
+	@media (min-width: 1024px) {
+		.ticks::before,
+		.ticks::after {
+			content: '';
+			position: absolute;
+			bottom: -6px;
+			width: 11px;
+			height: 11px;
+			pointer-events: none;
+			background:
+				linear-gradient(hsl(var(--foreground) / 0.28), hsl(var(--foreground) / 0.28)) center / 1px
+					100% no-repeat,
+				linear-gradient(hsl(var(--foreground) / 0.28), hsl(var(--foreground) / 0.28)) center / 100%
+					1px no-repeat;
+		}
+		.ticks::before {
+			left: -6px;
+		}
+		.ticks::after {
+			right: -6px;
+		}
+	}
+	.glow {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background: radial-gradient(
+			ellipse 70% 55% at 70% 0%,
+			hsl(var(--primary) / 0.12),
+			transparent 70%
+		);
+	}
 	.editorial-heading {
 		display: grid;
 		gap: 12px 48px;
@@ -126,8 +190,18 @@
 		line-height: 1.8;
 		max-width: 440px;
 	}
+	.editorial-heading[data-layout='center'] {
+		justify-items: center;
+		text-align: center;
+	}
+	.editorial-heading[data-layout='center'] > :global(h2) {
+		max-width: 760px;
+	}
+	.editorial-heading[data-layout='center'] > :global(p:last-child:not(:first-child)) {
+		max-width: 560px;
+	}
 	@media (min-width: 900px) {
-		.editorial-heading {
+		.editorial-heading[data-layout='split'] {
 			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 		}
 	}

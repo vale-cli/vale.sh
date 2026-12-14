@@ -24,7 +24,5 @@ export type AdopterBand = {
 		receipt: string;
 		slug: string;
 	}[];
-	/** A count per sector, each linking to its band on /adopters. */
-	chips: { name: string; count: number; href: string }[];
 	total: number;
 };

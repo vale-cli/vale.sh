@@ -25,8 +25,9 @@
 	lede={configsLede}
 >
 	<!--
-		Four stories with a figure each, then twelve bare marks, large, named
-		beneath. The mark's tooltip is the receipt:
+		Four stories with a figure each, then twelve marks in one color on a
+		ruled grid, so the wall reads as one object. The mark's tooltip is the
+		receipt:
 		the repository and path, or the host, plus the team's own line. Nothing
 		scrolls; these are links and a moving row makes them a moving target.
 	-->
@@ -60,9 +61,11 @@
 	</ul>
 
 	<Tooltip.Provider delayDuration={150}>
-		<ul class="mt-12 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
+		<ul
+			class="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-6"
+		>
 			{#each band.marks as mark (mark.name)}
-				<li>
+				<li class="bg-background">
 					<Tooltip.Root>
 						<Tooltip.Trigger>
 							{#snippet child({ props })}
@@ -71,15 +74,17 @@
 									href={mark.url}
 									target="_blank"
 									rel="noreferrer"
-									class="group flex flex-col items-center gap-3 rounded-lg px-2 py-3 text-center transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+									class="mark group flex h-full flex-col items-center gap-3 px-2 py-6 text-center text-foreground/75 transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-500"
 								>
 									<BrandIcon
 										name={mark.name}
 										slug={mark.slug}
 										avatar={mark.avatar}
-										size="h-12 w-12"
+										mono
+										size="h-9 w-9"
 									/>
-									<span class="text-sm font-medium tracking-tight text-foreground">{mark.name}</span
+									<span class="text-xs font-medium tracking-tight text-muted-foreground"
+										>{mark.name}</span
 									>
 								</a>
 							{/snippet}
@@ -94,21 +99,6 @@
 		</ul>
 	</Tooltip.Provider>
 
-	<!-- The split by sector, each chip landing on that sector's roster. -->
-	<ul class="mt-12 flex flex-wrap gap-2" aria-label="Adopters by sector">
-		{#each band.chips as chip (chip.name)}
-			<li>
-				<a
-					href={chip.href}
-					class="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-lime-500/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
-				>
-					{chip.name}
-					<span class="font-mono text-xs">{chip.count}</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-
 	<div class="mt-8 flex {editorial ? 'justify-start' : 'justify-center'}">
 		<a
 			href="/adopters"
@@ -119,3 +109,20 @@
 		</a>
 	</div>
 </Section>
+
+<style>
+	/* An avatar is a picture, not a glyph: gray it to match the wall, and
+	   give it its color back on hover. */
+	.mark :global(img) {
+		filter: grayscale(1);
+		opacity: 0.8;
+		transition:
+			filter 0.2s,
+			opacity 0.2s;
+	}
+	.mark:hover :global(img),
+	.mark:focus-visible :global(img) {
+		filter: none;
+		opacity: 1;
+	}
+</style>
