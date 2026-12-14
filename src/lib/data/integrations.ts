@@ -39,10 +39,10 @@ export const integrationGroups: IntegrationGroup[] = [
 		note: 'Wherever the prose gets written, with diagnostics as you type.',
 		items: [
 			{
-				// Its own section, since it installs from three stores.
+				// Chrome's listing: Edge and Firefox aren't live yet.
 				name: 'Browser',
-				detail: 'Chrome, Edge, Firefox',
-				href: '/#browser',
+				detail: 'Chrome',
+				href: 'https://chromewebstore.google.com/detail/style-guide-spell-checker/kfmjcegeklidlnjoechfggipjjjahedj',
 				slug: 'browser'
 			},
 			{

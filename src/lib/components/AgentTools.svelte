@@ -9,9 +9,6 @@
 	// The summary of /agents that closes /skills. Keeping the three together
 	// is the point -- the skills alone read as "paste a URL into a chat".
 	//
-	// The free/paid split is stated on each card rather than buried in a
-	// footnote. Two of these three need no account, and that has to be obvious
-	// on a page whose whole promise is that Vale is free.
 	// The install commands and their highlighted form come from the page's
 	// load function, which is where the highlighter runs.
 	let { install, installHtml }: { install: string; installHtml: string } = $props();
@@ -20,7 +17,6 @@
 		{
 			icon: Sparkles,
 			title: 'Skills',
-			cost: 'Free',
 			body: 'One-prompt onboarding, style choices, rules from your style guide, vocabularies, fixes, CI, and commit messages. Each one runs the CLI in your repository and ends with a report.',
 			// An anchor, not a link: this renders on /skills, above the list.
 			href: '#skill-list',
@@ -30,7 +26,6 @@
 		{
 			icon: Zap,
 			title: 'Edit hook',
-			cost: 'Free',
 			body: 'Lints each prose file the moment your assistant writes it and hands back only the error-level alerts, so mistakes get fixed in the same turn they were made.',
 			href: '/agents#hook',
 			cta: 'How the hook works',
@@ -39,7 +34,6 @@
 		{
 			icon: Server,
 			title: 'MCP server',
-			cost: 'Free',
 			body: 'The engine itself, as tools an assistant can call — so a rule it writes gets compiled, tested, and costed before it reaches your repository.',
 			href: '/agents#mcp',
 			cta: 'What it can check',
@@ -64,18 +58,11 @@
 		<div class="grid gap-4 sm:grid-cols-3">
 			{#each pieces as piece (piece.title)}
 				<div class="flex flex-col rounded-xl border border-border bg-card p-6">
-					<div class="flex items-center justify-between gap-3">
-						<span
-							class="inline-flex rounded-lg bg-lime-500/10 p-2 text-lime-600 dark:text-lime-400"
-						>
-							<piece.icon class="size-5" />
-						</span>
-						<span
-							class="rounded-md bg-muted px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground"
-						>
-							{piece.cost}
-						</span>
-					</div>
+					<span
+						class="inline-flex w-fit rounded-lg bg-lime-500/10 p-2 text-lime-600 dark:text-lime-400"
+					>
+						<piece.icon class="size-5" />
+					</span>
 					<h3 class="mt-4 text-lg font-semibold">{piece.title}</h3>
 					<p class="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{piece.body}</p>
 					<a
