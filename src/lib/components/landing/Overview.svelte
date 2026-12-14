@@ -36,10 +36,23 @@
 		{ value: String(adopters), label: 'teams listed', href: '/adopters' }
 	]);
 
-	// The install command for the visitor's OS; a phone, ChromeOS, or a
-	// browser that won't say keeps Homebrew and the general note.
+	// The install command starts on the visitor's OS, and a picker switches
+	// it to any other way the installation docs give. A phone, ChromeOS, or
+	// a browser that won't say starts on Homebrew.
+	const managers = [
+		{ id: 'brew', name: 'Homebrew', command: installs.mac.command },
+		{ id: 'choco', name: 'Chocolatey', command: installs.windows.command },
+		{ id: 'snap', name: 'Snap', command: installs.linux.command },
+		{ id: 'npm', name: 'npm', command: 'npm install --save-dev @vale-cli/vale' },
+		{ id: 'pip', name: 'pip', command: 'pip install vale' },
+		{ id: 'go', name: 'Go', command: 'go install github.com/vale-cli/vale/v3/cmd/vale@latest' },
+		{ id: 'docker', name: 'Docker', command: 'docker pull jdkato/vale' }
+	];
+	const native: Record<string, string> = { mac: 'brew', windows: 'choco', linux: 'snap' };
 	const os = $derived(platform.os);
-	const current = $derived(installs[os ?? 'mac']);
+	let picked = $state<string>();
+	const chosen = $derived(picked ?? native[os ?? 'mac']);
+	const current = $derived(managers.find((m) => m.id === chosen)!);
 	let copied = $state(false);
 	async function copyInstall() {
 		try {
@@ -87,13 +100,24 @@
 					aria-label="Copy the install command: {current.command}"
 				>
 					<span class="prompt"><Prompt /></span>
-					<code><InstallCommand /></code>
+					<!-- Until a pick, the OS's command, chosen by CSS before hydration. -->
+					<code
+						>{#if picked}{current.command}{:else}<InstallCommand />{/if}</code
+					>
 					{#if copied}<Check aria-hidden="true" />{:else}<Copy aria-hidden="true" />{/if}
 					<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
 				</button>
 				<p class="hero-note">
-					{os ? `For ${current.name}` : 'macOS, Windows & Linux'} · Runs offline ·
-					<a href="https://docs.vale.sh/topics/installation">Other installs</a>
+					<label for="install-with">Install with</label>
+					<select
+						id="install-with"
+						value={chosen}
+						onchange={(e) => (picked = e.currentTarget.value)}
+					>
+						{#each managers as m (m.id)}<option value={m.id}>{m.name}</option>{/each}
+					</select>
+					· Runs offline ·
+					<a href="https://docs.vale.sh/topics/installation">All options</a>
 				</p>
 			</div>
 		</div>
@@ -287,6 +311,14 @@
 		outline: 2px solid hsl(var(--ring));
 		outline-offset: 3px;
 	}
+	.install {
+		max-width: 100%;
+	}
+	.install code {
+		min-width: 0;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
 	.install .prompt {
 		color: hsl(var(--primary));
 	}
@@ -301,6 +333,20 @@
 			11px/1.8 ui-monospace,
 			monospace;
 		color: hsl(var(--muted-foreground));
+	}
+	.hero-note select {
+		margin-left: 4px;
+		padding: 2px 4px;
+		border: 1px solid hsl(var(--border));
+		border-radius: 6px;
+		background: hsl(var(--card));
+		font: inherit;
+		color: hsl(var(--foreground));
+		cursor: pointer;
+	}
+	.hero-note select:focus-visible {
+		outline: 2px solid hsl(var(--ring));
+		outline-offset: 2px;
 	}
 	.hero-note a {
 		text-decoration: underline;

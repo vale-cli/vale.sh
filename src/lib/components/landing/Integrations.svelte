@@ -7,6 +7,7 @@
 
 <Section
 	editorial
+	layout="stack"
 	id="integrations"
 	eyebrow="One tool, every app"
 	accent

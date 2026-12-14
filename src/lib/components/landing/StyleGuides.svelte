@@ -24,6 +24,7 @@
 
 <Section
 	editorial
+	layout="stack"
 	id="style-guides"
 	eyebrow="Style guide explorer"
 	accent
@@ -46,8 +47,15 @@
 							{side.guides.length}
 							{side.guides.length === 1 ? 'guide says' : 'guides say'} write
 						</span>
+						<!-- Marked as a copy editor would: the other side's word struck,
+						     this side's set in its place. -->
+						<span class="mt-3 font-mono text-sm text-muted-foreground" aria-hidden="true">
+							<span class="line-through decoration-red-500/70 decoration-2"
+								>{explorer.split[1 - i].write}</span
+							>
+						</span>
 						<span
-							class="mt-1 text-3xl font-medium tracking-tight text-foreground underline decoration-wavy decoration-1 underline-offset-8 {i
+							class="text-3xl font-medium tracking-tight text-foreground underline decoration-wavy decoration-1 underline-offset-8 {i
 								? 'decoration-amber-500'
 								: 'decoration-lime-500'}"
 						>
