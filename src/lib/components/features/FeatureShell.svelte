@@ -26,11 +26,11 @@
 	<header class="border-b border-border">
 		<div class="mx-auto max-w-4xl px-6 pb-14 pt-10 sm:pb-16 lg:px-8">
 			<a
-				href="/#features"
+				href="/"
 				class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
 			>
 				<ArrowLeft class="h-4 w-4" />
-				Why Vale
+				Home
 			</a>
 
 			<div class="mt-8 flex items-center gap-3">

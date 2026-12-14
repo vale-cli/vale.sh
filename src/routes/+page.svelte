@@ -5,7 +5,6 @@
 	import SponsorSpotlight from '$lib/components/landing/SponsorSpotlight.svelte';
 	import AdopterConfigs from '$lib/components/landing/AdopterConfigs.svelte';
 	import Promo from '$lib/components/landing/Promo.svelte';
-	import FeatureIndex from '$lib/components/landing/FeatureIndex.svelte';
 	import HowItWorks from '$lib/components/landing/HowItWorks.svelte';
 	import Integrations from '$lib/components/landing/Integrations.svelte';
 	import Browser from '$lib/components/landing/Browser.svelte';
@@ -93,7 +92,6 @@
 	<StyleGuides explorer={data.explorer} />
 	<Quotes />
 	<SponsorSpotlight editorial />
-	<FeatureIndex />
 	<Integrations />
 	<Browser />
 	<Agents />
