@@ -42,6 +42,13 @@
 	},
 	{
 		"type": "article",
+		"title": "Drupal Vale 1.1.0 Adds Live Prose Checks and Canvas Validation",
+		"outlet": "The DropTimes",
+		"year": 2026,
+		"url": "https://www.thedroptimes.com/74384/vale-drupal-live-prose-canvas-validation"
+	},
+	{
+		"type": "article",
 		"title": "Linting-Stack für Node-Projekte: Code-Qualität, Formatierung und Prosa-Linting",
 		"outlet": "heise online",
 		"author": "David König",
@@ -91,6 +98,13 @@
 		"outlet": "Golang Weekly #488",
 		"year": 2023,
 		"url": "https://golangweekly.com/issues/488"
+	},
+	{
+		"type": "newsletter",
+		"title": "Vale (GitHub Repo)",
+		"outlet": "TLDR",
+		"year": 2023,
+		"url": "https://tldr.tech/tech/2023-09-12"
 	},
 	{
 		"type": "newsletter",

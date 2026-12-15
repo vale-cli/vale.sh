@@ -1319,6 +1319,15 @@
 		"avatar": "/users/avatars/JabRef.png"
 	},
 	{
+		"name": "Janssen Project",
+		"category": "Open source & communities",
+		"context": "Lints its Markdown docs with its own Jans style, loosened for changelogs.",
+		"url": "https://github.com/JanssenProject/jans/blob/HEAD/.vale.ini",
+		"github": "JanssenProject",
+		"repo": "github.com/JanssenProject/jans",
+		"avatar": "/users/avatars/JanssenProject.png"
+	},
+	{
 		"name": "Jenkins Templating Engine",
 		"category": "Developer tools",
 		"context": "Lints its contributor docs with Vale, with a contributing page on running it.",
@@ -1490,6 +1499,15 @@
 		"url": "https://github.com/lightbend/kalix-jvm-sdk/blob/HEAD/.vale.ini",
 		"github": "lightbend",
 		"avatar": "/users/avatars/lightbend.png"
+	},
+	{
+		"name": "Lightdash",
+		"category": "Data & observability",
+		"context": "Lints its Mintlify docs with its own Lightdash style.",
+		"url": "https://github.com/lightdash/mintlify-docs/blob/HEAD/.vale.ini",
+		"github": "lightdash",
+		"repo": "github.com/lightdash/mintlify-docs",
+		"avatar": "/users/avatars/lightdash.png"
 	},
 	{
 		"name": "Linode",
@@ -2229,11 +2247,29 @@
 		"avatar": "/users/avatars/pimoroni.png"
 	},
 	{
+		"name": "Pinecone",
+		"category": "AI & machine learning",
+		"context": "Keeps shared Vale styles for the pull requests, issues, release notes, and docs of its SDK repositories.",
+		"url": "https://github.com/pinecone-io/sdk-styleguide",
+		"github": "pinecone-io",
+		"repo": "github.com/pinecone-io/sdk-styleguide",
+		"avatar": "/users/avatars/pinecone-io.png"
+	},
+	{
 		"name": "PingCAP",
 		"category": "Data & observability",
 		"context": "Documentation for TiDB, TiKV, and PD.",
 		"url": "https://github.com/pingcap/docs/blob/master/.vale.ini",
 		"icon": "tidb"
+	},
+	{
+		"name": "PipeCD",
+		"category": "Cloud & infrastructure",
+		"context": "Lints its docs with its own PipeCD style for brand names, terms, and inclusive language.",
+		"url": "https://github.com/pipe-cd/pipecd/blob/HEAD/docs/.vale.ini",
+		"github": "pipe-cd",
+		"repo": "github.com/pipe-cd/pipecd",
+		"avatar": "/users/avatars/pipe-cd.png"
 	},
 	{
 		"name": "Platform One",
