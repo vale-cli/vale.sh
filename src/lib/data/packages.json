@@ -197,9 +197,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 3,
-      "lintMs": 29.9,
-      "times": 3.4
+      "compileMs": 1.1,
+      "lintMs": 29.4,
+      "times": 3.1
     }
   },
   {
@@ -378,7 +378,7 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 1.4,
-      "lintMs": 8.7,
+      "lintMs": 9.6,
       "times": 1
     }
   },
@@ -560,10 +560,10 @@
       "rules": 17,
       "score": 100,
       "defects": 0,
-      "upgrades": 6,
-      "compileMs": 1.2,
-      "lintMs": 27.8,
-      "times": 3.2
+      "upgrades": 1,
+      "compileMs": 0.9,
+      "lintMs": 26.6,
+      "times": 2.8
     }
   },
   {
@@ -718,9 +718,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 1,
-      "lintMs": 45.2,
-      "times": 5.2
+      "compileMs": 0.9,
+      "lintMs": 40.7,
+      "times": 4.3
     }
   },
   {
@@ -1145,9 +1145,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 5,
-      "compileMs": 7.8,
-      "lintMs": 65.4,
-      "times": 7.5
+      "compileMs": 5.7,
+      "lintMs": 53.9,
+      "times": 5.6
     }
   },
   {
@@ -1359,9 +1359,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 2.1,
-      "lintMs": 28.2,
-      "times": 3.2
+      "compileMs": 1.6,
+      "lintMs": 27.7,
+      "times": 2.9
     }
   },
   {
@@ -2055,10 +2055,10 @@
       "rules": 74,
       "score": 86,
       "defects": 10,
-      "upgrades": 35,
-      "compileMs": 6.5,
-      "lintMs": 57.5,
-      "times": 6.6
+      "upgrades": 1,
+      "compileMs": 4.8,
+      "lintMs": 53.5,
+      "times": 5.6
     }
   },
   {
@@ -2231,9 +2231,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 2.6,
-      "lintMs": 26.8,
-      "times": 3.1
+      "compileMs": 1.4,
+      "lintMs": 26.7,
+      "times": 2.8
     }
   },
   {
@@ -2389,7 +2389,7 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 0.7,
-      "lintMs": 8.7,
+      "lintMs": 9.6,
       "times": 1
     }
   },
@@ -3328,9 +3328,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 2,
-      "compileMs": 8.9,
-      "lintMs": 54.9,
-      "times": 6.3
+      "compileMs": 7.2,
+      "lintMs": 49.9,
+      "times": 5.2
     }
   },
   {
@@ -3539,9 +3539,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 2.2,
-      "lintMs": 13,
-      "times": 1.5
+      "compileMs": 1.4,
+      "lintMs": 13.8,
+      "times": 1.4
     }
   },
   {
@@ -3883,9 +3883,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 3.6,
-      "lintMs": 63.1,
-      "times": 7.2
+      "compileMs": 3.9,
+      "lintMs": 59,
+      "times": 6.2
     }
   },
   {
@@ -4057,9 +4057,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.6,
-      "lintMs": 13.9,
-      "times": 1.6
+      "compileMs": 1.7,
+      "lintMs": 14.5,
+      "times": 1.5
     }
   },
   {
@@ -4304,9 +4304,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 3.7,
-      "lintMs": 22.2,
-      "times": 2.5
+      "compileMs": 3.2,
+      "lintMs": 21.5,
+      "times": 2.2
     }
   },
   {
@@ -4591,9 +4591,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 4.5,
-      "lintMs": 157.7,
-      "times": 18
+      "compileMs": 3.3,
+      "lintMs": 141.1,
+      "times": 14.7
     }
   },
   {
@@ -5072,9 +5072,9 @@
       "score": 98,
       "defects": 1,
       "upgrades": 2,
-      "compileMs": 2.9,
-      "lintMs": 52.2,
-      "times": 6
+      "compileMs": 2.8,
+      "lintMs": 50.4,
+      "times": 5.3
     }
   },
   {
@@ -12542,9 +12542,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 97.7,
-      "lintMs": 755.7,
-      "times": 86.4
+      "compileMs": 98.9,
+      "lintMs": 1080.8,
+      "times": 112.8
     }
   },
   {
@@ -12749,8 +12749,8 @@
       "defects": 0,
       "upgrades": 1,
       "compileMs": 0.8,
-      "lintMs": 19.2,
-      "times": 2.2
+      "lintMs": 19.9,
+      "times": 2.1
     }
   },
   {
@@ -13883,9 +13883,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 13.2,
-      "lintMs": 78.5,
-      "times": 9
+      "compileMs": 9,
+      "lintMs": 76.7,
+      "times": 8
     }
   },
   {
@@ -14292,9 +14292,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.3,
-      "lintMs": 89.1,
-      "times": 10.2
+      "compileMs": 3.2,
+      "lintMs": 94.1,
+      "times": 9.8
     }
   },
   {
@@ -15364,9 +15364,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 4,
-      "compileMs": 5.7,
-      "lintMs": 21.3,
-      "times": 2.4
+      "compileMs": 6.5,
+      "lintMs": 21.2,
+      "times": 2.2
     }
   },
   {
@@ -15570,8 +15570,8 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 0.6,
-      "lintMs": 11.1,
-      "times": 1.3
+      "lintMs": 11.8,
+      "times": 1.2
     }
   },
   {
@@ -16104,9 +16104,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 5.5,
-      "lintMs": 77.3,
-      "times": 8.8
+      "compileMs": 6.5,
+      "lintMs": 81,
+      "times": 8.5
     }
   },
   {
@@ -16605,8 +16605,8 @@
       "defects": 0,
       "upgrades": 0,
       "compileMs": 7.9,
-      "lintMs": 80.9,
-      "times": 9.2
+      "lintMs": 82.8,
+      "times": 8.6
     }
   },
   {
@@ -16779,9 +16779,9 @@
       "score": 94,
       "defects": 1,
       "upgrades": 3,
-      "compileMs": 1.6,
-      "lintMs": 15.4,
-      "times": 1.8
+      "compileMs": 1.3,
+      "lintMs": 16.2,
+      "times": 1.7
     }
   },
   {
@@ -17014,9 +17014,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 4.8,
-      "lintMs": 47.6,
-      "times": 5.4
+      "compileMs": 7.4,
+      "lintMs": 49,
+      "times": 5.1
     }
   },
   {
@@ -17288,9 +17288,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 5.3,
-      "lintMs": 138.7,
-      "times": 15.9
+      "compileMs": 6,
+      "lintMs": 150.8,
+      "times": 15.7
     }
   },
   {
@@ -17436,9 +17436,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.9,
-      "lintMs": 51.7,
-      "times": 5.9
+      "compileMs": 1.1,
+      "lintMs": 54.1,
+      "times": 5.6
     }
   },
   {
@@ -17539,9 +17539,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 0.4,
-      "lintMs": 28.3,
-      "times": 3.2
+      "compileMs": 0.3,
+      "lintMs": 29.1,
+      "times": 3
     }
   },
   {
@@ -17903,9 +17903,9 @@
       "score": 86,
       "defects": 5,
       "upgrades": 1,
-      "compileMs": 10.7,
-      "lintMs": 91.2,
-      "times": 10.4
+      "compileMs": 8.4,
+      "lintMs": 91.5,
+      "times": 9.5
     }
   },
   {
@@ -18185,9 +18185,9 @@
       "rules": 28,
       "score": 100,
       "defects": 0,
-      "upgrades": 2,
-      "compileMs": 0.8,
-      "lintMs": 11.9,
+      "upgrades": 1,
+      "compileMs": 1.1,
+      "lintMs": 13.2,
       "times": 1.4
     }
   },
@@ -18379,9 +18379,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 3.2,
-      "lintMs": 29.5,
-      "times": 3.4
+      "compileMs": 3.1,
+      "lintMs": 30.1,
+      "times": 3.1
     }
   },
   {
@@ -18762,9 +18762,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 2.1,
-      "lintMs": 101.4,
-      "times": 11.6
+      "compileMs": 1.9,
+      "lintMs": 105.3,
+      "times": 11
     }
   },
   {
@@ -18837,8 +18837,8 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 1.3,
-      "lintMs": 12.2,
+      "compileMs": 0.5,
+      "lintMs": 13,
       "times": 1.4
     }
   },
@@ -20079,9 +20079,9 @@
       "score": 98,
       "defects": 3,
       "upgrades": 2,
-      "compileMs": 23.1,
-      "lintMs": 410.1,
-      "times": 46.9
+      "compileMs": 25.3,
+      "lintMs": 421.3,
+      "times": 44
     }
   },
   {
@@ -20272,9 +20272,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 41.7,
-      "lintMs": 324.3,
-      "times": 37.1
+      "compileMs": 44.1,
+      "lintMs": 327.3,
+      "times": 34.2
     }
   },
   {
@@ -20421,9 +20421,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 1.6,
-      "lintMs": 14.8,
-      "times": 1.7
+      "compileMs": 2.1,
+      "lintMs": 15.8,
+      "times": 1.6
     }
   },
   {
@@ -21532,9 +21532,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 27.9,
-      "lintMs": 157.3,
-      "times": 18
+      "compileMs": 26.4,
+      "lintMs": 157.7,
+      "times": 16.5
     }
   },
   {
@@ -21683,9 +21683,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 0,
-      "compileMs": 1.4,
-      "lintMs": 12.3,
-      "times": 1.4
+      "compileMs": 0.7,
+      "lintMs": 12.5,
+      "times": 1.3
     }
   },
   {
@@ -21795,9 +21795,9 @@
       "score": 100,
       "defects": 0,
       "upgrades": 1,
-      "compileMs": 10.7,
-      "lintMs": 28.4,
-      "times": 3.2
+      "compileMs": 9.5,
+      "lintMs": 28.9,
+      "times": 3
     }
   }
 ]
