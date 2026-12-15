@@ -221,7 +221,7 @@ Checking link targets is closer to what a format-specific tool does than to pros
 
 ### Can I enforce a reference style in AsciiDoc?
 
-Yes, with `scope: raw`, since the rule needs to see the markup itself. There are AsciiDoc-specific examples in [rohennes/vale-asciidoc](https://github.com/rohennes/vale-asciidoc).
+Yes, with `scope: raw`, since the rule needs to see the markup itself. There are AsciiDoc-specific examples in [`rohennes/vale-asciidoc`](https://github.com/rohennes/vale-asciidoc).
 
 ### How does Vale parse AsciiDoc?
 

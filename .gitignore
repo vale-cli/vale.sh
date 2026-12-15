@@ -38,6 +38,10 @@ src/lib/data/tools/engine.local.json
 .github/styles/*
 !.github/styles/config/
 !.github/styles/Blog/
-.github/styles/config/templates/ai-tells-agent.tmpl
+.github/styles/config/*
+!.github/styles/config/filters/
+!.github/styles/config/vocabularies/
+.github/styles/config/vocabularies/*
+!.github/styles/config/vocabularies/Docs/
 # Installed by `vale sync`: see the terminal target in the Makefile.
 /script/terminal/styles/config/grammars/
