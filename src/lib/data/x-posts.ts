@@ -1,5 +1,8 @@
 /**
- * What people have posted about Vale on X, for the landing page.
+ * What people have posted about Vale on X: what it did for them and how
+ * they run it. A post that only praises Vale doesn't go here; one that
+ * says what it caught, saved, or plugged into does. The first three are on
+ * the landing page and all of them are on /posts.
  *
  * Each post is copied word for word. The links inside a post are left out,
  * because the card links to the post itself, and so are whole sentences
@@ -15,6 +18,8 @@ export type Post = {
 	name: string;
 	handle: string;
 	role?: string;
+	/** Where or how they run Vale, in a few words, from the post itself. */
+	setup: string;
 	/** YYYY-MM-DD, from the post. */
 	date: string;
 	url: string;
@@ -22,10 +27,37 @@ export type Post = {
 
 export const posts: Post[] = [
 	{
+		text: 'fwiw, in previous.job we integrated proselint styles into Vale, which was awesome because we could use both those tests, and customized tests we needed for our own style guide. HOURS of time regained.',
+		name: 'esmerel',
+		handle: 'esmerel',
+		role: 'Technical writer',
+		setup: 'proselint styles + a house style',
+		date: '2021-01-04',
+		url: 'https://x.com/esmerel/status/1346164133499047936'
+	},
+	{
+		text: 'We used Vale inside CircleCI in my last product’s docs site build. Pretty snazzy. Caught lots of spelling and style errors based on default and custom rules.',
+		name: 'Connor Gilbert',
+		handle: 'connorgilbert',
+		setup: 'In CircleCI',
+		date: '2021-02-02',
+		url: 'https://x.com/connorgilbert/status/1356461863765086208'
+	},
+	{
+		text: 'Ok, so I saw this and thought, "how useful could vale.sh really be?" I installed it and tested against one small project and fixed 7 different things. Looks like Vale is pretty useful!',
+		name: 'Phil Nash',
+		handle: 'philnash',
+		role: 'Developer experience engineer, Resend',
+		setup: 'First run',
+		date: '2022-10-04',
+		url: 'https://x.com/philnash/status/1577264144234909698'
+	},
+	{
 		text: 'I use Vale to force agents to use ASD-STE100 + Google developer documentation style guide',
 		name: 'Zack Kanter',
 		handle: 'zackkanter',
 		role: 'Founder and CEO, Stedi',
+		setup: 'Style rules for agents',
 		date: '2026-08-11',
 		url: 'https://x.com/zackkanter/status/2087295673532293477'
 	},
@@ -34,6 +66,7 @@ export const posts: Post[] = [
 		name: 'Pete Lumbis',
 		handle: 'PeteCCDE',
 		role: 'Principal engineer, NVIDIA',
+		setup: 'VS Code + CI',
 		date: '2024-01-23',
 		url: 'https://x.com/PeteCCDE/status/1749812702128828559'
 	},
@@ -42,77 +75,26 @@ export const posts: Post[] = [
 		name: 'Dominik Kundel',
 		handle: 'dkundel',
 		role: 'Developer experience, OpenAI',
+		setup: 'An agent skill',
 		date: '2026-01-14',
 		url: 'https://x.com/dkundel/status/2011531333219336525'
-	},
-	{
-		text: 'Vale is like ESLint but for copy/content.',
-		name: 'Anthony Shew',
-		handle: 'anthonyshew',
-		role: 'Turborepo',
-		date: '2023-06-05',
-		url: 'https://x.com/anthonyshew/status/1665905198198591488'
-	},
-	{
-		text: 'fwiw, in previous.job we integrated proselint styles into Vale, which was awesome because we could use both those tests, and customized tests we needed for our own style guide. HOURS of time regained.',
-		name: 'esmerel',
-		handle: 'esmerel',
-		role: 'Technical writer',
-		date: '2021-01-04',
-		url: 'https://x.com/esmerel/status/1346164133499047936'
 	},
 	{
 		text: 'Shout out to Vale for being straightforward to understand - and it also comes with a GitHub action ready to go',
 		name: 'Lorna Mitchell',
 		handle: 'lornajane',
 		role: 'OpenAPI Technical Steering Committee',
+		setup: 'GitHub Action',
 		date: '2021-04-16',
 		url: 'https://x.com/lornajane/status/1383011922455433218'
-	},
-	{
-		text: 'How have I survived so long as a tech writer without a natural-language linter in my workflow?',
-		name: 'Phil Davis',
-		handle: 'rekiwi',
-		role: 'Technical writer',
-		date: '2021-10-24',
-		url: 'https://x.com/rekiwi/status/1452382051621953543'
-	},
-	{
-		text: 'Ok, so I saw this and thought, "how useful could vale.sh really be?" I installed it and tested against one small project and fixed 7 different things. Looks like Vale is pretty useful!',
-		name: 'Phil Nash',
-		handle: 'philnash',
-		role: 'Developer experience engineer, Resend',
-		date: '2022-10-04',
-		url: 'https://x.com/philnash/status/1577264144234909698'
 	},
 	{
 		text: 'In less than a day, I got past "Hello World" with Vale, saw the power with our Jekyll/MD setup, with customizations. Wow!',
 		name: 'Mike Jang',
 		handle: 'TheMikeJang',
 		role: 'Principal technical writer, F5',
+		setup: 'Jekyll + Markdown',
 		date: '2019-01-10',
 		url: 'https://x.com/TheMikeJang/status/1083607269307076608'
-	},
-	{
-		text: 'This is incredible for non-native speakers and for writers in general.',
-		name: 'gsimone',
-		handle: 'Gsimone',
-		role: 'Product engineer',
-		date: '2020-12-21',
-		url: 'https://x.com/Gsimone/status/1341031345133379587'
-	},
-	{
-		text: 'We used Vale inside CircleCI in my last product’s docs site build. Pretty snazzy. Caught lots of spelling and style errors based on default and custom rules.',
-		name: 'Connor Gilbert',
-		handle: 'connorgilbert',
-		date: '2021-02-02',
-		url: 'https://x.com/connorgilbert/status/1356461863765086208'
-	},
-	{
-		text: 'I *love* the flexibility and power of Vale. Why did it take me so long to implement this?',
-		name: 'Russell Dickenson',
-		handle: 'RJDickenson',
-		date: '2019-04-17',
-		url: 'https://x.com/RJDickenson/status/1118629577595609088'
 	}
 ];
