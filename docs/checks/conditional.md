@@ -127,7 +127,7 @@ second: '^BREAKING CHANGE: '
 in: trailer
 ```
 
-The alert is reported on the subject's `!`. The reverse, a footer that needs the `!`, is the same rule with `scope` and `in` swapped. An `in` that no View defines is an error when the rule loads.
+The alert is reported on the subject's `!`. The reverse, a footer that needs the `!`, is the same rule with [`scope`](../topics/scopes.md) and `in` swapped. An `in` that no View defines is an error when the rule loads.
 
 ## [Across a page's data](conditional.md#across-a-pages-data)
 

@@ -11,7 +11,7 @@ IgnoredPaths = vendor/**, .terraform, docs/generated/**
 BasedOnStyles = Vale
 ```
 
-`IgnoredPaths` lists globs for files and directories Vale never lints. It requires Vale v3.29.0 or later.
+`IgnoredPaths` lists [globs](../guides/globbing.md) for files and directories Vale never lints. It requires Vale v3.29.0 or later.
 
 The patterns read the way `.gitignore` patterns do:
 

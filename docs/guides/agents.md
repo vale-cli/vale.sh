@@ -2,7 +2,7 @@
 
 Use Vale with an AI assistant to check what it writes and what it reads, or have the assistant run Vale itself.
 
-An agent meets Vale in three places. The prose it writes can be checked against a voice, so a style is enforced on every draft instead of remembered. The instructions it reads, `AGENTS.md`, `CLAUDE.md`, a skill, are prose files in a repository, and can be linted like any other. And Vale itself is a tool an agent can set up and run, with the same four steps as the [Quickstart](../topics/quickstart.md).
+An agent meets Vale in three places. The prose it writes can be checked against a voice, so a style is enforced on every draft instead of remembered. The instructions it reads, `AGENTS.md`, `CLAUDE.md`, a skill, are prose files in a repository, and can be linted like any other. And Vale itself is a tool an agent can set up and run, with the same four steps as the [Quickstart](../topics/quickstart.md). To run Vale beside an AI code reviewer, see [AI review](ai-review.md).
 
 ## [What an agent writes](agents.md#what-an-agent-writes)
 

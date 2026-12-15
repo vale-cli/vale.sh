@@ -17,7 +17,7 @@ scope: 'raw & doc(pre.fenced)'
 formula: blank_after < 1 && last == 0
 ```
 
-No new kind of rule is involved. `existence`, `metric`, `consistency`, `conditional`, `occurrence`, and `script` rules all work on these scopes, and so do [actions](actions.md), comments that switch a rule off, and [parameters](styles.md#parameters).
+No new kind of rule is involved. [`existence`](../checks/existence.md), [`metric`](../checks/metric.md), [`consistency`](../checks/consistency.md), [`conditional`](../checks/conditional.md), [`occurrence`](../checks/occurrence.md), and [`script`](../checks/script.md) rules all work on these scopes, and so do [actions](actions.md), comments that switch a rule off, and [parameters](styles.md#parameters).
 
 ## [Blocks as written](markup.md#blocks-as-written)
 

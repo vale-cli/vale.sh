@@ -64,7 +64,7 @@ A `commit-msg` hook receives the path of the message file. Vale reads it on stdi
 exec vale --path=COMMIT_EDITMSG < "$1"
 ```
 
-Vale exits non-zero on an error-level alert. The commit stops, and the alerts stay on screen. Lines Git adds as commentary, and the diff `commit -v` appends, are never seen by a rule. The package's [`script/commit-msg`](https://github.com/jdkato/commits/blob/main/script/commit-msg) is that hook with two additions: messages Git writes itself, merges, reverts, and the `fixup!` and `squash!` that autosquash reads, are allowed, and on a fresh clone it runs `vale sync` once, when the `StylesPath` has no `Commits` in it.
+Vale exits non-zero on an error-level alert. The commit stops, and the alerts stay on screen. Lines Git adds as commentary, and the diff `commit -v` appends, are never seen by a rule. The package's [`script/commit-msg`](https://github.com/jdkato/commits/blob/main/script/commit-msg) is that hook with two additions: messages Git writes itself, merges, reverts, and the `fixup!` and `squash!` that autosquash reads, are allowed, and on a fresh clone it runs [`vale sync`](../keys/packages.md) once, when the [`StylesPath`](../keys/stylespath.md) has no `Commits` in it.
 
 Git keeps `.git/hooks` outside version control, so a hook copied there protects one clone. To include it in the repository, put it in a tracked directory and point `core.hooksPath` at it, once per clone:
 

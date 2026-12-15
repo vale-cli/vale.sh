@@ -46,7 +46,7 @@ The dictionary will now accept both “software” and “software’s”. Other
 
 ## Using your dictionary
 
-Put the two files in your `StylesPath`, under `config/dictionaries`:
+Put the two files in your [`StylesPath`](../keys/stylespath.md), under `config/dictionaries`:
 
 ```
 styles/

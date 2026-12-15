@@ -63,7 +63,7 @@ Read the template from the top:
 
 The `scopes` then list the values to lint. `subject` and `trailer` are linted as plain text. `body` has `type: md`, so it’s parsed as Markdown and a rule scoped to `body` sees paragraphs and inline code the way it does in a `.md` file.
 
-Wire the View to the file in `.vale.ini`. Sections match by path, so a file without an extension is fine:
+Wire the View to the file in [`.vale.ini`](../topics/.vale.ini.md). Sections match by path, so a file without an extension is fine:
 
 ```ini
 [COMMIT_EDITMSG]
@@ -145,11 +145,11 @@ Each scope’s `expr` names one of the template’s values, and Vale reports an 
 
 Consecutive lines a `List` value captures are joined into one block. Vale then reads a body as paragraphs rather than one block per line. A gap between the lines starts a new block, and so does a change of column: a block is placed by one line and one column, so every line in it has to start where its first line does. Values captured after labels of different lengths, such as a `msgid` and a `msgstr`, never share a column and so never join. A rule that needs both in one block doesn’t match anything, and Vale doesn’t report why. Capture each whole line, label included, and they align at the first column.
 
-The blank line matters here. `(.*)` matches a blank line and captures it as empty, so the block continues and the paragraph break is kept. `(.+)` doesn’t match a blank line, so the block ends and the next captured line starts another. For a body with `type: md`, `(.*)` gives one document with paragraphs, and `(.+)` gives one document per paragraph. Rules that count across a document, such as `occurrence` and `repetition`, see the difference.
+The blank line matters here. `(.*)` matches a blank line and captures it as empty, so the block continues and the paragraph break is kept. `(.+)` doesn’t match a blank line, so the block ends and the next captured line starts another. For a body with `type: md`, `(.*)` gives one document with paragraphs, and `(.+)` gives one document per paragraph. Rules that count across a document, such as [`occurrence`](../checks/occurrence.md) and [`repetition`](../checks/repetition.md), see the difference.
 
 A value the template never fills is still a scope: one empty value at the top of the file. A rule that requires text, an `occurrence` with `min`, reports there that the value is missing, and other rules don’t see any text and don’t report anything. Use this to catch a commit that’s missing a trailer or a body.
 
-A fact about one line is a value for that line. Whether the body is separated from the subject by a blank line is a fact about line two, so a `Gap` value captures it, `^${Subject} -> Gap` then `^${Gap} -> Body`, and an `existence` rule on `\A\S` scoped to `gap` reports a body that starts too soon, on the line where it does. A fact that spans two values, a `!` in the subject needing a `BREAKING CHANGE:` footer, is a [`conditional`](../checks/conditional.md) whose `in` specifies the scope that contains its consequent.
+A fact about one line is a value for that line. Whether the body is separated from the subject by a blank line is a fact about line two, so a `Gap` value captures it, `^${Subject} -> Gap` then `^${Gap} -> Body`, and an [`existence`](../checks/existence.md) rule on `\A\S` scoped to `gap` reports a body that starts too soon, on the line where it does. A fact that spans two values, a `!` in the subject needing a `BREAKING CHANGE:` footer, is a [`conditional`](../checks/conditional.md) whose `in` specifies the scope that contains its consequent.
 
 A `textfsm` View takes the file over. A file the section matches is read by the template, whatever its extension, even when it’s `.md`. Only the values a scope names are linted; the rest of the file is never seen by a rule, unless the rule’s scope is `raw`, which still reads the whole file.
 

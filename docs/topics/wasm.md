@@ -41,7 +41,7 @@ Each function returns an object. A failure is `{ error: string }`. The return va
 | `ValeSuggest(alertJSON, ini)`         | `{ suggestions: [] }` | Resolves one alert's [fix](actions.md): the replacement strings its action produces, or an empty list when it has none.                                           |
 | `ValeLintBuilt(text, format, html, ini)` | `{ result: string }` | Lints `text` from `html`, the host's own conversion of it. See [Converted formats](wasm.md#converted-formats).                                                   |
 | `ValeConverterOptions(format, ini)`   | object                | What to give the converter for `format` so its HTML is what Vale would have produced. See below.                                                                  |
-| `ValeTransform(text, format, ini)`    | `{ result: string }`  | Applies the configuration's `BlockIgnores` and `TokenIgnores` to `text` and returns what is left to lint.                                                          |
+| `ValeTransform(text, format, ini)`    | `{ result: string }`  | Applies the configuration's [`BlockIgnores`](../keys/blockignores.md) and [`TokenIgnores`](../keys/tokenignores.md) to `text` and returns what is left to lint.                                                          |
 | `ValeResolveConfig(ini)`              | `{ result: string }`  | Resolves the configuration without linting anything. See [Resolving a configuration](wasm.md#resolving-a-configuration).                                         |
 | `ValeAddFile(path, contents)`         | `{ ok: true }`        | Writes one file into the in-memory filesystem. `contents` is a string or a `Uint8Array`.                                                                           |
 | `ValeAddPackage(prefix, zipBytes)`    | `{ ok: true }`        | Extracts a ZIP archive under `prefix`, each entry at its own path.                                                                                                 |
@@ -52,9 +52,9 @@ Each function returns an object. A failure is `{ error: string }`. The return va
 
 ## [Assets](wasm.md#assets)
 
-The configuration is a string, and everything it names is resolved against an in-memory filesystem the host fills. Paths are absolute under a single root and follow the layout on disk. With a `StylesPath` of `/styles`, rules are read from `/styles/<Style>/<Rule>.yml`. Vocabularies are in `/styles/config/vocabularies/`, and dictionaries are in `/styles/config/dictionaries/`.
+The configuration is a string, and everything it names is resolved against an in-memory filesystem the host fills. Paths are absolute under a single root and follow the layout on disk. With a [`StylesPath`](../keys/stylespath.md) of `/styles`, rules are read from `/styles/<Style>/<Rule>.yml`. Vocabularies are in `/styles/config/vocabularies/`, and dictionaries are in `/styles/config/dictionaries/`.
 
-The same goes for what `vale sync` would install. A [language model](../keys/lang.md) is the files of its archive under `/styles/config/models/<lang>/`, and a [grammar](../keys/grammars.md) is its module at `/styles/config/grammars/<name>.wasm`. Vale parses a code file with the grammar when it is there and reads it by its comment delimiters when it isn't. Neither `Lang` nor `Grammars` downloads anything in the browser: the host adds the files.
+The same goes for what [`vale sync`](../keys/packages.md) would install. A [language model](../keys/lang.md) is the files of its archive under `/styles/config/models/<lang>/`, and a [grammar](../keys/grammars.md) is its module at `/styles/config/grammars/<name>.wasm`. Vale parses a code file with the grammar when it is there and reads it by its comment delimiters when it isn't. Neither `Lang` nor `Grammars` downloads anything in the browser: the host adds the files.
 
 ```js
 ValeAddFile("/styles/House/Hedging.yml", ruleYAML);
@@ -108,7 +108,7 @@ Each rule a section's styles bring is `active`, `disabled`, or `override` with t
 | HTML                                  | Yes                |                                                                                               |
 | Plain text                            | Yes                |                                                                                               |
 | YAML, JSON, TOML                      | Yes                | Through a [View](views.md).                                                                   |
-| XML                                   | With the host's converter | The browser's `XSLTProcessor` and the section's `Transform` stylesheet.                |
+| XML                                   | With the host's converter | The browser's `XSLTProcessor` and the section's [`Transform`](../keys/transform.md) stylesheet.                |
 | Typst                                 | Yes                | Read by an embedded `typst2vast`. A build without code support takes the host's HTML.               |
 | DITA                                  | With the host's converter | When the host has one: DITA-OT has no browser build.                                    |
 | Source code                           | Yes                | Comments are found by their delimiters, or parsed with a grammar the host adds. See below.    |

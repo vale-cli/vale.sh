@@ -34,7 +34,7 @@ A vocabulary belongs to the project, not to a style, so the same terms hold whic
 
 | Entry in     | Effect                                                                                                                                   |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `accept.txt` | Every `existence`, `substitution`, `repetition`, `capitalization`, `conditional`, and `spelling` rule in `BasedOnStyles` treats the term as an exception, so a third-party style stops reporting it without being edited. |
+| `accept.txt` | Every [`existence`](../checks/existence.md), [`substitution`](../checks/substitution.md), [`repetition`](../checks/repetition.md), [`capitalization`](../checks/capitalization.md), [`conditional`](../checks/conditional.md), and [`spelling`](../checks/spelling.md) rule in [`BasedOnStyles`](basedonstyles.md) treats the term as an exception, so a third-party style stops reporting it without being edited. |
 | `accept.txt` | `Vale.Spelling` accepts it.                                                                                                              |
 | `accept.txt` | `Vale.Terms` reports it written any other way, as an error, with the entry's spelling as the fix.                                        |
 | `reject.txt` | `Vale.Avoid` reports each occurrence as an error.                                                                                        |
@@ -80,7 +80,7 @@ mea culpa
 # A comment.
 ```
 
-An entry is a case-sensitive regular expression, with two allowances for how terms are written:
+An entry is a case-sensitive [regular expression](../guides/regex.md), with two allowances for how terms are written:
 
 * A period matches only a literal period unless the entry uses some other regular-expression construct, so `Node.js` accepts `Node.js` and nothing else.
 * The space in a phrase matches a line break as well, so `mea culpa` is found where a paragraph wraps between the two words.

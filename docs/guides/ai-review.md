@@ -80,7 +80,7 @@ If the reviewer reads a style guide and Vale reads a configuration, the two drif
 
 The split isn't fixed. Move a check when either of the following happens.
 
-- **The reviewer makes the same comment again and again.** If it keeps flagging _e.g._ in running text, or the old product name, the check has a pattern, and a rule makes it instant, free, and the same every time. Write it with the `rule` [skill](agents.md#skills) and prove it with `vale test`.
+- **The reviewer makes the same comment again and again.** If it keeps flagging _e.g._ in running text, or the old product name, the check has a pattern, and a rule makes it instant, free, and the same every time. Write it with the `rule` [skill](agents.md#skills) and prove it with [`vale test`](../topics/testing.md).
 - **A Vale rule keeps flagging text that's fine.** If people switch it off with comments more often than they act on it, the check needs judgment. Lower it to `suggestion`, or take it out and add it to the reviewer's instructions.
 
 ## [Using only an AI reviewer](ai-review.md#using-only-an-ai-reviewer)

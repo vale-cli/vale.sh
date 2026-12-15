@@ -94,7 +94,7 @@ author: 'John Doe'
 
 Using the example above, the generated scopes would be `text.frontmatter.title`, `text.frontmatter.description`, and `text.frontmatter.author`.
 
-A rule can then use these in its `scope:` field:
+A rule can then use these in its [`scope:`](../topics/scopes.md) field:
 
 ```yaml
 extends: capitalization

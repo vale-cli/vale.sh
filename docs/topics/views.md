@@ -22,7 +22,7 @@ BasedOnStyles = Vale, House
 View = OpenAPI
 ```
 
-Views are YAML files in the `StylesPath`'s `config/views` directory. The [`View`](../keys/view.md) key names one under a section, and the View applies to the files that section matches. Naming a View that doesn't exist is an error when the configuration loads, and a query that fails is an error that points at the section.
+Views are YAML files in the [`StylesPath`](../keys/stylespath.md)'s `config/views` directory. The [`View`](../keys/view.md) key names one under a section, and the View applies to the files that section matches. Naming a View that doesn't exist is an error when the configuration loads, and a query that fails is an error that points at the section.
 
 ## [The file](views.md#the-file)
 
@@ -57,6 +57,8 @@ scopes:
 BasedOnStyles = Vale
 View = Notebook
 ```
+
+Vale v3.21.0 and later read a notebook as a [format of its own](../formats/jupyter.md), with no View.
 
 ```json
 {
@@ -146,4 +148,4 @@ View = Commit
 
 The [Commits](../guides/commit-messages.md) package includes this View with the conventions and the hook. The [TextFSM guide](../guides/textfsm.md) walks through the template language.
 
-A rule with `scope: subject` then runs on the first line of a commit message and nowhere else. Consecutive lines a `List` value captures at the same column are joined into one value. A body is read as its paragraphs rather than one block per line. A value the template never fills is an empty scope at the top of the file, which is where an `occurrence` rule with `min` reports that it is missing. The [TextFSM guide](../guides/textfsm.md) walks through the template language, a transcript where only one side is linted, and how to see what a template captured.
+A rule with `scope: subject` then runs on the first line of a commit message and nowhere else. Consecutive lines a `List` value captures at the same column are joined into one value. A body is read as its paragraphs rather than one block per line. A value the template never fills is an empty scope at the top of the file, which is where an [`occurrence`](../checks/occurrence.md) rule with `min` reports that it is missing. The [TextFSM guide](../guides/textfsm.md) walks through the template language, a transcript where only one side is linted, and how to see what a template captured.

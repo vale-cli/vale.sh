@@ -8,13 +8,13 @@ Learn how to write an output format of your own.
 vale --output=report.tmpl docs/ > report.txt
 ```
 
-The value is read as a path first. When no file is there, it is looked up by name on the `StylesPath`, where templates live in `config/templates`.
+The value is read as a path first. When no file is there, it is looked up by name on the [`StylesPath`](../keys/stylespath.md), where templates live in `config/templates`.
 
 The exit code is the same as for any other format: `1` when an alert at the `error` level was reported, `0` otherwise, and `--no-exit` turns the first into the second.
 
 ## [Formats for continuous integration](templates.md#formats-for-continuous-integration)
 
-The [`Formats`](https://github.com/vale-cli/Formats) package holds the templates most projects need, so a project writes its own only for a format the package doesn't have. Add it to the configuration file and run `vale sync`:
+The [`Formats`](https://github.com/vale-cli/Formats) package holds the templates most projects need, so a project writes its own only for a format the package doesn't have. Add it to the configuration file's [`Packages`](../keys/packages.md) and run `vale sync`:
 
 ```ini
 StylesPath = styles

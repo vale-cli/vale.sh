@@ -434,7 +434,7 @@ The silent cases are usually one of these:
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | The hook does nothing.                    | It reports errors only. A file with warnings and no errors is silent by design.                   |
 | Vale reports nothing on a file.           | No section in `.vale.ini` matches it. See [Globbing](globbing.md).                                |
-| It worked yesterday.                      | The synced styles aren't in Git. A fresh clone has none until `vale sync` runs.                   |
+| It worked yesterday.                      | The synced styles aren't in Git. A fresh clone has none until [`vale sync`](../keys/packages.md) runs.                   |
 | It passes locally and fails in CI.        | A user-level configuration on one machine is merged in. Compare with `vale --no-global`.          |
 | Every word is a spelling error.           | A file in another language is being read as English.                                              |
 

@@ -50,7 +50,7 @@ A rule whose action yields several suggestions sees them joined: `'colour' shoul
 
 | Name                             | Description                                                                                                                          |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [`replace`](../fixes/replace.md) | One or more replacements written into the rule. `substitution` and `capitalization` fill them in from their own entries.             |
+| [`replace`](../fixes/replace.md) | One or more replacements written into the rule. [`substitution`](../checks/substitution.md) and [`capitalization`](../checks/capitalization.md) fill them in from their own entries.             |
 | [`remove`](../fixes/remove.md)   | Delete the match.                                                                                                                    |
 | [`edit`](../fixes/edit.md)       | Run the match through a pipeline of operations: rewriting, trimming, wrapping, and casing.                                           |
 | [`convert`](../fixes/convert.md) | Change the case of the match.                                                                                                        |

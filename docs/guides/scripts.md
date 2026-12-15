@@ -118,7 +118,7 @@ for b in blocks {
 }
 ```
 
-Both counts are [layout counts](../topics/markup.md#layout), so a `metric` rule reads them with no script at all.
+Both counts are [layout counts](../topics/markup.md#layout), so a [`metric`](../checks/metric.md) rule reads them with no script at all.
 
 ## [Sections](scripts.md#sections)
 
