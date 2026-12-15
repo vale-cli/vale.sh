@@ -153,6 +153,7 @@ A script reads more than `scope` when it uses one of the names below without dec
 | `comments` | For a script on `raw`: each comment on the page as `[begin, end]`, in bytes, as the page's format writes one. Requires Vale v3.32.0 or later. |
 | `directives` | For a script on `raw`: each line the page's toolchain reads and its reader doesn't, with its `kind`, `name`, `begin`, and `end`. Requires Vale v3.32.0 or later. |
 | `front_matter` | For a script on `raw`: the page's [front matter](../topics/markup.md#front-matter-and-footnotes) as `[begin, end]`, or `undefined` on a page with none. Requires Vale v3.32.0 or later. |
+| `vocab` | The accepted terms of the [vocabularies](../keys/vocabularies.md) the file reads: the top level's and those its sections add, each as written in `accept.txt`. A script's own `vocab`, declared or passed as a parameter, is used instead. Requires Vale v3.32.0 or later. |
 | `rows` | For a script on a table: one entry per row, with the fields `text`, `at` (its offset in the scope), `cells`, `pipes` (the column each pipe is shown in), and `gaps` (the spaces beside each pipe). |
 
 On a [block as written](../topics/markup.md#blocks-as-written), the block's layout counts are names too, as they are in a `metric` formula.
@@ -474,7 +475,7 @@ script: |
   }
 ```
 
-A third argument is a map of the rule's `style`, `exceptions`, `indicators`, `prefix`, and `threshold`, such as `{style: "Chicago", exceptions: ["macOS"]}`. The project's vocabulary isn't read: name each exception.
+A third argument is a map of the rule's `style`, `exceptions`, `indicators`, `prefix`, and `threshold`, such as `{style: "Chicago", exceptions: ["macOS"]}`. The project's vocabulary isn't read on its own; pass `{exceptions: vocab}` to use it.
 
 ### [Sharing work between rules](script.md#sharing-work-between-rules)
 
