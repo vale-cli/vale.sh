@@ -89,6 +89,39 @@ A line beginning with `#` and a space is a comment. `#tag` on its own is an entr
 
 An alert from `Vale.Terms` offers the entry's spelling as a [fix](../topics/actions.md) when the entry is plain text, and the terms are candidates when a `spelling` rule [suggests](../fixes/suggest.md#spellings) a correction, ahead of the dictionary's own words.
 
+## [vocab.yml](vocabularies.md#vocabyml)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+A vocabulary can also hold a `vocab.yml` (or `vocab.yaml`), alone or beside the `.txt` files. Its entries are literal unless they say otherwise, and an entry can carry options:
+
+```yaml
+affix: en_US-web          # optional: lets an entry name affix flags
+accept:
+  - Node.js               # literal: the period is not a wildcard
+  - Grafana/M             # Grafana, Grafana's
+  - CI\/CD                # a literal slash
+  - kubectl: {nosuggest: true}
+  - GitHub: {ignorecase: true}
+  - '[Oo]nboard': {regex: true}
+reject:
+  - whitelist
+```
+
+| Option       | Effect                                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `ignorecase` | Matches the term in any case, like `(?i)` in a `.txt` file.                                                    |
+| `regex`      | Reads the term as a regular expression, as a `.txt` entry is.                                                  |
+| `nosuggest`  | Accepts the term but never offers it as a spelling [suggestion](../fixes/suggest.md#spellings). For `accept` only. |
+
+In a file that sets `affix`, an entry written as `word/FLAGS` accepts or rejects every form its Hunspell [affix flags](../guides/hunspell.md) name, as in a `.dic` file. `en_US-web` is the affix file of Vale's built-in dictionary. Any other name is looked up as a `.aff` file in `<StylesPath>/config/dictionaries/`, then in `$DICPATH`. In such a file, write a literal slash as `\/`. A `regex` entry takes no flags, so a slash in it is text.
+
+Without `affix`, a slash is always text, so `CI/CD` is accepted as written.
+
+An entry maps to its options, never to another term. A replacement belongs in a [substitution](../checks/substitution.md) rule.
+
 ## [Case](vocabularies.md#case)
 
 A vocabulary holds a term to the case it is written in. With `MongoDB` in `accept.txt`, `mongoDB` and `MongoDb` are errors. Two ways to relax that:
