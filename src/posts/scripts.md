@@ -1,6 +1,6 @@
 ---
 title: 'Rules that are programs'
-description: 'Script rules in Vale v3.32.0 have a setup that runs once, patterns over tokens, the links and sections a page writes, and modules that styles share between their rules.'
+description: 'Script rules in Vale v3.32.0 have a setup that runs once, patterns over tokens, the links and sections a page writes, the project vocabulary, and modules that styles share between their rules.'
 date: '2026-12-11'
 release: 'v3.32.0'
 draft: true
@@ -9,17 +9,17 @@ motif: 'script'
 imageAlt: "A rule's setup with a two-part token pattern, and the alert it raises: write 'an' before 'hour'."
 ---
 
-The v3.32.0 release of Vale completes a significant update to `script` rules that began in v3.31.0: the ability to run a setup once, match patterns over tokens, read a page's links and sections, and share code with the rest of a style.
+The v3.32.0 release of Vale completes the update to `script` rules that began in v3.31.0: a setup that runs once, patterns over tokens, a page's links and sections, the project's vocabulary, and modules shared with the rest of a style.
 
 Until now, a script was the last resort: the extension point you used when no other could express the rule, at a cost you paid on every block of every file.
 
-In order to gain a better understanding of what has changed, we're going to write a small style called `House` and improve it throughout this article.
+To see what has changed, we're going to write a small style called `House` and improve it throughout this article.
 
 ## A rule a pattern can't write
 
 Our first rule checks the article before a word: "a hour" should be "an hour," and "an unique" should be "a unique."
 
-The problem is that the choice goes by sound, not by spelling, so a regular expression can only list the cases. A script can keep a table of the exceptions and work the rest out:
+The choice goes by sound, not by spelling, so a regular expression can only list the cases. A script can keep a table of the exceptions and work the rest out:
 
 ```yaml
 # styles/House/Article.yml
@@ -74,7 +74,7 @@ $ vale guide.md
 ✖ 3 errors, 0 warnings and 0 suggestions in 1 file.
 ```
 
-The rule works, but it repeats all of its preparation on every block: it imports a module, builds the table, and splits the text into individual words. The next rule that needs words will then split exactly the same text again.
+The rule works, but it repeats all of its preparation on every block: it imports a module and builds the table before splitting the text into words. The next rule that needs words will then split exactly the same text again.
 
 ## A module for the style
 
@@ -107,9 +107,9 @@ export {
 }
 ```
 
-A token here is a map of whatever we decide to put in it: the word in lowercase, where it begins and ends, and whether it starts with a vowel sound.
+A token here is a map of whatever we decide to put in it. Ours holds the word in lowercase and its start and end, along with a flag for a vowel sound.
 
-The two calls at the bottom are what stop the repeated work. `vale.keep` leaves a value for the rules that read the same text after this one, and `vale.kept` reads it back, so a block is split into words once however many rules ask for them.
+The calls at the bottom stop the repeated work. `vale.keep` leaves a value for the rules that read the same text after this one, and `vale.kept` reads it back, so a block is split into words once however many rules ask for them.
 
 A module that more than one style needs goes under `config/scripts` in the `StylesPath` instead (new in v3.32.0), and any rule imports it from there: `import("config/scripts/words")`.
 
@@ -143,7 +143,7 @@ script: |
 
 The loop over pairs of words is gone, and a pattern has taken its place. A pattern is a list headed by its kind: `seq` matches each of its parts in turn, `first` takes the first of its parts that matches, and `is` asks one token for the value of a field.
 
-As you can see above, the pattern has two alternatives, and each one is a sequence of two tokens: an "a" followed by a vowel sound, or an "an" followed by anything else.
+The pattern is either an "a" followed by a vowel sound or an "an" followed by anything else.
 
 `vale.finder` does the matching inside Vale and returns each match as the tokens where it starts and ends. There are patterns for optional parts, repeats, and "anything but this" (among others), and the [`script` documentation](https://docs.vale.sh/checks/script) lists all of them.
 
@@ -209,7 +209,7 @@ guide.rst:6:5:House.Definitions:Nothing uses 'dashboard'.
 
 ## Only the prose
 
-A script on `raw` sees everything on the page: its front matter, its comments, and its code. In v3.32.0, a script can also read the page's `sections`, `comments`, `directives`, and `front_matter` by name, and the `vale` module has functions for reading only the prose.
+A script on `raw` sees everything on the page, front matter and code included. In v3.32.0, a script can also read the page's `sections`, `comments`, `directives`, and `front_matter` by name, and the `vale` module has functions for reading only the prose.
 
 Our next rule reports a heading with almost nothing under it. Here is a page that has two of them, although neither one looks empty:
 
@@ -252,7 +252,7 @@ script: |
 
 `vale.mask` writes over the ranges it's given in spaces, so the result is as long as the page and a position in it means the same thing on the page. `vale.words` then splits what's left as Vale itself does.
 
-Each entry in `sections` is one heading: its `level`, its `title`, and the range of everything under it, including the headings below it (`all`).
+Each entry in `sections` is one heading, with its `level` and `title` and the range of everything under it, including the headings below it (`all`).
 
 When we run Vale on the page, both sections are reported:
 
@@ -267,6 +267,23 @@ $ vale install.md
 ```
 
 There are functions for sentences, parts of speech, and capitalization as well (`vale.sentences`, `vale.tagged`, and `vale.cased`), and `vale.regex` compiles a pattern in the syntax every other rule uses, with lookarounds and references to an earlier group.
+
+A script also reads the file's [vocabulary](https://docs.vale.sh/keys/vocabularies) as `vocab`, which holds the accepted terms of the project and of any section the file falls under. Passed to `vale.cased` as exceptions, they leave a title's terms in the case Vale.Spelling accepts:
+
+```yaml
+# styles/House/Headings.yml
+extends: script
+message: "Write '%s'."
+level: warning
+scope: heading
+script: |
+  vale := import("vale")
+  matches := []
+  c := vale.cased(scope, "$title", {exceptions: vocab})
+  if !c.ok { matches = [{begin: 0, end: len(scope), args: [c.want]}] }
+```
+
+With `kubectl` in the project's vocabulary, "Use kubectl to deploy" is reported as "Use kubectl to Deploy," and not as "Use Kubectl to Deploy."
 
 ## Testing a script
 
@@ -309,7 +326,7 @@ $ vale test
 
 ## At scale
 
-Two rules don't say much about performance, so we'll finish with an example that has hundreds of them.
+A style with a few rules doesn't say much about performance, so we'll finish with one that has hundreds.
 
 [Harper](https://github.com/vale-cli/Harper) is a Vale package that ports the linters of Harper, an open-source grammar checker, into a style of more than 800 rules. Over 200 of them are scripts, because a grammar rule is a pattern over tagged words and not over characters.
 

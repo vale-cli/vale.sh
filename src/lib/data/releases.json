@@ -1,4 +1,16 @@
 {
+	"v3.32.0": {
+		"highlights": [
+			"**[Documentation comments](https://docs.vale.sh/formats/code#documentation-comments).** A comment that its language marks as documentation adds `doc` to its scope: a Go comment above a declaration, `/**` in Java, Kotlin, JavaScript, TypeScript, and PHP, `///` in Rust, C, C++, and C#, a Python docstring, and Lua's `---`. `comment.doc` selects them in every language.",
+			"**[`vale audit`](https://docs.vale.sh/topics/cli#commands).** Vale reads a style and reports the rules a newer Vale can replace or speed up, typos in its messages, and with `--sample`, what each rule costs on a page.",
+			"**[Habit counts](https://docs.vale.sh/checks/metric#variables).** A `metric` formula counts semicolons, em dashes, parentheses, exclamations, questions, pronouns, and contractions, in prose only.",
+			"**[`vocab.yml`](https://docs.vale.sh/keys/vocabularies#vocabyml).** A vocabulary entry can name Hunspell affix flags as `word/FLAGS`, match in any case, or be accepted without ever being offered as a spelling suggestion (`nosuggest`).",
+			"**[Flagged swaps](https://docs.vale.sh/checks/substitution#affix-flags).** A `swap` value with affix flags suggests the matching form of each word it replaces: `utilize/DGS: use/DGS` turns \"utilized\" into \"used.\"",
+			"**[Modules for every style](https://docs.vale.sh/checks/script#modules-for-every-style).** A script imports modules from `config/scripts`, compiles Vale's own regular expressions, and reads the page's sections, comments, directives, and front matter, along with the file's vocabulary."
+		],
+		"packages": [],
+		"links": []
+	},
 	"v3.31.0": {
 		"highlights": [
 			"**[`vale mcp`](https://docs.vale.sh/guides/mcp).** Vale includes a Model Context Protocol server, so an assistant can lint what it wrote with your configuration and compile, run, and check a rule before saving it. The server is experimental.",

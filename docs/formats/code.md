@@ -38,6 +38,25 @@ A `.tsx` file is parsed with the TSX grammar, so a [View](../topics/views.md) ca
 
 A URL in a comment is skipped, as one in markup is. See [URLs](../topics/urls.md).
 
+## [Documentation comments](code.md#documentation-comments)
+
+{% hint style="info" %}
+Requires Vale v3.32.0 or later.
+{% endhint %}
+
+A comment that its language marks as documentation adds `doc` to its scope, so `comment.doc` selects the documentation in every language and `comment.doc.go` selects Go's alone:
+
+| Language                                  | Documentation comment                                    |
+| ----------------------------------------- | -------------------------------------------------------- |
+| Go                                        | A comment directly above a declaration or `package` clause |
+| Java, Kotlin, JavaScript, TypeScript, PHP | `/**`                                                    |
+| C, C++, Rust                              | `///`, `//!`, `/**`, and `/*!`                           |
+| C#                                        | `///` and `/**`                                          |
+| Python                                    | A docstring                                              |
+| Lua                                       | `---`                                                    |
+
+A comment after code on its line is never documentation, and a divider such as `////` or `/***` isn't either. The opener of a one-line documentation comment, such as `/** Runs the probe */`, isn't part of the text a rule reads.
+
 ## [Documentation attributes](code.md#documentation-attributes)
 
 {% hint style="info" %}

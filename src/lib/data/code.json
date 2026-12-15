@@ -2,17 +2,17 @@
     {
         "language": "C",
         "extensions": "`.c`, `.h`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`///`, `//!`, `/**` and `/*!` add `doc` (`comment.doc`)\n"
     },
     {
         "language": "C#",
         "extensions": "`.cs`, `.csx`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`///` and `/**` add `doc` (`comment.doc`)\n"
     },
     {
         "language": "C++",
         "extensions": "`.cpp`, `.cc`, `.cxx`, `.hpp`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`///`, `//!`, `/**` and `/*!` add `doc` (`comment.doc`)\n"
     },
     {
         "language": "CSS",
@@ -22,7 +22,7 @@
     {
         "language": "Go",
         "extensions": "`.go`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\none before a declaration adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "Haskell",
@@ -32,12 +32,12 @@
     {
         "language": "Java",
         "extensions": "`.java`, `.bsh`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`/**` adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "JavaScript",
         "extensions": "`.js`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`/**` adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "Julia",
@@ -52,7 +52,7 @@
     {
         "language": "Lua",
         "extensions": "`.lua`",
-        "scopes": "`--` (`text.comment.line.ext`),\n`--[[` (`text.comment.block.ext`)\n"
+        "scopes": "`--` (`text.comment.line.ext`),\n`--[[` (`text.comment.block.ext`),\n`---` adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "Perl",
@@ -62,7 +62,7 @@
     {
         "language": "PHP",
         "extensions": "`.php`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`#` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`#` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`/**` adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "PowerShell",
@@ -77,7 +77,7 @@
     {
         "language": "Python",
         "extensions": "`.py`, `.py3`, `.pyw`, `.pyi`, `rpy`",
-        "scopes": "`#` (`text.comment.line.ext`),\n`\"\"\"` (`text.comment.block.ext`)\n"
+        "scopes": "`#` (`text.comment.line.ext`),\n`\"\"\"` (`text.comment.block.ext`),\na docstring adds `doc` (`comment.doc`)\n"
     },
     {
         "language": "R",
@@ -92,7 +92,7 @@
     {
         "language": "Rust",
         "extensions": "`.rs`",
-        "scopes": "`//` (`text.comment.line.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`///`, `//!`, `/**` and `/*!` add `doc` (`comment.doc`)\n"
     },
     {
         "language": "Sass",
@@ -112,6 +112,6 @@
     {
         "language": "TypeScript",
         "extensions": "`.ts`, `.tsx`",
-        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`)\n"
+        "scopes": "`//` (`text.comment.line.ext`),\n`/*...*/` (`text.comment.line.ext`),\n`/*` (`text.comment.block.ext`),\n`/**` adds `doc` (`comment.doc`)\n"
     }
 ]
