@@ -70,7 +70,7 @@ test.md:1:13:style.Paths:Consider using 'in the config directory' instead of 'wi
 Requires Vale v3.25.0 or later.
 {% endhint %}
 
-With [`affix`](existence.md#affix-flags) set, a key written as `word/FLAGS` matches every form its flags name. The value is the replacement for all of them, as written:
+With [`affix`](existence.md#affix-flags) set, a key written as `word/FLAGS` matches every form its flags name. A value without flags is the replacement for all of them, as written:
 
 ```yaml
 extends: substitution
@@ -79,6 +79,20 @@ affix: en_US-web
 swap:
   utilize/DGS: use   # utilize, utilized, utilizes, utilizing
 ```
+
+{% hint style="info" %}
+Flagged values require Vale v3.32.0 or later.
+{% endhint %}
+
+A value with flags suggests the form that matches the one found. For each form of the key, the value's form is the one built by the same affix rule. If none is, it is the one built by any rule of the same flag, and otherwise the value's word itself:
+
+```yaml
+swap:
+  utilize/DGS: use/DGS   # utilized → used, utilizing → using
+  try/D: test/D          # tried → tested
+```
+
+The key and each `|`-separated alternative of the value may have one flagged word. A flagged value needs a flagged key. In a value, write a literal slash as `\/`.
 
 ## Multiple suggestions
 
