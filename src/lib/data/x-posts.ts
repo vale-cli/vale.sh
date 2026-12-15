@@ -91,6 +91,14 @@ export const posts: Post[] = [
 		url: 'https://x.com/TheMikeJang/status/1083607269307076608'
 	},
 	{
+		text: "I'm not sure if you author in plaintext (I write in markdown pretty much exclusively now) but I can't recommend Vale enough. I used it with Jared on Flagrant Factions to have baseline style stuff + project specific checks.",
+		name: 'Mikey Lombardi',
+		handle: 'BigFnMikey',
+		role: 'Senior content developer, Microsoft',
+		date: '2023-03-08',
+		url: 'https://x.com/BigFnMikey/status/1633637846765432836'
+	},
+	{
 		text: 'Vale is like ESLint but for copy/content.',
 		name: 'Anthony Shew',
 		handle: 'anthonyshew',
