@@ -59,7 +59,7 @@
 					<span class="mt-6 flex items-center justify-between gap-3 text-sm">
 						<span>
 							<span class="block font-medium text-foreground">{quote.by}</span>
-							<span class="block text-muted-foreground">{quote.org}</span>
+							<span class="block text-muted-foreground">{quote.org} · Blog post</span>
 						</span>
 						<ArrowRight
 							class="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"

@@ -17,7 +17,14 @@
 			.slice(0, 2)
 			.toUpperCase();
 
-	const year = (date: string) => date.slice(0, 4);
+	// The post's date as X shows it, e.g. "Aug 11, 2026".
+	const when = (date: string) =>
+		new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
+			month: 'short',
+			day: 'numeric',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
 
 	// X's mark, from Simple Icons.
 	const xMark =
@@ -67,7 +74,12 @@
 									>{p.slice(1, -1)}</em
 								>{:else}{p}{/if}{/each}
 					</blockquote>
-					<span class="mt-4 block text-xs text-muted-foreground">@{v.handle} · {year(v.date)}</span>
+					<span
+						class="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground"
+					>
+						<span>Post on X · @{v.handle} · {when(v.date)}</span>
+						<span class="transition-colors group-hover:text-foreground">View post ↗</span>
+					</span>
 				</a>
 			</li>
 		{/each}
