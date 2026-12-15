@@ -34,7 +34,7 @@ A vocabulary belongs to the project, not to a style, so the same terms hold whic
 
 | Entry in     | Effect                                                                                                                                   |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `accept.txt` | Every rule in `BasedOnStyles` treats the term as an exception, so a third-party style stops reporting it without being edited.           |
+| `accept.txt` | Every `existence`, `substitution`, `repetition`, `capitalization`, `conditional`, and `spelling` rule in `BasedOnStyles` treats the term as an exception, so a third-party style stops reporting it without being edited. |
 | `accept.txt` | `Vale.Spelling` accepts it.                                                                                                              |
 | `accept.txt` | `Vale.Terms` reports it written any other way, as an error, with the entry's spelling as the fix.                                        |
 | `reject.txt` | `Vale.Avoid` reports each occurrence as an error.                                                                                        |
@@ -120,21 +120,21 @@ A [dictionary](../checks/spelling.md#dictionaries) and a vocabulary answer diffe
 | Answers | Is this a word? | How do we write it here? |
 | Case | Permissive: a lower-case entry also accepts its capitalized and all-caps forms. | Exact: `Vale.Terms` reports any other case, with a fix. |
 | Rejects terms | No | Yes, with `Vale.Avoid` |
-| Read by | `spelling` rules | Every rule in `BasedOnStyles`, as exceptions |
+| Read by | `spelling` rules | `existence`, `substitution`, `repetition`, `capitalization`, `conditional`, and `spelling` rules, as exceptions |
 | Maintained by | Vale, or the dictionary's publisher | Your project |
 
 Put ordinary words, including technical ones like `failover` or `namespace`, in a dictionary or let the built-in one cover them. Put names and terms with a required spelling, like `PostgreSQL` or your product's name, in a vocabulary. A vocabulary accepts them and enforces their case, and its alerts include the fix.
 
 ## [Ignore files](vocabularies.md#ignore-files)
 
-An [ignore file](../checks/spelling.md#ignore-files) is a word list one `spelling` rule reads. A vocabulary reaches every rule, takes regular expressions, and has rules of its own. So the two serve different people:
+An [ignore file](../checks/spelling.md#ignore-files) is a word list one `spelling` rule reads. A vocabulary reaches every rule that takes exceptions, takes regular expressions, and has rules of its own. So the two serve different people:
 
 * **A style's author** ships a `spelling` rule with its own ignore files, for the words the style's subject needs.
 * **A style's user** keeps a vocabulary, and needs no ignore files.
 
 ## [A rule that reads past the vocabulary](vocabularies.md#a-rule-that-reads-past-the-vocabulary)
 
-An accepted term is an exception for every rule. A rule that has to match one anyway sets `vocab: false`:
+An accepted term is an exception for every rule that reads the vocabulary. A rule that has to match one anyway sets `vocab: false`:
 
 ```yaml
 extends: existence
