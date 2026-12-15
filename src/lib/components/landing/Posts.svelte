@@ -7,7 +7,8 @@
 	/*
 		After the teams' own posts in Quotes, three posts from people who run
 		Vale, in one row: each says what it caught, saved, or plugged into.
-		The rest are on /posts, so the landing page never becomes a wall.
+		The rest, praise included, are on /posts, so the landing page never
+		becomes a wall.
 	*/
 	const lead = posts.slice(0, 3);
 </script>

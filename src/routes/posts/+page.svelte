@@ -9,16 +9,16 @@
 		The teams' longer write-ups are in the library.
 	*/
 	const description =
-		'Posts on X from writers and engineers who run Vale: where they run it and what it caught, word for word, each linked to the original.';
+		'Posts on X from writers and engineers who run Vale, word for word, each linked to the original.';
 </script>
 
 <MetaTags
-	title="What it did for them — Vale"
+	title="What people say — Vale"
 	{description}
 	canonical="https://vale.sh/posts"
 	openGraph={{
 		url: 'https://vale.sh/posts',
-		title: 'What it did for them',
+		title: 'What people say about Vale',
 		description,
 		images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: 'The Vale logo' }]
 	}}
@@ -29,11 +29,11 @@
 		<div class="mx-auto max-w-5xl px-6 lg:px-8">
 			<h1 class="text-base/7 font-semibold text-lime-600 dark:text-lime-400">Posts</h1>
 			<p class="mt-2 max-w-2xl text-pretty text-4xl font-semibold tracking-tight sm:text-5xl">
-				What it did for them.
+				What people say.
 			</p>
 			<p class="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-				Writers and engineers on X, word for word: where they run Vale and what it caught. Teams'
-				longer write-ups are in the
+				Writers and engineers on X, word for word: where they run Vale, what it caught, and what
+				they think of it. Teams' longer write-ups are in the
 				<a
 					href="/library"
 					class="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
