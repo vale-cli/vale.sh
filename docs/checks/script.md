@@ -2,8 +2,8 @@
 
 Learn about the script extension point.
 
-{% hint style="warning" %}
-When using `script`-based rules, you're limited to the standard Go [regex syntax](https://pkg.go.dev/regexp/syntax).
+{% hint style="info" %}
+The `text` module's functions take the standard Go [regex syntax](https://pkg.go.dev/regexp/syntax). For lookarounds and backreferences, use [`vale.regex`](script.md#regular-expressions), which takes the syntax every other rule has (Vale v3.32.0 or later).
 {% endhint %}
 
 | Name     | Type     | Description                                            |
