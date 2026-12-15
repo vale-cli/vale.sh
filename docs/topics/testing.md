@@ -103,7 +103,7 @@ A case is read as Markdown unless its `format` names another extension, and it's
 
 ### [Views](testing.md#views)
 
-A rule scoped to one of a View's pieces, such as `subject`, sees nothing in an isolated case, since an isolated case loads nothing from the project, including its Views. `view` names the View to read `input` through, from `config/views` on the `StylesPath`:
+A rule scoped to one of a View's pieces, such as `subject`, sees nothing in an isolated case, since an isolated case loads nothing from the project, including its Views. `view` names the View to read `input` through, from `config/views` on the [`StylesPath`](../keys/stylespath.md):
 
 ```yaml
 # styles/House/SubjectPeriod.yml
@@ -128,9 +128,9 @@ tests:
 
 ## [Isolated and project cases](testing.md#isolated-and-project-cases)
 
-An **isolated** case runs one rule and nothing else: not the rest of its style, and not your `.vale.ini`. It reports at every level, so it says exactly what the rule matches. A case under a rule's `tests` is isolated to that rule, and a `.test.yml` case is isolated when it specifies a `rule`.
+An **isolated** case runs one rule and nothing else: not the rest of its style, and not your [`.vale.ini`](.vale.ini.md). It reports at every level, so it says exactly what the rule matches. A case under a rule's `tests` is isolated to that rule, and a `.test.yml` case is isolated when it specifies a `rule`.
 
-A **project** case, a `.test.yml` case with no `rule`, is linted by the configuration a `vale` run in that directory would use: its sections, scopes, `MinAlertLevel`, and every style it enables. It tells you whether the rule applies to real documents. Its `format` has to be one your configuration covers, or nothing is linted.
+A **project** case, a `.test.yml` case with no `rule`, is linted by the configuration a `vale` run in that directory would use: its sections, scopes, [`MinAlertLevel`](../keys/minalertlevel.md), and every style it enables. It tells you whether the rule applies to real documents. Its `format` has to be one your configuration covers, or nothing is linted.
 
 What `.vale.ini` sets doesn't reach an isolated case. That includes [`TokenIgnores`](../keys/tokenignores.md) and [`BlockIgnores`](../keys/blockignores.md), so text the project skips is still matched there. To test a rule together with the project's ignores, write a project case.
 

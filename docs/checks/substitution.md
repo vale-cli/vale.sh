@@ -44,7 +44,7 @@ A space between words in a key matches a line break too, so a phrase is found ho
 
 ## Regex keys
 
-The keys may also be regular expressions:
+The keys may also be [regular expressions](../guides/regex.md):
 
 ```yaml
 swap:

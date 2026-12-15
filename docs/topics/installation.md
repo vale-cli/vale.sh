@@ -4,7 +4,7 @@ Get started with Vale in just a few minutes.
 
 ## [Pick your platform](installation.md#pick-your-platform)
 
-The recommended approach on every platform is a package manager: it puts `vale` on your `$PATH` and keeps you up to date with new releases.
+The recommended approach on every platform is a package manager: it puts `vale` on your `$PATH` and keeps you up to date with new releases. To run Vale in a browser or Node instead, see [WebAssembly](wasm.md).
 
 {% tabs %}
 {% tab title="macOS" %}
@@ -132,7 +132,7 @@ Vale is available on Docker Hub at [jdkato/vale](https://hub.docker.com/r/jdkato
 $ docker pull jdkato/vale
 ```
 
-To run, Vale needs a `.vale.ini` config file, a `StylesPath` directory (specified in the config file), and a document or directory to lint.
+To run, Vale needs a [`.vale.ini`](.vale.ini.md) config file, a [`StylesPath`](../keys/stylespath.md) directory (specified in the config file), and a document or directory to lint.
 
 Here's an example of calling Vale with locally-defined components (assuming `$(pwd)/fixtures/styles/demo` contains a config file):
 

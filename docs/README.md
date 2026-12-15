@@ -20,7 +20,7 @@ Understanding the difference is particularly important because Vale doesn’t of
 
 ## [Your style, our editor](./#your-style-our-editor)
 
-One of Vale’s most important features is its ability to support external styles through its extension system, which only requires some familiarity with the YAML file format (and, optionally, regular expressions).
+One of Vale’s most important features is its ability to support external styles through its extension system, which only requires some familiarity with the YAML file format (and, optionally, [regular expressions](guides/regex.md)).
 
 ![Most writing software runs one fixed set of checks to produce one result. Vale runs extension points, and each style produces its own result.](.gitbook/assets/output.svg)
 

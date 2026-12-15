@@ -26,7 +26,7 @@ This allows you to, for example, show all alerts in your editor while only runni
 
 ## [Editing](minalertlevel.md#editing)
 
-You can edit the severity of a rule by modifying its `level` in your local `.vale.ini` file:
+You can edit the severity of a rule by modifying its `level` in your local [`.vale.ini`](../topics/.vale.ini.md) file:
 
 ```ini
 [*.md]

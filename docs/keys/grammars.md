@@ -61,6 +61,6 @@ A `tree-sitter` [View](../topics/views.md) needs its grammar, since its queries 
 On a machine that can't access GitHub, use these environment variables:
 
 * `VALE_GRAMMARS_URL` points `vale sync` at a mirror: a URL serving the release's `grammar-<name>.zip` archives, or a directory holding them. An archive is also an ordinary [package](packages.md), so a path to one in `Packages` installs it too.
-* `VALE_GRAMMARS_PATH` names a directory of `<name>.wasm` modules that Vale reads when the `StylesPath` has none, with no sync at all.
+* `VALE_GRAMMARS_PATH` names a directory of `<name>.wasm` modules that Vale reads when the [`StylesPath`](stylespath.md) has none, with no sync at all.
 
 A grammar is compiled to native code the first time a machine runs it and the result kept in the user's cache directory, so only the first run pays for that.

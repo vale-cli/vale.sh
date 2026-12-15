@@ -90,6 +90,6 @@ Some converters render a bare URL as a link whose text is the URL, marked with a
 <a href="https://example.com" class="bare">https://example.com</a>
 ```
 
-Vale skips it already, since the text is the URL. If a converter marks a URL some other way, [`IgnoredClasses`](../keys/ignoredclasses.md) skips the content of any element with that class, and [`TokenIgnores`](../keys/tokenignores.md) skips anything a regular expression can describe.
+Vale skips it already, since the text is the URL. If a converter marks a URL some other way, [`IgnoredClasses`](../keys/ignoredclasses.md) skips the content of any element with that class, and [`TokenIgnores`](../keys/tokenignores.md) skips anything a [regular expression](../guides/regex.md) can describe.
 
-If Vale reports text inside a URL with none of that involved, that is a bug: open an issue with the file and your `.vale.ini`.
+If Vale reports text inside a URL with none of that involved, that is a bug: open an issue with the file and your [`.vale.ini`](.vale.ini.md).

@@ -35,7 +35,7 @@ Because every operation takes a fixed number of arguments, the same pipeline wri
 
 ## [The token's groups](edit.md#the-tokens-groups)
 
-An argument can refer to what the rule matched. `$0` is the whole match, and `$1`, `$2`, and so on are the capture groups of the token that matched, in that token's own numbering. An `existence` rule can therefore reorder or reuse its match without a `regex` step that matches it again:
+An argument can refer to what the rule matched. `$0` is the whole match, and `$1`, `$2`, and so on are the capture groups of the token that matched, in that token's own numbering. An [`existence`](../checks/existence.md) rule can therefore reorder or reuse its match without a `regex` step that matches it again:
 
 ```yaml
 extends: existence
@@ -268,7 +268,7 @@ Each takes no arguments.
 
 `capitalize` and `uncapitalize` touch only the first letter, which is what you need for a rule about how a list item or a sentence starts.
 
-`title` follows AP style, and `sentence` keeps only the first word capitalized. They don't use the rule's own vocabulary. For a fix that respects a `capitalization` rule's exceptions, use that rule's own `replace` action.
+`title` follows AP style, and `sentence` keeps only the first word capitalized. They don't use the rule's own vocabulary. For a fix that respects a [`capitalization`](../checks/capitalization.md) rule's exceptions, use that rule's own `replace` action.
 
 ```yaml
 extends: existence

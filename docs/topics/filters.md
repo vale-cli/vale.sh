@@ -26,7 +26,7 @@ A filter is an [expression](https://expr-lang.org/docs/language-definition), eva
 | `.Description` | `string`   | `.Description != ""`                       |
 | `.Link`        | `string`   | `.Link startsWith "https://developers."`   |
 
-`.Scope` is a list because a rule may name several, so membership is the test. Expressions combine with `and`, `or`, and `not`, and the [operators](https://expr-lang.org/docs/language-definition#operators) include `matches` for a regular expression:
+`.Scope` is a list because a rule may name several, so membership is the test. Expressions combine with `and`, `or`, and `not`, and the [operators](https://expr-lang.org/docs/language-definition#operators) include `matches` for a [regular expression](../guides/regex.md):
 
 ```sh
 # Every rule from one style, at any level.
@@ -43,7 +43,7 @@ A [conditional section](.vale.ini.md#conditional-sections) in `.vale.ini` is wri
 
 ## [Saving a filter](filters.md#saving-a-filter)
 
-A filter that is typed twice belongs in a file. `--filter` accepts a path, or the name of a file in the `StylesPath`'s `config/filters` directory:
+A filter that is typed twice belongs in a file. `--filter` accepts a path, or the name of a file in the [`StylesPath`](../keys/stylespath.md)'s `config/filters` directory:
 
 ```sh
 vale --filter=headings.expr docs/

@@ -123,7 +123,7 @@ BlockIgnores = (?s) *(\.\. math::)
 
 ### Why doesn't `occurrence` count across the whole document?
 
-`occurrence` counts within each block that the scope matches. With `scope: heading`, this checks whether the token appears twice *in a single heading*:
+[`occurrence`](../checks/occurrence.md) counts within each block that the scope matches. With `scope: heading`, this checks whether the token appears twice *in a single heading*:
 
 ```yaml
 extends: occurrence
@@ -233,7 +233,7 @@ The user-level file is `%LOCALAPPDATA%\vale\.vale.ini`, and `vale ls-dirs` print
 
 ### How does Vale split text into tokens?
 
-It depends on the rule's `extends` value and its `scope`. The matching process for `existence` is described on its [reference page](../checks/existence.md), and by default a rule sees text with markup syntax removed.
+It depends on the rule's `extends` value and its [`scope`](../topics/scopes.md). The matching process for `existence` is described on its [reference page](../checks/existence.md), and by default a rule sees text with markup syntax removed.
 
 ## Writing rules
 
@@ -449,7 +449,7 @@ Make the vocabulary entry case-sensitive:
 
 ### Why doesn't my `accept.txt` entry work?
 
-Entries are regular expressions, so a pattern that looks right may not match anything. `[dD]eserializer(s)` requires a literal `s`. You probably want `[dD]eserializers?`.
+Entries are [regular expressions](regex.md), so a pattern that looks right may not match anything. `[dD]eserializer(s)` requires a literal `s`. You probably want `[dD]eserializers?`.
 
 ### Why does adding a word to `accept.txt` stop my other rules from flagging it?
 

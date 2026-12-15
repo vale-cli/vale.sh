@@ -18,7 +18,7 @@ The server runs on your machine, in your project, over stdio:
 vale mcp
 ```
 
-It reads the `.vale.ini` found from the directory it is started in and that configuration's `StylesPath`. There is no account, and files outside the project are refused.
+It reads the [`.vale.ini`](../topics/.vale.ini.md) found from the directory it is started in and that configuration's [`StylesPath`](../keys/stylespath.md). There is no account, and files outside the project are refused.
 
 In Claude Code, from the project:
 
@@ -115,9 +115,9 @@ Examples check a rule against the cases its author thought of. `stress_rule` bui
 `audit_style` also reads a style for work Vale has since taken over. Each finding names the replacement, links to its documentation, and gives the release it arrived in as `since`:
 
 * A script that splits the scope into lines, strips comments, or finds front matter, sentences, or headings itself.
-* A script that measures line length or reads list numbers, which a `metric` rule now does from a block's [layout](../topics/markup.md#layout).
+* A script that measures line length or reads list numbers, which a [`metric`](../checks/metric.md) rule now does from a block's [layout](../topics/markup.md#layout).
 * Scripts that repeat each other, which a module holds once.
-* A script that spends time it no longer has to: tables and functions rebuilt on every block that `setup` builds once, patterns compiled again inside two loops that `vale.regex` compiles once, and several rules splitting the same block that `vale.keep` splits once.
+* A script that spends time it no longer has to: tables and functions rebuilt on every block that `setup` builds once, patterns compiled again inside two loops that [`vale.regex`](../checks/script.md#regular-expressions) compiles once, and several rules splitting the same block that `vale.keep` splits once.
 * A template that counts its own alerts.
 * Rules with no [test case](../topics/testing.md).
 

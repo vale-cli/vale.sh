@@ -156,7 +156,7 @@ A script reads more than `scope` when it uses one of the names below without dec
 | `vocab` | The accepted terms of the [vocabularies](../keys/vocabularies.md) the file reads: the top level's and those its sections add, each as written in `accept.txt`. A script's own `vocab`, declared or passed as a parameter, is used instead. Requires Vale v3.32.0 or later. |
 | `rows` | For a script on a table: one entry per row, with the fields `text`, `at` (its offset in the scope), `cells`, `pipes` (the column each pipe is shown in), and `gaps` (the spaces beside each pipe). |
 
-On a [block as written](../topics/markup.md#blocks-as-written), the block's layout counts are names too, as they are in a `metric` formula.
+On a [block as written](../topics/markup.md#blocks-as-written), the block's layout counts are names too, as they are in a [`metric`](metric.md) formula.
 
 A match can give a `line` of the scope (counted from 0) with no `begin` or `end`. When it gives all three, `begin` and `end` are counted within that line:
 
@@ -252,7 +252,7 @@ script: |
 Requires Vale v3.31.0 or later.
 {% endhint %}
 
-A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, the modules of its own style, and the modules under `config/scripts`.
+A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, the modules of its own style, and the modules under `config/scripts`. The [Scripts](../guides/scripts.md) guide goes through the code scripts most often carry, and the function or field that replaces each.
 
 ### [The `vale` module](script.md#the-vale-module)
 
@@ -265,7 +265,7 @@ A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` mo
 | `needs(name, text, keys)` | Tells Vale the rule finds nothing in a text whose kept value has none of `keys`. |
 | `pattern(p)` | A pattern for `finder`, read once. |
 | `finder(tokens, pattern, lo, hi)` | A search for `pattern` in a list of tokens. |
-| `regex(p)` | A regular expression in the syntax of Vale's other rules. |
+| `regex(p)` | A [regular expression](../guides/regex.md) in the syntax of Vale's other rules. |
 | `mask(text, ranges...)` | `text` with each range written over in spaces. |
 | `sentences(text)` | The sentences Vale reads `text` as. |
 | `words(text)` | The words Vale reads `text` as, with no punctuation among them. |
@@ -563,7 +563,7 @@ for !is_array(r) {
 
 ### [A style's own modules](script.md#a-styles-own-modules)
 
-A function several rules share goes in a `.tengo` file inside the style, and is imported by its place under the `StylesPath` without the extension. `import("House/lib/names")` reads `styles/House/lib/names.tengo`:
+A function several rules share goes in a `.tengo` file inside the style, and is imported by its place under the [`StylesPath`](../keys/stylespath.md) without the extension. `import("House/lib/names")` reads `styles/House/lib/names.tengo`:
 
 ```go
 // styles/House/lib/names.tengo

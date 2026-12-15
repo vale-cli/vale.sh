@@ -11,7 +11,7 @@ BasedOnStyles = Vale, MyStyle
 
 `BasedOnStyles` enables every rule in the listed styles for the files a section matches.
 
-It's a section-level setting, so it has to appear under a glob. Putting it above the first section is an error:
+It's a section-level setting, so it has to appear under a [glob](../guides/globbing.md). Putting it above the first section is an error:
 
 ```
 'BasedOnStyles' is a syntax-specific option

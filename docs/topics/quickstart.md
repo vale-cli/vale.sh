@@ -30,7 +30,7 @@ BasedOnStyles = Vale, Microsoft
 
 In this file:
 
-* `StylesPath` is the folder Vale will keep downloaded styles in. Add it to your `.gitignore`.
+* [`StylesPath`](../keys/stylespath.md) is the folder Vale will keep downloaded styles in. Add it to your `.gitignore`.
 * `MinAlertLevel` is the lowest severity to report.
 * `Packages` names what to download (here, Microsoft's writing style guide).
 * `[*.md]` applies the styles that follow it to Markdown files. `Vale` is built in, and `Microsoft` is the package.
@@ -63,7 +63,7 @@ $ vale README.md
 ✔ 0 errors, 0 warnings and 2 suggestions in 1 file.
 ```
 
-You can pass a directory instead of a file, or a glob:
+You can pass a directory instead of a file, or a [glob](../guides/globbing.md):
 
 ```bash
 $ vale docs/

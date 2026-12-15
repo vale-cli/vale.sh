@@ -228,7 +228,7 @@ tokens:
 
 **Negated, it excludes the element.** `~doc(...)` reaches everything outside the elements the selector matches.
 
-A selection that matches nothing in a file still produces its block, empty, on line one. This lets a rule report a missing section: an `occurrence` rule with `min: 1` and a token that matches any character finds zero occurrences and reports the shortfall.
+A selection that matches nothing in a file still produces its block, empty, on line one. This lets a rule report a missing section: an [`occurrence`](../checks/occurrence.md) rule with `min: 1` and a token that matches any character finds zero occurrences and reports the shortfall.
 
 ```yaml
 extends: occurrence

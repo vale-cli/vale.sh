@@ -83,7 +83,8 @@
 		{
 			"id": "conditional",
 			"home": "checks/conditional.md",
-			"terms": [{ "code": "conditional" }, { "code": "extends: conditional" }]
+			"terms": [{ "code": "conditional" }, { "code": "extends: conditional" }],
+			"except": ["checks/script.md"]
 		},
 		{
 			"id": "capitalization",
@@ -165,7 +166,12 @@
 				{ "codeMatch": "^\\.Meta\\b" }
 			]
 		},
-		{ "id": ".vale.ini", "home": "topics/.vale.ini.md", "terms": [{ "code": ".vale.ini" }] },
+		{
+			"id": ".vale.ini",
+			"home": "topics/.vale.ini.md",
+			"except": ["topics/cli.md", "guides/agents.md", "guides/agent-setup.md"],
+			"terms": [{ "code": ".vale.ini" }]
+		},
 		{
 			"id": "filters",
 			"home": "topics/filters.md",
@@ -187,7 +193,12 @@
 			"terms": [{ "code": "scope" }, { "code": "scope:" }]
 		},
 		{ "id": "markup", "home": "topics/markup.md", "terms": [{ "codeMatch": "^raw & " }] },
-		{ "id": "views", "home": "topics/views.md", "terms": [{ "codeMatch": "config/views" }] },
+		{
+			"id": "views",
+			"home": "topics/views.md",
+			"terms": [{ "codeMatch": "config/views" }],
+			"except": ["topics/.vale.ini.md"]
+		},
 		{
 			"id": "front matter",
 			"home": "formats/front-matter.md",

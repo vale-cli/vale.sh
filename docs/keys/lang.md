@@ -32,7 +32,7 @@ The checks built for English behave as follows on a file in another language:
 * **Capitalization.** `$sentence` keeps what the language capitalizes. A German heading keeps its nouns: the words the language's tagger reads as nouns and names count as exceptions. `$title` is an English convention and skips the file, with a warning.
 * **Readability.** The formulas count English syllables. The rule skips the file, with a warning.
 
-A rule that matches text, such as `existence` or `substitution`, is language-neutral: word boundaries and `ignorecase` handle accented letters. A case-insensitive match only folds simple pairs, though, and `Straße` doesn't match `STRASSE`.
+A rule that matches text, such as [`existence`](../checks/existence.md) or [`substitution`](../checks/substitution.md), is language-neutral: word boundaries and `ignorecase` handle accented letters. A case-insensitive match only folds simple pairs, though, and `Straße` doesn't match `STRASSE`.
 
 `vale sync` reports what each model contains and from which prose release, and names the languages that have no dictionary.
 

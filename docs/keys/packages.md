@@ -162,7 +162,7 @@ Packages = https://github.com/vale-cli/Google/releases/download/v0.7.0/Google.zi
 BasedOnStyles = Google
 ```
 
-A style takes its name from the folder inside the archive, so `BasedOnStyles` reads the same either way. Only where the package comes from changes. Run `vale sync` again after editing the URL to move to a different version.
+A style takes its name from the folder inside the archive, so [`BasedOnStyles`](basedonstyles.md) reads the same either way. Only where the package comes from changes. Run `vale sync` again after editing the URL to move to a different version.
 
 Pin a package wherever a new rule arriving on its own would be disruptive, such as in a repository several people write in or a CI job that fails on new alerts.
 
@@ -200,7 +200,7 @@ Packages = pkg1, pkg2
 BasedOnStyles = House
 ```
 
-A list key such as `BasedOnStyles` gathers every value from every source. The styles `pkg1` and `pkg2` switch on run alongside `House`. Any other key takes the last value read: `MinAlertLevel`, a rule's level, a parameter, and a switch all end up as your file has them, and `pkg2` has them as it does where your file is silent.
+A list key such as `BasedOnStyles` gathers every value from every source. The styles `pkg1` and `pkg2` switch on run alongside `House`. Any other key takes the last value read: [`MinAlertLevel`](minalertlevel.md), a rule's level, a parameter, and a switch all end up as your file has them, and `pkg2` has them as it does where your file is silent.
 
 ## [The version Vale supports](packages.md#the-version-vale-supports)
 

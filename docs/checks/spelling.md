@@ -8,7 +8,7 @@ Learn about the spelling extension point.
 | `filters`      | `array`  | An array of patterns to ignore during spell checking.                                              |
 | `ignore`       | `array`  | Relative paths (from `<StylesPath>/config/ignore`) to files consisting of one word per line to ignore. |
 | `exceptions`   | `array`  | An array of strings to be ignored.                                                                 |
-| `dicpath`      | `string` | The location to look for `.dic` and `.aff` files. Can be absolute or relative to the `StylesPath`. |
+| `dicpath`      | `string` | The location to look for `.dic` and `.aff` files. Can be absolute or relative to the [`StylesPath`](../keys/stylespath.md). |
 | `dictionaries` | `array`  | An array of dictionaries to load.                                                                  |
 | `append`       | `bool`   | Keeps the default Vale dictionary and adds the array of dictionaries after it.                     |
 | `aff`, `dic`   | `string` | One dictionary as a pair of files, found on the `StylesPath`, used instead of `dictionaries`.       |
@@ -100,7 +100,7 @@ Some misspellings get a more specific message, and a fix:
 | HTML | `<code>created_at</code>` |
 | LaTeX | `\verb\|created_at\|` |
 
-In other formats, such as plain text, the word is reported as a misspelling. Both apply to every `spelling` rule, and replace its `message` for these alerts.
+In other formats, such as [plain text](../formats/text.md), the word is reported as a misspelling. Both apply to every `spelling` rule, and replace its `message` for these alerts.
 
 ## [Identifiers](spelling.md#identifiers)
 

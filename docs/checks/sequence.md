@@ -30,7 +30,7 @@ tokens:
 
 Every `sequence`-based rule is required to have at least one `pattern` (such as `pattern: be`, shown above). This becomes the “anchor” of the sequence: we find all instances of the first pattern and then check that the left- and right-hand sides of the sequence match.
 
-Tokens judge the sentence one word at a time. When a rule needs a judgment about a *region* (for example, “the comma closing a fronted phrase isn’t a list comma”), hand that part to `exceptions`: each entry is a regular expression matched against the sentence, and a sequence match that begins inside one of its matches is dropped. Unlike other checks’ `exceptions`, these are regions rather than vocabulary terms, so the project’s accepted vocabulary is never merged in.
+Tokens judge the sentence one word at a time. When a rule needs a judgment about a *region* (for example, “the comma closing a fronted phrase isn’t a list comma”), hand that part to `exceptions`: each entry is a [regular expression](../guides/regex.md) matched against the sentence, and a sequence match that begins inside one of its matches is dropped. Unlike other checks’ `exceptions`, these are regions rather than vocabulary terms, so the project’s accepted vocabulary is never merged in.
 
 ```yaml
 # Skip matches that begin inside a fronted phrase.
