@@ -39,6 +39,8 @@ vale --filter='.Extends == "spelling" and "heading" in .Scope' docs/
 vale --filter='.Name != "Vale.Spelling"' docs/
 ```
 
+A [conditional section](.vale.ini.md#conditional-sections) in `.vale.ini` is written in the same language, over a file's path and front matter instead of a rule's header.
+
 ## [Saving a filter](filters.md#saving-a-filter)
 
 A filter that is typed twice belongs in a file. `--filter` accepts a path, or the name of a file in the `StylesPath`'s `config/filters` directory:

@@ -1,0 +1,218 @@
+{
+	"concepts": [
+		{ "id": "StylesPath", "home": "keys/stylespath.md", "terms": [{ "code": "StylesPath" }] },
+		{
+			"id": "Packages",
+			"home": "keys/packages.md",
+			"terms": [{ "code": "Packages" }, { "code": "vale sync" }]
+		},
+		{ "id": "Grammars", "home": "keys/grammars.md", "terms": [{ "code": "Grammars" }] },
+		{
+			"id": "Vocabularies",
+			"home": "keys/vocabularies.md",
+			"terms": [
+				{ "code": "Vocab" },
+				{ "code": "Vocabularies" },
+				{ "code": "accept.txt" },
+				{ "code": "reject.txt" }
+			]
+		},
+		{ "id": "Lang", "home": "keys/lang.md", "terms": [{ "code": "Lang" }] },
+		{
+			"id": "MinAlertLevel",
+			"home": "keys/minalertlevel.md",
+			"terms": [{ "code": "MinAlertLevel" }]
+		},
+		{ "id": "IgnoredPaths", "home": "keys/ignoredpaths.md", "terms": [{ "code": "IgnoredPaths" }] },
+		{
+			"id": "IgnoredScopes",
+			"home": "keys/ignoredscopes.md",
+			"terms": [{ "code": "IgnoredScopes" }]
+		},
+		{
+			"id": "IgnoredClasses",
+			"home": "keys/ignoredclasses.md",
+			"terms": [{ "code": "IgnoredClasses" }]
+		},
+		{
+			"id": "SkippedScopes",
+			"home": "keys/skippedscopes.md",
+			"terms": [{ "code": "SkippedScopes" }]
+		},
+		{
+			"id": "BasedOnStyles",
+			"home": "keys/basedonstyles.md",
+			"terms": [{ "code": "BasedOnStyles" }]
+		},
+		{ "id": "BlockIgnores", "home": "keys/blockignores.md", "terms": [{ "code": "BlockIgnores" }] },
+		{ "id": "TokenIgnores", "home": "keys/tokenignores.md", "terms": [{ "code": "TokenIgnores" }] },
+		{
+			"id": "CommentDelimiters",
+			"home": "keys/commentdelimiters.md",
+			"terms": [{ "code": "CommentDelimiters" }]
+		},
+		{ "id": "Transform", "home": "keys/transform.md", "terms": [{ "code": "Transform" }] },
+		{ "id": "WordTemplate", "home": "keys/wordtemplate.md", "terms": [{ "code": "WordTemplate" }] },
+		{ "id": "View", "home": "keys/view.md", "terms": [{ "code": "View" }] },
+
+		{
+			"id": "existence",
+			"home": "checks/existence.md",
+			"terms": [{ "code": "existence" }, { "code": "extends: existence" }]
+		},
+		{
+			"id": "substitution",
+			"home": "checks/substitution.md",
+			"terms": [{ "code": "substitution" }, { "code": "extends: substitution" }]
+		},
+		{
+			"id": "occurrence",
+			"home": "checks/occurrence.md",
+			"terms": [{ "code": "occurrence" }, { "code": "extends: occurrence" }]
+		},
+		{
+			"id": "repetition",
+			"home": "checks/repetition.md",
+			"terms": [{ "code": "repetition" }, { "code": "extends: repetition" }]
+		},
+		{
+			"id": "consistency",
+			"home": "checks/consistency.md",
+			"terms": [{ "code": "consistency" }, { "code": "extends: consistency" }]
+		},
+		{
+			"id": "conditional",
+			"home": "checks/conditional.md",
+			"terms": [{ "code": "conditional" }, { "code": "extends: conditional" }]
+		},
+		{
+			"id": "capitalization",
+			"home": "checks/capitalization.md",
+			"terms": [{ "code": "capitalization" }, { "code": "extends: capitalization" }]
+		},
+		{
+			"id": "metric",
+			"home": "checks/metric.md",
+			"terms": [{ "code": "metric" }, { "code": "extends: metric" }]
+		},
+		{
+			"id": "readability",
+			"home": "checks/readability.md",
+			"terms": [{ "code": "readability" }, { "code": "extends: readability" }]
+		},
+		{
+			"id": "spelling",
+			"home": "checks/spelling.md",
+			"terms": [{ "code": "spelling" }, { "code": "extends: spelling" }]
+		},
+		{
+			"id": "sequence",
+			"home": "checks/sequence.md",
+			"terms": [{ "code": "sequence" }, { "code": "extends: sequence" }]
+		},
+		{
+			"id": "script",
+			"home": "checks/script.md",
+			"terms": [
+				{ "code": "extends: script" },
+				{ "text": "script rule" },
+				{ "text": "script-based rule" }
+			]
+		},
+		{
+			"id": "vale.regex",
+			"home": "checks/script.md#regular-expressions",
+			"terms": [{ "codeMatch": "^vale\\.regex\\b" }]
+		},
+
+		{
+			"id": "suggest",
+			"home": "fixes/suggest.md",
+			"terms": [{ "code": "action: suggest" }, { "code": "name: suggest" }]
+		},
+		{
+			"id": "replace",
+			"home": "fixes/replace.md",
+			"terms": [{ "code": "action: replace" }, { "code": "name: replace" }]
+		},
+		{
+			"id": "remove",
+			"home": "fixes/remove.md",
+			"terms": [{ "code": "action: remove" }, { "code": "name: remove" }]
+		},
+		{
+			"id": "edit",
+			"home": "fixes/edit.md",
+			"terms": [{ "code": "action: edit" }, { "code": "name: edit" }]
+		},
+		{
+			"id": "convert",
+			"home": "fixes/convert.md",
+			"terms": [{ "code": "action: convert" }, { "code": "name: convert" }]
+		},
+		{
+			"id": "actions",
+			"home": "topics/actions.md",
+			"terms": [{ "code": "action" }, { "code": "action:" }]
+		},
+
+		{
+			"id": "conditional sections",
+			"home": "topics/.vale.ini.md#conditional-sections",
+			"terms": [
+				{ "text": "conditional section" },
+				{ "codeMatch": "^\\[[^\\]]* if [^\\]]*\\]$" },
+				{ "codeMatch": "^\\.Meta\\b" }
+			]
+		},
+		{ "id": ".vale.ini", "home": "topics/.vale.ini.md", "terms": [{ "code": ".vale.ini" }] },
+		{
+			"id": "filters",
+			"home": "topics/filters.md",
+			"terms": [{ "code": "--filter" }, { "codeMatch": "^--filter=" }]
+		},
+		{
+			"id": "templates",
+			"home": "topics/templates.md",
+			"terms": [{ "codeMatch": "\\.tmpl\\b" }, { "text": "output template" }]
+		},
+		{
+			"id": "testing",
+			"home": "topics/testing.md",
+			"terms": [{ "code": "vale test" }, { "codeMatch": "\\.test\\.yml$" }]
+		},
+		{
+			"id": "scopes",
+			"home": "topics/scopes.md",
+			"terms": [{ "code": "scope" }, { "code": "scope:" }]
+		},
+		{ "id": "markup", "home": "topics/markup.md", "terms": [{ "codeMatch": "^raw & " }] },
+		{ "id": "views", "home": "topics/views.md", "terms": [{ "codeMatch": "config/views" }] },
+		{
+			"id": "front matter",
+			"home": "formats/front-matter.md",
+			"terms": [{ "codeMatch": "^frontmatter\\." }]
+		},
+		{
+			"id": "globbing",
+			"home": "guides/globbing.md",
+			"terms": [{ "text": "glob" }, { "text": "globs" }]
+		},
+		{
+			"id": "regex",
+			"home": "guides/regex.md",
+			"terms": [{ "text": "regular expression" }, { "text": "regular expressions" }]
+		},
+		{
+			"id": "MCP",
+			"home": "guides/mcp.md",
+			"terms": [{ "code": "vale mcp" }, { "text": "MCP server" }]
+		},
+		{
+			"id": "LSP",
+			"home": "guides/lsp.md",
+			"terms": [{ "code": "vale-ls" }, { "text": "language server" }],
+			"except": ["README.md"]
+		}
+	]
+}

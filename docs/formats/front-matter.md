@@ -106,3 +106,5 @@ scope: text.frontmatter.title
 This rule would then only be applied to the `title` field in the front matter.
 
 Only string-valued fields are linted. A list or a nested map is left alone. A field can be excluded by naming its scope in [`IgnoredScopes`](../keys/ignoredscopes.md).
+
+Front matter can also decide which configuration applies to a file. A section header in `.vale.ini` such as `[*.md if .Meta.draft]` applies only to the Markdown files with `draft: true` in their front matter. See [conditional sections](../topics/.vale.ini.md#conditional-sections).

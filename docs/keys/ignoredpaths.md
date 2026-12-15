@@ -33,5 +33,5 @@ IgnoredPaths = {vendor,third_party}/**, CHANGELOG.md
 Vale skips an ignored path whatever the sections say, and in whatever order they come. A directory that matches isn't walked at all, and a file that matches is skipped even when it's named on the command line.
 
 {% hint style="info" %}
-To lint files with fewer rules rather than none, use a section instead. A section that sets [`BasedOnStyles = NONE`](basedonstyles.md) turns every rule off for the files it matches, but a later section that matches them too can turn rules back on.
+To lint files with fewer rules rather than none, use a section instead. A section that sets [`BasedOnStyles = NONE`](basedonstyles.md) turns every rule off for the files it matches, but a later section that matches them too can turn rules back on. To choose those files by their front matter rather than their path, add an `if` to the section's header: see [conditional sections](../topics/.vale.ini.md#conditional-sections).
 {% endhint %}
