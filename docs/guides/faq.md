@@ -253,7 +253,7 @@ $ vale --filter='.Name != "demo.Cap"'
 
 ### How do I disable rules for one sub-directory?
 
-To skip a directory entirely, use `--glob`.
+To skip a directory entirely, use [`IgnoredPaths`](../keys/ignoredpaths.md) or `--glob`.
 
 You don't need a second config file. To change configuration for it, add a section to the root `.vale.ini`:
 
@@ -271,6 +271,8 @@ Microsoft.Contractions = NO
 Microsoft.We = NO
 Vale.Spelling = NO
 ```
+
+To choose files by their front matter rather than their directory, see [How do I skip drafts or unpublished pages?](faq.md#how-do-i-skip-drafts-or-unpublished-pages)
 
 ### Can I use lookarounds in a pattern?
 
@@ -514,6 +516,20 @@ StylesPath = a/path/to/an/existing/folder
 ### How do I override an entry in an inherited style?
 
 Add the term to a [vocabulary](../keys/vocabularies.md). Vocabulary entries take precedence over an inherited rule's list.
+
+### How do I skip drafts or unpublished pages?
+
+Add a section whose header ends in an `if` on the page's front matter, and set its styles to `NONE`:
+
+```ini
+[*.md]
+BasedOnStyles = Vale, House
+
+[*.md if .Meta.draft]
+BasedOnStyles = NONE
+```
+
+A Markdown file with `draft: true` in its front matter is skipped, and the rest run `Vale` and `House`. The section can adjust rules instead, such as turning one off for drafts. See [conditional sections](../topics/.vale.ini.md#conditional-sections), which need Vale v3.24.0 or later.
 
 ## CI and editors
 

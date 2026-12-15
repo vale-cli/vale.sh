@@ -1,0 +1,15 @@
+{
+	"concepts": [
+		{
+			"id": "StylesPath",
+			"home": "keys/stylespath.md",
+			"terms": [{ "code": "StylesPath" }],
+			"except": ["guides/lonely.md"]
+		},
+		{
+			"id": "conditional sections",
+			"home": "topics/.vale.ini.md#conditional-sections",
+			"terms": [{ "text": "conditional section" }, { "codeMatch": "^\\[[^\\]]* if [^\\]]*\\]$" }]
+		}
+	]
+}

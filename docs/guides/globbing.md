@@ -64,3 +64,7 @@ $ vale --glob='!**/b/*' .
 ```
 
 You’ll notice that the `b.md` file is not included in the output because the `--glob` flag takes precedence over the `.vale.ini` file.
+
+## [Selecting by content](globbing.md#selecting-by-content)
+
+A glob selects files by their path. To select among those by what a file's front matter says, add an `if` to the section header, such as `[*.md if .Meta.draft]`. See [conditional sections](../topics/.vale.ini.md#conditional-sections).
