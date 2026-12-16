@@ -1,0 +1,203 @@
+<script lang="ts">
+	import { MetaTags } from 'svelte-meta-tags';
+	import FeatureShell from '$lib/components/features/FeatureShell.svelte';
+	import Section from '$lib/components/features/Section.svelte';
+	import InlineCode from '$lib/components/features/InlineCode.svelte';
+	import CodeBlock from '$lib/components/CodeBlock.svelte';
+	import { features } from '$lib/features';
+
+	let { data } = $props();
+
+	const feature = features.find((f) => f.slug === 'scripts')!;
+
+	/*
+		What a script is given besides its block, as the reference lists it.
+		Each one is worked out only for a script that reads it.
+	*/
+	const given = [
+		{
+			name: 'sections',
+			what: 'The page divided at its headings, with each level, title, and body.'
+		},
+		{ name: 'blocks', what: 'Every block in order, with its kind and its layout counts.' },
+		{ name: 'links', what: 'Each link, image, and reference, with its target and text.' },
+		{ name: 'definitions', what: 'Each link and footnote label, and whether anything uses it.' },
+		{ name: 'anchors', what: 'Every id a link can point at, heading ids included.' },
+		{ name: 'comments', what: 'Each comment, as the page’s format writes one.' },
+		{ name: 'front_matter', what: 'Where the front matter is, on a page that has some.' },
+		{ name: 'vocab', what: 'The project’s accepted terms, as written in its vocabularies.' }
+	];
+
+	const functions = [
+		{ name: 'vale.sentences', what: 'The sentences of a text, as Vale splits them.' },
+		{ name: 'vale.words', what: 'Its words, with no punctuation among them.' },
+		{ name: 'vale.tagged', what: 'Its words, each with its part of speech.' },
+		{ name: 'vale.cased', what: 'Whether a text is cased as a capitalization rule wants it.' },
+		{
+			name: 'vale.regex',
+			what: 'A pattern in the syntax of every other rule, lookarounds included.'
+		},
+		{ name: 'vale.pairs', what: 'What opens and never closes, such as an ifdef with no endif.' },
+		{ name: 'vale.stats', what: 'A list’s count, sum, mean, deviation, minimum, and maximum.' },
+		{ name: 'vale.keep', what: 'A value one rule works out, for the rules after it to read.' }
+	];
+
+	const description =
+		'Most Vale rules are declarative: a pattern, a list of terms, a formula. When a rule needs more, it can be a program, run on every block with the page as Vale parsed it.';
+</script>
+
+<MetaTags
+	title="Scripts — Vale"
+	{description}
+	canonical="https://vale.sh/features/scripts"
+	openGraph={{
+		url: 'https://vale.sh/features/scripts',
+		title: 'Scripts',
+		description,
+		images: [
+			{ url: 'https://vale.sh/media/og/scripts.png', width: 1200, height: 630, alt: 'Scripts' }
+		]
+	}}
+/>
+
+{#snippet code(title: string, html: string)}
+	<div class="overflow-hidden rounded-xl border border-border bg-card">
+		<div
+			class="border-b border-border bg-muted px-4 py-2 font-mono text-[11px] text-muted-foreground"
+		>
+			{title}
+		</div>
+		<CodeBlock {html} bare class="p-4 sm:p-5" />
+	</div>
+{/snippet}
+
+{#snippet names(list: { name: string; what: string }[])}
+	<dl class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+		{#each list as item}
+			<div>
+				<dt><InlineCode>{item.name}</InlineCode></dt>
+				<dd class="mt-1 text-sm leading-relaxed text-foreground/85">{item.what}</dd>
+			</div>
+		{/each}
+	</dl>
+{/snippet}
+
+<FeatureShell
+	{feature}
+	lede="Most of Vale’s checks are declarative: a pattern to find, a word to swap, a formula over a block’s counts. A rule that needs more than that is a program. A script rule is written in Tengo, a small language that reads like Go, and it runs on every block of its scope with the page as Vale already parsed it: its sections, its links, its sentences, and the part of speech of each word."
+	docs={{ href: 'https://docs.vale.sh/checks/script', label: 'Script reference' }}
+>
+	<Section
+		title="Four rules no pattern could write"
+		lede="One page, one run. Each alert below comes from a script rule: one that reads grammar, two that read the page’s structure, and one that does arithmetic over its sentences."
+		wide
+	>
+		<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+			{@render code('install.md', data.html.page)}
+			{@render code('install.adoc', data.html.adoc)}
+		</div>
+		<div class="mt-4">{@render code('vale install.md install.adoc', data.html.run)}</div>
+	</Section>
+
+	<Section
+		title="Grammar, not spelling"
+		lede="A pattern for the passive looks for “was” and a word ending in -ed. It misses “was built” and “was written,” and it reports “was tired.” The script asks the tagger instead: a form of be, then a past participle."
+	>
+		{@render code('House/Passive.yml', data.html.passiveRule)}
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			<InlineCode>setup</InlineCode> runs once, so the import and the table are built once, not on every
+			sentence. <InlineCode>scope</InlineCode> is the sentence, and <InlineCode>matches</InlineCode>
+			is what the rule reports: each entry a range in the scope, with an optional message of its own
+			and a fix an editor can apply.
+		</p>
+	</Section>
+
+	<Section
+		title="The page, already read"
+		lede="A script on the whole page doesn’t split it on # or guess where a link ends. Vale has read the page in its own format, and hands a script what it found, so one rule serves Markdown, AsciiDoc, reStructuredText, and the rest."
+	>
+		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+			{@render code('House/EmptySection.yml', data.html.emptyRule)}
+			{@render code('House/Links.yml', data.html.linksRule)}
+		</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			The same two rules reported the empty section in <InlineCode>install.adoc</InlineCode>.
+			Nothing in either rule knows what a heading looks like in either format. Besides its block, a
+			script can read:
+		</p>
+		<div class="mt-6">{@render names(given)}</div>
+	</Section>
+
+	<Section
+		title="Numbers, not only matches"
+		lede="A rule can measure before it decides. This one counts the words in each sentence of a paragraph and reports a paragraph whose sentences are all about the same length."
+	>
+		{@render code('House/Rhythm.yml', data.html.rhythmRule)}
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			The <InlineCode>vale</InlineCode> module is the part of Vale a script can call. It splits and tags
+			text the way Vale’s other checks do, so a script agrees with them about what a word is:
+		</p>
+		<div class="mt-6">{@render names(functions)}</div>
+	</Section>
+
+	<Section
+		title="Setup runs once"
+		lede="A script runs on every block of its scope, and so does everything in it. setup is the part that doesn’t change from block to block: the imports, the tables, the functions, and the patterns compiled with vale.regex. It runs once when the rule loads, and what it declares is there for the script each time."
+	>
+		<p class="text-sm leading-relaxed text-foreground/85">
+			The passive rule above builds its table of <em>be</em> in <InlineCode>setup</InlineCode>, and
+			the script that runs on each sentence only reads it. Vale runs a rule on several blocks at
+			once, each with its own copy, so what <InlineCode>setup</InlineCode> declares is read, not changed.
+		</p>
+	</Section>
+
+	<Section
+		title="Modules, like any code"
+		lede="A function several rules use goes in a .tengo file inside the style, and each rule imports it by its place under the styles directory. A module that more than one style needs goes in config/scripts, where any rule can import it."
+	>
+		<div class="grid grid-cols-1 gap-4">
+			{@render code('styles/House/lib/names.tengo', data.html.moduleCode)}
+			{@render code('styles/House/Title.yml', data.html.moduleRule)}
+		</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			A module imported at the top of a rule is set up once and kept from block to block. One that
+			exports only data is read once for the whole style and shared by its rules. Rules that read
+			the same block can share work too: the first to split it keeps the result, and the rest read
+			it back.
+		</p>
+		<div class="mt-6">{@render code('Shared between rules', data.html.keepCode)}</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			When what a rule keeps is a map, <InlineCode>vale.needs</InlineCode> tells Vale which keys the
+			rule cares about, and Vale stops running the rule on the blocks that have none of them.
+		</p>
+	</Section>
+
+	<Section
+		title="Fast enough to leave on"
+		lede="A script is compiled once, when the rule loads, and Vale runs it on a file’s blocks in parallel. The four rules on this page lint all 83 pages of Vale’s own documentation in about 0.4 seconds on a four-core machine."
+	>
+		{@render code('vale audit', data.html.auditOut)}
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			<InlineCode>vale audit --sample</InlineCode> times each rule over a document, here those 83 pages
+			run together, so a slow rule is found before it’s shipped. Tagging every sentence for its part
+			of speech is the costly step, and the rules that read the page’s structure take under a millisecond.
+			The audit also lists the code a style no longer needs, such as a loop that splits lines Vale already
+			split.
+		</p>
+		<p class="mt-4 text-sm leading-relaxed text-foreground/85">
+			Each block has a time limit, two seconds unless the rule sets <InlineCode>timeout</InlineCode
+			>. A rule that runs out of time is skipped for that file with a warning that names it, and
+			every other rule still reports.
+		</p>
+	</Section>
+
+	<Section
+		title="A rule like any other"
+		lede="A script rule has a message, a level, and a scope, and a project turns it on, off, or down the same way it does any rule. Its parameters are set from .vale.ini, its alerts carry fixes, and its tests run with vale test."
+	>
+		<p class="text-sm leading-relaxed text-foreground/85">
+			Cases listed under a rule’s <InlineCode>tests</InlineCode> lint their input with the real script
+			and compare the alerts, so a script can change without a rule quietly going wrong.
+		</p>
+	</Section>
+</FeatureShell>

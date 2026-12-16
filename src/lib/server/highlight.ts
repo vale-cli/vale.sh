@@ -24,6 +24,8 @@ function highlighter() {
 		langs: [
 			'bash',
 			'console',
+			// Tengo, the language of script rules, reads as Go.
+			'go',
 			'json',
 			'plaintext',
 			'scheme',
@@ -34,7 +36,7 @@ function highlighter() {
 	return instance;
 }
 
-export type Lang = 'bash' | 'console' | 'ini' | 'json' | 'plaintext' | 'scheme' | 'yaml';
+export type Lang = 'bash' | 'console' | 'go' | 'ini' | 'json' | 'plaintext' | 'scheme' | 'yaml';
 
 /** Renders code as highlighted HTML, light and dark themes both. */
 export async function highlight(code: string, lang: Lang): Promise<string> {

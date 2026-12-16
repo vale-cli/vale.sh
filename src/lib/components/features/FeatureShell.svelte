@@ -63,7 +63,7 @@
 
 	{@render children()}
 
-	<!-- Keep reading: the other three deep dives, in their landing-page order. -->
+	<!-- Keep reading: the other deep dives, in their landing-page order. -->
 	<section class="border-t border-border bg-muted">
 		<div class="mx-auto max-w-6xl px-6 py-14 sm:py-16 lg:px-8">
 			<h2
@@ -71,7 +71,7 @@
 			>
 				Keep reading
 			</h2>
-			<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+			<div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{#each rest as other}
 					{@const OtherIcon = other.icon}
 					<a

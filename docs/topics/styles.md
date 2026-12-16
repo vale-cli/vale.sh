@@ -73,6 +73,8 @@ Each rule _extends_ a check, which determines what the rule looks for. Checks ru
 | [sequence](../checks/sequence.md)             | Report a sequence of tokens, with part-of-speech tags, in a sentence.               |
 | [script](../checks/script.md)                 | Run a Tengo program over a block, and report what it returns.                       |
 
+All of these checks but one are declarative. A rule gives the check a pattern or a formula to apply. A [`script`](../checks/script.md) rule is a program instead. It reads the page as Vale parsed it, with its sections, links, sentences, and the part of speech of each word, and returns the matches it computes.
+
 ## [A style](styles.md#a-style)
 
 A rule is one file, and a style is a directory of them, kept under the [`StylesPath`](../keys/stylespath.md):

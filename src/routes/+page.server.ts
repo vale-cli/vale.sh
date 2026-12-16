@@ -53,6 +53,33 @@ level: warning
 swap:
   utilize: use`,
 				lang: 'yaml'
+			},
+			// A shorter form of the first rule on /features/scripts, with its
+			// script in a file of its own. Run on the same files, it reports the
+			// same three alerts the section shows.
+			scriptRule: {
+				code: `extends: script
+message: "'%s' is passive. Who does it?"
+scope: sentence
+script: Passive.tengo`,
+				lang: 'yaml'
+			},
+			scriptCode: {
+				code: `vale := import("vale")
+
+// A form of "be", then a past participle.
+be := {is: true, are: true, was: true, were: true, been: true}
+
+matches := []
+words := vale.tagged(scope)
+for i := 1; i < len(words); i++ {
+  prev := words[i-1]
+  w := words[i]
+  if w.tag == "VBN" && be[prev.text] {
+    matches = append(matches, {begin: prev.begin, end: w.end})
+  }
+}`,
+				lang: 'go'
 			}
 		})
 	]);
