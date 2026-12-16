@@ -46,7 +46,7 @@ The environment variables `ls-vars` reports are all Vale reads:
 | `audit`      | <p>Audit a style or a package without linting anything: rules that don't match what they mean to, what the style costs to run, and the work in it that Vale has since taken over. Reads the <code>StylesPath</code> when no path is given. See <a href="../guides/mcp.md#a-style-was-written-for-an-older-vale">keeping a style up with Vale</a>. Requires Vale v3.32.0 or later.<br><code>$ vale audit --checks=upgrade styles</code></p> |
 | `ls-config`  | <p>Resolve the configuration the way a lint run would, every source in order, and print the result as JSON. The fastest way to see which styles and rules a directory has in scope.<br><code>$ vale ls-config</code></p>             |
 | `ls-metrics` | <p>Print the counts Vale computed while reading a file, as JSON: words, sentences, paragraphs, and the elements of its markup. Several files, or a directory, print an object keyed by file. <code>--glob</code> chooses a directory's files. See <a href="../checks/metric.md">metric</a>.<br><code>$ vale ls-metrics README.md docs/</code></p> |
-| `ls-dirs`    | <p>Print where Vale looks for the default <code>StylesPath</code>, the user-level configuration, and the native messaging host, and whether each is there.<br><code>$ vale ls-dirs</code></p>                                        |
+| `ls-dirs`    | <p>Print where Vale looks for the default <code>StylesPath</code> and the user-level configuration, and whether each is there.<br><code>$ vale ls-dirs</code></p>                                        |
 | `ls-vars`    | <p>Print the environment variables Vale reads, what each does, and its current value.<br><code>$ vale ls-vars</code></p>                                                                                                             |
 | `help`       | <p>Print the listing of options and commands, or one command's own help.<br><code>$ vale help sync</code></p>                                                                                                                        |
 
@@ -54,10 +54,9 @@ The environment variables `ls-vars` reports are all Vale reads:
 
 ```console
 $ vale ls-dirs
-Asset       | Default Location                                              | Found
-StylesPath  | /Users/me/Library/Application Support/vale/styles             | ✓
-.vale.ini   | /Users/me/Library/Application Support/vale/.vale.ini          | ✗
-vale-native | /Users/me/Library/Application Support/vale/native/vale-native | ✗
+Asset      | Default Location                                     | Found
+StylesPath | /Users/me/Library/Application Support/vale/styles    | ✓
+.vale.ini  | /Users/me/Library/Application Support/vale/.vale.ini | ✗
 
 $ vale ls-vars
 Variable         | Description                                                         | Value

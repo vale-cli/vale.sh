@@ -626,7 +626,7 @@ A rule that runs out of time on more than three files ends the run with an error
 
 A search with [`vale.regex`](script.md#regular-expressions) counts toward the script's time. A search of `scope` stops when the script's time is up; a search of any other string stops after 2 seconds (Vale v3.33.0 or later).
 
-`timeout` raises the limit for one rule, in the rule or from a configuration:
+`timeout` raises the limit for one rule, to a minute at most, in the rule or from a configuration:
 
 ```ini
 House.Sections[timeout] = 10
