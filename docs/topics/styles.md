@@ -326,6 +326,20 @@ A rule file is then linted by its `message` and `description` alone. Its `tokens
 
 Most rules are patterns. Vale runs them on a [regexp2](https://github.com/jdkato/regexp2) engine in RE2 mode: Go's [regexp/syntax](https://pkg.go.dev/regexp/syntax), plus positive and negative lookahead (`(?=re)`, `(?!re)`) and positive and negative lookbehind (`(?<=re)`, `(?<!re)`). See the [Regex](../guides/regex.md) guide for how the checks wrap a pattern before running it.
 
+### [Time limit](styles.md#time-limit)
+
+{% hint style="info" %}
+Requires Vale v3.33.0 or later.
+{% endhint %}
+
+A pattern gets 2 seconds for each search of a block. One written with a repeat inside a repeat, such as `(\w+\s?)+$`, can take far longer on a line that almost matches. When a pattern runs out of time on a file, Vale skips its rule for the rest of that file and prints a warning. Every other rule still reports:
+
+```text
+W101 Skipped House.Trailing on docs/reference.md, where one of its patterns did not finish within 2s.
+```
+
+A rule that runs out of time on more than three files ends the run with an error. With [`--cache`](cli.md), a file that had a rule skipped is linted again on the next run. [`vale audit`](cli.md#commands) reports the patterns that can do this before they do.
+
 ## [The built-in style](styles.md#the-built-in-style)
 
 One style, `Vale`, is generated at runtime rather than read from disk. Its four rules report as errors:

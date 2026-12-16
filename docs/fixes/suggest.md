@@ -32,7 +32,7 @@ action:
 
 Any other parameter specifies a [Tengo](https://github.com/d5/tengo) script. Vale looks for it in `<StylesPath>/config/actions` first, then in the rule's own style directory. This lets a style keep its scripts beside its rules. A script that is in neither place is a load-time error.
 
-The script receives the matched text as `match` and must leave its answer in `suggestions`, an array of strings. Anything in the array that isn't a string is dropped. The `text`, `fmt`, and `math` modules are available to import.
+The script receives the matched text as `match` and must leave its answer in `suggestions`, an array of strings. Anything in the array that isn't a string is dropped. The `text`, `fmt`, and `math` modules are available to import. A script gets 2 seconds for each match; one that takes longer is an error that names it (Vale v3.33.0 or later).
 
 ```go
 text := import("text")

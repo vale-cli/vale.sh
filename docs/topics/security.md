@@ -54,16 +54,16 @@ Packages = https://github.com/jdkato/voices/releases/download/v0.2.0/Voices.zip#
 
 ## [Rules and scripts](security.md#rules-and-scripts)
 
-Most rules are YAML that gives a check a pattern or a list. Vale reads them as data.
+Most rules are YAML that gives a check a pattern or a list. Vale reads them as data. A [pattern](styles.md#time-limit) is given two seconds for each search of a block. A rule whose pattern takes longer is skipped for that file, with a warning that names it.
 
 A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
 
 * It can import Tengo's `text`, `fmt`, and `math` modules and Vale's `vale` module. Tengo's `os` module isn't available, and no module a script imports has access to files, the network, or other programs.
 * It can import the modules of its own style and those in `<StylesPath>/config/scripts`. A module is named by its place under the styles path, and a name with `..` or an absolute path is refused.
 * It sees the text of the block it's run on and what Vale parsed from the same file.
-* It's given two seconds on each block, unless the rule sets `timeout`. A script that takes longer is skipped for that file, with a warning that names it.
+* It's given two seconds on each block, unless the rule sets `timeout`, and a regular expression it searches with is held to the same time. A script that takes longer is skipped for that file, with a warning that names it.
 
-An [action](actions.md) script can import only `text`, `fmt`, and `math`. A rule from a package you didn't write can report alerts and suggest fixes, but it can't write to a file or run a command.
+An [action](actions.md) script can import only `text`, `fmt`, and `math`, and is given two seconds for each match. A rule from a package you didn't write can report alerts and suggest fixes, but it can't write to a file or run a command.
 
 [Grammars](../keys/grammars.md) are WebAssembly. Vale runs them in [wazero](https://wazero.io), with no access to files, the network, or the environment.
 
@@ -90,7 +90,7 @@ Linting writes nothing to your project. Vale writes files in these places:
 
 ## [Linting an untrusted project](security.md#linting-an-untrusted-project)
 
-Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
+Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts), and its rules and scripts are held to their [time limits](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
 
 Before you run `vale sync` in a project you didn't write, read its `Packages`. To lint with your own configuration instead, pass `--config`.
 
