@@ -45,6 +45,7 @@
 			heading: 'Resources',
 			links: [
 				{ label: 'Documentation', href: 'https://docs.vale.sh', external: true },
+				{ label: 'Security', href: 'https://docs.vale.sh/topics/security', external: true },
 				{ label: 'Style Guides', href: '/guides' },
 				{ label: 'Media Library', href: '/library' },
 				{ label: 'Press Guide', href: '/press' },
@@ -63,6 +64,7 @@
 					href: 'https://github.com/topics/vale-linter-style',
 					external: true
 				},
+				{ label: 'Blog', href: '/blog' },
 				{ label: 'Adopters', href: '/adopters' },
 				// Both funding links live on /sponsor now, as the page's two CTAs.
 				{ label: 'Support', href: '/sponsor' }
