@@ -141,15 +141,63 @@
 	</Section>
 
 	<Section
+		title="Setup runs once"
+		lede="A script runs on every block of its scope, and so does everything in it. setup is the part that doesn’t change from block to block: the imports, the tables, the functions, and the patterns compiled with vale.regex. It runs once when the rule loads, and what it declares is there for the script each time."
+	>
+		<p class="text-sm leading-relaxed text-foreground/85">
+			The passive rule above builds its table of <em>be</em> in <InlineCode>setup</InlineCode>, and
+			the script that runs on each sentence only reads it. Vale runs a rule on several blocks at
+			once, each with its own copy, so what <InlineCode>setup</InlineCode> declares is read, not changed.
+		</p>
+	</Section>
+
+	<Section
+		title="Modules, like any code"
+		lede="A function several rules use goes in a .tengo file inside the style, and each rule imports it by its place under the styles directory. A module that more than one style needs goes in config/scripts, where any rule can import it."
+	>
+		<div class="grid grid-cols-1 gap-4">
+			{@render code('styles/House/lib/names.tengo', data.html.moduleCode)}
+			{@render code('styles/House/Title.yml', data.html.moduleRule)}
+		</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			A module imported at the top of a rule is set up once and kept from block to block. One that
+			exports only data is read once for the whole style and shared by its rules. Rules that read
+			the same block can share work too: the first to split it keeps the result, and the rest read
+			it back.
+		</p>
+		<div class="mt-6">{@render code('Shared between rules', data.html.keepCode)}</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			When what a rule keeps is a map, <InlineCode>vale.needs</InlineCode> tells Vale which keys the
+			rule cares about, and Vale stops running the rule on the blocks that have none of them.
+		</p>
+	</Section>
+
+	<Section
+		title="Fast enough to leave on"
+		lede="A script is compiled once, when the rule loads, and Vale runs it on a file’s blocks in parallel. The four rules on this page lint all 83 pages of Vale’s own documentation in about 0.4 seconds on a four-core machine."
+	>
+		{@render code('vale audit', data.html.auditOut)}
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			<InlineCode>vale audit --sample</InlineCode> times each rule over a document, here those 83 pages
+			run together, so a slow rule is found before it’s shipped. Tagging every sentence for its part
+			of speech is the costly step, and the rules that read the page’s structure take under a millisecond.
+			The audit also lists the code a style no longer needs, such as a loop that splits lines Vale already
+			split.
+		</p>
+		<p class="mt-4 text-sm leading-relaxed text-foreground/85">
+			Each block has a time limit, two seconds unless the rule sets <InlineCode>timeout</InlineCode
+			>. A rule that runs out of time is skipped for that file with a warning that names it, and
+			every other rule still reports.
+		</p>
+	</Section>
+
+	<Section
 		title="A rule like any other"
 		lede="A script rule has a message, a level, and a scope, and a project turns it on, off, or down the same way it does any rule. Its parameters are set from .vale.ini, its alerts carry fixes, and its tests run with vale test."
 	>
 		<p class="text-sm leading-relaxed text-foreground/85">
-			A script is compiled once, when the rule loads, and runs on several blocks at a time. Each
-			block has a time limit, two seconds unless the rule sets <InlineCode>timeout</InlineCode>, and
-			a rule that runs out of time is skipped for that file with a warning that names it, while
-			every other rule still reports. A function several rules share goes in a module of the style,
-			and Vale can audit a style for the code it no longer needs.
+			Cases listed under a rule’s <InlineCode>tests</InlineCode> lint their input with the real script
+			and compare the alerts, so a script can change without a rule quietly going wrong.
 		</p>
 	</Section>
 </FeatureShell>

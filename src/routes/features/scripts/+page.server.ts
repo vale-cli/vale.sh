@@ -132,6 +132,46 @@ script: |
       matches = append(matches, {begin: 0, end: len(scope), args: [string(int(st.mean))]})
     }
   }`
+		},
+		moduleCode: {
+			lang: 'go',
+			code: `text := import("text")
+
+export {
+  is_title: func(s) { return text.title(s) == s }
+}`
+		},
+		moduleRule: {
+			lang: 'yaml',
+			code: `extends: script
+message: "Write '%s' in title case."
+scope: heading
+script: |
+  names := import("House/lib/names")
+  matches := []
+  if !names.is_title(scope) {
+    matches = append(matches, {begin: 0, end: len(scope)})
+  }`
+		},
+		keepCode: {
+			lang: 'go',
+			code: `words := vale.kept("words", scope)
+if is_undefined(words) {
+  words = vale.keep("words", scope, text.fields(scope))
+}`
+		},
+		auditOut: {
+			lang: 'console',
+			code: `$ vale audit --sample docs.md styles/House
+
+Measured
+
+    486.87 ms   583 alerts  House.Passive
+     57.45 ms     1 alert   House.Rhythm
+      0.70 ms     0 alerts  House.EmptySection
+      0.47 ms     0 alerts  House.Links
+
+  0.7 ms to compile the style, then 923.4 ms to lint 481963 bytes.`
 		}
 	});
 	return { html };
