@@ -104,3 +104,4 @@ CPython
 (?i)natbib
 (?i)biblatex
 [Mm]astra
+wazero

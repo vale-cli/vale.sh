@@ -189,6 +189,8 @@ Synced Voices (sha256:3d03b911727a502c5a6c1e9ea5c040ebe115cde0f6f99176d116fd6893
 
 A digest works on a URL, a path to an archive, and a name from the library. However, a library name installs the latest release, and a digest on one stops matching when the package is next released. Directories have no archive to hash and can't be pinned. Vale versions older than v3.29.0 ignore the digest and install the archive unchecked.
 
+[Security and privacy](../topics/security.md) covers what else `vale sync` downloads, and how to point it at a mirror on a machine with no network.
+
 ## [Ordering](packages.md#ordering)
 
 Configuration is read in this order: each package's `.vale.ini` in the order `Packages` lists them, then the user-level file, then your project's. See [Layering](../topics/.vale.ini.md#layering).

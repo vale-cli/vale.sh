@@ -250,7 +250,7 @@ script: |
 Requires Vale v3.31.0 or later.
 {% endhint %}
 
-A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, the modules of its own style, and the modules under `config/scripts`. The [Scripts](../guides/scripts.md) guide goes through the code scripts most often carry, and the function or field that replaces each.
+A script imports Tengo's `text`, `fmt`, and `math` modules, Vale's own `vale` module, the modules of its own style, and the modules under `config/scripts`. None of them has access to files, the network, or other programs (see [Security and privacy](../topics/security.md#rules-and-scripts)). The [Scripts](../guides/scripts.md) guide goes through the code scripts most often carry, and the function or field that replaces each.
 
 ### [The `vale` module](script.md#the-vale-module)
 

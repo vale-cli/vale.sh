@@ -42,6 +42,34 @@
 		{ name: 'vale.keep', what: 'A value one rule works out, for the rules after it to read.' }
 	];
 
+	const versus = [
+		{
+			what: 'Runs with',
+			vale: 'The vale binary. There’s nothing else to install.',
+			other: 'An interpreter, and the packages the plugin imports.'
+		},
+		{
+			what: 'Can reach',
+			vale: 'The page it’s linting, and nothing else.',
+			other: 'The whole machine: files, the network, the shell.'
+		},
+		{
+			what: 'Is handed',
+			vale: 'Sections, links, sentences, and parts of speech, in every format Vale reads.',
+			other: 'Text, or a syntax tree for one format. A tagger is a library to add.'
+		},
+		{
+			what: 'Is shared as',
+			vale: 'A style folder, installed with vale sync.',
+			other: 'A package on npm or PyPI.'
+		},
+		{
+			what: 'Can import',
+			vale: 'text, fmt, math, vale, and modules you write.',
+			other: 'Anything on npm or PyPI.'
+		}
+	];
+
 	const description =
 		'Most Vale rules are declarative: a pattern, a list of terms, a formula. When a rule needs more, it can be a program, run on every block with the page as Vale parsed it.';
 </script>
@@ -188,6 +216,40 @@
 			Each block has a time limit, two seconds unless the rule sets <InlineCode>timeout</InlineCode
 			>. A rule that runs out of time is skipped for that file with a warning that names it, and
 			every other rule still reports.
+		</p>
+	</Section>
+
+	<Section
+		title="Why not Python or JavaScript?"
+		lede="Tengo is a full language, with functions, closures, maps, loops, and modules, and anything a linter plugin computes, a script can. What sets the two apart is what the code runs inside of."
+	>
+		<div class="divide-y divide-border overflow-hidden rounded-xl border border-border text-sm">
+			<div
+				class="hidden bg-muted px-4 py-2.5 text-xs font-medium text-muted-foreground sm:grid sm:grid-cols-[8rem_1fr_1fr] sm:gap-6"
+			>
+				<span></span>
+				<span>A Vale script</span>
+				<span>A Python or JavaScript plugin</span>
+			</div>
+			{#each versus as row}
+				<div class="grid gap-2 px-4 py-3 sm:grid-cols-[8rem_1fr_1fr] sm:gap-6">
+					<div class="font-medium text-foreground">{row.what}</div>
+					<div class="leading-relaxed text-foreground/85">
+						<span class="block text-xs text-muted-foreground sm:hidden">Vale</span>
+						{row.vale}
+					</div>
+					<div class="leading-relaxed text-muted-foreground">
+						<span class="block text-xs sm:hidden">Python or JavaScript</span>
+						{row.other}
+					</div>
+				</div>
+			{/each}
+		</div>
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			A downloaded style can’t read your files or call out, so running someone else’s rules is as
+			safe as running your own. The trade is the ecosystem: a rule that needs a machine-learning
+			model or a package from PyPI belongs in its own tool, and
+			<InlineCode>vale --output=JSON</InlineCode> lets the two report together.
 		</p>
 	</Section>
 
