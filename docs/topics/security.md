@@ -54,7 +54,7 @@ Packages = https://github.com/jdkato/voices/releases/download/v0.2.0/Voices.zip#
 
 ## [Rules and scripts](security.md#rules-and-scripts)
 
-Most rules are YAML that gives a check a pattern or a list. Vale reads them as data. A [pattern](styles.md#time-limit) is given two seconds for each search of a block. A rule whose pattern takes longer is skipped for that file, with a warning that names it. A rule's [`params`](styles.md#parameters) can write at most 8 MiB into it, and a pattern's groups can nest 1,000 deep.
+Most rules are YAML that gives a check a pattern or a list. Vale reads them as data. A [pattern](styles.md#time-limit) is given two seconds for each search of a block, and a rule whose pattern takes longer is skipped for that file, with a warning that names it. A rule's [`params`](styles.md#parameters) can write at most 8 MiB into it, and a pattern's groups can nest 1,000 deep.
 
 A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
 
@@ -91,7 +91,7 @@ Linting writes nothing to your project. Vale writes files in these places:
 
 ## [Linting an untrusted project](security.md#linting-an-untrusted-project)
 
-Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts), and its rules and scripts are held to their [time limits](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
+Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts), and its rules and scripts stop at their [time limits](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
 
 Before you run `vale sync` in a project you didn't write, read its `Packages`. To lint with your own configuration instead, pass `--config`.
 
