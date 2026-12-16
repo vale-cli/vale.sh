@@ -54,7 +54,7 @@ Packages = https://github.com/jdkato/voices/releases/download/v0.2.0/Voices.zip#
 
 ## [Rules and scripts](security.md#rules-and-scripts)
 
-Most rules are YAML that gives a check a pattern or a list. Vale reads them as data. A [pattern](styles.md#time-limit) is given two seconds for each search of a block. A rule whose pattern takes longer is skipped for that file, with a warning that names it.
+Most rules are YAML that gives a check a pattern or a list. Vale reads them as data. A [pattern](styles.md#time-limit) is given two seconds for each search of a block. A rule whose pattern takes longer is skipped for that file, with a warning that names it. A rule's [`params`](styles.md#parameters) can write at most 8 MiB into it, and a pattern's groups can nest 1,000 deep.
 
 A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
 
@@ -62,10 +62,11 @@ A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
 * It can import the modules of its own style and those in `<StylesPath>/config/scripts`. A module is named by its place under the styles path, and a name with `..` or an absolute path is refused.
 * It sees the text of the block it's run on and what Vale parsed from the same file.
 * It's given two seconds on each block, unless the rule sets `timeout`, and a regular expression it searches with is held to the same time. A script that takes longer is skipped for that file, with a warning that names it.
+* Its source can be 1 MiB. Building a string past 64 MiB, or an array past 8 million items, stops the script with an error.
 
 An [action](actions.md) script can import only `text`, `fmt`, and `math`, and is given two seconds for each match. A rule from a package you didn't write can report alerts and suggest fixes, but it can't write to a file or run a command.
 
-[Grammars](../keys/grammars.md) are WebAssembly. Vale runs them in [wazero](https://wazero.io), with no access to files, the network, or the environment.
+[Grammars](../keys/grammars.md) are WebAssembly. Vale runs them in [wazero](https://wazero.io), with no access to files, the network, or the environment. A grammar has no time limit, so install one only from a source you trust.
 
 ## [Programs Vale runs](security.md#programs-vale-runs)
 
@@ -77,7 +78,7 @@ Vale reads most formats itself. A few are converted by a program it finds on you
 | [DITA](../formats/dita.md) | `dita`, the DITA Open Toolkit |
 | [Typst](../formats/typst.md) | `typst2vast` |
 
-Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run.
+Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run. `xsltproc` is given a minute for a file, and `dita` five minutes for a topic.
 
 ## [What Vale writes](security.md#what-vale-writes)
 
