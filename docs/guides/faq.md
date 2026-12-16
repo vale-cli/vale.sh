@@ -539,6 +539,10 @@ Not with a built-in option. Take Vale's JSON output and set the exit code from t
 
 ## Other
 
+### Does Vale send my text anywhere?
+
+No. Vale lints on your machine and has no telemetry. It uses the network only to download what you ask for, such as the [packages](../keys/packages.md), models, and grammars that `vale sync` installs. [Security and privacy](../topics/security.md) lists each download and the sandbox that scripts run in.
+
 ### How do I enforce one sentence per line?
 
 ```yaml

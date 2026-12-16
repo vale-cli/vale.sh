@@ -1,0 +1,99 @@
+# Security and privacy
+
+What Vale reads, sends, writes, and runs.
+
+Vale is a program on your machine. It lints your files there, and the text it checks isn't sent anywhere. Vale has no telemetry: it doesn't report usage, errors, or anything else about a run.
+
+## [Your text](security.md#your-text)
+
+Linting is local. `vale` reads files from disk or text from standard input, as does its [MCP server](../guides/mcp.md), and write alerts to standard output. Neither makes a network request while linting. Editors that use [`vale-ls`](../guides/lsp.md) lint with the same `vale` binary.
+
+The [WebAssembly](wasm.md) build runs in the browser or Node process that loads it, and the text stays there. The [browser extension](https://vale.sh/privacy/extension) has its own privacy policy.
+
+When an assistant calls Vale's MCP server, the alerts go back to that assistant, and from there to its model's provider. That is the assistant's doing, not Vale's. [AI review](../guides/ai-review.md) compares the two.
+
+## [The network](security.md#the-network)
+
+Vale uses the network only to download something you asked for. Each download happens in [`vale sync`](cli.md), or in a command that runs it:
+
+| What | From |
+| :--- | :--- |
+| The [package library](../keys/packages.md), to look up a package by name | `raw.githubusercontent.com/vale-cli/packages` |
+| The [packages](../keys/packages.md) a configuration lists | The URL given for each, or the release the library names |
+| A package's release feed, when the latest release needs a newer Vale | The package's GitHub releases |
+| A [language model](../keys/lang.md#models), for each language other than English that the configuration names | The release of [prose](https://github.com/jdkato/prose) the binary was built with |
+| The [grammars](../keys/grammars.md) for linting code | The GitHub release of the running Vale |
+
+English's models are built into Vale, and so is support for every [format](markup.md) but XML, DITA, and Typst. A project with no `Packages`, other languages, or code to lint never needs the network.
+
+Downloads go through the `HTTPS_PROXY` and `HTTP_PROXY` your environment sets. A download that goes 30 seconds without receiving a byte is stopped.
+
+`vale-ls` runs `vale sync` when `syncOnStartup` is on, and downloads Vale itself when `installVale` is on. Both are off unless the editor's client turns them on. The MCP server's `sync` tool runs `vale sync`, and its other tools don't use the network.
+
+### [Offline and air-gapped machines](security.md#offline-and-air-gapped-machines)
+
+Each download can come from a place you control:
+
+* **Packages.** `Packages` takes a path to a directory or a `.zip` file as well as a URL.
+* **Models.** `VALE_MODELS_URL` names a mirror, or a directory holding one `<lang>.zip` archive per language.
+* **Grammars.** `VALE_GRAMMARS_URL` does the same for grammar archives.
+
+Run `vale sync` once where there is a network, and copy the [`StylesPath`](../keys/stylespath.md) it fills. Linting reads only what's there.
+
+## [Packages](security.md#packages)
+
+A package is a `.zip` archive of styles, vocabularies, and configuration. `vale sync` unpacks it into your `StylesPath`, and stops on an archive whose files would land outside it.
+
+A release URL specifies a version, but the archive behind it can be replaced. To install only the archive you checked, [pin it to its SHA-256 digest](../keys/packages.md#pinning-a-version):
+
+```ini
+Packages = https://github.com/jdkato/voices/releases/download/v0.2.0/Voices.zip#sha256:3d03b911727a502c5a6c1e9ea5c040ebe115cde0f6f99176d116fd6893080ba9
+```
+
+`vale sync` hashes the archive before unpacking it, and installs nothing from an archive whose digest differs.
+
+## [Rules and scripts](security.md#rules-and-scripts)
+
+Most rules are YAML that gives a check a pattern or a list. Vale reads them as data.
+
+A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
+
+* It can import Tengo's `text`, `fmt`, and `math` modules and Vale's `vale` module. Tengo's `os` module isn't available, and no module a script imports has access to files, the network, or other programs.
+* It can import the modules of its own style and those in `<StylesPath>/config/scripts`. A module is named by its place under the styles path, and a name with `..` or an absolute path is refused.
+* It sees the text of the block it's run on and what Vale parsed from the same file.
+* It's given two seconds on each block, unless the rule sets `timeout`. A script that takes longer is skipped for that file, with a warning that names it.
+
+An [action](actions.md) script can import only `text`, `fmt`, and `math`. A rule from a package you didn't write can report alerts and suggest fixes, but it can't write to a file or run a command.
+
+[Grammars](../keys/grammars.md) are WebAssembly. Vale runs them in [wazero](https://wazero.io), with no access to files, the network, or the environment.
+
+## [Programs Vale runs](security.md#programs-vale-runs)
+
+Vale reads most formats itself. A few are converted by a program it finds on your `$PATH`:
+
+| Format | Program |
+| :--- | :--- |
+| [XML](../formats/xml.md), with the [`Transform`](../keys/transform.md) stylesheet | `xsltproc`, with `--nonet`, `--nowrite`, and `--nomkdir` |
+| [DITA](../formats/dita.md) | `dita`, the DITA Open Toolkit |
+| [Typst](../formats/typst.md) | `typst2vast` |
+
+Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run.
+
+## [What Vale writes](security.md#what-vale-writes)
+
+Linting writes nothing to your project. Vale writes files in these places:
+
+* `vale sync` writes into your `StylesPath`.
+* `--cache` keeps results in `VALE_CACHE_DIR`, or in your user cache folder. Results unread for a month are removed.
+* Grammars are compiled the first time a machine runs them and kept in `vale/grammars` under your user cache folder.
+* `vale fix --apply` writes fixes into the files you name.
+
+## [Linting an untrusted project](security.md#linting-an-untrusted-project)
+
+Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
+
+Before you run `vale sync` in a project you didn't write, read its `Packages`. To lint with your own configuration instead, pass `--config`.
+
+## [Reporting a vulnerability](security.md#reporting-a-vulnerability)
+
+Report it privately with [Report a vulnerability](https://github.com/vale-cli/vale/security/advisories/new) on the repository's Security tab, not in a public issue. Security fixes are made in the latest release. The repository's [security policy](https://github.com/vale-cli/vale/security/policy) has the details.

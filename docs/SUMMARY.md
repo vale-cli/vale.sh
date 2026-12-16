@@ -17,6 +17,7 @@
 * [Templates](topics/templates.md)
 * [Views](topics/views.md)
 * [WebAssembly](topics/wasm.md)
+* [Security and privacy](topics/security.md)
 
 ## Keys
 

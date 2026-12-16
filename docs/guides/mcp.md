@@ -94,7 +94,7 @@ Editing a rule already in use is the risky edit.
 
 Every tool but one only reads: the project directory and its `StylesPath`. The server never edits a rule or a document. It returns what it found, and the assistant makes the change with its own tools.
 
-`sync` is the exception. It runs `vale sync`, so it downloads the packages your configuration names and writes them to the `StylesPath`.
+`sync` is the exception. It runs `vale sync`, so it downloads the packages your configuration names and writes them to the `StylesPath`. [Security and privacy](../topics/security.md#the-network) lists what it downloads and from where.
 
 ## Common problems
 
