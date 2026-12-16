@@ -38,7 +38,7 @@
 		},
 		"Demo.Anchors": {
 			"label": "Reads the links",
-			"detail": "The link points at #fixing-alerts, and no heading or anchor on the page makes that id.",
+			"detail": "The link points at #fixing-alerts, and no heading or anchor on the page makes that id. The rule is a script: a few lines of code over the page's links and anchors.",
 			"skips": [],
 			"real": [
 				{

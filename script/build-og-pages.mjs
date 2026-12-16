@@ -100,6 +100,15 @@ export const PAGES = [
 		]
 	},
 	{
+		name: 'scripts',
+		path: '/features/scripts',
+		head: ['Scripts'],
+		lines: [
+			'When a pattern can’t say it, a rule is a program:',
+			'sections, links, sentences, and parts of speech.'
+		]
+	},
+	{
 		name: 'views',
 		path: '/features/views',
 		head: ['Views'],

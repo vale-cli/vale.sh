@@ -63,6 +63,9 @@
 				<a class="text-link rule-link" href="https://docs.vale.sh/topics/styles"
 					>Learn to write rules →</a
 				>
+				<a class="text-link rule-link" href="/features/scripts"
+					>More than a pattern? Write the rule as a script →</a
+				>
 			</details>
 			<details>
 				<summary>Or have your assistant set it up <span aria-hidden="true"></span></summary>

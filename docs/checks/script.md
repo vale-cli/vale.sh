@@ -2,9 +2,7 @@
 
 Learn about the script extension point.
 
-{% hint style="info" %}
-The `text` module's functions take the standard Go [regex syntax](https://pkg.go.dev/regexp/syntax). For lookarounds and backreferences, use [`vale.regex`](script.md#regular-expressions), which takes the syntax every other rule has (Vale v3.32.0 or later).
-{% endhint %}
+A `script` rule is a program. The other checks each take a pattern, a list, or a formula, and do one thing with it. A script computes its matches in code. Vale runs it on every block of its scope and hands it the page as Vale parsed it: its [sections, links, and blocks](script.md#the-page-as-written), and [functions](script.md#functions) that split a text into sentences and words and tag each word's part of speech.
 
 | Name     | Type     | Description                                            |
 | -------- | -------- | ------------------------------------------------------ |

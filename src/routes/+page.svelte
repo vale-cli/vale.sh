@@ -6,6 +6,7 @@
 	import AdopterConfigs from '$lib/components/landing/AdopterConfigs.svelte';
 	import Promo from '$lib/components/landing/Promo.svelte';
 	import HowItWorks from '$lib/components/landing/HowItWorks.svelte';
+	import Scripts from '$lib/components/landing/Scripts.svelte';
 	import Integrations from '$lib/components/landing/Integrations.svelte';
 	import Agents from '$lib/components/landing/Agents.svelte';
 	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
@@ -88,6 +89,7 @@
 	{#if data.engine}<AuditBanner />{/if}
 	<Overview stats={data.stats} adopters={data.band.total} />
 	<Promo />
+	<Scripts rule={data.snippets.scriptRule} code={data.snippets.scriptCode} />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />
 	<Quotes />
