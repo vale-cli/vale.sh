@@ -37,6 +37,9 @@ const LIBRARY =
 	process.env.VALE_LIBRARY ??
 	'https://raw.githubusercontent.com/vale-cli/packages/refs/heads/master/library.json';
 const OUT = 'src/lib/data/packages.json';
+// Stars and downloads move every day, so they are written apart from the
+// committed file, to one git ignores.
+const STATS_OUT = 'src/lib/data/package-stats.json';
 // What the audits on the package pages were measured with.
 const AUDIT_OUT = 'src/lib/data/audit.json';
 // The engine the stored timings were taken with. Timings jitter from run to
@@ -413,6 +416,14 @@ async function costOf(files) {
 	);
 }
 
+// The numbers of the last build, for the same fallback.
+let lastStats = {};
+try {
+	lastStats = JSON.parse(readFileSync(STATS_OUT, 'utf8'));
+} catch {
+	// None yet.
+}
+
 const packages = [];
 let failed = 0;
 
@@ -425,7 +436,7 @@ for (const pkg of library) {
 	};
 
 	const source = sourceOf(pkg);
-	const last = previous.get(entry.name);
+	const last = { ...previous.get(entry.name), ...lastStats[entry.name] };
 	if (source) {
 		entry.repo = source.repo;
 		try {
@@ -493,8 +504,18 @@ function sameAudit(a, b) {
 	return [...keys].every((k) => TIMES.includes(k) || a[k] === b[k]);
 }
 
+const stats = {};
+for (const entry of packages) {
+	if (entry.stars !== undefined || entry.downloads !== undefined) {
+		stats[entry.name] = { stars: entry.stars, downloads: entry.downloads };
+	}
+	delete entry.stars;
+	delete entry.downloads;
+}
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(packages, null, 2) + '\n');
+writeFileSync(STATS_OUT, JSON.stringify(stats, null, 2) + '\n');
 if (vale && timedWith !== VALE_REF) {
 	const stamp = {
 		vale: VALE_REF,

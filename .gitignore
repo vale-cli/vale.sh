@@ -45,3 +45,6 @@ src/lib/data/tools/engine.local.json
 !.github/styles/config/vocabularies/Docs/
 # Installed by `vale sync`: see the terminal target in the Makefile.
 /script/terminal/styles/config/grammars/
+
+# Stars and downloads, rewritten by every build.
+src/lib/data/package-stats.json

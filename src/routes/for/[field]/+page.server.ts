@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
-import packages from '$lib/data/packages.json';
+import generated from '$lib/data/packages.json';
+import { withStats } from '$lib/data/package-stats';
 import adopterList from '$lib/data/adopters.json';
 import { slugOf } from '$lib/data/adopter-slug';
 import { integrationGroups } from '$lib/data/integrations';
@@ -8,6 +9,8 @@ import { fields } from '$lib/data/fields';
 import { listPosts } from '$lib/posts';
 import { highlightAll } from '$lib/server/highlight';
 import type { EntryGenerator, PageServerLoad } from './$types';
+
+const packages = generated.map(withStats);
 
 // Prerendered, so each field is named up front, and a package or post the
 // field lists but the site doesn't have fails the build instead of leaving

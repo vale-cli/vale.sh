@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { MetaTags } from 'svelte-meta-tags';
 	import generated from '$lib/data/packages.json';
+	import { withStats } from '$lib/data/package-stats';
 	import { copyStringToClipboard } from '$lib/utils.js';
 	import Search from 'lucide-svelte/icons/search';
 	import Plus from 'lucide-svelte/icons/plus';
@@ -71,7 +72,7 @@
 			timeZone: 'UTC'
 		});
 
-	const packages: Pkg[] = generated;
+	const packages: Pkg[] = generated.map(withStats);
 	let query = $state('');
 	let activeTag = $state('all');
 
