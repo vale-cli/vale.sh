@@ -632,6 +632,14 @@ A search with [`vale.regex`](script.md#regular-expressions) counts toward the sc
 House.Sections[timeout] = 10
 ```
 
+## [Errors](script.md#errors)
+
+A script that doesn't compile stops the run when the rule loads, and one that fails while it runs stops the run there. Either way the error is an `E201` at the line of the script: in the rule's `script` or `setup` block, or in the `.tengo` file the rule names.
+
+```text
+styles/House/Sections.yml:9:E201:Compile Error: unresolved reference 'nope'
+```
+
 ## [Testing](script.md#testing)
 
 A script is easiest to change safely with cases beside it. List them under the rule's `tests` and run [`vale test`](../topics/testing.md): each case lints its input with the real script (from `config/scripts` or inline) and compares the alerts. See [Script rules](../topics/testing.md#script-rules).

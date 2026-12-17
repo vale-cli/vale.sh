@@ -150,9 +150,25 @@ README.md:6:23:Vale.Spelling:Did you really mean 'detials'?
 
 **A template** is any other value, either the path of a Go template or the name of one in the `StylesPath`'s `config/templates` directory. It's rendered with the same data. The [`Formats`](templates.md#formats-for-continuous-integration) package has templates for GitHub, GitLab, JUnit, reviewdog, and SARIF. See [Templates](templates.md).
 
-Errors in Vale's own configuration are printed to standard error, and follow `--output` when the format supports them. For example, a rule that fails to load reports its file and line.
+Errors in Vale's own configuration are printed to standard error, and follow `--output` when the format supports them. For example, a rule that fails to load reports its file and line. With `--output=JSON`, an error is an object with `Code`, `Text`, `Path`, `Line`, and `Span`, and a `Context` naming what it's about, such as a flag or a path, when it has no position in a file.
 
 ![Vale reporting an E201 configuration error, showing the offending line of the rule file and the accepted values.](../.gitbook/assets/error.svg)
+
+## [Error codes](cli.md#error-codes)
+
+Every error has a code, which says what kind of problem it is. `--output=line` and `--output=JSON` carry it, so a script can tell them apart.
+
+| Code   | Meaning |
+| ------ | ------- |
+| `E100` | Something failed while Vale ran that it didn't expect, such as a template that can't be rendered. |
+| `E101` | A flag or an argument is wrong: an invalid `--glob` or `--filter`, or a path that doesn't exist. |
+| `E102` | A document couldn't be read or parsed. Every other document is still linted. |
+| `E103` | `vale sync` couldn't fetch or install a package, a model, or a grammar. |
+| `E200` | The configuration is missing or can't be read, and there is no line to point at. |
+| `E201` | A value in a configuration file, a rule, or a script is invalid. The error gives the file, the line, and the column. |
+| `W101` | A warning. The run goes on, and the exit code doesn't change. |
+
+Paths in an error are relative to the working directory when the file is inside it; JSON output keeps the full path. When several rules fail to load, each one is reported; JSON output carries the first.
 
 ## [Exit codes](cli.md#exit-codes)
 
@@ -160,4 +176,4 @@ Errors in Vale's own configuration are printed to standard error, and follow `--
 | ---- | ------------------------------------------------------------------------------------------------------------------ |
 | `0`  | The run completed and didn't find any alerts at the `error` level. Warnings and suggestions do not change the code.        |
 | `1`  | The run completed and found at least one `error`. `--no-exit` turns this into `0`, for a CI job that reports only. |
-| `2`  | Vale itself could not run. Common causes are a missing configuration, a rule that failed to load, and an argument that is not a path. Or a document couldn't be read, such as one with broken front matter: it's reported after the alerts, and every other document is still linted. `--no-exit` doesn't change this code. |
+| `2`  | Vale itself could not run. Common causes are a missing configuration, a rule that failed to load, and an argument that is not a path. Or a document couldn't be read, such as one with broken front matter or a file or directory Vale has no permission to open: it's reported after the alerts, and every other document is still linted. A report that could not be written in full, to a full disk for example, also ends with this code. `--no-exit` doesn't change this code. |
