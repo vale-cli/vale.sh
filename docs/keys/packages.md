@@ -26,18 +26,22 @@ Each entry in the list is one of four things:
 
 A package's name is the file name of the archive without `.zip`, or the name of the directory, and the archive has to contain one folder with that name. `Google.zip` unpacks to `Google/`. A name that isn't in the library is tried as a path and then as a URL. This means that a misspelled name is reported as a URL that couldn't be fetched.
 
-Relative paths are resolved from the directory `vale sync` runs in, not from the configuration file.
+A relative path is read from the directory of the configuration file that names it, for your `.vale.ini` and for a package's own. A path found only from the directory `vale sync` runs in is still used.
 
 ## [What sync does](packages.md#what-sync-does)
 
 `vale sync` reads `Packages` from one configuration file, the one the search finds or the one `--config` names, and installs each entry in order. In doing so it:
 
-1. Creates the `StylesPath` if it doesn't exist, and deletes the `.vale-config/` directory inside it.
-2. Fetches or unpacks each package, and copies what it holds into the `StylesPath`. A style already there with the same name is replaced whole, so an installed style is not the place to make edits.
-3. Merges the package's `config/` into yours, one entry at a time: a vocabulary or dictionary in the package is added beside the ones you have, and one with the same name replaces yours.
-4. Copies the package's `.vale.ini`, if it has one, into `.vale-config/`, named for its position in the list. A package that lists packages of its own has those installed too.
+1. Fetches and unpacks every package before it changes the `StylesPath`. A package that can't be fetched stops the sync and leaves the last one in place.
+2. Creates the `StylesPath` if it doesn't exist, and deletes the `.vale-config/` directory inside it.
+3. Copies each package's styles into the `StylesPath`. A style already there with the same name is replaced whole, so an installed style is not the place to make edits. Only directories are copied: a `README` or a `.gitignore` beside a package's styles stays with the package.
+4. Merges each package's `config/` into yours, one file at a time: a file in the package replaces yours at the same path, and the other files in your vocabulary or dictionary stay.
+5. Copies each package's `.vale.ini`, if it has one, into `.vale-config/`, numbered in the order its settings apply. A package that lists packages of its own has those installed too, and their settings apply before its own.
+6. Removes the files the last sync installed and this one didn't, such as the styles of a package you took out of `Packages`. Files that sync didn't install are never removed.
 
-Run it after adding a package, and in CI before linting. `--plain-progress` prints a line per package instead of a progress bar, for logs. `--if-needed` skips the sync while `Packages`, your languages, your grammars, and Vale's version are unchanged since the last one, so a package that points to its latest release isn't updated until one of those changes.
+A download is tried up to three times when the connection fails or the response is a server error.
+
+Run it after adding a package, and in CI before linting. `--plain-progress` prints a line per package instead of a progress bar, for logs. `--if-needed` skips the sync while `Packages`, your languages, your grammars, and Vale's version are unchanged since the last one, so a package that points to its latest release isn't updated until one of those changes. It runs again when a local package's files change or an installed style is missing.
 
 ```console
 $ vale sync --plain-progress
