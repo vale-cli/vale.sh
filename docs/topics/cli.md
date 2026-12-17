@@ -12,7 +12,7 @@ cat draft.md | vale --ext=.md # standard input
 vale "Some text to check."    # a string that is not a path
 ```
 
-A directory is walked for every file its configuration has a section for, narrowed by `--glob` when one is given. See [Globbing](../guides/globbing.md). Input on stdin is read as plain text unless `--ext` names a format, or `--path` names the file it came from, which also puts it under that path's configuration section. A single argument that isn't a file or a directory is linted as text, unless it looks like a path or a command. One word with a `/` or a file extension, such as `READNE.md`, is reported as a file that doesn't exist, and one that is nearly a command name is reported as a typo.
+A directory is walked for every file its configuration has a section for, narrowed by `--glob` when one is given. See [Globbing](../guides/globbing.md). Input on stdin is read as plain text unless `--ext` names a format, or `--path` names the file it came from, which also puts it under that path's configuration section. A single argument that isn't a file or a directory is linted as text, unless it looks like a path or a command. One word with a `/` or a file extension, such as `READNE.md`, is reported as a file that doesn't exist, and one written as a command is, in lowercase letters and hyphens, is reported as an unknown command. To lint such a word, pipe it in. `vale -` reads stdin.
 
 With no input and nothing on stdin, `vale` prints a short introduction and an example configuration.
 
@@ -48,6 +48,7 @@ The environment variables `ls-vars` reports are all Vale reads:
 | `ls-metrics` | <p>Print the counts Vale computed while reading a file, as JSON: words, sentences, paragraphs, and the elements of its markup. Several files, or a directory, print an object keyed by file. <code>--glob</code> chooses a directory's files. See <a href="../checks/metric.md">metric</a>.<br><code>$ vale ls-metrics README.md docs/</code></p> |
 | `ls-dirs`    | <p>Print where Vale looks for the default <code>StylesPath</code> and the user-level configuration, and whether each is there.<br><code>$ vale ls-dirs</code></p>                                        |
 | `ls-vars`    | <p>Print the environment variables Vale reads, what each does, and its current value.<br><code>$ vale ls-vars</code></p>                                                                                                             |
+| `completion` | <p>Print a completion script for bash, zsh, fish, or PowerShell. See <a href="cli.md#shell-completion">Shell completion</a>.<br><code>$ vale completion zsh</code></p> |
 | `help`       | <p>Print the listing of options and commands, or one command's own help.<br><code>$ vale help sync</code></p>                                                                                                                        |
 
 `ls-config`, `ls-dirs`, and `ls-vars` print JSON instead of a table under `--output=JSON`. The tables look like this on macOS:
@@ -68,6 +69,19 @@ VALE_GRAMMARS_PATH | A directory of tree-sitter grammar modules, read when the S
 VALE_CACHE_DIR     | Where `--cache` keeps its results, in place of the user's cache folder.                                          | ✗
 ```
 
+## [Shell completion](cli.md#shell-completion)
+
+`vale completion <shell>` prints a script that completes Vale's commands and options, the values of `--output` and `--minAlertLevel`, and file paths everywhere else. Load it from your shell's startup file:
+
+| Shell      | Line to add                                                            |
+| ---------- | ---------------------------------------------------------------------- |
+| bash       | `eval "$(vale completion bash)"`                                       |
+| zsh        | `source <(vale completion zsh)`                                        |
+| fish       | `vale completion fish \| source`                                       |
+| PowerShell | `vale completion powershell \| Out-String \| Invoke-Expression`        |
+
+In zsh, the line goes after `compinit`. The script is generated from the installed Vale, so it lists that version's commands and options.
+
 ## [Options](cli.md#options)
 
 | Name               | Description                                                                                                                                                                                                                                                      |
@@ -83,7 +97,7 @@ VALE_CACHE_DIR     | Where `--cache` keeps its results, in place of the user's c
 | `--cache`          | <p>Keep each file's alerts and lint only the files that changed since. The results are kept in the user's cache folder, or in <code>VALE_CACHE_DIR</code>, and a change to the binary, the configuration, a style, or a <code>VALE_</code> variable starts them over. Results unread for a month are removed.<br><code>$ vale --cache docs/</code></p> |
 | `--no-exit`        | <p>Exit 0 even when errors were found.<br><code>$ vale --no-exit README.md</code></p>                                                                                                                                                                            |
 | `--no-wrap`        | <p>Do not wrap long messages in the <code>CLI</code> format.<br><code>$ vale --no-wrap README.md</code></p>                                                                                                                                                      |
-| `--no-color`       | <p>Do not color the <code>CLI</code> format.<br><code>$ vale --no-color README.md</code></p>                                                                                                                                                                     |
+| `--no-color`       | <p>Do not color the <code>CLI</code> format. Color is already off when the output isn't a terminal or <code>NO_COLOR</code> is set, and <code>FORCE_COLOR=1</code> keeps it on in a log.<br><code>$ vale --no-color README.md</code></p>                                                                                                                                                                     |
 | `--no-global`      | <p>Do not read the user-level configuration.<br><code>$ vale --no-global README.md</code></p>                                                                                                                                                                    |
 | `--plain-progress` | <p>Log each step of a long operation instead of redrawing a progress bar, for CI logs that keep every frame.<br><code>$ vale sync --plain-progress</code></p>                                                                                                    |
 | `--if-needed`      | <p>With <code>vale sync</code>, skip the sync while the packages, languages, grammars, and Vale version match the last sync's. See <a href="../integrations/pre-commit.md">pre-commit</a>.<br><code>$ vale sync --if-needed</code></p>                         |
