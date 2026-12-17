@@ -27,7 +27,7 @@ DITA has a converter of its own and does not use this key. See [DITA](../formats
 
 ## [Paths](transform.md#paths)
 
-A relative path is resolved against **the directory holding your [`.vale.ini`](../topics/.vale.ini.md)**, not the working directory and not your [`StylesPath`](stylespath.md). A leading `~` is expanded.
+A relative path is resolved against **the directory holding the [`.vale.ini`](../topics/.vale.ini.md) that sets it**, not the working directory and not your [`StylesPath`](stylespath.md). A user-level file's path is read from that file's directory. A [package's](packages.md) path is read from the `StylesPath` the package was installed to, which is where its files are. A leading `~` is expanded.
 
 ```ini
 # Both of these are relative to .vale.ini:
