@@ -92,6 +92,7 @@
 * [Agent setup](guides/agent-setup.md)
 * [AI review](guides/ai-review.md)
 * [Commits](guides/commit-messages.md)
+* [Stable builds](guides/stable-builds.md)
 * [MCP](guides/mcp.md)
 * [Regex](guides/regex.md)
 * [Scripts](guides/scripts.md)

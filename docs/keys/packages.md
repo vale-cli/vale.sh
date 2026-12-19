@@ -24,7 +24,16 @@ Each entry in the list is one of four things:
 - **A path to a `.zip` archive** on disk.
 - **A path to a directory** laid out like an unpacked archive.
 
-A package's name is the file name of the archive without `.zip`, or the name of the directory, and the archive has to contain one folder with that name. `Google.zip` unpacks to `Google/`. A name that isn't in the library is tried as a path and then as a URL. This means that a misspelled name is reported as a URL that couldn't be fetched.
+A package's name is the file name of the archive without `.zip`, or the name of the directory, and the archive has to contain one folder with that name. `Google.zip` unpacks to `Google/`. A name that isn't in the library is tried as a path. One that is neither stops the sync, and the error names the library entry it's closest to:
+
+```console
+$ vale sync
+E103 [sync] Sync failed
+
+'Microsft' is not in the package library, and no file or directory has that name; did you mean 'Microsoft'?
+```
+
+A package the library marks as deprecated is still installed, with a warning that names the package to list in its place.
 
 A relative path is read from the directory of the configuration file that names it, for your `.vale.ini` and for a package's own. A path found only from the directory `vale sync` runs in is still used.
 
@@ -34,7 +43,7 @@ A relative path is read from the directory of the configuration file that names 
 
 1. Fetches and unpacks every package before it changes the `StylesPath`. A package that can't be fetched stops the sync and leaves the last one in place.
 2. Creates the `StylesPath` if it doesn't exist, and deletes the `.vale-config/` directory inside it.
-3. Copies each package's styles into the `StylesPath`. A style already there with the same name is replaced whole, so an installed style is not the place to make edits. Only directories are copied: a `README` or a `.gitignore` beside a package's styles stays with the package.
+3. Copies each package's styles into the `StylesPath`. A style already there with the same name is replaced whole, so an installed style is not the place to make edits. When two packages install different styles under one name, the later package's is the one installed, and sync warns about it. Only directories are copied: a `README` or a `.gitignore` beside a package's styles stays with the package.
 4. Merges each package's `config/` into yours, one file at a time: a file in the package replaces yours at the same path, and the other files in your vocabulary or dictionary stay.
 5. Copies each package's `.vale.ini`, if it has one, into `.vale-config/`, numbered in the order its settings apply. A package that lists packages of its own has those installed too, and their settings apply before its own.
 6. Removes the files the last sync installed and this one didn't, such as the styles of a package you took out of `Packages`. Files that sync didn't install are never removed.
@@ -168,7 +177,7 @@ BasedOnStyles = Google
 
 A style takes its name from the folder inside the archive, so [`BasedOnStyles`](basedonstyles.md) reads the same either way. Only where the package comes from changes. Run `vale sync` again after editing the URL to move to a different version.
 
-Pin a package wherever a new rule arriving on its own would be disruptive, such as in a repository several people write in or a CI job that fails on new alerts.
+Pin a package wherever a new rule arriving on its own would be disruptive, such as in a repository several people write in or a CI job that fails on new alerts. [Stable builds](../guides/stable-builds.md) covers pinning Vale as well, and having a bot propose the updates.
 
 ### [Pinning an archive](packages.md#pinning-an-archive)
 
