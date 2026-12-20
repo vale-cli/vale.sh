@@ -8,3 +8,6 @@ script/guides/corpus
 
 # The Medium posts as published: the voice profile is measured from them.
 .claude/skills/voice/corpus
+
+# The 2022 docs as they were: the Site style's rates are measured from them.
+tests/data/site/corpus

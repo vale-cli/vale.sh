@@ -17,8 +17,11 @@ const checks = (file) => {
 		['--config=tests/data/blog/.vale.ini', '--output=JSON', '--no-exit', `tests/data/blog/${file}`],
 		{ encoding: 'utf8' }
 	);
+	// A synced package can add its own rules to every Markdown file (ValeCLI's
+	// .vale-config does), so only the Blog style's alerts count here.
 	return Object.values(JSON.parse(out || '{}'))
 		.flat()
+		.filter((a) => a.Check.startsWith('Blog.'))
 		.map((a) => `${a.Line}:${a.Check}`);
 };
 

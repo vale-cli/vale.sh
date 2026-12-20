@@ -57,6 +57,27 @@ read worse than the finding, leave the finding.
 CI doesn't run these rules (see `.github/styles/config/filters/ci.expr`), so a
 leftover finding never fails a build.
 
+## Writing site copy
+
+The copy on the site's pages (everything outside the blog and the docs) is
+held to the `Site` style alone: the voice of the 2022 docs. A project hook
+lints each `.svelte` or `.ts` file under `src/` after an edit and reports its
+alerts:
+
+```console
+$ node script/copy.mjs src/routes/<page>/+page.svelte
+```
+
+Fix each warning unless the copy is supposed to read that way
+(a label colon, or a question in the reader's voice). Put a quote or a sample
+of model-written prose between `vale off` and `vale on` comments. Before
+handing work back, check the whole site:
+
+```console
+$ pnpm run build
+$ pnpm run lint:copy
+```
+
 ## Writing posts
 
 `src/posts/` is the blog. Write a post in the voice of the posts in

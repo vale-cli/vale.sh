@@ -35,12 +35,13 @@ test('copy in the voice is left alone', { skip: !vale }, () => {
 });
 
 // The habits are rare in the 2022 writing, not absent: a colon or a missing
-// contraction turns up there about once per 1,000 words. The 2026 copy the
-// style was measured against has 7.8 colons per 1,000 words.
+// contraction turns up there less than once per 1,000 words. The 2026 copy the
+// style was measured against has 7.8 colons per 1,000 words. The corpus is
+// every documentation page at the last commit before ChatGPT (d8241fdd).
 test('the 2022 corpus rarely does what the voice reports', { skip: !vale }, () => {
 	const alerts = lint('tests/data/site/corpus');
 	const count = (check) => alerts.filter((a) => a.Check === check).length;
-	const words = 7766;
+	const words = 9146;
 
 	assert.equal(count('Site.FirstPerson'), 0);
 	assert.ok((count('Site.Colon') / words) * 1000 < 1.7, 'colons');

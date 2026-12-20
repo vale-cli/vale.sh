@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { siteConfig } from '$lib/config/site.js';
 	import { Icons } from '$lib/components/icons';
 	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
@@ -83,6 +84,11 @@
 		}
 	];
 
+	// The blog's posts are written by us. The copy on every other page is
+	// drafted with Claude and checked against the repository's .vale.ini, and
+	// the footer says so (see /blog/our-own-voice).
+	const drafted = $derived(!page.url.pathname.startsWith('/blog'));
+
 	const eyebrow =
 		'font-mono text-xs font-semibold uppercase tracking-[0.14em] text-lime-600 dark:text-lime-400';
 </script>
@@ -165,17 +171,28 @@
 		<div
 			class="flex flex-col-reverse items-center gap-4 border-t border-border/40 py-6 sm:flex-row sm:justify-between"
 		>
-			<p class="text-sm text-muted-foreground">
-				Built and maintained by
-				<a
-					href={siteConfig.links.author}
-					target="_blank"
-					rel="noreferrer"
-					class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-				>
-					Joseph Kato
-				</a>.
-			</p>
+			<div class="text-center sm:text-left">
+				<p class="text-sm text-muted-foreground">
+					Built and maintained by
+					<a
+						href={siteConfig.links.author}
+						target="_blank"
+						rel="noreferrer"
+						class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+					>
+						Joseph Kato
+					</a>.
+				</p>
+				{#if drafted}
+					<p class="mt-1 text-xs">
+						<a
+							href="/blog/our-own-voice"
+							class="text-muted-foreground/70 underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+							>Copy drafted with Claude and checked with our Vale config</a
+						>
+					</p>
+				{/if}
+			</div>
 
 			<nav class="flex items-center gap-1" aria-label="Vale on other platforms">
 				{#each social as item (item.label)}

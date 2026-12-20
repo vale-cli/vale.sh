@@ -13,6 +13,19 @@
 	"env": {
 		"VALE_HOOK_LEVEL": "warning"
 	},
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"$CLAUDE_PROJECT_DIR/script/copy.mjs\" --hook"
+					}
+				]
+			}
+		]
+	},
 	"permissions": {
 		"allow": [
 			"Bash(vale *)",
