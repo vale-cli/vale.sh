@@ -95,15 +95,15 @@ const byAdoption = (a: Option, b: Option) =>
 export const baseStyles: Option[] = [
 	build(
 		'Google',
-		'Google’s developer documentation style: second person, active voice, sentence-case headings, plain words.'
+		'Google’s developer documentation style, with second person, active voice, sentence-case headings, and plain words.'
 	),
 	build(
 		'Microsoft',
-		'Microsoft’s writing style: warm and direct, contractions welcome, no jargon.'
+		'Microsoft’s writing style, with a warm, direct voice that uses contractions and avoids jargon.'
 	),
 	build(
 		'RedHat',
-		'Red Hat’s documentation style: precise terminology and consistent formatting for technical content.'
+		'Red Hat’s documentation style, with precise terminology and consistent formatting for technical content.'
 	),
 	build('Elastic', 'Elastic’s documentation style, written for product and reference docs.'),
 	build('Salesforce', 'Salesforce’s documentation style, written for product help and reference.')

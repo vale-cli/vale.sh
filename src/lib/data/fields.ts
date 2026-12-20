@@ -67,7 +67,7 @@ export const fields: Field[] = [
 		icon: FileCode,
 		title: 'Vale for technical writing',
 		summary: 'Docs, references, and the style guide your team already follows.',
-		lede: 'Technical writing is where Vale started: a style guide that lives in a wiki, turned into rules that run on every pull request. Start from a published guide like Microsoft’s, Google’s, or Red Hat’s, add the terms your product owns, and Vale reads Markdown, AsciiDoc, DITA, reStructuredText, and MDX through real parsers, so code blocks and URLs are never flagged.',
+		lede: 'Vale started with technical writing. Its first job was turning a style guide that lives in a wiki into rules that run on every pull request. Start from a published guide like Microsoft’s, Google’s, or Red Hat’s, add the terms your product owns, and Vale reads Markdown, AsciiDoc, DITA, reStructuredText, and MDX through real parsers, so code blocks and URLs are never flagged.',
 		packages: [
 			'Microsoft',
 			'Google',
@@ -159,12 +159,12 @@ BasedOnStyles = Vale, Microsoft, HowTo`
 		icon: Landmark,
 		title: 'Vale for the public sector',
 		summary: 'Plain English for the public, held to a government style guide.',
-		lede: 'Writing for the public has rules a product team’s docs don’t: plain English anyone can follow, words a government style guide tells you to avoid, acronyms defined the first time, and content that works with a screen reader. GOV.UK publishes its technical style guide as a Vale package any team can install, and the Readability, A11y, and alex packages check reading level, accessibility, and inclusive language on top.',
+		lede: 'Writing for the public has rules that a product team’s docs don’t. The text has to use plain English anyone can follow and work with a screen reader. It also defines acronyms the first time and avoids the words on a government style guide’s list. GOV.UK publishes its technical style guide as a Vale package any team can install, and the Readability, A11y, and alex packages check reading level, accessibility, and inclusive language on top.',
 		packages: [
 			{
 				name: 'GOV.UK',
 				description:
-					'The GOV.UK Technical Style guide as Vale rules: words to avoid, words to avoid unless a condition holds, acronyms defined on first use, and common misspellings. Published by the Government Digital Service.',
+					'The GOV.UK Technical Style guide as Vale rules. It lists words to avoid and words to avoid unless a condition holds, and checks that acronyms are defined on first use and for common misspellings. Published by the Government Digital Service.',
 				href: 'https://github.com/alphagov/tech-docs-linter'
 			},
 			'PlainLanguage',
@@ -210,10 +210,10 @@ BasedOnStyles = Vale, tech-writing-style-guide, Readability, A11y, alex`
 			'HURIDOCS'
 		],
 		adoptersNote:
-			'Governments, agencies, and public-interest groups running Vale on what they publish: service guidance, architecture decisions, specifications, and the docs for public platforms.',
+			'Governments, agencies, and public-interest groups running Vale on what they publish, such as service guidance, architecture decisions, specifications, and the docs for public platforms.',
 		integrations: ['Browser', 'VS Code', 'GitHub Actions', 'pre-commit', 'Mintlify'],
 		integrationsNote:
-			'Content designers often write in a browser, not a code editor, so the extension checks text where it’s typed. The same rules then run in CI before anything is published.',
+			'Content designers often write in a browser instead of a code editor. The extension checks text where it’s typed. The same rules then run in CI before anything is published.',
 		skills: ['onboard', 'from-guide', 'tune', 'vocab'],
 		docs: [
 			{ label: 'Readability', href: docs('checks/readability'), note: 'Reading-level checks' },
@@ -232,10 +232,10 @@ BasedOnStyles = Vale, tech-writing-style-guide, Readability, A11y, alex`
 		icon: FlaskConical,
 		title: 'Vale for research',
 		summary: 'Papers, notebooks, and the docs for the software research runs on.',
-		lede: 'Research produces two kinds of writing, often in the same repository: the paper, and the docs for the code behind it. For the paper, the Journals package turns the conventions every journal shares, the Nature and PLOS ONE guidelines, and the CONSORT, STROBE, and PRISMA checklists into rules read section by section, in Jupyter notebooks, Quarto, R Markdown, Typst, and MyST. For the docs, research groups from rOpenSci to Rubin Observatory already run Vale with a published style or one of their own.',
+		lede: 'Research produces two kinds of writing, the paper and the docs for the code behind it, often in the same repository. For the paper, the Journals package turns the conventions every journal shares, the Nature and PLOS ONE guidelines, and the CONSORT, STROBE, and PRISMA checklists into rules read section by section, in Jupyter notebooks, Quarto, R Markdown, Typst, and MyST. For the docs, research groups from rOpenSci to Rubin Observatory already run Vale with a published style or one of their own.',
 		packages: ['Journals', 'Google', 'Readability', 'proselint', 'write-good', 'TechTerms'],
 		config: {
-			note: 'The paper gets the shared conventions, the IMRaD structure, one journal’s guidelines, and the checklist for the study design; the docs get Google’s style, the most common choice among the research groups below. Vale prints a note that the docs section replaces the styles Journals turns on for every Markdown file: that is the point, since a README has no Methods section.',
+			note: 'The paper gets the shared conventions, the IMRaD structure, one journal’s guidelines, and the checklist for the study design; the docs get Google’s style, the most common choice among the research groups below. Vale prints a note that the docs section replaces the styles Journals turns on for every Markdown file. That’s intended, since a README has no Methods section.',
 			code: `StylesPath = styles
 MinAlertLevel = suggestion
 Packages = Journals, Google
@@ -278,7 +278,7 @@ BasedOnStyles = Vale, Google`
 		],
 		integrations: ['VS Code', 'JetBrains', 'Emacs', 'Neovim', 'GitHub Actions', 'pre-commit'],
 		integrationsNote:
-			'The editors research is written in: VS Code and PyCharm for notebooks and Quarto, Emacs for Org. The same config runs in CI on the docs and the paper.',
+			'Research is written in VS Code and PyCharm (for notebooks and Quarto) and in Emacs (for Org). The same config runs in CI on the docs and the paper.',
 		skills: ['onboard', 'vocab', 'ignore', 'ci'],
 		docs: [
 			{ label: 'Jupyter notebooks', href: docs('formats/jupyter') },
@@ -293,7 +293,7 @@ BasedOnStyles = Vale, Google`
 		icon: Feather,
 		title: 'Vale for creative writing',
 		summary: 'Fiction, essays, and the rules writers have argued over for a century.',
-		lede: 'The craft advice in a writing book is a list of things to watch for, which is what a linter does. The Fiction package flags filter words, told emotions, stock phrases, and dialogue punctuation, with Elmore Leonard’s rules, Chuck Palahniuk’s, and Strunk’s 1918 Elements of Style beside them. Most rules are suggestions: a second reader pointing, not a gate.',
+		lede: 'The craft advice in a writing book is a list of things to watch for, which is what a linter does. The Fiction package has rules for filter words, told emotions, stock phrases, and dialogue punctuation, with Elmore Leonard’s rules, Chuck Palahniuk’s, and Strunk’s 1918 Elements of Style beside them. Most rules are suggestions. They point things out the way a second reader would, and they don’t block anything.',
 		packages: ['Fiction', 'Voices', 'Readability', 'proselint', 'write-good'],
 		config: {
 			note: 'The Fiction package with Leonard’s rules on the manuscript. Readability scores stay suggestions, so they inform a revision rather than block one.',
@@ -325,7 +325,7 @@ BasedOnStyles = Vale, Fiction, Leonard, Readability`
 			'Engineering Handbook'
 		],
 		adoptersNote:
-			'Teams who lint long-form writing: the manuscript of a book, a blog, an open handbook. None in the directory lint fiction yet; the Fiction package is new.',
+			'Teams who lint long-form writing, such as book manuscripts, blogs, and open handbooks. None in the directory lint fiction yet; the Fiction package is new.',
 		integrations: ['Obsidian', 'Browser', 'VS Code', 'Emacs', 'Zed', 'Sublime Text'],
 		integrationsNote:
 			'Writers draft in notes apps and plain editors more than in IDEs. Each of these shows alerts as you type, from the same config the manuscript uses.',
@@ -342,10 +342,10 @@ BasedOnStyles = Vale, Fiction, Leonard, Readability`
 		icon: AppWindow,
 		title: 'Vale for product and UX writing',
 		summary: 'Buttons, error messages, and the strings in your locale files.',
-		lede: 'The words in an interface are written once and read on every screen: a button label, an error message, an empty state. They live in locale files no docs linter opens. The Microcopy package reads them there, through a View that tells a label from a message by its key, and checks the conventions design systems share: sentence-case labels, a specific verb on every button, errors that say what to do next, and no “please” or “click here”. GlobalEnglish keeps the same strings ready for translation.',
+		lede: 'The words in an interface are written once and read on every screen, in button labels, error messages, and empty states. They live in locale files no docs linter opens. The Microcopy package reads them there, through a View that tells a label from a message by its key, and checks the conventions design systems share, such as sentence-case labels, a specific verb on every button, errors that say what to do next, and no “please” or “click here”. GlobalEnglish keeps the same strings ready for translation.',
 		packages: ['Microcopy', 'GlobalEnglish', 'A11y', 'alex', 'TechTerms'],
 		config: {
-			note: 'Microcopy reads the locale file through its I18n View, so the label rules reach button and title keys and the rest reach every message. The docs get Microcopy’s message rules and GlobalEnglish beside them.',
+			note: 'Microcopy reads the locale file through its I18n View. The label rules apply to button and title keys, and the other rules apply to every message. The docs get Microcopy’s message rules and GlobalEnglish beside them.',
 			code: `StylesPath = styles
 MinAlertLevel = suggestion
 Packages = Microcopy, GlobalEnglish
@@ -368,7 +368,7 @@ BasedOnStyles = Vale, Microcopy, GlobalEnglish`
 		posts: ['spelling'],
 		adopters: ['SuperTokens', 'Zeabur', 'NASA', 'Cypress', 'Semrush', 'Marigold', 'MUI', 'Netwrix'],
 		adoptersNote:
-			'Teams who lint the text of a product: error strings in TSX, interface strings in two languages, the UI components a design system ships, and the docs beside them.',
+			'Teams who lint the text of a product, such as error strings in TSX, interface strings in two languages, and the UI components in a design system, along with the docs beside them.',
 		integrations: ['Browser', 'VS Code', 'GitHub Actions', 'pre-commit', 'Language server'],
 		integrationsNote:
 			'The browser extension checks a string where it’s typed, in a pull request or a design tool’s comment box. In the repository, the same config runs on the locale files in the editor and in CI.',
@@ -384,8 +384,8 @@ BasedOnStyles = Vale, Microcopy, GlobalEnglish`
 		label: 'Code & data',
 		icon: GitCommitHorizontal,
 		title: 'Vale for code and data',
-		summary: 'The prose inside files that aren’t prose: comments, API descriptions, and the log.',
-		lede: 'A repository has prose all through it that no docs linter reads: doc comments, the descriptions in an OpenAPI spec, a commit’s subject and body. Vale finds it. Tree-sitter grammars lift comments out of source code, a View pulls named fields out of JSON and YAML, and a TextFSM template splits a commit message into its parts, so a rule reaches a commit subject the way it reaches a heading.',
+		summary: 'Comments, API descriptions, the log, and other prose in files that aren’t prose.',
+		lede: 'A repository has prose all through it that no docs linter reads, such as doc comments, the descriptions in an OpenAPI spec, and commit messages. Vale finds it. Tree-sitter grammars lift comments out of source code, a View pulls named fields out of JSON and YAML, and a TextFSM template splits a commit message into its subject and body. A rule then checks a commit subject the same way it checks a heading.',
 		packages: ['Commits', 'Comments', 'APIDocs', 'Changelog', 'TechTerms', 'Std'],
 		config: {
 			note: 'Commit messages against Conventional Commits, and doc comments against their language’s conventions. Grammars has vale sync fetch the parsers that find the comments. For the descriptions in an OpenAPI spec, add the View from the Views docs.',
@@ -420,7 +420,7 @@ BasedOnStyles = Vale, Comments`
 			'Marigold'
 		],
 		adoptersNote:
-			'Teams who lint the prose outside their docs: comments in Rust, Go, TypeScript, and Java, Python docstrings, API specs, and changesets.',
+			'Teams who lint the prose outside their docs, such as comments in Rust, Go, TypeScript, and Java, Python docstrings, API specs, and changesets.',
 		integrations: [
 			'pre-commit',
 			'GitHub Actions',
@@ -431,7 +431,7 @@ BasedOnStyles = Vale, Comments`
 			'Qt Creator'
 		],
 		integrationsNote:
-			'A commit-msg or pre-commit hook checks the message and the comments before they land, CI checks them again, and the language server flags them in any editor that speaks LSP. Qt Creator covers QDoc comments.',
+			'A commit-msg or pre-commit hook checks the message and the comments before they are committed, and CI checks them again. The language server flags them in any editor that speaks LSP. Qt Creator covers QDoc comments.',
 		skills: ['commits', 'ci', 'setup', 'ignore'],
 		docs: [
 			{
@@ -450,7 +450,7 @@ BasedOnStyles = Vale, Comments`
 		icon: GitFork,
 		title: 'Vale for open source',
 		summary: 'The README, the contributing guide, and the log a project keeps.',
-		lede: 'An open-source project is read first through a handful of files: a README that says what it is and how to install it, a contributing guide that tells a newcomer where to start, a changelog, and the commit log. Each has a published convention. The OpenSource package checks the README against Standard Readme and the contributing guide against The Good Docs Project and GitHub’s Open Source Guides, with a welcoming-language style on both; Changelog and Commits cover the rest.',
+		lede: 'An open-source project is read first through a few files. A README says what the project is and how to install it, and a contributing guide tells a newcomer where to start. The changelog and the commit log are read too, and each of these files has a published convention. The OpenSource package checks the README against Standard Readme and the contributing guide against The Good Docs Project and GitHub’s Open Source Guides, with a welcoming-language style on both; Changelog and Commits cover the rest.',
 		packages: ['OpenSource', 'Commits', 'Changelog', 'Std', 'alex', 'Readability'],
 		config: {
 			note: 'Each file gets the style written for it, chosen by its name, and the README and the contributing guide share the welcoming-language rules. Add a [COMMIT_EDITMSG] section with Commits to check the log in a commit-msg hook.',
@@ -487,10 +487,10 @@ BasedOnStyles = Changelog`
 			'PostHog'
 		],
 		adoptersNote:
-			'Projects and communities that run Vale on what newcomers read: contributor docs and toolchains, handbooks, and the style packages several of them publish for anyone to install.',
+			'Projects and communities that run Vale on what newcomers read, such as contributor docs and toolchains, handbooks, and the style packages several of them publish for anyone to install.',
 		integrations: ['GitHub Actions', 'pre-commit', 'VS Code', 'Language server', 'Browser'],
 		integrationsNote:
-			'A pull request is where a contributor meets the project’s style, so CI is the gate and pre-commit catches it earlier. The browser extension checks an issue or a pull request description as it is written.',
+			'A pull request is where a contributor meets the project’s style, so CI is the gate and pre-commit catches it earlier. The browser extension checks an issue or a pull request description as it’s written.',
 		skills: ['onboard', 'setup', 'commits', 'vocab'],
 		docs: [
 			{ label: 'Packages', href: docs('keys/packages') },
@@ -505,7 +505,7 @@ BasedOnStyles = Changelog`
 		icon: Bot,
 		title: 'Vale for AI and agents',
 		summary: 'Hold what a model writes, and what you write for one, to a standard.',
-		lede: 'A writing skill in a prompt is a list of constraints the model is asked to remember. As Vale rules, they are checked on every draft instead. Voices covers hedging, puffery, and throat clearing, with voices like Direct and Simple on top; AiTells flags the patterns of AI-written prose; and Prompts lints the instruction files themselves: AGENTS.md, CLAUDE.md, and SKILL.md.',
+		lede: 'A writing skill in a prompt is a list of constraints the model is asked to remember. As Vale rules, they are checked on every draft instead. Voices covers hedging, puffery, and throat clearing, with voices like Direct and Simple on top; AiTells flags the patterns of AI-written prose; and Prompts lints the instruction files themselves (AGENTS.md, CLAUDE.md, and SKILL.md).',
 		packages: ['Voices', 'AiTells', 'Prompts', 'Readability'],
 		config: {
 			note: 'A voice for what the model writes, and the Prompts rules for the files that instruct it.',
@@ -539,10 +539,10 @@ BasedOnStyles = Prompts`
 			'pgEdge'
 		],
 		adoptersNote:
-			'Teams who use Vale on what models write, or on the docs for the agents they build: as a check an agent runs, a skill it follows, or a style that flags AI tells.',
+			'Teams who use Vale on what models write, or on the docs for the agents they build. Some run it as a check in an agent or as a skill the agent follows, and some use a style that flags AI tells.',
 		integrations: ['Promptless', 'Language server', 'VS Code', 'GitHub Actions', 'pre-commit'],
 		integrationsNote:
-			'Where agents write: Promptless runs Vale on every draft its agent makes, the language server reports to any LSP client, and VS Code covers Cursor and Windsurf. CI holds what an agent opens to the same rules.',
+			'Promptless runs Vale on every draft its agent makes. The language server reports to any LSP client, and the VS Code extension also works in Cursor and Windsurf. In CI, the same rules check what an agent opens.',
 		skills: ['onboard', 'rule', 'fix', 'doctor'],
 		docs: [
 			{ label: 'Agents', href: docs('guides/agents') },

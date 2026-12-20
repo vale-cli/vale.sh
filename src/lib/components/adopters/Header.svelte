@@ -82,7 +82,7 @@
 		</h1>
 		<p class="mx-auto mt-4 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
 			Hyperscalers and observatories, chip makers and government services, AI labs and Linux
-			distributions. Every entry links to something you can open: the <code
+			distributions. Each entry links to something you can open, such as the <code
 				class="rounded bg-muted px-1.5 py-0.5 text-base">.vale.ini</code
 			> a team runs, the style package it publishes, or the page it wrote about running it.
 		</p>

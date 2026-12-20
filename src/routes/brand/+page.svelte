@@ -8,7 +8,7 @@
 	import { Icons } from '$lib/components/icons';
 
 	const description =
-		'Vale’s mark, wordmark, and colors, with the files to use them: SVG and PNG logos, avatar icons, a social card, and the rules for putting them on a page.';
+		'Vale’s mark, wordmark, and colors. Download the logos in SVG and PNG, the avatar icons and the social card, and read the rules for putting them on a page.';
 
 	// Every file is built by one script from one path, so the mark on this
 	// page, in the header, and in the favicon is the same drawing.
@@ -231,9 +231,8 @@
 				Vale’s mark, wordmark, and colors.
 			</p>
 			<p class="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-				For a talk, a post, a docs page, or an integration listing. Use the files as they are: every
-				one is drawn from a single vector, so they match each other and the site. Writing about
-				Vale? The
+				For a talk, a post, a docs page, or an integration listing. Use the files as they are.
+				They're all drawn from one vector and match each other and the site. Writing about Vale? The
 				<a
 					href="/press"
 					class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
@@ -290,8 +289,8 @@
 		<div class="mx-auto max-w-5xl px-6 lg:px-8">
 			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Logo</h2>
 			<p class="mt-4 max-w-2xl text-pretty leading-7 text-muted-foreground">
-				The mark and the wordmark together. Pick the file for the background it will sit on: Grass
-				has a step for each. The mono versions are for print and single-color contexts.
+				The mark and the wordmark together. Pick the file that matches your background. Grass has a
+				step for light and one for dark. The mono versions are for print and single-color contexts.
 			</p>
 			<ul class="mt-8 grid gap-4 sm:grid-cols-2">
 				{#each logos as asset (asset.svg)}
@@ -306,7 +305,7 @@
 			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Mark</h2>
 			<p class="mt-4 max-w-2xl text-pretty leading-7 text-muted-foreground">
 				The mark on its own, for favicons, avatars, and anywhere the name is already in view. The
-				icons are opaque squares: let the platform round the corners.
+				icons are opaque squares. Let the platform round the corners.
 			</p>
 			<ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each marks as asset (asset.svg)}
@@ -364,7 +363,7 @@
 		<div class="mx-auto max-w-5xl px-6 lg:px-8">
 			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Typography</h2>
 			<p class="mt-4 max-w-2xl text-pretty leading-7 text-muted-foreground">
-				The wordmark is a serif; everything else is Inter. Anything that is a command, a file name,
+				The wordmark is a serif; everything else is Inter. Anything that’s a command, a file name,
 				or a rule goes in a monospace face; the platform default is fine.
 			</p>
 			<div class="mt-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
@@ -373,7 +372,8 @@
 						Your style, our editor.
 					</p>
 					<p class="mt-6 max-w-lg text-lg leading-8 text-muted-foreground">
-						Vale brings code-like linting to prose: one rule set, every document, entirely offline.
+						Vale checks prose the way a linter checks code. It applies one set of rules to all your
+						documents and runs entirely offline.
 					</p>
 					<p class="mt-5 font-mono text-sm text-muted-foreground">
 						$ vale --minAlertLevel=error docs/
@@ -409,7 +409,7 @@
 							class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
 							>Newsreader</a
 						>
-						Semibold, shipped as paths. Both faces are free under the SIL Open Font License; Inter is
+						Semibold, outlined as paths. Both faces are free under the SIL Open Font License; Inter is
 						from
 						<a
 							href="https://rsms.me/inter/"
@@ -461,7 +461,7 @@
 					</div>
 					<figcaption class="mt-2 text-sm leading-6 text-muted-foreground">
 						<span class="font-medium text-foreground">Clear space.</span> Keep one stroke-width of the
-						mark clear on every side. Nothing else goes inside the dashed line.
+						mark clear on every side. Place other elements outside the dashed line.
 					</figcaption>
 				</figure>
 
@@ -509,7 +509,7 @@
 					</div>
 					<figcaption class="mt-2 text-sm leading-6 text-muted-foreground">
 						<span class="font-medium text-foreground">Scale.</span> The mark holds down to 16 px, where
-						it is the favicon. Keep the lockup at least 80 px wide; below that, drop the wordmark.
+						it's the favicon. Keep the lockup at least 80 px wide; below that, drop the wordmark.
 					</figcaption>
 				</figure>
 			</div>
@@ -519,7 +519,7 @@
 					<dt class="font-medium text-foreground">Which one</dt>
 					<dd class="mt-1 text-muted-foreground">
 						The lockup where Vale is being introduced. The mark alone where the name is already in
-						view, or where there is no room for it.
+						view, or where there's no room for it.
 					</dd>
 				</div>
 				<div class="rounded-2xl border border-border/60 bg-card p-5">
@@ -533,8 +533,8 @@
 				<div class="rounded-2xl border border-border/60 bg-card p-5">
 					<dt class="font-medium text-foreground">The wordmark</dt>
 					<dd class="mt-1 text-muted-foreground">
-						Newsreader Semibold, as shipped in the lockup files. Don’t set it yourself: use the SVG
-						so the spacing matches.
+						Newsreader Semibold, as drawn in the lockup files. Don’t set it yourself. Use the SVG so
+						the spacing matches.
 					</dd>
 				</div>
 				<div class="rounded-2xl border border-border/60 bg-card p-5">
@@ -610,8 +610,8 @@
 			</ul>
 
 			<p class="mt-8 max-w-2xl text-sm leading-6 text-muted-foreground">
-				The mark is not a checkbox. It reads as one at a glance, which is the point, but don’t use
-				it in an interface to mean “done” or “passing”. Need a screenshot or a quote instead? The
+				The mark isn’t a checkbox. It’s meant to look like one at a glance, but don’t use it in an
+				interface to mean “done” or “passing”. Need a screenshot or a quote instead? The
 				<a
 					href="/library"
 					class="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
@@ -628,9 +628,9 @@
 				<div>
 					<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Guidelines</h2>
 					<p class="mt-4 text-pretty leading-7 text-muted-foreground">
-						Vale is an ordinary word, and the project makes no claim on it. The mark and the
-						wordmark were drawn for the project, and you are welcome to use them to refer to it: in
-						a talk, a post, a comparison, or the listing for an integration you built.
+						Vale is an ordinary word, and the project doesn’t claim ownership of it. The mark and
+						the wordmark were drawn for the project. You can use them to refer to Vale in talks,
+						posts, and comparisons, or in the listing for an integration you built.
 					</p>
 					<p class="mt-4 text-pretty leading-7 text-muted-foreground">
 						The only asks are the obvious ones. Use the files as drawn, and don’t present something

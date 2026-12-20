@@ -45,7 +45,7 @@
 			icon: Server,
 			title: 'MCP server',
 			href: '/agents#mcp',
-			body: 'The engine as tools, built into Vale: the assistant lints a draft with your rules, and a rule it writes is compiled and tested before you see it.'
+			body: 'Vale includes an MCP server that exposes its engine as tools. The assistant lints a draft with your rules, and a rule it writes is compiled and tested before you see it.'
 		},
 		{
 			icon: Sparkles,
@@ -90,7 +90,7 @@
 					<div class="mt-2">
 						<span class="text-lime-400">assistant</span> › Edit docs/install.md
 					</div>
-					<div class="text-muted-foreground/70">&nbsp;&nbsp;↳ no output: nothing left to fix</div>
+					<div class="text-muted-foreground/70">&nbsp;&nbsp;↳ no output (nothing left to fix)</div>
 				</div>
 			</TermWindow>
 

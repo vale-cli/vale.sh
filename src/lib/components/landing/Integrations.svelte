@@ -12,7 +12,7 @@
 	eyebrow="One tool, every app"
 	accent
 	title="More than just a command-line interface."
-	lede="Vale runs where you already write—in your editor, in your notes app, and in CI before anything merges."
+	lede="Vale runs in the editor and notes apps you already use, and in CI before a change is merged."
 >
 	<!--
 		A row per group and a chip per integration. Each was a card with a

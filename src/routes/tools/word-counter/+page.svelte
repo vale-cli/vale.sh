@@ -80,8 +80,8 @@ So count early. It is easier to write to a length than to cut down to one.`;
 
 	const faq = [
 		{
-			q: 'How does the word counter count words?',
-			a: 'A word is any run of letters or digits. Contractions such as “don’t” and hyphenated compounds such as “well-known” each count as one word, which matches Microsoft Word and Google Docs. Punctuation and symbols on their own are not counted.'
+			q: 'How are words counted?',
+			a: 'A word is any run of letters or digits. Contractions such as “don’t” and hyphenated compounds such as “well-known” each count as one word, which matches Microsoft Word and Google Docs. Punctuation and symbols on their own aren’t counted.'
 		},
 		{
 			q: 'Does the character count include spaces?',
@@ -105,7 +105,7 @@ So count early. It is easier to write to a length than to cut down to one.`;
 		},
 		{
 			q: 'Is my text saved or uploaded?',
-			a: 'No. Counting happens in your browser and your text is never sent to a server. It is kept only in this tab so the other tools on the site can use it, and is erased when you close the tab.'
+			a: 'No. Counting happens in your browser and your text is never sent to a server. It’s kept only in this tab so the other tools on the site can use it, and is erased when you close the tab.'
 		}
 	];
 </script>
@@ -250,7 +250,7 @@ So count early. It is easier to write to a length than to cut down to one.`;
 	{/if}
 
 	{#snippet about()}
-		<h2>What the word counter counts</h2>
+		<h2>Counting rules</h2>
 		<p>
 			Every number updates as you type. <strong>Words</strong> are runs of letters and digits, so
 			“don’t” and “well-known” are one word each, the same as in Microsoft Word and Google Docs.
@@ -280,8 +280,8 @@ So count early. It is easier to write to a length than to cut down to one.`;
 		<h2>From counting to checking</h2>
 		<p>
 			A word count tells you how long a draft is. To find out how hard it is to read, open the
-			<a href="/tools/readability-checker">readability checker</a>: your text carries over. To see
-			whether it sounds machine-written, try the <a href="/tools/ai-detector">AI detector</a>.
+			<a href="/tools/readability-checker">readability checker</a>, and your text carries over. To
+			see whether it sounds machine-written, try the <a href="/tools/ai-detector">AI detector</a>.
 		</p>
 	{/snippet}
 </ToolPage>

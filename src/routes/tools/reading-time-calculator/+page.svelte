@@ -62,11 +62,11 @@ Round up when you publish it. A reader who finishes early is pleased, and one wh
 	/>
 
 	{#snippet about()}
-		<h2>How the reading time is worked out</h2>
+		<h2>The calculation</h2>
 		<p>
 			The calculator counts the words in your text and divides by a reading speed. A word is a run
 			of letters or digits, so “don’t” and “well-known” are one word each. The result is shown to
-			the second, and rounded up to the minute for the “min read” label a blog post carries.
+			the second, and rounded up to the minute for a blog post’s “min read” label.
 		</p>
 
 		<h2>Which speed to use</h2>
@@ -83,12 +83,12 @@ Round up when you publish it. A reader who finishes early is pleased, and one wh
 
 		<Formats verb="Get the reading time of" />
 
-		<h2>Shorter is not the only fix</h2>
+		<h2>Shorter isn’t the only fix</h2>
 		<p>
-			Two texts of the same length can take very different effort. To see how hard yours is to read,
-			open the <a href="/tools/readability-checker">readability checker</a>: your text carries over.
-			For a talk, the <a href="/tools/speech-time-calculator">speech time calculator</a> works from a
-			speaking pace.
+			Texts of the same length can take very different effort to read. To see how hard yours is to
+			read, open the <a href="/tools/readability-checker">readability checker</a>, and your text
+			carries over. For a talk, the
+			<a href="/tools/speech-time-calculator">speech time calculator</a> works from a speaking pace.
 		</p>
 	{/snippet}
 </ToolPage>

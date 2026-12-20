@@ -46,7 +46,7 @@
 	const faq = [
 		{
 			q: 'Does the character count include spaces?',
-			a: 'The main count does: spaces, line breaks, and punctuation are all characters, and that is what a form field or a social network counts. The count without spaces is shown beside it, for the publishers and translation agencies that bill by it.'
+			a: 'Yes. The main count includes spaces, line breaks, and punctuation marks, the same way a form field or a social network counts. The count without spaces is shown beside it, for the publishers and translation agencies that bill by it.'
 		},
 		{
 			q: 'How are emoji and accented letters counted?',
@@ -54,11 +54,11 @@
 		},
 		{
 			q: 'How many characters is a text message?',
-			a: 'An SMS holds 160 characters from the standard GSM alphabet. A longer message is split into parts of 153. One character outside that alphabet, such as an emoji or a curly quote, switches the whole message to Unicode, where a single message holds 70 and each part of a longer one holds 67.'
+			a: 'One SMS fits 160 characters from the standard GSM alphabet, and a longer message is split into parts of 153. One character outside that alphabet, such as an emoji or a curly quote, switches the whole message to Unicode. Then one message fits 70 characters and each part of a longer one fits 67.'
 		},
 		{
 			q: 'How long should a meta description be?',
-			a: 'About 155 characters. Search engines measure by width and not by count, so there is no exact limit, but a description much longer than that is usually cut off. A title tag has room for about 60.'
+			a: 'About 155 characters. Search engines measure by width and not by count, so there’s no exact limit, but a description much longer than that is usually cut off. A title tag has room for about 60.'
 		},
 		{
 			q: 'Why does a post count differently on X?',
@@ -73,7 +73,7 @@
 
 <ToolPage
 	tool={page}
-	lede="Type or paste your text to count its characters, with and without spaces, and see what is left before the limit of a title tag, a text message, or a post."
+	lede="Type or paste your text to count its characters with and without spaces, and to see how much room is left under common limits, from a 60-character title tag to a 3,000-character LinkedIn post."
 	{faq}
 >
 	<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
@@ -134,7 +134,7 @@
 
 		<div class="space-y-6">
 			<section class="rounded-xl border border-border bg-card p-5" aria-live="polite">
-				<h2 class="font-medium">What it is made of</h2>
+				<h2 class="font-medium">Character mix</h2>
 				<div class="mt-4 flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
 					{#each mix as m (m.label)}
 						<span class="h-full {m.color}" style="width: {share(m.value)}%"></span>
@@ -155,7 +155,7 @@
 				<h2 class="font-medium">As a text message</h2>
 				<p class="mt-3 text-sm leading-6 text-foreground/85">
 					{#if !input.value}
-						One message holds 160 plain characters, or 70 with an emoji in it.
+						One message fits 160 plain characters, or 70 with an emoji in it.
 					{:else}
 						<strong class="font-medium text-foreground"
 							>{message.segments === 1 ? 'One message' : `${message.segments} messages`}</strong
@@ -176,13 +176,13 @@
 		<h2>What counts as a character</h2>
 		<p>
 			Every letter, digit, space, line break, and punctuation mark is one character. So is an
-			accented letter or an emoji, however it is stored: a flag or a family emoji is several code
+			accented letter or an emoji, however it’s stored. A flag or a family emoji is several code
 			points joined together, and this counter reports it as the one character a reader sees.
 		</p>
 		<p>
-			Two other sizes sit beside the count. <strong>Without spaces</strong> leaves out spaces, tabs,
-			and line breaks. <strong>Bytes</strong> is the size as UTF-8, which is what a database column or
-			an API limit usually measures: a plain letter is one byte, an accented one two, and most emoji
+			<strong>Without spaces</strong>, shown beside the count, leaves out spaces, tabs, and line
+			breaks. <strong>Bytes</strong> is the size as UTF-8, which is what a database column or an API
+			limit usually measures. A plain letter takes one byte and an accented letter two. Most emoji take
 			four.
 		</p>
 
@@ -197,8 +197,8 @@
 		</ul>
 		<p>
 			Each platform counts a little differently. X counts any link as 23 characters and most emoji
-			as two. Search engines cut titles and descriptions by width, so the figures for those are
-			guides and not hard limits.
+			as two. Search engines cut titles and descriptions by width. The figures for those are
+			approximate.
 		</p>
 
 		<Formats verb="Count the characters in" />
@@ -206,8 +206,8 @@
 		<h2>From counting to checking</h2>
 		<p>
 			For reading time and keyword density, open the
-			<a href="/tools/word-counter">word counter</a>: your text carries over. To see how hard the
-			text is to read, try the <a href="/tools/readability-checker">readability checker</a>.
+			<a href="/tools/word-counter">word counter</a>, and your text carries over. To see how hard
+			the text is to read, try the <a href="/tools/readability-checker">readability checker</a>.
 		</p>
 	{/snippet}
 </ToolPage>

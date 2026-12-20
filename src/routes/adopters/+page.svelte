@@ -52,7 +52,8 @@
 
 {#snippet sectorsLede()}
 	Every team, grouped by the sector it works in, with what its repos do counted rather than claimed.
-	Each sector has its own page: the whole roster, its adoption curve, and what its teams run.
+	Each sector has its own page with the whole roster and its adoption curve, along with what its
+	teams run.
 {/snippet}
 
 <!--
@@ -62,7 +63,7 @@
 -->
 <Header {total} sectors={sectors.length} posts={data.posts} />
 
-<Section id="sectors" eyebrow="Sectors" title="Where the writing gets checked" lede={sectorsLede}>
+<Section id="sectors" eyebrow="Sectors" title="Teams by sector" lede={sectorsLede}>
 	<AdoptionCurve />
 	<div class="mt-3">
 		<Figures />

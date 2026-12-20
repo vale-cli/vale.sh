@@ -30,7 +30,7 @@
 					>
 				</li>
 				<li>
-					<strong>Sync, then lint.</strong><span>Download the styles and check your docs.</span>
+					<strong>Sync and lint.</strong><span>Download the styles and check your docs.</span>
 				</li>
 			</ol>
 			<p class="agent-note">

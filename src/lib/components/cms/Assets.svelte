@@ -25,7 +25,7 @@
 	const tools = [
 		{
 			title: 'It shows the regex the engine built',
-			body: 'A rule is not the YAML you typed — it is the pattern the engine compiles out of it, word boundaries, alternation, wrapper and all. That compiled source is on screen, highlighted, with each construct explained on hover.',
+			body: 'A rule isn’t the YAML you typed. It’s the pattern the engine compiles out of it, word boundaries, alternation, wrapper and all. That compiled source is on screen, highlighted, with each construct explained on hover.',
 			why: 'Most rules that "look right and never fire" are wrong in the part you never see.'
 		},
 		{
@@ -36,12 +36,12 @@
 		{
 			title: 'It answers the reverse question too',
 			body: 'Given a word, which dictionary entry generates it — and through which affix? A reverse lookup across the whole dictionary, including imported ones large enough that nothing precomputes an index for them.',
-			why: 'The fastest way to find out why the spell-checker accepts something it should not.'
+			why: 'The fastest way to find out why the spell-checker accepts something it shouldn’t.'
 		},
 		{
 			title: 'It resolves the config instead of describing it',
 			body: 'Styles, per-rule toggles and format sections cascade. The visualizer shows the state each rule ends up in, per glob, after all of it — beside a grounded preview of what your ignore patterns actually swallow.',
-			why: 'The .vale.ini text cannot tell you which rules run in this file, at what level.'
+			why: 'The .vale.ini text can’t tell you which rules run in this file, at what level.'
 		},
 		{
 			title: 'Filters, views and templates get live previews',
@@ -51,7 +51,7 @@
 		{
 			title: 'Rule tests are snapshots, not forms',
 			body: 'Every field of an alert is machine-made — the check, the severity, the line and column nobody can predict without running. So you run the rule and accept the alerts it produced, and the suite tells you when a later edit changes them.',
-			why: 'The edit that silently stops a rule firing is the one no one writes a test for.'
+			why: 'The edit that silently stops a rule from matching is the one no one writes a test for.'
 		}
 	];
 </script>
@@ -65,8 +65,8 @@
 			</p>
 			<p class="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
 				A mature Vale setup is an editorial system — rule logic, exceptions, package dependencies,
-				scopes, ignore patterns, dictionaries. Vale CMS edits every part of it, and for each one it
-				answers the question the file itself can't.
+				scopes, ignore patterns, dictionaries. Vale CMS edits every part of it, and for each part it
+				shows what you can't learn from reading the file.
 			</p>
 		</div>
 

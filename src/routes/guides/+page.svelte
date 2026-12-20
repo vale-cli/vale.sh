@@ -471,7 +471,7 @@
 
 	<!-- The matrix -->
 	<section class="mt-16" aria-labelledby="matrix">
-		<h2 id="matrix" class="text-2xl font-medium tracking-tight">Where each guide puts its rules</h2>
+		<h2 id="matrix" class="text-2xl font-medium tracking-tight">Rules by topic</h2>
 		<p class="mt-3 max-w-2xl leading-7 text-foreground/85">
 			Each square is a guide’s rules on one topic, darker for more. Read across to see what a guide
 			cares about, and down to see which guides bother with a topic at all.
@@ -550,7 +550,7 @@
 			Every guide’s rules, run by Vale over the same {data.sample
 				? fmt.format(data.sample.words)
 				: ''}-word sample of documentation, counted per 1,000 words. A high number means more to fix
-			in a first pass, not a better guide. Select a heading to sort.
+			in a first pass. It doesn’t mean the guide is better. Select a heading to sort.
 			<a href="#method" class="underline">How it’s measured</a>.
 		</p>
 		<div class="mt-5 overflow-x-auto rounded-2xl border border-border bg-card">
@@ -762,8 +762,8 @@
 		<div class="min-w-0">
 			<h2 class="text-2xl font-medium tracking-tight">Where they contradict each other</h2>
 			<p class="mt-3 leading-7 text-foreground/85">
-				Cases where one guide’s fix is another guide’s error: the same two wordings, preferred in
-				opposite directions. These are the largest;
+				In these cases one guide’s fix is another guide’s error, with the same two wordings
+				preferred in opposite directions. These are the largest;
 				<a href="/guides/disagreements" class="underline">see every disagreement</a>.
 			</p>
 			<ul class="mt-5 space-y-3">
@@ -807,9 +807,9 @@
 
 	<!-- Method -->
 	<section id="method" class="mt-16 max-w-3xl scroll-mt-24">
-		<h2 class="text-2xl font-medium tracking-tight">How this is built</h2>
+		<h2 class="text-2xl font-medium tracking-tight">Method</h2>
 		<p class="mt-4 leading-7 text-foreground/85">
-			Every guide here is published as rules for
+			The guides here are all published as rules for
 			<a
 				href="/"
 				class="font-medium text-foreground underline decoration-lime-500 decoration-2 underline-offset-4"

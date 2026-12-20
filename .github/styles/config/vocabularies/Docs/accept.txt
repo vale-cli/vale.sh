@@ -105,3 +105,7 @@ CPython
 (?i)biblatex
 [Mm]astra
 wazero
+[Cc]laudisms?
+Typst
+xsltproc
+textlint

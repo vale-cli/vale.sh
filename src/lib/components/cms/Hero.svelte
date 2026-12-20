@@ -51,7 +51,7 @@
 				taken away before it asks for money.
 			-->
 			<p class="mt-5 text-sm text-muted-foreground">
-				Vale itself stays free, open source, and MIT licensed.
+				Vale itself is still free, open source, and MIT licensed.
 				<span class="text-foreground">Vale CMS is the authoring layer on top.</span>
 			</p>
 		</div>

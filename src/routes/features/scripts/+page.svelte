@@ -32,7 +32,7 @@
 		{ name: 'vale.sentences', what: 'The sentences of a text, as Vale splits them.' },
 		{ name: 'vale.words', what: 'Its words, with no punctuation among them.' },
 		{ name: 'vale.tagged', what: 'Its words, each with its part of speech.' },
-		{ name: 'vale.cased', what: 'Whether a text is cased as a capitalization rule wants it.' },
+		{ name: 'vale.cased', what: 'Whether a text is cased as a capitalization rule specifies.' },
 		{
 			name: 'vale.regex',
 			what: 'A pattern in the syntax of every other rule, lookarounds included.'
@@ -50,8 +50,8 @@
 		},
 		{
 			what: 'Can reach',
-			vale: 'The page it’s linting, and nothing else.',
-			other: 'The whole machine: files, the network, the shell.'
+			vale: 'Only the page it’s linting.',
+			other: 'Anything on the machine, including files, the network, and the shell.'
 		},
 		{
 			what: 'Is handed',
@@ -71,7 +71,7 @@
 	];
 
 	const description =
-		'Most Vale rules are declarative: a pattern, a list of terms, a formula. When a rule needs more, it can be a program, run on every block with the page as Vale parsed it.';
+		'Most Vale rules are declarative, such as a pattern or a list of terms. When a rule needs more, it can be a program that runs on each block, with the page as Vale parsed it.';
 </script>
 
 <MetaTags
@@ -112,12 +112,12 @@
 
 <FeatureShell
 	{feature}
-	lede="Most of Vale’s checks are declarative: a pattern to find, a word to swap, a formula over a block’s counts. A rule that needs more than that is a program. A script rule is written in Tengo, a small language that reads like Go, and it runs on every block of its scope with the page as Vale already parsed it: its sections, its links, its sentences, and the part of speech of each word."
+	lede="Most of Vale’s checks are declarative, such as a pattern to find or a word to swap. When a check needs more logic, you can write it as a script in Tengo, a small language that reads like Go. A script rule runs on each block in its scope. It can read the page as Vale parsed it, including the sections, links, sentences, and the part of speech of each word."
 	docs={{ href: 'https://docs.vale.sh/checks/script', label: 'Script reference' }}
 >
 	<Section
-		title="Four rules no pattern could write"
-		lede="One page, one run. Each alert below comes from a script rule: one that reads grammar, two that read the page’s structure, and one that does arithmetic over its sentences."
+		title="Example run"
+		lede="Each alert below comes from a script rule. One checks grammar and another measures sentence length. The other two check the page’s structure."
 		wide
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -128,49 +128,51 @@
 	</Section>
 
 	<Section
-		title="Grammar, not spelling"
-		lede="A pattern for the passive looks for “was” and a word ending in -ed. It misses “was built” and “was written,” and it reports “was tired.” The script asks the tagger instead: a form of be, then a past participle."
+		title="Scripts can check grammar"
+		lede="A pattern for the passive looks for “was” and a word ending in -ed. It misses “was built” and “was written,” and it reports “was tired.” This script uses the part-of-speech tagger instead, and matches a form of be followed by a past participle."
 	>
 		{@render code('House/Passive.yml', data.html.passiveRule)}
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			<InlineCode>setup</InlineCode> runs once, so the import and the table are built once, not on every
-			sentence. <InlineCode>scope</InlineCode> is the sentence, and <InlineCode>matches</InlineCode>
-			is what the rule reports: each entry a range in the scope, with an optional message of its own
+			<InlineCode>setup</InlineCode> runs once. The import and the table are built when the rule loads
+			and reused for each sentence. <InlineCode>scope</InlineCode> is the sentence, and <InlineCode
+				>matches</InlineCode
+			>
+			is what the rule reports. Each entry is a range in the scope, with an optional message of its own
 			and a fix an editor can apply.
 		</p>
 	</Section>
 
 	<Section
-		title="The page, already read"
-		lede="A script on the whole page doesn’t split it on # or guess where a link ends. Vale has read the page in its own format, and hands a script what it found, so one rule serves Markdown, AsciiDoc, reStructuredText, and the rest."
+		title="Scripts get the parsed page"
+		lede="A script scoped to the full page doesn’t have to split it on # or guess where a link ends. Vale parses the page in its own format and gives the script the result. One rule then works for Markdown, AsciiDoc, reStructuredText, and the other formats Vale supports."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			{@render code('House/EmptySection.yml', data.html.emptyRule)}
 			{@render code('House/Links.yml', data.html.linksRule)}
 		</div>
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			The same two rules reported the empty section in <InlineCode>install.adoc</InlineCode>.
-			Nothing in either rule knows what a heading looks like in either format. Besides its block, a
-			script can read:
+			The same two rules reported the empty section in <InlineCode>install.adoc</InlineCode>. The
+			rules don't include any format-specific heading syntax. Besides its block, a script can read:
 		</p>
 		<div class="mt-6">{@render names(given)}</div>
 	</Section>
 
 	<Section
-		title="Numbers, not only matches"
-		lede="A rule can measure before it decides. This one counts the words in each sentence of a paragraph and reports a paragraph whose sentences are all about the same length."
+		title="Scripts can measure text"
+		lede="A script can compute values from the text before it reports. This one counts the words in each sentence of a paragraph and reports a paragraph whose sentences are all about the same length."
 	>
 		{@render code('House/Rhythm.yml', data.html.rhythmRule)}
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
 			The <InlineCode>vale</InlineCode> module is the part of Vale a script can call. It splits and tags
-			text the way Vale’s other checks do, so a script agrees with them about what a word is:
+			text the same way as Vale’s other checks. Scripts and built-in checks use the same definition of
+			a word:
 		</p>
 		<div class="mt-6">{@render names(functions)}</div>
 	</Section>
 
 	<Section
 		title="Setup runs once"
-		lede="A script runs on every block of its scope, and so does everything in it. setup is the part that doesn’t change from block to block: the imports, the tables, the functions, and the patterns compiled with vale.regex. It runs once when the rule loads, and what it declares is there for the script each time."
+		lede="A script runs on every block of its scope, and so does everything in it. setup declares what stays the same from block to block, such as imports, tables, functions, and patterns compiled with vale.regex. It runs once when the rule loads, and what it declares is there for the script each time."
 	>
 		<p class="text-sm leading-relaxed text-foreground/85">
 			The passive rule above builds its table of <em>be</em> in <InlineCode>setup</InlineCode>, and
@@ -190,8 +192,8 @@
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
 			A module imported at the top of a rule is set up once and kept from block to block. One that
 			exports only data is read once for the whole style and shared by its rules. Rules that read
-			the same block can share work too: the first to split it keeps the result, and the rest read
-			it back.
+			the same block can share work too. The first rule to split it stores the result, and the rest
+			read it back.
 		</p>
 		<div class="mt-6">{@render code('Shared between rules', data.html.keepCode)}</div>
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
@@ -202,12 +204,12 @@
 
 	<Section
 		title="Fast enough to leave on"
-		lede="A script is compiled once, when the rule loads, and Vale runs it on a file’s blocks in parallel. The four rules on this page lint all 83 pages of Vale’s own documentation in about 0.4 seconds on a four-core machine."
+		lede="A script is compiled once, when the rule loads, and Vale runs it on a file’s blocks in parallel. This page’s four rules lint all 83 pages of Vale’s own documentation in about 0.4 seconds on a four-core machine."
 	>
 		{@render code('vale audit', data.html.auditOut)}
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			<InlineCode>vale audit --sample</InlineCode> times each rule over a document, here those 83 pages
-			run together, so a slow rule is found before it’s shipped. Tagging every sentence for its part
+			<InlineCode>vale audit --sample</InlineCode> times each rule over a document (here those 83 pages
+			run together), and a slow rule is found before it’s released. Tagging every sentence for its part
 			of speech is the costly step, and the rules that read the page’s structure take under a millisecond.
 			The audit also lists the code a style no longer needs, such as a loop that splits lines Vale already
 			split.
@@ -247,15 +249,15 @@
 		</div>
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
 			A downloaded style can’t read your files or call out, so running someone else’s rules is as
-			safe as running your own. The trade is the ecosystem: a rule that needs a machine-learning
-			model or a package from PyPI belongs in its own tool, and
+			safe as running your own. Scripts can’t use the Python or JavaScript package ecosystems. A
+			rule that needs a machine-learning model or a package from PyPI belongs in its own tool, and
 			<InlineCode>vale --output=JSON</InlineCode> lets the two report together.
 		</p>
 	</Section>
 
 	<Section
 		title="A rule like any other"
-		lede="A script rule has a message, a level, and a scope, and a project turns it on, off, or down the same way it does any rule. Its parameters are set from .vale.ini, its alerts carry fixes, and its tests run with vale test."
+		lede="A script rule has a message, a level, and a scope, and a project turns it on, off, or down the same way it does any rule. Its parameters are set from .vale.ini, its alerts can include fixes, and its tests run with vale test."
 	>
 		<p class="text-sm leading-relaxed text-foreground/85">
 			Cases listed under a rule’s <InlineCode>tests</InlineCode> lint their input with the real script

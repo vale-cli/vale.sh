@@ -294,8 +294,8 @@
 			class="mt-8 flex flex-col items-center gap-3 rounded-xl border border-dashed border-border py-10 text-center"
 		>
 			<p class="text-sm text-muted-foreground">
-				Pick a sector or a chip, or search, to open the cards: each one carries the team's context
-				and links to the files in its repo.
+				Pick a sector or a chip, or search, to open the cards. Each one gives the team's context and
+				links to the files in its repo.
 			</p>
 			<button
 				type="button"

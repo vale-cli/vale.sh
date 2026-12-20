@@ -34,14 +34,14 @@
 			title: 'MCP server',
 			when: 'When it asks',
 			href: '#mcp',
-			body: 'The engine as tools, built into Vale: the assistant lints a draft with your rules, and a rule it writes is compiled and stress-tested before it reaches your repository.'
+			body: 'The engine as tools, built into the binary. The assistant lints a draft with your rules, and a rule it writes is compiled and stress-tested before it’s added to your repository.'
 		},
 		{
 			icon: Sparkles,
 			title: 'Skills',
 			when: 'When you ask',
 			href: '#skills',
-			body: `${skills.length} of them: one-prompt onboarding, style choices, rules from your style guide, a written guide, vocabularies, fixes, CI, and commit messages.`
+			body: `${skills.length} skills, from one-prompt onboarding to CI. Others cover style choices, rules from your style guide, a written guide, vocabularies, fixes, and commit messages.`
 		},
 		{
 			icon: Blocks,
@@ -60,7 +60,7 @@
 		},
 		{
 			title: 'No model call',
-			body: 'Vale runs on your machine and the checks say nothing when the text is clean, so checking every edit spends no tokens and adds nothing to the context but the alerts.'
+			body: 'Vale runs on your machine, and the checks print nothing when the text is clean. Checking each edit doesn’t use tokens, and the alerts are all it adds to the context.'
 		},
 		{
 			title: 'It reads the markup',
@@ -68,7 +68,7 @@
 		},
 		{
 			title: 'Rules your team can review',
-			body: 'Each rule is a short YAML file with a message and a level. A change to the house style is a pull request, not a prompt somebody edited.'
+			body: 'Each rule is a short YAML file with a message and a level. You change the rules in a pull request, where the team can review the change.'
 		}
 	];
 
@@ -107,7 +107,7 @@
 			name: 'Gemini CLI',
 			snippet: 'mcpGemini' as const,
 			shell: true,
-			note: 'From the project; it is saved to .gemini/settings.json.'
+			note: 'Run it from the project. It’s saved to .gemini/settings.json.'
 		}
 	];
 
@@ -125,12 +125,12 @@
 		{
 			id: 'vale-lsp',
 			title: 'The language server',
-			body: 'Alerts arrive as diagnostics after an edit, the way a type error does. An alternative to the edit hook: install one or the other.'
+			body: 'Alerts arrive as diagnostics after an edit, the way a type error does. It’s an alternative to the edit hook. Install one or the other.'
 		}
 	];
 
 	const description =
-		'Vale for coding agents: hooks that lint what the assistant writes, an MCP server built into Vale, thirteen skills, and one-prompt onboarding.';
+		'Vale for coding agents: hooks that lint what the assistant writes and an MCP server built into Vale, plus thirteen skills that include one-prompt onboarding.';
 </script>
 
 <MetaTags
@@ -186,22 +186,22 @@
 				Your assistant writes the docs. Something should check them.
 			</h1>
 			<p class="mt-6 text-pretty text-lg leading-8 text-foreground/85">
-				A model writes plausible prose and plausible linter rules with equal confidence. Agent tools
-				put Vale in the loop: it checks every file and commit the assistant writes, answers when the
-				assistant asks, and is set up and shaped to how your team writes in one prompt. All of it is
-				free and runs on your machine.
+				A model writes plausible prose and plausible linter rules with equal confidence. With the
+				agent tools, Vale checks each file and commit the assistant writes, and the assistant can
+				call Vale before it writes. One prompt sets Vale up for how your team writes. It’s all free
+				and runs on your machine.
 			</p>
 
 			<CodeBlock html={data.html.install} code={data.code.install} class="mt-8" />
 			<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 				Type both in Claude Code. The second restarts the session, which registers the hooks and the
-				skills. The plugin drives the
+				skills. The plugin runs the
 				<a
 					href="https://docs.vale.sh/topics/installation"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
 					>Vale binary</a
 				>
-				and installs it if it is missing.
+				and installs it if it’s missing.
 				<a
 					href="https://docs.vale.sh/guides/agent-setup"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
@@ -243,7 +243,7 @@
 
 	<Section
 		title="A style guide in the prompt is a request. A rule is a check."
-		lede="You can paste the house style into the assistant’s instructions, and it will follow most of it, most of the time. Vale is what tells you, and the assistant, about the rest."
+		lede="An assistant follows most of a style guide pasted into its instructions, most of the time. Vale reports the rest to you and to the assistant."
 	>
 		<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
 			{#each reasons as reason (reason.title)}
@@ -258,44 +258,44 @@
 	<div id="hook" class="scroll-mt-24">
 		<Section
 			title="The hooks"
-			lede="Two checks that run on the assistant’s work, not yours: one when it writes a file, one when it makes a commit. Both are silent unless there is something to fix."
+			lede="One hook checks each file the assistant writes, and the other checks each commit it makes. Your own edits aren’t checked, and both hooks print nothing unless there’s something to fix."
 		>
 			{@render shot(
 				'/media/agents/hook.svg',
 				812,
 				763,
-				'A Claude Code session. Asked to add a line about disk space to docs/install.md, the assistant makes the edit, says the Vale hook flagged the existing word whitelist on line 4, and makes a second edit replacing it with allowlist.',
-				'A real session. The request was one line about disk space; the edit hook reported a house-style error already in the file, and the assistant fixed it in the same turn.'
+				'A Claude Code session. Asked to add a line about disk space to docs/install.md, the assistant makes the edit and reports that the Vale hook flagged the existing word whitelist on line 4. A second edit replaces it with allowlist.',
+				'A real session. The request was one line about disk space. The edit hook reported an error against the project’s style that was already in the file, and the assistant fixed it in the same turn.'
 			)}
 			<p class="mt-8 text-sm leading-6 text-foreground/85">
-				What the edit hook hands back, word for word:
+				The edit hook returns this to the assistant, word for word:
 			</p>
 			<CodeBlock html={data.html.alert} class="mt-3" />
 
 			<div class="mt-8 grid gap-8 sm:grid-cols-2">
 				<div>
-					<h3 class="font-medium">Silent unless there is something to fix</h3>
+					<h3 class="font-medium">Silent unless there’s something to fix</h3>
 					<p class="mt-2 text-sm leading-6 text-foreground/85">
-						No Vale binary, no configuration, a file Vale does not lint, or a clean run: the hook
-						says nothing. It covers Markdown, MDX, AsciiDoc, reStructuredText, Org, and plain text,
-						and source files too when your configuration has a section for them, so a typo in a doc
-						comment is caught the same way.
+						The hook prints nothing when Vale isn’t installed, when there’s no configuration, when
+						Vale doesn’t lint the file, or when the run is clean. It covers Markdown, MDX, AsciiDoc,
+						reStructuredText, Org, and plain text, and source files too when your configuration has
+						a section for them, so a typo in a doc comment is caught the same way.
 					</p>
 				</div>
 				<div>
 					<h3 class="font-medium">Anchored at the file's own configuration</h3>
 					<p class="mt-2 text-sm leading-6 text-foreground/85">
 						The hook walks up from the edited file to the nearest
-						<InlineCode>.vale.ini</InlineCode> and runs Vale from there, so a section like
-						<InlineCode>[docs/**/*.md]</InlineCode> matches wherever the session started. A configuration
+						<InlineCode>.vale.ini</InlineCode> and runs Vale from there. A section like
+						<InlineCode>[docs/**/*.md]</InlineCode> then matches wherever the session started. A configuration
 						that fails to load is reported, not passed over.
 					</p>
 				</div>
 			</div>
 
 			<p class="mt-8 max-w-2xl text-sm leading-6 text-foreground/85">
-				Errors only, by default: a project's warnings and suggestions are advisory by its own
-				choice. The second hook does the same for commit messages, in a repository whose
+				By default, the hook reports errors only (a project's warnings and suggestions are advisory
+				by its own choice). The second hook does the same for commit messages, in a repository whose
 				configuration has a <InlineCode>[COMMIT_EDITMSG]</InlineCode> section.
 				<a
 					href="https://docs.vale.sh/guides/agent-setup#5-let-the-hooks-check-the-assistant"
@@ -310,15 +310,15 @@
 	<div id="mcp" class="scroll-mt-24">
 		<Section
 			title="The MCP server"
-			lede="The hooks tell the assistant what it got wrong after it wrote. The MCP server lets it ask first: Vale’s engine as tools it can call, built into the binary."
+			lede="The hooks tell the assistant what it got wrong after it wrote. The MCP server lets it ask first. It gives the assistant Vale’s engine as tools it can call, built into the binary."
 		>
 			<div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
 				<div class="text-sm leading-6 text-foreground/85">
 					<p>
 						<InlineCode>vale mcp</InlineCode> serves it over stdio in your project, reading your
-						<InlineCode>.vale.ini</InlineCode> and styles from disk. It is part of Vale from 3.31.0,
-						with no account and nothing hosted. Only <InlineCode>sync</InlineCode> writes files or uses
-						the network; every other tool reads, and the assistant makes the edits itself.
+						<InlineCode>.vale.ini</InlineCode> and styles from disk. It’s part of Vale from 3.31.0, with
+						no account and nothing hosted. Only <InlineCode>sync</InlineCode> writes files or uses the
+						network; every other tool reads, and the assistant makes the edits itself.
 					</p>
 					<p class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
 						<a
@@ -347,20 +347,24 @@
 				</Tabs.Root>
 			</div>
 
-			<h3 class="mt-12 font-medium">What the assistant gets back</h3>
+			<h3 class="mt-12 font-medium">Example results</h3>
 			<p class="mt-2 max-w-2xl text-sm leading-6 text-foreground/85">
-				Real results from a project with two house rules, cut to the fields an assistant acts on.
+				Real results from a project with two of its own rules, cut to the fields an assistant acts
+				on.
 			</p>
 			<div class="mt-5 grid items-start gap-8 lg:grid-cols-2">
 				<div>
 					<p class="text-sm leading-6 text-foreground/85">
-						<InlineCode>lint_text</InlineCode> on a sentence it is about to write, “Simply add the host
+						<InlineCode>lint_text</InlineCode> on a sentence it’s about to write, “Simply add the host
 						to the whitelist, then restart.”:
 					</p>
 					<CodeBlock html={data.html.mcpLint} class="mt-3" />
 					<p class="mt-3 text-xs leading-5 text-muted-foreground">
-						Each alert names its rule, so <InlineCode>explain_rule</InlineCode> can say why it exists.
-						The rewrite, “Add the host to the allowlist, then restart.”, comes back with a count of 0.
+						Each alert includes its rule’s name. Pass that name to <InlineCode
+							>explain_rule</InlineCode
+						>
+						to see why the rule exists. The rewrite, “Add the host to the allowlist, then restart.”,
+						comes back with a count of 0.
 					</p>
 				</div>
 				<div>
@@ -374,8 +378,8 @@
 					</p>
 					<CodeBlock html={data.html.mcpTest} class="mt-3" />
 					<p class="mt-3 text-xs leading-5 text-muted-foreground">
-						The second case fails: the rule flags the adjective too. The assistant learns that from
-						the engine, before you learn it from a reader.
+						The second case fails because the rule flags the adjective too. The engine reports this
+						to the assistant before a reader reports it to you.
 					</p>
 				</div>
 			</div>
@@ -384,17 +388,17 @@
 			<div class="mt-2 grid items-start gap-8 sm:grid-cols-2">
 				<p class="text-sm leading-6 text-foreground/85">
 					The hooks are a Claude Code plugin. In any other client the MCP server does the same job
-					once the assistant is told when to call it: put a line like this in
+					once the assistant is told when to call it. Put a line like this in
 					<InlineCode>AGENTS.md</InlineCode>, or wherever your assistant reads its instructions.
 				</p>
 				<CodeBlock html={data.html.mcpRule} code={data.code.mcpRule} />
 			</div>
 
 			<p class="mt-10 max-w-2xl text-sm leading-6 text-foreground/85">
-				There are ten tools. Four check the writing: <InlineCode>lint_text</InlineCode>,
+				There are ten tools. <InlineCode>lint_text</InlineCode>,
 				<InlineCode>list_rules</InlineCode>, <InlineCode>explain_rule</InlineCode>, and
-				<InlineCode>sync</InlineCode>. Six check the rules, from a starter that compiles to what an
-				edit changes over your documents.
+				<InlineCode>sync</InlineCode> check the writing. The other six check the rules, from a starter
+				that compiles to what an edit changes over your documents.
 				<a
 					href="https://docs.vale.sh/guides/mcp#tools"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
@@ -407,7 +411,7 @@
 	<div id="onboard" class="scroll-mt-24">
 		<Section
 			title="Set up in one prompt"
-			lede="In a repository that has prose and no Vale yet, one skill does the whole job: not a configuration and two thousand alerts, but a baseline the team can keep."
+			lede="In a repository that has prose and no Vale yet, one skill does the whole job and sets up a baseline the team can keep."
 		>
 			<CodeBlock html={data.html.onboard} code={data.code.onboard} class="max-w-2xl" />
 
@@ -416,15 +420,15 @@
 					'/media/agents/onboard-proposal.png',
 					1372,
 					1978,
-					'The onboarding proposal as text: a table showing 427 alerts on the first run and 353 with the baseline, three findings in named files, the package, path, vocabulary and unlinted front matter, five style choices with their evidence, the CI change, the five errors that remain, and a list of seven options that are not included.',
+					'The onboarding proposal. A table gives 427 alerts on the first run and 353 with the baseline. The proposal then lists three findings in named files, the package, path, vocabulary and unlinted front matter, five style choices with their evidence, the CI change, the five errors that remain, and seven options that are not included.',
 					'The proposal an assistant produced for Vale’s own documentation site, before anything was written.'
 				)}
 				<div class="text-sm leading-6 text-foreground/85">
 					<h3 class="font-medium text-foreground">Look, draft, one yes, apply</h3>
 					<ol class="mt-3 list-decimal space-y-3 pl-5">
 						<li>
-							It surveys the repository: where the prose is, translated docs, source code, a written
-							style guide, existing CI.
+							It looks for where the prose is, translated docs, source code, a written style guide,
+							and existing CI.
 						</li>
 						<li>
 							It tries the style packages against your docs in a temp directory and takes the
@@ -435,18 +439,18 @@
 							choices, read from how the docs are written today.
 						</li>
 						<li>
-							It shows one proposal: what it found in named files, the before and after counts, and
-							where Vale will run.
+							It shows one proposal with the before and after counts and what it found in named
+							files. The proposal also says where Vale will run.
 						</li>
 						<li>
-							On a yes, it applies all of it and opens a pull request whose description is the
-							proposal, so the team reviews what you did.
+							On a yes, it applies all of it and opens a pull request. The proposal is the pull
+							request description, and the team reviews what you did from it.
 						</li>
 					</ol>
 					<p class="mt-5">
 						A word list kept for cspell or another spell checker is carried over into the
-						vocabulary. CI starts advisory and looks only at the lines a pull request adds, so the
-						backlog lands on nobody.
+						vocabulary. CI starts advisory and looks only at the lines a pull request adds. Existing
+						alerts don’t block anyone’s pull request.
 					</p>
 				</div>
 			</div>
@@ -456,7 +460,7 @@
 	<div id="skills" class="scroll-mt-24">
 		<Section
 			title="{skills.length} skills"
-			lede="Ask in your own words and the assistant reaches for the one that fits, or call it by name. Each checks its prerequisites before touching anything, and one that cannot run Vale says so instead of improvising."
+			lede="Ask in your own words and the assistant picks the skill that fits, or call one by name. Each checks its prerequisites before touching anything, and one that can’t run Vale says so instead of improvising."
 		>
 			<dl class="divide-y divide-border rounded-2xl border border-border bg-card">
 				{#each skillGroups as group (group.title)}
@@ -486,17 +490,17 @@
 			<div class="mt-4 grid gap-8 text-sm leading-6 text-foreground/85 sm:grid-cols-2">
 				<p>
 					<span class="font-medium text-foreground">From a guide to rules.</span>
-					<InlineCode>/vale:from-guide</InlineCode> reads your written guide and sorts every statement:
-					already covered by a package, a rule to write, a vocabulary entry, or not checkable. Each new
-					rule links to its section and takes its tests from the guide’s own do and don’t examples. “Be
-					warm” is reported as needing a person, not approximated.
+					<InlineCode>/vale:from-guide</InlineCode> reads your written guide and sorts each statement
+					by whether a package already covers it, it needs a rule or a vocabulary entry, or it can’t
+					be checked. Each new rule links to its section and takes its tests from the guide’s own do
+					and don’t examples. “Be warm” is reported as needing a person, not approximated.
 				</p>
 				<p>
 					<span class="font-medium text-foreground">From rules to a guide.</span>
-					<InlineCode>/vale:write-guide</InlineCode> writes the page a new contributor can read: what
-					blocks a merge, the style choices and why, the words you use. The rule table is read from the
-					configuration by a script and sits between markers, so it can be regenerated without touching
-					the prose.
+					<InlineCode>/vale:write-guide</InlineCode> writes the page a new contributor can read. It explains
+					what blocks a merge and why each style choice was made, and lists the words you use. The rule
+					table is read from the configuration by a script and goes between markers. The script can regenerate
+					it without touching the prose.
 				</p>
 			</div>
 
@@ -558,13 +562,13 @@
 					href="/AGENTS.md"
 					class="font-medium text-foreground underline decoration-lime-500 decoration-2 underline-offset-4"
 					>AGENTS.md</a
-				>, which covers the same ground as prose.
+				>, which gives the same instructions in prose.
 			</p>
 
 			<h3 class="mt-10 font-medium">And the ones that run somewhere else</h3>
 			<p class="mt-2 max-w-2xl text-pretty leading-7 text-foreground/85">
 				An agent that opens a pull request from a machine you never see has none of this installed.
-				CI is where its work meets the same rules: <InlineCode>/vale:ci</InlineCode> adds the check,
+				CI checks its work against the same rules. <InlineCode>/vale:ci</InlineCode> adds the check,
 				which can start advisory and report only the lines a pull request adds.
 			</p>
 		</div>

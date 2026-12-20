@@ -43,7 +43,7 @@ Most style guides ask for a grade level of eight or below. That is not because r
 			label: 'Adverbs',
 			tone: 'violet',
 			mark: 'line',
-			hint: 'Cut if it adds nothing'
+			hint: 'Cut it unless it changes the meaning'
 		},
 		{
 			id: 'filler',
@@ -110,19 +110,19 @@ Most style guides ask for a grade level of eight or below. That is not because r
 	const faq = [
 		{
 			q: 'What is a good readability score?',
-			a: 'For a general audience, aim for a Flesch–Kincaid grade of 8 or below and a Flesch reading ease of 60 or above. That is the level of most newspapers and of plain-language guidance from governments. Technical documentation usually lands between grades 8 and 10; above 12, most readers start skimming.'
+			a: 'For a general audience, aim for a Flesch–Kincaid grade of 8 or below and a Flesch reading ease of 60 or above. That’s the level of most newspapers and of plain-language guidance from governments. Technical documentation usually scores between grades 8 and 10; above 12, most readers start skimming.'
 		},
 		{
 			q: 'What is the Flesch–Kincaid grade level?',
-			a: 'It is the US school grade a reader needs to understand a text, calculated from two things: the average number of words per sentence and the average number of syllables per word. A score of 8 means an eighth grader, about 13 years old, can read it.'
+			a: 'It’s the US school grade a reader needs to understand a text, calculated from the average number of words per sentence and the average number of syllables per word. A score of 8 means an eighth grader, about 13 years old, can read it.'
 		},
 		{
 			q: 'Why do the formulas give different scores?',
-			a: 'Each one measures difficulty differently. Flesch–Kincaid and Gunning fog count syllables; Coleman–Liau and the Automated Readability Index count letters; SMOG looks only at long words. They usually agree within two or three grades. The average of the five grade-level formulas is the most stable single number, which is why it is shown first.'
+			a: 'Each one measures difficulty differently. Flesch–Kincaid and Gunning fog count syllables; Coleman–Liau and the Automated Readability Index count letters; SMOG looks only at long words. They usually agree within two or three grades. The average of the five grade-level formulas is the most stable single number, which is why it’s shown first.'
 		},
 		{
 			q: 'How do I improve my readability score?',
-			a: 'Shorten your sentences first, since every formula rewards that. Split any sentence over 25 words, and swap long words for short ones where the meaning survives: “use” for “utilize,” “help” for “facilitate.” The checker highlights the sentences that hurt your score most.'
+			a: 'Shorten your sentences first, since every formula rewards that. Split any sentence over 25 words, and swap long words for short ones where the short word means the same thing: “use” for “utilize,” “help” for “facilitate.” The checker highlights the sentences that hurt your score most.'
 		},
 		{
 			q: 'How much text do I need for an accurate score?',
@@ -134,7 +134,7 @@ Most style guides ask for a grade level of eight or below. That is not because r
 		},
 		{
 			q: 'Does a good score mean my writing is clear?',
-			a: 'No. The formulas count sentence length and word length, nothing else. Short, simple nonsense scores well. Treat the score as a warning light: a high grade level reliably means hard text, but a low one does not guarantee clear text.'
+			a: 'No. The formulas only count the length of sentences and words. Short, simple nonsense scores well. A high grade level reliably means hard text, but a low one doesn’t guarantee clear text.'
 		}
 	];
 </script>
@@ -289,11 +289,11 @@ Most style guides ask for a grade level of eight or below. That is not because r
 	</div>
 
 	{#snippet about()}
-		<h2>How the readability checker works</h2>
+		<h2>Readability formulas</h2>
 		<p>
-			Readability formulas estimate how hard a text is to read from things that can be counted:
-			words per sentence, syllables per word, letters per word. None of them understands what you
-			wrote. They work because long sentences and long words are, on average, harder to read.
+			Readability formulas estimate how hard a text is to read from counts such as words per
+			sentence and syllables or letters per word. The formulas don’t read for meaning. The counts
+			work as estimates because, on average, long sentences and long words are harder to read.
 		</p>
 		<p>
 			This checker runs seven formulas on the same text. The grade level beside the editor is the
@@ -301,7 +301,7 @@ Most style guides ask for a grade level of eight or below. That is not because r
 			left out before anything is counted.
 		</p>
 
-		<h2>What the highlights mean</h2>
+		<h2>Kinds of highlight</h2>
 		<ul>
 			<li>
 				<strong>Hard to read</strong> and <strong>very hard to read</strong> sentences are long, or dense
@@ -317,17 +317,17 @@ Most style guides ask for a grade level of eight or below. That is not because r
 				“basically,” “quickly.” Keep one if the sentence means something different without it.
 			</li>
 			<li>
-				<strong>Hedging and filler</strong> marks throat-clearing (“it is worth noting”), hedges (“you
-				may want to consider”), and claims with no source (“experts agree”).
+				<strong>Hedging and filler</strong> marks hedges (“you may want to consider”) and throat-clearing
+				(“it is worth noting”). It also marks claims with no source, such as “experts agree.”
 			</li>
 		</ul>
 		<p>
 			Click a row in the list to jump to the next highlight of that kind, or the eye to hide a kind
-			while you work on another. The card on each highlight names the guide its advice comes from.
-			Treat a highlight as a place to look, not a mistake.
+			while you work on another. The card on each highlight cites the guide its advice comes from. A
+			highlight is a place to look again. It may not be a mistake.
 		</p>
 
-		<h2>The seven formulas</h2>
+		<h2>Formulas and targets</h2>
 		{#each formulas as f (f.id)}
 			<h3 id={f.id} class="scroll-mt-24">{f.name}</h3>
 			<p>{f.about} Target: {f.target}.</p>
@@ -353,10 +353,10 @@ Most style guides ask for a grade level of eight or below. That is not because r
 
 		<h2>Check readability on every draft</h2>
 		<p>
-			The formulas and targets here are the ones in Vale’s
+			This page uses the formulas and targets in Vale’s
 			<a href="/explorer/Readability">Readability package</a>, so a score on this page matches what
 			Vale reports for the same text. With Vale, the check runs in your editor and on every pull
-			request, and a page that drifts above your target is flagged before it ships.
+			request, and a page that scores above your target is flagged before it’s merged.
 		</p>
 	{/snippet}
 </ToolPage>

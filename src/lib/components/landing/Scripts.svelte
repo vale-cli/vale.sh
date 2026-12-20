@@ -44,8 +44,8 @@
 	editorial
 	id="scripts"
 	eyebrow="Script rules"
-	title="When a pattern can’t say it, write a program."
-	lede="Most rules are a pattern. A script rule is code: it runs on every block, with the page as Vale already parsed it, and reports what it finds."
+	title="Write a rule as a program."
+	lede="Most rules are a pattern. A script rule is code. It runs on each block with the page as Vale parsed it, and reports what it finds."
 >
 	<div class="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 		<!--

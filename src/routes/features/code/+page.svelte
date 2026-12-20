@@ -102,7 +102,7 @@
 
 <FeatureShell
 	{feature}
-	lede="Most of what a developer reads about your software is written inside the software. Vale treats comments and docstrings as first-class prose: it parses the source with a real grammar, pulls the prose out, lints it, and reports every alert at its line and column in the original file."
+	lede="Most of what a developer reads about your software is written inside the software. Vale lints comments and docstrings as prose. It parses the source with a real grammar to extract them, and reports each alert at its line and column in the original file."
 	docs={{ href: 'https://docs.vale.sh/formats/code', label: 'Source code reference' }}
 >
 	<Section
@@ -151,9 +151,9 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Highlighted lines are handed to your rules. Everything dimmed is code—including the string
-			literals that contain comment delimiters, which is exactly the case a pattern-matching
-			extractor gets wrong.
+			Vale passes the highlighted lines to your rules. Everything dimmed is code, including the
+			string literals that contain comment delimiters. A pattern-matching extractor gets those
+			wrong.
 		</p>
 
 		<p class="mt-4 text-sm leading-relaxed text-foreground/85">
@@ -165,7 +165,7 @@
 			<ExternalLink
 				href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/index.html"
 				>query</ExternalLink
-			> naming the nodes to collect. It is the same machinery your editor uses to highlight the file.
+			> naming the nodes to collect. It's the same machinery your editor uses to highlight the file.
 		</p>
 	</Section>
 
@@ -214,8 +214,8 @@
 	</Section>
 
 	<Section
-		title="Decoration is not markup"
-		lede="A C-style block comment decorates every line with an asterisk. Markdown reads that asterisk as a list marker. Vale removes the decoration first, so a comment parses as what its author meant."
+		title="Vale removes comment decoration"
+		lede="A C-style block comment decorates every line with an asterisk. Markdown reads that asterisk as a list marker. Vale removes the decoration before it parses the comment. The comment then parses as its author wrote it."
 	>
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<div class="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
@@ -253,8 +253,8 @@
 				a line that starts <code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]"
 					>*emphasis*</code
 				>
-				keeps its markup. Relative indentation survives too, which is what makes an indented fenced block
-				inside a comment still read as code.
+				keeps its markup. Relative indentation is preserved too. An indented fenced block inside a comment
+				still parses as code.
 			</p>
 			<p class="mt-3 text-xs text-muted-foreground/70">Requires Vale v3.17.0 or later.</p>
 		</div>
@@ -262,7 +262,7 @@
 
 	<Section
 		title="Beyond comments"
-		lede="Comments are where Vale looks by default. A View replaces that with a query of your own, so the string literals a user reads, or the docstrings a grammar can name, are prose too."
+		lede="By default, Vale lints comments. A View replaces that default with a query of your own. With a View, Vale can also lint the string literals a user reads, or the docstrings a grammar can name."
 	>
 		<a
 			href="/features/views"
@@ -271,8 +271,8 @@
 			<span>
 				<span class="block text-lg font-medium text-foreground">Views</span>
 				<span class="mt-1 block text-sm leading-relaxed text-foreground/85"
-					>Prose inside files that aren't prose: API specs, notebooks, commit messages, and your own
-					tree-sitter queries.</span
+					>Prose inside files that aren't prose, such as API specs, notebooks, commit messages, and
+					your own tree-sitter queries.</span
 				>
 			</span>
 			<span

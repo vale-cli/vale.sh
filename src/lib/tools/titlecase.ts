@@ -80,7 +80,7 @@ export const styles: Style[] = [
 		id: 'sentence',
 		name: 'Sentence case',
 		used: 'Google, Microsoft, and Red Hat documentation; AP news headlines',
-		rule: 'Capitalize the first word and proper nouns, and nothing else.',
+		rule: 'Capitalize only the first word and proper nouns.',
 		minor: new Set(),
 		capitalizeLast: false,
 		source: 'https://developers.google.com/style/capitalization'

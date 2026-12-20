@@ -118,13 +118,13 @@
 			label: 'suggestion',
 			value: current.levels.suggestion,
 			display: fmt.format(current.levels.suggestion),
-			note: 'Advisory. Surfaced while you write; nothing depends on it.'
+			note: 'Advisory. Shown in your editor while you write, and never fails a build.'
 		},
 		{
 			label: 'warning',
 			value: current.levels.warning,
 			display: fmt.format(current.levels.warning),
-			note: 'Worth a look in review.'
+			note: 'Review these before merging.'
 		},
 		{
 			label: 'error',
@@ -157,24 +157,24 @@
 	const local = [
 		{
 			title: 'Nothing to install alongside it',
-			body: 'One statically linked executable. No interpreter starts, no module graph resolves, no virtual environment activates—and nothing is uploaded, so nothing waits on a response.'
+			body: 'Vale is one statically linked executable. It doesn’t start an interpreter or resolve modules before linting. It doesn’t upload your files or wait for a server to respond.'
 		},
 		{
 			title: 'Every core you have',
-			body: 'The GitLab run spent more than five cores’ worth of CPU throughout: files are linted several at a time, and results stream back as they land.'
+			body: 'The GitLab run used more than five cores’ worth of CPU throughout. Vale lints several files at a time and reports results as each file finishes.'
 		}
 	];
 
 	const where = [
 		{
 			when: 'While you write',
-			body: 'The language server loads your styles once and keeps them, so re-linting the buffer costs a fraction of a cold run. Alerts reach your editor with any fixes a rule defines attached.',
+			body: 'The language server loads your styles once and caches them in memory. Re-linting the buffer then costs a fraction of a cold run. Your editor shows each alert along with any fix the rule defines.',
 			href: 'https://docs.vale.sh/guides/lsp',
 			cta: 'Editor integration'
 		},
 		{
 			when: 'Before you commit',
-			body: 'A typical repository in well under a second is fast enough to sit in a pre-commit hook without becoming the reason people reach for --no-verify.',
+			body: 'Vale lints a typical repository in well under a second. At that speed, a pre-commit hook doesn’t slow commits enough for people to bypass it with --no-verify.',
 			href: 'https://docs.vale.sh/integrations/pre-commit',
 			cta: 'pre-commit'
 		},
@@ -211,12 +211,12 @@
 
 <FeatureShell
 	{feature}
-	lede="Speed decides where linting fits in your day. A checker that takes an afternoon belongs in a nightly job, where you hear about a problem long after you stopped thinking about it. One that finishes while you are still reading the diff can sit in your editor, your pre-commit hook, and your pipeline at once—and that is a different tool, even when the rules are identical."
+	lede="How long a linter takes determines where it fits in your day. A checker that takes an afternoon belongs in a nightly job, where you hear about a problem long after you stopped thinking about it. If it finishes while you're still reading the diff, it can run in your editor and in your pre-commit hook and pipeline. Even with identical rules, that's a different tool."
 	docs={{ href: 'https://docs.vale.sh/topics/installation', label: 'Install Vale' }}
 >
 	<Section
-		title="Four real documentation sets"
-		lede="Four projects, four markup formats, each linted with the configuration it ships—their rules, their overrides, unmodified. Pick one to see what a full run costs it."
+		title="Benchmarks on real documentation"
+		lede="These four projects use four different markup formats. Each was linted with the unmodified configuration in its repository, including its rules and overrides. Pick one to see what a full run costs it."
 	>
 		<div>
 			<ProjectPicker {projects} bind:active />
@@ -227,20 +227,21 @@
 		</p>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Vale parses all three of these formats itself, so format is not what separates these runs:
-			per page of wall clock they range from about 2 ms for GitLab's Markdown to about 7 ms for
-			CircleCI's AsciiDoc. What the rules do matters more than how many there are: Docker runs
-			fourteen rules, GitLab eighty-two.
+			Vale parses all three of these formats itself, and the format doesn't explain the difference
+			between these runs. Per page of wall clock, they range from about 2 ms for GitLab's Markdown
+			to about 7 ms for CircleCI's AsciiDoc. The cost depends more on what the rules do than on how
+			many there are. Docker runs fourteen rules and GitLab runs eighty-two.
 		</p>
 		<p class="mt-8 text-sm leading-relaxed text-foreground/85">
-			Every rule ran against every page—no sampling, no incremental cache. Each project links to its
-			own docs and config above, so any of these is reproducible with one command.
+			Each run checked all pages with all rules, without sampling or an incremental cache. Each
+			project links to its own docs and config above, so any of these is reproducible with one
+			command.
 		</p>
 	</Section>
 
 	<Section
 		title="Every rule, without the noise"
-		lede="Vale has three levels, and each project decides which findings sit at which. That decision is what makes it practical to switch every rule on—the same selection above drives this chart."
+		lede="Vale has three alert levels, and each project sets the level of each rule. Assigning levels makes it practical to turn on all the rules. This chart uses the project selected above."
 	>
 		<div class="rounded-2xl border border-border bg-card p-6 sm:p-8">
 			<BarChart
@@ -251,18 +252,17 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			The shapes differ because the policies do. GitLab reserves <code
+			The charts differ because the projects' policies differ. GitLab reserves <code
 				class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">error</code
 			>
 			for 18 findings across 2,826 pages and lets the rest inform; Docker puts nearly half of its findings
-			there. Neither is wrong—the level is set per rule, so the decision about what stops a build gets
-			made once, in the rule, instead of being argued over in review.
+			there. Neither is wrong. A project sets the level in each rule, and decides once what stops a build.
 		</p>
 	</Section>
 
 	<Section
 		title="What another style guide costs you"
-		lede="Speed in the abstract is not the useful question. The useful question is what it costs to turn on the rules you actually want."
+		lede="The useful measure is what it costs to turn on the rules you want."
 	>
 		<div class="rounded-2xl border border-border bg-card p-6 sm:p-8">
 			<BarChart
@@ -272,13 +272,13 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Going from one style guide to five adds 94 ms. Most of even that is the one-time cost of
-			loading and compiling the rules, paid on every CLI invocation—which is why the language
-			server, which pays it once and then keeps the styles in memory, can re-lint as you type.
+			Going from one style guide to five adds 94 ms. Most of those 94 ms are the one-time cost of
+			loading and compiling the rules, paid on every CLI invocation. The language server pays it
+			once and then keeps the styles in memory, which is why it can re-lint as you type.
 		</p>
 	</Section>
 
-	<Section title="Nothing runs but Vale">
+	<Section title="A single binary">
 		<div
 			class="overflow-x-auto rounded-2xl border border-border bg-card p-5 font-mono text-[13px] leading-relaxed sm:p-6"
 		>
@@ -289,7 +289,7 @@
 				<span class="text-lime-600 dark:text-lime-400"><Prompt /></span> vale doc/
 			</div>
 			<div class="mt-3 whitespace-pre text-muted-foreground/60">
-				# That is the whole dependency list.
+				# That's the whole dependency list.
 			</div>
 		</div>
 
@@ -303,7 +303,7 @@
 		</div>
 	</Section>
 
-	<Section title="Where that speed goes" wide>
+	<Section title="Where to run Vale" wide>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
 			{#each where as item}
 				<div class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
@@ -342,7 +342,7 @@
 		</div>
 
 		<div class="mt-6 rounded-xl border border-border bg-muted p-5">
-			<h3 class="text-sm font-medium text-foreground">How these were measured</h3>
+			<h3 class="text-sm font-medium text-foreground">Methodology</h3>
 			<p class="mt-2 text-sm leading-relaxed text-foreground/85">
 				Vale v3.30.0, built from commit
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">6d0f15d5</code>, on an

@@ -1,0 +1,9 @@
+# The 2022 site never writes "I". The 2026 copy does, 1.3 times per 1,000
+# words.
+extends: existence
+message: "Say it without '%s'."
+level: warning
+nonword: true
+ignorecase: false
+tokens:
+  - '\b(?:I|me|my|mine)\b'

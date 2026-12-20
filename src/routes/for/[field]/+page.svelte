@@ -165,9 +165,9 @@
 				</a>
 			</div>
 			<p class="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/85">
-				The agent tools install as a Claude Code plugin: skills for setting up and tuning Vale, and
-				hooks that lint each file the assistant writes. Type both lines in Claude Code, then ask for
-				what you need.
+				The agent tools install as a Claude Code plugin, with skills for setting up and tuning Vale
+				and hooks that lint each file the assistant writes. Type both lines in Claude Code, then ask
+				for what you need.
 			</p>
 			<div class="mt-4">
 				<CodeBlock html={data.html.plugin} code={data.plugin} />

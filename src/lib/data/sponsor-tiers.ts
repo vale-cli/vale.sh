@@ -120,31 +120,31 @@ export const partner = [
 	{
 		term: 'The channel',
 		detail:
-			'A private channel on the Vale Discord for your team and the maintainer, for as long as you sponsor. Use it for questions, config help, bug reports, and requests. Everything happens in writing: there are no calls or meetings.'
+			'A private channel on the Vale Discord for your team and the maintainer, for as long as you sponsor. Use it for questions, config help, bug reports, and requests. Everything happens in writing, with no calls or meetings.'
 	},
 	{
 		term: 'Triaged first',
 		detail:
-			'Partner requests are read before anything else. It is best effort, with no guaranteed response time.'
+			'Partner requests are read before anything else. It’s best effort, with no guaranteed response time.'
 	},
 	{
 		term: 'In writing',
 		detail: 'Everything happens in writing, with no calls or meetings.'
 	},
 	{
-		term: 'Bugs stay public',
+		term: 'Bugs are public',
 		detail: 'A real bug becomes a public issue, and the fix ships to everyone.'
 	},
 	{
 		term: 'Vale CMS',
 		detail:
-			'The Site plan, for as long as you sponsor: the full editor for every address at your domain, including the accounts your CI and agents run as.'
+			'The Site plan for as long as you sponsor, with the full editor for every address at your domain, including the accounts your CI and agents run as.'
 	}
 ];
 
 export const faq = [
 	{
-		q: 'Will Vale stay free?',
+		q: 'Will Vale remain free?',
 		a: 'Yes. Vale is MIT-licensed, and no feature is sponsor-only.'
 	},
 	{

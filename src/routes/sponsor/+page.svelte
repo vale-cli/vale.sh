@@ -68,8 +68,8 @@
 			Who keeps Vale running
 		</h1>
 		<p class="mx-auto mt-4 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-			Vale is free and MIT-licensed, and stays that way because companies sponsor the work,
-			foundations fund it, and providers donate the infrastructure it runs on.
+			Vale is free and MIT-licensed. It can remain free because companies and foundations fund the
+			work and providers donate the infrastructure it runs on.
 		</p>
 		<p class="mt-3 text-sm text-muted-foreground">
 			Used by <a

@@ -18,7 +18,7 @@ export const features = [
 		title: 'Scopes',
 		tagline: 'Parses your markup instead of guessing at it',
 		description:
-			'Twelve formats, each through a real parser rather than a pattern. Rules can target headings, lists, or table cells—and code spans, URLs, and fenced blocks are skipped before a rule ever runs.'
+			'Twelve formats, each parsed by its own parser. Rules can target headings, lists, or table cells. Vale skips code spans, URLs, and fenced blocks before any rule runs.'
 	},
 	{
 		slug: 'code',
@@ -26,7 +26,7 @@ export const features = [
 		title: 'Code',
 		tagline: 'Your comments are documentation too',
 		description:
-			'Vale lifts comments out of nineteen languages with tree-sitter grammars, so it knows where a comment ends and a marker inside a string literal stays code. The Markdown inside a doc comment is linted as though it were its own file.'
+			'Vale extracts comments from nineteen languages with tree-sitter grammars. It finds where each comment ends, and a marker inside a string literal is treated as code. The Markdown inside a doc comment is linted as though it were its own file.'
 	},
 	{
 		slug: 'views',
@@ -34,15 +34,15 @@ export const features = [
 		title: 'Views',
 		tagline: 'Prose inside files that aren’t prose',
 		description:
-			'An OpenAPI description, a notebook cell, the body of a commit, a docstring: a View says where the prose is in a file that isn’t a document, so Vale lints that and passes over the rest. A rule can target any one part by name.'
+			'An OpenAPI description, a notebook cell, the body of a commit, a docstring: a View marks where the prose is in a file that isn’t a document. Vale lints that prose and skips the rest. A rule can target any one part by name.'
 	},
 	{
 		slug: 'scripts',
 		icon: Braces,
 		title: 'Scripts',
-		tagline: 'When a pattern can’t say it, write a program',
+		tagline: 'Write a rule as a program',
 		description:
-			'A script rule is a Tengo program run on every block, with the page as Vale parsed it: its sections, links, sentences, and the part of speech of each word. One rule serves every format.'
+			'A script rule is a Tengo program run on each block, with the page as Vale parsed it: its sections, links, sentences, and the part of speech of each word. One rule works for all formats.'
 	},
 	{
 		slug: 'speed',

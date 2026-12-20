@@ -82,7 +82,7 @@
 			</dl>
 			<div class="hero-description">
 				<p class="intro">
-					Vale brings code-like linting to prose. Turn a team’s style guide, a house voice, or a
+					Vale brings code-like linting to prose. Turn a team’s style guide, a company’s voice, or a
 					journal’s author guidelines into checks that run in your editor and alongside your code.
 				</p>
 				<div class="actions">

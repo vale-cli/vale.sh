@@ -40,7 +40,7 @@
 	id="support"
 	eyebrow="Recognition"
 	title="Grants &amp; Awards"
-	lede="Programs that have funded the project or named it as work worth funding."
+	lede="Grants and awards the project has received."
 >
 	<a
 		href={featured.url}

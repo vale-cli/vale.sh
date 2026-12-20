@@ -38,6 +38,7 @@ src/lib/data/tools/engine.local.json
 .github/styles/*
 !.github/styles/config/
 !.github/styles/Blog/
+!.github/styles/Site/
 .github/styles/config/*
 !.github/styles/config/filters/
 !.github/styles/config/vocabularies/

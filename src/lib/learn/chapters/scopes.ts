@@ -44,7 +44,7 @@ export const scopes: Chapter = {
 
 Every file becomes a sequence of blocks. Each block has a scope made of parts joined by dots, which say what the block is and where it came from. A list item in a Markdown file is \`text.list.md\`.
 
-A rule's \`scope\` is a selector over those parts. A rule with no \`scope\` runs on \`text\`, which is nearly everything. Code blocks and code spans are skipped unless a rule asks for them.
+A rule's \`scope\` is a selector over those parts. A rule with no \`scope\` runs on \`text\`, which is nearly everything. Code blocks and code spans are skipped unless a rule's scope includes them.
 
 The parts are the same in every markup format, and a rule written for Markdown headings applies to AsciiDoc headings too.`
 		},

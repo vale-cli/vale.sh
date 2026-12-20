@@ -13,7 +13,7 @@
 		{
 			icon: GitBranch,
 			title: 'Your files stay in your repo',
-			body: 'Vale CMS edits your repository directly. There is no second copy of your style guide living somewhere else, and nothing to migrate out of if you stop paying.'
+			body: 'Vale CMS edits your repository directly. There’s no second copy of your style guide living somewhere else, and nothing to migrate out of if you stop paying.'
 		},
 		{
 			icon: KeyRound,
@@ -22,13 +22,13 @@
 		},
 		{
 			icon: ServerOff,
-			title: 'We do not keep your writing',
+			title: 'We don’t keep your writing',
 			body: 'Your content is checked and forgotten. The engine holds it just long enough to lint it and writes none of it down.'
 		},
 		{
 			icon: ShieldCheck,
 			title: 'Only our own code runs',
-			body: 'Every script is fingerprinted before it ships, so anything injected later simply will not run — and if it somehow did, it could not send your data anywhere we have not listed by name.'
+			body: 'Our scripts are fingerprinted before release. The browser blocks any script added later, and if one somehow ran, it couldn’t send your data anywhere we haven’t listed by name.'
 		}
 	];
 </script>
@@ -46,11 +46,11 @@
 				is the same; it just leads with what we don't hold.
 			-->
 			<p class="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-				We don't keep the things worth keeping safe.
+				We don't store your credentials or your writing.
 			</p>
 			<p class="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
 				Vale CMS has to open your project and write changes back to it. Your credentials stay in
-				your browser and your writing is forgotten as soon as it is linted, so the parts that matter
+				your browser and your writing is forgotten as soon as it’s linted, so the parts that matter
 				never pile up on our servers in the first place.
 			</p>
 			<a

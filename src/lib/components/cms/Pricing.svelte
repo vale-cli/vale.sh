@@ -88,7 +88,7 @@
 				Explore free. Author on Pro.
 			</p>
 			<p class="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
-				Vale stays free and open source. Vale CMS is the hosted authoring layer on top of it.
+				Vale is free and open source. Vale CMS is the hosted authoring layer on top of it.
 			</p>
 		</div>
 

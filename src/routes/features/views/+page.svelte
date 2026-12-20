@@ -23,7 +23,7 @@
 			engine: 'dasel',
 			href: 'https://github.com/TomWright/dasel',
 			reads: 'JSON, YAML, and TOML, by extension.',
-			query: 'A selector over the parsed document. Every string it lands on is one value.',
+			query: 'A selector over the parsed document. Each string it selects becomes one value.',
 			kinds: ['OpenAPI', 'Jupyter', 'Helm values', 'Actions workflows']
 		},
 		{
@@ -162,12 +162,12 @@
 
 <FeatureShell
 	{feature}
-	lede="A markup file is a document, and Vale parses it into the blocks its rules see. A data file, a source file, or a plain-text file with a convention has prose in it too—in the descriptions of an API specification, the docstrings of a module, the body of a commit message—but nothing marks where. A View says where: a list of queries that pull named pieces out of the file, so Vale lints those and passes over the rest."
+	lede="A markup file is a document, and Vale parses it into the blocks its rules see. A data file, a source file, or a plain-text file with a convention has prose in it too, such as the descriptions in an API specification or the body of a commit message. The file format doesn't mark where that prose is. A View is a list of queries that extract named pieces of the file. Vale lints those pieces and skips the rest."
 	docs={{ href: 'https://docs.vale.sh/topics/views', label: 'Views reference' }}
 >
 	<Section
-		title="Three engines, one idea"
-		lede="A View is a YAML file in your styles directory. It names an engine and a list of scopes, each a query the engine evaluates. What a query finds becomes a block with the scope's name, placed at the line and column it came from."
+		title="Query engines"
+		lede="A View is a YAML file in your styles directory. It specifies an engine and a list of scopes, each a query the engine evaluates. What a query finds becomes a block with the scope's name, placed at the line and column it came from."
 		wide
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -193,15 +193,15 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			The <InlineCode>View</InlineCode> key names a View under a section of your config, so the files
-			it applies to are whichever that section matches. A name that isn't there is an error when the
-			configuration loads, and a query that fails is an error that points at the section.
+			Set the <InlineCode>View</InlineCode> key in a section of your config to apply a View to the files
+			that section matches. Naming a View that doesn't exist is an error when the configuration loads,
+			and a query that fails is an error that points at the section.
 		</p>
 	</Section>
 
 	<Section
 		title="An API spec is documentation"
-		lede="Every description in an OpenAPI document is published prose—it becomes your API reference. Two selectors reach all of them, and a description written in Markdown is parsed as Markdown, so the link target inside it is skipped as it would be on a page."
+		lede="The descriptions in an OpenAPI document are published as your API reference. The View below selects them all with two selectors. A description written in Markdown is parsed as Markdown, and Vale skips the link target inside it as it would on a page."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			{@render file('openapi.yaml', spec)}
@@ -212,15 +212,15 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Tinted lines are linted. Version numbers, operation IDs, and path keys are structure, and a
-			rule never sees them. A selector may land on one string or many; every string it selects is a
-			value, and anything that isn't a string is dropped.
+			Tinted lines are linted. Version numbers, operation IDs, and path keys are structure, and Vale
+			doesn't lint them. A selector can match one string or many. Each string it selects is a value,
+			and Vale drops anything that isn't a string.
 		</p>
 	</Section>
 
 	<Section
 		title="A notebook is a document"
-		lede="A Jupyter notebook keeps each Markdown cell's source as a list of lines. A scope's join puts a list back together, so the cell is one value, placed where its first line is."
+		lede="A Jupyter notebook stores each Markdown cell's source as a list of lines. A scope's join puts the list back together. The cell becomes one value, placed where its first line is."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			{@render code('config/views/Notebook.yml', data.html.notebookView)}
@@ -246,13 +246,13 @@
 			A line starting with <InlineCode>#</InlineCode> is Git's own commentary and is read past; a line
 			shaped like <InlineCode>Word: text</InlineCode> is a trailer; anything else is body. Point a <InlineCode
 				>commit-msg</InlineCode
-			> hook at the file and the message is checked before the commit lands.
+			> hook at the file and the message is checked before the commit is created.
 		</p>
 	</Section>
 
 	<Section
-		title="A rule can aim at one part"
-		lede="A scope's name is how a rule reaches what the query found. It's appended to the scope of every block the value produces, so a rule that names it runs there and nowhere else."
+		title="A rule can target one part"
+		lede="A rule targets a query's results by the scope's name. Vale appends the name to the scope of each block the value produces. A rule with that scope runs only on those blocks."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			{@render code('House/Subject.yml', data.html.subjectRule)}
@@ -276,7 +276,7 @@
 
 	<Section
 		title="One side of a conversation"
-		lede="A transcript alternates between a user and a model, and only one side is yours to lint. A turn runs until the next label, so each state needs to know when the turn is over before it knows whose turn comes next."
+		lede="Turns in a transcript alternate between a user and a model, and you only want to lint one side. Each turn continues until the next label. Each state has to find the end of the current turn before it matches the label of the next one."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
 			<div class="flex flex-col gap-4">
@@ -287,17 +287,17 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			The first rule in each state is the trick: it matches any label, captures nothing, emits the
-			turn in hand as a record, and continues, so the rules below it capture the new turn into a
-			fresh record. The user's lines are captured so they have somewhere to go, but no scope names
-			them, so the misspelling on the last line goes unreported. The column is the column of the
-			capture, so an alert on the first line of a turn points past the label.
+			The first rule in each state matches any label without capturing it. It emits the current turn
+			as a record and continues, and the rules below it capture the new turn into a fresh record.
+			The user's lines are captured so they have a value to go into, but no scope uses that value.
+			Vale doesn't report the misspelling on the last line. Each alert's column is the column of the
+			capture. An alert on the first line of a turn points to the text after the label.
 		</p>
 	</Section>
 
 	<Section
 		title="Your own query, in source"
-		lede="Vale reads source code by its comments. A tree-sitter View replaces that with queries of your own, run against the file's syntax tree, so you decide what counts as prose in a language."
+		lede="By default, Vale lints the comments in source code. A tree-sitter View replaces that default with your own queries against the file's syntax tree. You choose what counts as prose in a language."
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 			{@render file('greet.py', python)}
@@ -305,14 +305,13 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Each capture is one value. Its scope is <InlineCode>text.comment</InlineCode>, then the
-			query's name, so the docstrings answer to <InlineCode
-				>scope: text.comment.docstring</InlineCode
-			>
-			and a plain <InlineCode>scope: comment</InlineCode> reaches both queries. Delimiters and per-line
-			decoration are stripped before linting, and <InlineCode>#offset!</InlineCode> trims a capture by
-			rows and columns from each end, which is how the docstring loses its quotes. The same shape lints
-			string literals, a UI's user-facing text, or anything else a grammar can name.
+			Each capture is one value. Its scope is <InlineCode>text.comment</InlineCode> followed by the query's
+			name. A rule with <InlineCode>scope: text.comment.docstring</InlineCode> checks the docstrings,
+			and a rule with <InlineCode>scope: comment</InlineCode> checks the results of both queries. Delimiters
+			and per-line decoration are stripped before linting, and
+			<InlineCode>#offset!</InlineCode> trims a capture by rows and columns from each end. Here it removes
+			the docstring's quotes. A View like this one can also lint string literals or a UI's user-facing
+			text. It works for anything a grammar can name.
 		</p>
 	</Section>
 </FeatureShell>
