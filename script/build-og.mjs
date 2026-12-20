@@ -316,6 +316,32 @@ function npmInstall() {
 	]);
 }
 
+function voice() {
+	// The post's finding, per 1,000 words. Mirrors PostBanner's 'voice' motif.
+	// Each column is placed at its own x, so it lines up in any font.
+	const rows = [
+		['habit', '2022', '2026', 'now'],
+		['Contractions', '11.3', '3.5', '6.1'],
+		['do not, it is', '1.0', '3.7', '1.1'],
+		['Colons', '1.5', '7.8', '3.9'],
+		['First person', '0', '1.3', '1.2']
+	];
+	const cols = [PANE.x + 400, PANE.x + 540, PANE.x + 680];
+	const tones = [C.lime, C.rose, C.fg];
+	const rowH = (PANE.h - 40) / rows.length;
+	let out = '';
+	rows.forEach((r, i) => {
+		const head = i === 0;
+		const y = PANE.y + i * rowH + rowH / 2 + 9;
+		const t = (x, text, fill, end) =>
+			`<text x="${x}" y="${y}" ${end ? 'text-anchor="end"' : ''} font-family="${MONO}" font-size="26" fill="${fill}">${esc(text)}</text>`;
+		out += t(PANE.x, r[0], head ? C.muted : C.fg, false);
+		r.slice(1).forEach((v, j) => (out += t(cols[j], v, head ? C.muted : tones[j], true)));
+	});
+	out += `<text x="${PANE.x + PANE.w}" y="${PANE.y + PANE.h - 4}" text-anchor="end" font-family="${MONO}" font-size="20" fill="${C.muted}">per 1,000 words</text>`;
+	return out;
+}
+
 // Lines of [text, color] runs, one row each; an empty line is a gap.
 function runLines(lines) {
 	const rowH = PANE.h / lines.length;
@@ -492,7 +518,14 @@ function markup() {
 		[2, 1]
 	];
 	const blocks = [
-		{ name: ':heading', rows: [[0, [[12, 1], [58]]], [0, [[86]]], [0, [[62]]]] },
+		{
+			name: ':heading',
+			rows: [
+				[0, [[12, 1], [58]]],
+				[0, [[86]]],
+				[0, [[62]]]
+			]
+		},
 		{
 			name: 'ul',
 			rows: [
@@ -502,8 +535,24 @@ function markup() {
 				[1, [[5, 1], [40]]]
 			]
 		},
-		{ name: 'table', rows: [[0, cell()], [0, cell(1)], [0, cell()], [0, cell()]] },
-		{ name: 'pre.fenced', rows: [[0, [[34, 1]]], [0, [[72]]], [1, [[50]]], [0, [[34, 1]]]] }
+		{
+			name: 'table',
+			rows: [
+				[0, cell()],
+				[0, cell(1)],
+				[0, cell()],
+				[0, cell()]
+			]
+		},
+		{
+			name: 'pre.fenced',
+			rows: [
+				[0, [[34, 1]]],
+				[0, [[72]]],
+				[1, [[50]]],
+				[0, [[34, 1]]]
+			]
+		}
 	];
 	const gap = 24;
 	const pad = 18;
@@ -571,9 +620,11 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 										? 'vale guide.md'
 										: meta.motif === 'npm'
 											? 'npm install'
-									: meta.motif === 'spelling' || meta.motif === 'markup'
-										? 'vale docs/'
-										: `vale ${slug}.md`;
+											: meta.motif === 'voice'
+												? 'vale.sh, 2022 / 2026 / now'
+												: meta.motif === 'spelling' || meta.motif === 'markup'
+													? 'vale docs/'
+													: `vale ${slug}.md`;
 	const art =
 		meta.motif === 'savings'
 			? savings()
@@ -597,11 +648,13 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 												? scriptRule()
 												: meta.motif === 'npm'
 													? npmInstall()
-											: meta.motif === 'spelling'
-												? spelling()
-												: meta.motif === 'markup'
-												? markup()
-												: sketch(slug);
+													: meta.motif === 'voice'
+														? voice()
+														: meta.motif === 'spelling'
+															? spelling()
+															: meta.motif === 'markup'
+																? markup()
+																: sketch(slug);
 
 	const lines = wrap(meta.title);
 	const text = lines
