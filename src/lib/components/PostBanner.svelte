@@ -34,6 +34,7 @@
 		// 'onboard': an agent's setup proposal, errors before and after the baseline.
 		// 'script': a rule's setup with its token pattern, and the alert it raises.
 		// 'npm': the package installed as a dev dependency, then run with npx.
+		// 'voice': the habits the Site style checks, in the 2022 docs, Claude's 2026 copy, and the copy now.
 		motif?: string;
 		alt?: string;
 		class?: string;
@@ -249,6 +250,39 @@
 		],
 		[],
 		[{ text: '✖ 1 error, 2 warnings and 1 suggestion in 1 file.', tone: 'fail' }]
+	];
+
+	// The 'voice' motif: the post's finding, per 1,000 words. The 2022 docs
+	// are the voice (lime), the 2026 copy is Claude's (rose), and the last
+	// column is the copy after the rewrite.
+	const voiceLines: TestRun[][] = [
+		[{ text: 'habit           2022   2026    now', tone: 'muted' }],
+		[
+			{ text: 'Contractions', tone: 'name' },
+			{ text: '    11.3', tone: 'got' },
+			{ text: '    3.5', tone: 'fail' },
+			{ text: '    6.1', tone: 'name' }
+		],
+		[
+			{ text: 'do not, it is', tone: 'name' },
+			{ text: '    1.0', tone: 'got' },
+			{ text: '    3.7', tone: 'fail' },
+			{ text: '    1.1', tone: 'name' }
+		],
+		[
+			{ text: 'Colons', tone: 'name' },
+			{ text: '           1.5', tone: 'got' },
+			{ text: '    7.8', tone: 'fail' },
+			{ text: '    3.9', tone: 'name' }
+		],
+		[
+			{ text: 'First person', tone: 'name' },
+			{ text: '       0', tone: 'got' },
+			{ text: '    1.3', tone: 'fail' },
+			{ text: '    1.2', tone: 'name' }
+		],
+		[],
+		[{ text: 'per 1,000 words', tone: 'muted' }]
 	];
 
 	const toneClass = {
@@ -467,7 +501,9 @@
 												? 'vale guide.md'
 												: motif === 'npm'
 													? 'npm install'
-											: `vale ${seed}.md`
+													: motif === 'voice'
+														? 'vale.sh, 2022 / 2026 / now'
+														: `vale ${seed}.md`
 	);
 </script>
 
@@ -551,7 +587,9 @@
 										></span>
 									{/each}
 									{#if row.alert}
-										<span class="ml-0.5 shrink-0 font-mono text-[9px] text-rose-400">{row.alert}</span>
+										<span class="ml-0.5 shrink-0 font-mono text-[9px] text-rose-400"
+											>{row.alert}</span
+										>
 									{/if}
 								</div>
 							{/each}
@@ -604,11 +642,11 @@
 						</div>
 					{/each}
 				</div>
-			{:else if motif === 'test' || motif === 'onboard' || motif === 'script' || motif === 'npm'}
+			{:else if motif === 'test' || motif === 'onboard' || motif === 'script' || motif === 'npm' || motif === 'voice'}
 				<div
 					class="flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-4 py-2 font-mono text-[10px] leading-[1.6] sm:text-[11px]"
 				>
-					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : motif === 'npm' ? npmLines : onboardLines as runs, i (i)}
+					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : motif === 'npm' ? npmLines : motif === 'voice' ? voiceLines : onboardLines as runs, i (i)}
 						<div class="truncate whitespace-pre">
 							{#each runs as run, j (j)}<span class={toneClass[run.tone]}>{run.text}</span
 								>{:else}{' '}{/each}

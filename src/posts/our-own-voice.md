@@ -4,7 +4,8 @@ description: 'More and more writing is going to be drafted by models. We compare
 date: '2026-12-20'
 draft: false
 tags: ['tutorials', 'agents']
-imageAlt: "The voice builder's table, comparing how often the 2022 site and the 2026 site use contractions, colons, and the first person."
+motif: 'voice'
+imageAlt: 'A table of contractions, spelled-out forms, colons, and the first person per 1,000 words, in the 2022 docs, the 2026 copy, and the copy now.'
 ---
 
 <script>
@@ -15,7 +16,7 @@ Earlier this year, Anthropic gave us six months of Claude Max (its highest plan)
 
 Much of the copy on vale.sh (the home page, the feature pages, and the tools) was written with it, and the documentation and the blog were the only parts that Vale checked.
 
-The posts on this blog are written by us. The rest of the site's copy is drafted with Claude, and each of those pages now says so at the bottom, with a link to this post.
+The posts on this blog are written by me. The rest of the site's copy is drafted with Claude, and each of those pages now says so at the bottom, with a link to this post.
 
 The problem is that the copy didn't sound like the rest of the site, or like us. For a tool that's meant to keep a project's writing in one voice, that's a hard thing to explain.
 
