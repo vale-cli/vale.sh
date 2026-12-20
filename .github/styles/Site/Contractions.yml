@@ -1,4 +1,4 @@
-# The 2022 site contracts 11.5 times per 1,000 words; the 2026 copy, 3.5.
+# The 2022 site contracts 11.3 times per 1,000 words; the 2026 copy, 3.5.
 extends: substitution
 message: "Use '%s' instead of '%s'."
 level: warning

@@ -1,5 +1,7 @@
-# The 2022 site puts asides in parentheses 12.2 times per 1,000 words, such as
+# The 2022 site puts asides in parentheses 11.7 times per 1,000 words, such as
 # "(JSON or YAML)" or "(generally speaking)". The 2026 copy does it 3.4 times.
+# It's a suggestion because a short page often has none: 28 of the corpus's
+# 39 pages don't, most of them a paragraph on one command-line option.
 extends: occurrence
 message: "Put an aside or a qualification in parentheses where a sentence has one."
 level: suggestion
