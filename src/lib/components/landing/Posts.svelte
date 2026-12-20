@@ -16,7 +16,7 @@
 	layout="stack"
 	id="posts"
 	title="What it did for them."
-	lede="Writers and engineers on X, word for word: where they run it and what it caught."
+	lede="Posts from writers and engineers on X, quoted word for word, about where they run Vale and what it caught."
 >
 	<ul class="grid gap-4 md:grid-cols-3">
 		{#each lead as post (post.url)}

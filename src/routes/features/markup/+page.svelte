@@ -126,7 +126,11 @@
 	];
 
 	const selectors = [
-		{ value: 'text', label: 'text', note: 'The default: every block Vale extracts from the file.' },
+		{
+			value: 'text',
+			label: 'text',
+			note: 'All the blocks Vale extracts from the file. This is the default.'
+		},
 		{ value: 'heading', label: 'heading', note: 'Any heading, at any level.' },
 		{ value: 'heading.h2', label: 'heading.h2', note: 'Only second-level headings.' },
 		{ value: 'list', label: 'list', note: 'List items, at any nesting depth.' },
@@ -297,9 +301,9 @@
 	const currentMatter = $derived(frontMatter.find((f) => f.id === matter)!);
 
 	const skipped = [
-		{ title: 'Fenced and indented code', body: 'Whole blocks, in every format that has them.' },
+		{ title: 'Fenced and indented code', body: 'Whole blocks, in any format that supports them.' },
 		{ title: 'Inline code spans', body: 'Backticks, ``literals``, and +passthroughs+ alike.' },
-		{ title: 'URLs and link targets', body: 'The destination is skipped; the link text is not.' },
+		{ title: 'URLs and link targets', body: 'Vale skips the destination and lints the link text.' },
 		{ title: 'Front matter', body: 'YAML and TOML headers, unless you ask for them by key.' },
 		{ title: 'HTML attributes', body: 'Except the human-readable ones, like alt text.' },
 		{ title: 'Directives and macros', body: 'Roles, shortcodes, and template tags.' }
@@ -325,7 +329,7 @@
 
 <FeatureShell
 	{feature}
-	lede="A prose linter that treats your source as plain text will flag your code samples, your URLs, and your syntax. Vale doesn't read the file—it parses it, the same way your site generator does, and then walks the result. Rules see prose. Everything else is structure."
+	lede="A prose linter that treats your source as plain text will report errors in your code samples and URLs, and in the markup syntax itself. Vale parses the file the same way your site generator does, and then walks the result. Rules see prose. Everything else is structure."
 	docs={{ href: 'https://docs.vale.sh/topics/scopes', label: 'Scopes reference' }}
 >
 	<Section
@@ -383,10 +387,11 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			The dimmed characters never reach a rule. Neither does <code
+			Vale passes none of the dimmed characters to a rule. It also skips <code
 				class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">--output</code
 			>
-			or the link target—but <em>report format</em>, which a reader actually reads, does.
+			and the link target. The link text, <em>report format</em>, is prose a reader reads, and rules
+			check it.
 		</p>
 
 		<p class="mt-4 text-sm leading-relaxed text-foreground/85">
@@ -395,9 +400,9 @@
 			through
 			<ExternalLink href="https://github.com/jdkato/adocgo">adocgo</ExternalLink>, a port of
 			Asciidoctor, and reStructuredText through
-			<ExternalLink href="https://github.com/jdkato/rstgo">rstgo</ExternalLink>, a port of
-			Docutils; both match the original's output. Whatever your site generator calls a heading is
-			what a rule scoped to
+			<ExternalLink href="https://github.com/jdkato/rstgo">rstgo</ExternalLink>, a port of Docutils;
+			both match the original's output. Whatever your site generator calls a heading is what a rule
+			scoped to
 			<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">heading</code> sees.
 		</p>
 	</Section>
@@ -478,8 +483,8 @@
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">strong</code>,
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">emphasis</code>,
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">code</code>—are scopes of
-				their own, offered alongside the surrounding text rather than nested inside it. A rule that
-				asks for
+				their own, offered alongside the surrounding text rather than nested inside it. A rule
+				scoped to
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">link</code> sees only link
 				text; every other rule pays nothing for the privilege.
 			</p>
@@ -488,7 +493,7 @@
 
 	<Section
 		title="Front matter is content too"
-		lede="A title and a description are read more often than the page they sit on—they land in search results, navigation, and social cards. Vale parses front matter in Markdown, AsciiDoc, reStructuredText, MDX, and Org, and gives every field a scope of its own."
+		lede="People read a page's title and description more often than the page itself. They appear in search results, navigation, and social cards. Vale parses front matter in Markdown, AsciiDoc, reStructuredText, MDX, and Org, and gives every field a scope of its own."
 	>
 		<div class="rounded-2xl border border-border bg-card">
 			<div
@@ -567,8 +572,7 @@
 			<div class="rounded-2xl border border-border bg-card p-6">
 				<h3 class="text-sm font-medium text-foreground">No filler in the description</h3>
 				<p class="mt-2 text-sm leading-relaxed text-foreground/85">
-					This is the sentence that lands in search results. It is the wrong place for words that
-					carry no information.
+					Search engines show this sentence in their results. It's the wrong place for filler words.
 				</p>
 				<div
 					class="mt-4 overflow-x-auto rounded-lg border border-border bg-muted p-4 font-mono text-[13px] leading-relaxed"
@@ -600,14 +604,14 @@
 		</div>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Front matter is skipped entirely unless a rule asks for it, so nothing starts firing on your
-			build configuration by accident.
+			Vale skips front matter unless a rule's scope references a field. Your build configuration
+			won't trigger alerts by accident.
 		</p>
 	</Section>
 
 	<Section
 		title="Scope a rule in three lines"
-		lede="Every rule takes a scope. Set it, and the rule stops firing anywhere else."
+		lede="Rules accept a scope. Set it, and the rule runs only there."
 	>
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 			<div class="rounded-2xl border border-border bg-card p-6">
@@ -634,7 +638,7 @@
 			<div class="rounded-2xl border border-border bg-card p-6">
 				<h3 class="text-sm font-medium text-foreground">Everything but tables</h3>
 				<p class="mt-2 text-sm leading-relaxed text-foreground/85">
-					Scopes negate. Terse table cells shouldn't trip a rule about full sentences.
+					Scopes negate. A rule about full sentences shouldn't flag terse table cells.
 				</p>
 				<div
 					class="mt-4 overflow-x-auto rounded-lg border border-border bg-muted p-4 font-mono text-[13px] leading-relaxed"
@@ -656,8 +660,8 @@
 	</Section>
 
 	<Section
-		title="What a rule never sees"
-		lede="Exclusions are structural, not a list of patterns you maintain. If the parser calls it code, it is code."
+		title="Skipped markup"
+		lede="Vale excludes content based on the parse tree. You don't maintain a list of patterns. If the parser calls it code, it's code."
 		wide
 	>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -672,7 +676,7 @@
 
 	<Section
 		title="Formats"
-		lede="Each is handed to the parser that owns it, not to a shared approximation of all of them. Follow a tile to the project doing the work."
+		lede="Vale parses each format with its own parser. Each tile links to the parser's project."
 		wide
 	>
 		<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">

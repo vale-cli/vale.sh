@@ -277,7 +277,7 @@
 						<span
 							class="underline decoration-muted-foreground/50 decoration-dotted underline-offset-4"
 							>Dotted</span
-						>: what a pattern would have matched, and Vale didn't report. Choose an alert to see
+						> text is what a pattern would have matched and Vale didn't report. Choose an alert to see
 						why.
 					{/if}
 				</p>

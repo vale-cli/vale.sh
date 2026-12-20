@@ -34,7 +34,7 @@ export const formulas: Formula[] = [
 		compute: (c) => 0.39 * per(c.words, c.sentences) + 11.8 * per(c.syllables, c.words) - 15.59,
 		formula: '0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59',
 		about:
-			'Sentence length and syllables per word, scaled to a US school grade. The US military adopted it in 1978 for its technical manuals, and it is the score most style guides quote.',
+			'Sentence length and syllables per word, scaled to a US school grade. The US military adopted it in 1978 for its technical manuals, and it’s the score most style guides quote.',
 		link: 'https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests'
 	},
 	{
@@ -107,7 +107,7 @@ export const formulas: Formula[] = [
 		compute: (c) => per(c.words, c.sentences) + per(c.longWords * 100, c.words),
 		formula: '(words ÷ sentences) + (long words × 100 ÷ words)',
 		about:
-			'Sentence length plus the percentage of words longer than six letters. It needs no syllable count, so it works across languages. 30–40 is easy, 50 and up is hard.',
+			'Sentence length plus the percentage of words longer than six letters. Because it doesn’t count syllables, it works across languages. 30–40 is easy, 50 and up is hard.',
 		link: 'https://en.wikipedia.org/wiki/Lix_(readability_test)'
 	}
 ];

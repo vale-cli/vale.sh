@@ -57,7 +57,7 @@
 		</li>
 		<li class="flex items-center gap-2">
 			<span class="h-2.5 w-2.5 rounded-sm bg-rose-400" aria-hidden="true"></span>
-			<span>a judgment call, reported by one run</span>
+			<span>a finding from outside the list, reported by one run</span>
 		</li>
 	</ul>
 </Figure>

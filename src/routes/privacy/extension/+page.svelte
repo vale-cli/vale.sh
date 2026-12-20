@@ -11,8 +11,8 @@
 	// Each item matches what the extension's code does; keep them in step.
 	const stored = [
 		'Your profile: its .vale.ini, the style packages you sync or upload, and the format you chose for each site.',
-		'Which sites it is on or off for, and your options, such as checking as you type.',
-		'What you said from a card: words added to your vocabulary, rules turned off, and alerts dismissed. A dismissal keeps the flagged words and the word on either side of them, so the same alert stays hidden there.'
+		'Which sites it’s on or off for, and your options, such as checking as you type.',
+		'Words you add to your vocabulary from a card, along with the rules you turn off and the alerts you dismiss there. A dismissal keeps the flagged words and the word on either side of them, so the same alert stays hidden there.'
 	];
 
 	const fetched = [
@@ -52,8 +52,8 @@
 		<section>
 			<h2 class="text-2xl font-semibold tracking-tight">What it collects</h2>
 			<p class="mt-4 text-muted-foreground">
-				Nothing. There is no account, no analytics, no telemetry, and no crash reporting. No data is
-				sold, shared, or used for anything but checking your writing.
+				Nothing. The extension has no account, and it doesn’t use analytics, telemetry, or crash
+				reporting. No data is sold, shared, or used for anything but checking your writing.
 			</p>
 		</section>
 
@@ -90,8 +90,8 @@
 		<section>
 			<h2 class="text-2xl font-semibold tracking-tight">What it reads on a page</h2>
 			<p class="mt-4 text-muted-foreground">
-				On a site it is on for, the extension reads the text of the field you are writing in, so it
-				can check it and underline what it finds. On any other site, it only asks whether it is on
+				On a site it’s on for, the extension reads the text of the field you’re writing in, so it
+				can check it and underline what it finds. On any other site, it only checks whether it’s on
 				for that site. It doesn’t read the rest of the page, your browsing history, or your
 				passwords.
 			</p>

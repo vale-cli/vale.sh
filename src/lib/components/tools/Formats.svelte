@@ -25,8 +25,8 @@
 
 <h2 id="files">{verb} a Word document, PDF, or Markdown file</h2>
 <p>
-	Drag a file onto the editor, or choose <strong>Open</strong>. The file is read in your browser, so
-	it is never uploaded. Files up to 25 MB are accepted.
+	Drag a file onto the editor, or choose <strong>Open</strong>. The file is read in your browser and
+	isn't uploaded. Files up to 25 MB are accepted.
 </p>
 <!-- On a phone each format is a stacked block; a three-column table doesn't fit. -->
 <div class="mt-5 overflow-x-auto rounded-xl border border-border">
@@ -35,7 +35,7 @@
 			<tr>
 				<th scope="col" class="px-4 py-2.5 font-medium">Format</th>
 				<th scope="col" class="px-4 py-2.5 font-medium">Files</th>
-				<th scope="col" class="px-4 py-2.5 font-medium">What is read</th>
+				<th scope="col" class="px-4 py-2.5 font-medium">What's read</th>
 			</tr>
 		</thead>
 		<tbody class="divide-y divide-border max-sm:block">

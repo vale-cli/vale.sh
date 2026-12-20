@@ -16,11 +16,11 @@
 	let { data }: { data: PageData } = $props();
 
 	const description =
-		'Press resources for Vale: a boilerplate, project facts, the terms to use and the claims to avoid, the book, research, and coverage about it, and a link to the brand assets.';
+		'Press resources for Vale. The page has a boilerplate and project facts, the terms to use and the claims to avoid, and the book about Vale, with research, coverage, and a link to the brand assets.';
 
 	// Lifted as-is into a talk or an article, so it stays short and factual.
 	const boilerplate =
-		'Vale is an open-source, command-line linter for prose. It checks Markdown, HTML, reStructuredText, AsciiDoc, and other markup against a style guide expressed as rules, the way a code linter checks source. It runs offline, ships as a single binary, and is used by documentation teams at AWS, NVIDIA, Microsoft, GitLab, and Red Hat.';
+		'Vale is an open-source, command-line linter for prose. It checks Markdown, HTML, reStructuredText, AsciiDoc, and other markup against a style guide expressed as rules, the way a code linter checks source. It’s a single binary that runs offline. Documentation teams at AWS, NVIDIA, Microsoft, GitLab, and Red Hat use it.';
 
 	const compact = (v: number) =>
 		new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v);
@@ -90,19 +90,19 @@
 	const corrections = [
 		{
 			claim: 'Vale is just regex.',
-			fact: 'Vale parses each format it supports, Markdown, MDX, AsciiDoc, reStructuredText, HTML, XML, DITA, Org, Typst, and the comments in source code, into scopes, so a rule knows whether a match sits in a heading, a sentence, a link, or a code block, and reports the line and column in the original file. Two of its twelve check types match patterns. The others tag parts of speech, count occurrences, measure readability, check spelling against Hunspell dictionaries, enforce capitalization styles, and run scripts.'
+			fact: 'Vale parses each format it supports, Markdown, MDX, AsciiDoc, reStructuredText, HTML, XML, DITA, Org, Typst, and the comments in source code, into scopes. A rule can target headings, sentences, links, code blocks, or other scopes, and Vale reports each match by line and column in the original file. Two of its twelve check types match patterns. The others tag parts of speech, count occurrences, measure readability, check spelling against Hunspell dictionaries, enforce capitalization styles, and run scripts.'
 		},
 		{
 			claim: 'Vale can’t check grammar.',
-			fact: 'Grammar is a style you add, like any other. The Harper style ports Automattic’s Harper grammar checker into 547 Vale rules, each carrying its fix, and agrees with Harper on 99.8% of what it flags. It is at github.com/vale-cli/Harper.'
+			fact: 'Grammar is a style you add, like any other. The Harper style ports Automattic’s Harper grammar checker into 547 Vale rules, each carrying its fix, and agrees with Harper on 99.8% of what it flags. It’s at github.com/vale-cli/Harper.'
 		},
 		{
 			claim: 'Vale sends your text somewhere.',
-			fact: 'It is a single binary that runs offline. No account, no server, no model.'
+			fact: 'It’s a single binary that runs offline. It doesn’t need an account or a server, and it doesn’t call a model.'
 		},
 		{
 			claim: 'Vale is opinionated.',
-			fact: 'It ships almost no rules. The opinions come from the style you pick or write: Microsoft, Google, Red Hat, or your own.'
+			fact: 'It includes only a few built-in rules. The opinions come from the style you pick or write, such as Microsoft, Google, Red Hat, or your own.'
 		}
 	];
 
@@ -117,7 +117,7 @@
 		{ term: 'Alert', def: 'One finding, at a level of suggestion, warning, or error.' },
 		{
 			term: 'Scope',
-			def: 'The part of a document a rule applies to: headings, sentences, code, and so on.'
+			def: 'The part of a document a rule applies to, such as headings, sentences, or code.'
 		},
 		{ term: 'Vocabulary', def: 'A list of accepted and rejected terms layered over a style.' },
 		{ term: 'Action', def: 'A fix a rule can propose, which editors apply.' }
@@ -637,7 +637,7 @@
 				<div class="max-w-xl">
 					<h3 class="text-base font-semibold text-foreground">Written or spoken about Vale?</h3>
 					<p class="mt-1.5 text-sm leading-6 text-muted-foreground">
-						Add it to the library. It is one entry in a JSON file, by pull request, and the README
+						Add it to the library. It’s one entry in a JSON file, by pull request, and the README
 						shows the fields. Posts, talks, and videos all count.
 					</p>
 				</div>

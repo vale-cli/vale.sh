@@ -11,7 +11,7 @@
 			n: '02',
 			label: 'Preview',
 			title: 'Lint as you type',
-			body: 'The real Vale engine runs on every keystroke: each alert, its severity, and the rule that fired. The same output your CI will produce.'
+			body: 'The real Vale engine runs on every keystroke and shows each alert with its severity and the rule that reported it. The same output your CI will produce.'
 		},
 		{
 			n: '03',
@@ -21,7 +21,7 @@
 		},
 		{
 			n: '04',
-			label: 'Ship',
+			label: 'Commit',
 			title: 'Commit or open a PR',
 			body: 'Write changes straight back to your branch, or propose them as a pull request. Enforcement stays with the Vale CLI and your CI.'
 		}
@@ -33,7 +33,7 @@
 		<div class="max-w-2xl">
 			<h2 class="text-base font-semibold text-lime-600 dark:text-lime-400">The loop</h2>
 			<p class="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-				Author, preview, and ship — without leaving the browser
+				Author, preview, and commit — without leaving the browser
 			</p>
 		</div>
 
@@ -87,12 +87,12 @@
 				</h3>
 				<p class="mt-3 text-pretty leading-7 text-muted-foreground">
 					A new rule gets read carefully. A one-word change to a rule that has been fine for a year
-					gets waved through — and it is the one that quietly starts flagging a word inside another
+					gets waved through — and it’s the one that quietly starts flagging a word inside another
 					word, in files nobody re-reads.
 				</p>
 				<p class="mt-3 text-pretty leading-7 text-muted-foreground">
-					Every edit is run against a corpus both ways, and you see the alerts it adds and removes
-					before it lands.
+					Each edit is run against a corpus with the rule before and after the change, and you see
+					the alerts it adds and removes before you commit it.
 				</p>
 			</div>
 			<DiffShot />

@@ -20,7 +20,7 @@
 
 	const title = 'Free Writing Tools: AI Detector, Word Counter, Readability Checker';
 	const description =
-		'Free writing tools that run in your browser: an AI writing detector, word and character counters, a readability checker, case converters, and reading and speech time calculators. No sign-up.';
+		'Free writing tools that run in your browser. Check a draft for AI tells or readability, count its words and characters, convert its case, or time it as a read or a speech. You don’t need an account.';
 	const url = 'https://vale.sh/tools';
 
 	const jsonLd = $derived(
@@ -136,13 +136,13 @@ We rewrote ours last quarter. Sign-ups that finished setup went from 41% to 63%,
 		},
 		{
 			icon: ShieldCheck,
-			title: 'Nothing is uploaded',
+			title: 'Your text isn’t uploaded',
 			text: 'Your text is read in the page and never sent to a server. A Word document or a PDF is opened on your device.'
 		},
 		{
 			icon: BookOpen,
 			title: 'Every rule is open',
-			text: 'Each highlight names the rule behind it, and each rule is a file you can read, change, or switch off.'
+			text: 'Each highlight shows the rule that produced it, and each rule is a file you can read, change, or switch off.'
 		}
 	];
 </script>

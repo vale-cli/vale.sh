@@ -133,7 +133,7 @@ export const sectors: Sector[] = [
 	},
 	{
 		name: 'Hardware & semiconductors',
-		blurb: 'Chip makers and embedded SDKs whose docs ship with the silicon.',
+		blurb: 'Chip makers and embedded SDKs whose docs come with the silicon.',
 		icon: Cpu,
 		theme: themes.orange
 	},

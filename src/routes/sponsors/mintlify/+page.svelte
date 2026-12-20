@@ -111,7 +111,7 @@
 
 	<Section
 		title={sponsorPageLabels.integration('Mintlify')}
-		lede="Mintlify ships two CI checks: one for broken links, one for prose. The prose one is Vale."
+		lede="Mintlify runs two CI checks, one for broken links and one for prose. The prose one is Vale."
 	>
 		<p class="leading-7 text-muted-foreground">
 			Flip on the Grammar linter add-on and it runs on your pull requests — as a Warning that notes
@@ -215,8 +215,9 @@
 					</p>
 					<h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Sponsor Vale</h2>
 					<p class="mt-4 max-w-2xl text-pretty leading-7 text-muted-foreground">
-						Vale is free, open source, and primarily maintained by one person. Sponsorship buys the
-						focused maintenance time that keeps it fast, reliable, and independent.
+						Vale is free, open source, and primarily maintained by one person. Sponsorship pays for
+						focused maintenance time. That time goes to speed and reliability, and it lets Vale
+						remain independent.
 					</p>
 				</div>
 

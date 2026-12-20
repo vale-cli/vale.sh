@@ -49,7 +49,7 @@ export const skillGroups: SkillGroup[] = [
 				summary:
 					'Try the style packages against your docs in a temp directory, draft a vocabulary, a decision per noisy rule, and the CI job, and show one proposal with before and after counts.',
 				guard:
-					'Nothing is written until you say yes, and the result is a pull request whose description is the proposal.',
+					'It writes files only after you say yes, and the result is a pull request whose description is the proposal.',
 				path: at('onboard')
 			},
 			{
@@ -65,9 +65,9 @@ export const skillGroups: SkillGroup[] = [
 				name: 'doctor',
 				ask: 'why is the hook silent',
 				summary:
-					'Check a setup end to end: the binary, the configuration, the synced styles, the vocabulary, and a real run on a real file.',
+					'Check a setup end to end, from the binary and the configuration to the synced styles and vocabulary, and finish with a real run on a real file.',
 				guard:
-					'Gives the command that fixes each thing that is broken, and fixes nothing without being asked.',
+					'Gives the command that fixes each thing that’s broken, and fixes nothing without being asked.',
 				path: at('doctor')
 			}
 		]
@@ -80,7 +80,7 @@ export const skillGroups: SkillGroup[] = [
 				name: 'tune',
 				ask: 'use title case headings',
 				summary:
-					'Change one style choice in plain words: headings, contractions, “we”, passive voice, preferred terms. Ships tested templates for the choices no package covers.',
+					'Change one style choice in plain words, such as headings, contractions, “we”, passive voice, or preferred terms. Includes tested templates for choices that packages don’t cover.',
 				guard:
 					'Counts what the change flags before writing it, and records the reason beside the line in the configuration.',
 				path: at('tune')
@@ -90,8 +90,7 @@ export const skillGroups: SkillGroup[] = [
 				ask: 'enforce our style guide',
 				summary:
 					'Turn a written style guide into the project’s own rules, each linked to its section and tested against the guide’s own do and don’t examples.',
-				guard:
-					'Says which statements cannot be checked instead of approximating a judgment call with a word list.',
+				guard: 'Says which statements can’t be checked and leaves them to a person.',
 				path: at('from-guide')
 			},
 			{
@@ -100,23 +99,23 @@ export const skillGroups: SkillGroup[] = [
 				summary:
 					'Write one rule for a house convention, with test cases beside it, and prove it with vale test and a run on the real corpus.',
 				guard:
-					'A rule that matches nothing loads and reports success, so every rule ships with a case that fires and a case that must not.',
+					'A rule that never matches still loads and reports success. Each rule comes with one test case that should be flagged and one that must not be.',
 				path: at('rule')
 			},
 			{
 				name: 'write-guide',
 				ask: 'document our vale rules',
 				summary:
-					'Write a readable style guide from the configuration: what blocks a merge, the style choices and why, the vocabulary. In Markdown, MDX, AsciiDoc, reStructuredText, Org, or HTML.',
+					'Write a readable style guide from the configuration. It explains what blocks a merge and why each style choice was made, and lists the vocabulary. In Markdown, MDX, AsciiDoc, reStructuredText, Org, or HTML.',
 				guard:
-					'Every claim about what is enforced is read from the configuration, and no reason is stated that the project did not record.',
+					'Claims about what’s enforced come from the configuration, and the guide states only the reasons the project recorded.',
 				path: at('write-guide')
 			},
 			{
 				name: 'vocab',
 				ask: 'stop flagging our product name',
 				summary:
-					'Add project terms to a vocabulary, import a word list kept for another spell checker, and set up a regional or other-language dictionary.',
+					'Add project terms to a vocabulary and import a word list kept for another spell checker. Also sets up a regional or other-language dictionary.',
 				guard:
 					'The alternative, disabling Vale.Spelling over one product name, stops checking every other word in the repository.',
 				path: at('vocab')
@@ -125,7 +124,7 @@ export const skillGroups: SkillGroup[] = [
 				name: 'triage',
 				ask: 'where do we start',
 				summary:
-					'Turn a first run on an existing corpus into a decision per rule: fix, keep, downgrade, or switch off, written into .vale.ini with the reason.',
+					'Turn a first run on an existing corpus into a decision per rule (fix, keep, downgrade, or switch off), written into .vale.ini with the reason.',
 				guard:
 					'Reports which few rules produce most of the output, so the answer is a plan rather than a raised alert level.',
 				path: at('triage')
@@ -134,7 +133,7 @@ export const skillGroups: SkillGroup[] = [
 				name: 'ignore',
 				ask: 'it’s flagging our shortcodes',
 				summary:
-					'Take text that is not prose out of Vale’s view: shortcodes, templating tags, generated blocks, one quoted passage.',
+					'Take text that isn’t prose out of Vale’s view, such as shortcodes, templating tags, generated blocks, or one quoted passage.',
 				guard:
 					'Uses the narrowest tool that works, a pattern or a named-rule comment, so a false positive never costs a rule its true ones.',
 				path: at('ignore')
@@ -151,14 +150,14 @@ export const skillGroups: SkillGroup[] = [
 				summary:
 					'Fix alerts a file at a time, applying the replacement each rule defines, one pull request per file.',
 				guard:
-					'Error level by default, markup preserved, one branch per file, and never silencing a rule to make the run pass.',
+					'Error level by default, markup preserved, one branch per file, and never turning a rule off to make the run pass.',
 				path: at('fix')
 			},
 			{
 				name: 'ci',
 				ask: 'run this on PRs',
 				summary:
-					'Generate the GitHub Actions workflow or the pre-commit entry from what the repository already has. Asks what it should look at, what to report, and when to fail.',
+					'Generate the GitHub Actions workflow or the pre-commit entry from what the repository already has. Asks which files to check and what to report. It also asks when the job should fail.',
 				guard:
 					'Says plainly whether the job is advisory or blocking, since only error sets a non-zero exit code.',
 				path: at('ci')

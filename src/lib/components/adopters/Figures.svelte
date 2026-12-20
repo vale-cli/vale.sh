@@ -27,24 +27,24 @@
 			value: stats.ci,
 			of: stats.checked,
 			label: 'run Vale in CI',
-			gloss: `of ${stats.checked} repos checked: a GitHub workflow, GitLab CI, CircleCI, or Buildkite config that calls Vale`
+			gloss: `of ${stats.checked} repos checked, with a GitHub workflow, GitLab CI, CircleCI, or Buildkite config that calls Vale`
 		},
 		{
 			value: stats.configs.house,
 			of: stats.configs.sampled,
 			label: 'wrote their own rules',
-			gloss: `of ${stats.configs.sampled} public configs: based on a style that is not a registry package`
+			gloss: `of ${stats.configs.sampled} public configs, based on a style that isn't a registry package`
 		},
 		{
 			value: agents,
 			of: stats.checked,
 			label: 'tell their AI agents to run Vale',
-			gloss: `of ${stats.checked} repos checked: an AGENTS.md, CLAUDE.md, Cursor rules, or Copilot instructions file that names Vale`
+			gloss: `of ${stats.checked} repos checked, with an AGENTS.md, CLAUDE.md, Cursor rules, or Copilot instructions file that names Vale`
 		},
 		{
 			value: downloads.total ?? 0,
 			label: 'downloads in the last 30 days',
-			gloss: `of the ${downloads.releases ?? 0} Vale releases published since ${downloads.since}, counted by GitHub; the official Action and the pip and npm packages all fetch the binary there, so every fresh CI install lands here`
+			gloss: `of the ${downloads.releases ?? 0} Vale releases published since ${downloads.since}, counted by GitHub. The official Action and the pip and npm packages all fetch the binary there, which means these counts include every fresh CI install.`
 		}
 	];
 </script>

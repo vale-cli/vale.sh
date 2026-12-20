@@ -124,7 +124,7 @@
 	{:else if active.name === 'Simple'}
 		<p class="mt-4 text-xs leading-relaxed text-muted-foreground/80">
 			<strong class="font-medium text-foreground">Simple</strong> checks against Basic English — C. K.
-			Ogden's 850 words, from 1930, shipped as a Hunspell dictionary. The heading had to be rewritten
+			Ogden's 850 words, from 1930, packaged as a Hunspell dictionary. The heading had to be rewritten
 			too: “understanding” and “component” are not in the list. A closed vocabulary is the constraint
 			a model cannot hold in its head and a lookup table gets exactly right.
 		</p>

@@ -63,35 +63,35 @@ function starts(): Start[] {
 		{
 			title: 'Developer product docs',
 			picks: [guidePick(google), guidePick(microsoft)],
-			reason: `${mostUsed ? 'The two most used guides here' : 'Used'} in public configs (${usedBy(google)} and ${usedBy(microsoft)} of ${sampleSize}). Both ask for ${list(common(google, microsoft))}. Microsoft raises more alerts on the sample: ${total(microsoft)} per 1,000 words to Google’s ${total(google)}.`
+			reason: `${mostUsed ? 'The most used guides here' : 'Used'} in public configs (${usedBy(google)} and ${usedBy(microsoft)} of ${sampleSize}). Both ask for ${list(common(google, microsoft))}. Microsoft raises more alerts on the sample: ${total(microsoft)} per 1,000 words to Google’s ${total(google)}.`
 		},
 		{
 			title: 'AsciiDoc and enterprise docs',
 			picks: [guidePick(redHat), guidePick(g.suse)],
-			reason: `${redHat.official && g.suse.official ? 'Both are maintained by the companies that use them, and both' : 'Both'} changed their rules in ${list([...new Set([year(redHat.updated), year(g.suse.updated)])])}. ${asciidoc ? 'Red Hat’s repository also publishes an AsciiDoc package for markup rules' : 'Red Hat writes for large product sets'}${suseFormats.length ? `; SUSE ships rule sets for ${list(suseFormats.map((s) => (s === 'asciidoc' ? 'AsciiDoc' : 'DocBook')))}` : ''}. Red Hat asks for ${stance('contractions', redHat.decisions.contractions.value) || 'no rule on contractions'}.`
+			reason: `${redHat.official && g.suse.official ? 'Both are maintained by the companies that use them, and both' : 'Both'} changed their rules in ${list([...new Set([year(redHat.updated), year(g.suse.updated)])])}. ${asciidoc ? 'Red Hat’s repository also publishes an AsciiDoc package for markup rules' : 'Red Hat writes for large product sets'}${suseFormats.length ? `, and SUSE has rule sets for ${list(suseFormats.map((s) => (s === 'asciidoc' ? 'AsciiDoc' : 'DocBook')))}` : ''}. Red Hat asks for ${stance('contractions', redHat.decisions.contractions.value) || 'no rule on contractions'}.`
 		},
 		{
 			title: 'Writing for the public or government',
 			picks: [packagePick('PlainLanguage'), packagePick('NHS')],
 			reason:
-				`${pkg('PlainLanguage')?.description ?? 'Plain language rules.'} The two government guides here are community ports: GOV.UK’s rules last changed in ${year(govUk.updated)}${govSkipped ? `, and ${govSkipped} of its ${govUk.rules.length} rules don’t load in current Vale` : ''}; 18F’s last changed in ${year(g['18f'].updated)}. ${pkg('NHS') ? '' : 'An NHS package is being built.'}`.trim()
+				`${pkg('PlainLanguage')?.description ?? 'Plain language rules.'} Both government guides here are community ports. GOV.UK’s rules last changed in ${year(govUk.updated)}${govSkipped ? `, and ${govSkipped} of its ${govUk.rules.length} rules don’t load in current Vale` : ''}. 18F’s last changed in ${year(g['18f'].updated)}. ${pkg('NHS') ? '' : 'An NHS package is being built.'}`.trim()
 		},
 		{
 			title: 'An open-source project',
 			picks: [packagePick('OpenSource'), guidePick(g.gitlab)],
-			reason: `OpenSource checks the files a project lives by: ${
+			reason: `OpenSource checks README and CONTRIBUTING files for ${
 				pkg('OpenSource')
 					?.description.replace(/^README and CONTRIBUTING files: /, '')
-					.replace(/\.$/, '') ?? 'README and CONTRIBUTING files'
-			}. GitLab is the guide an open-source project runs on its own docs: ${g.gitlab.rules.length} rules, last changed in ${year(g.gitlab.updated)}. ${pkg('Kubernetes') ? '' : 'A Kubernetes package is being built.'}`.trim()
+					.replace(/\.$/, '') ?? 'their structure and welcoming language'
+			}. GitLab is the guide an open-source project runs on its own docs. It has ${g.gitlab.rules.length} rules and last changed in ${year(g.gitlab.updated)}. ${pkg('Kubernetes') ? '' : 'A Kubernetes package is being built.'}`.trim()
 		},
 		{
 			title: 'UI text',
 			picks: [packagePick('Microcopy')],
-			reason: `The guides here are written for documentation. Microcopy is written for interface strings: ${pkg('Microcopy')?.description.replace(/^UI text: /, '') ?? 'labels, buttons, and errors.'}`
+			reason: `The guides here are written for documentation. Microcopy is written for interface strings. It checks ${pkg('Microcopy')?.description.replace(/^UI text: /, '') ?? 'labels, buttons, and errors.'}`
 		},
 		{
-			title: 'Your own house style',
+			title: 'Your own style',
 			picks: [packagePick('Std')],
 			reason: `Start from ${
 				pkg('Std')

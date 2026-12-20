@@ -110,7 +110,7 @@
 	// ── What Vale checks ───────────────────────────────────────────────────────
 	const uses = [
 		{
-			name: 'House style',
+			name: 'Style guides',
 			line: "your style guide as tested rules, or Microsoft's, Google's, or Red Hat's",
 			href: '/blog/case-study-epic-lore'
 		},
@@ -195,9 +195,9 @@
 		<p class="mt-6 text-pretty text-lg leading-8 text-muted-foreground">
 			I'm Joseph Kato. I created Vale, the open-source prose linter, in {firstYear}, and I've
 			maintained it almost entirely on my own ever since. Teams at {n(teams)} organizations use it, and
-			most of my time on it goes to them: answering issues, reviewing pull requests, helping with configurations,
-			and shipping fixes. This page explains that work and the ways a team that relies on Vale can support
-			it.
+			most of my time on it goes to them. I answer issues, review pull requests, help teams with their
+			configurations, and release fixes. This page explains that work and the ways a team that relies
+			on Vale can support it.
 		</p>
 
 		<!-- The page in four numbers, for anyone who reads nothing else. -->
@@ -328,7 +328,7 @@
 
 		<p class="mt-6 leading-7">
 			{issues.thisYear.count} issues and pull requests came in this year, against {issues.lastYear
-				.count} in {issues.lastYear.year}. Closing has kept pace, but replies are slower: my median
+				.count} in {issues.lastYear.year}. Closing has kept pace, but replies are slower. My median
 			first reply this year is {issues.thisYear.medianReplyHours} hours, against {issues.medianReplyHours}
 			across all years. Nearly all of this work is unpaid. Sponsors currently give {usd(yearlyNow)} a
 			year, and in {yearsMaintained} years Vale has received {usd(received)} in all, which is about {usd(
@@ -374,7 +374,7 @@
 			<a class={link} href="https://arxiv.org/abs/2507.11538">instructions are added</a>
 			and as
 			<a class={link} href="https://arxiv.org/abs/2410.15553">a conversation goes on</a>. And
-			there's more to check:
+			there's more to check.
 			<a class={link} href={aiPhrasing.href}
 				>AI phrasing in GitHub issues is up {aiPhrasing.ratio}×</a
 			> since ChatGPT.
@@ -411,10 +411,11 @@
 		</div>
 		<p class="mt-6 leading-7">
 			You can pay through <a class={link} href={siteConfig.links.sponsors}>GitHub Sponsors</a>,
-			which can bill your company's existing GitHub account, or through
-			<a class={link} href={siteConfig.links.openCollective}>Open Collective</a>, which sends
-			invoices and receipts. Often neither needs a new vendor set up. For a Partner or custom
-			arrangement, or with questions, <a class={link} href={contact.href}>get in touch</a>.
+			which can bill your company's existing GitHub account.
+			<a class={link} href={siteConfig.links.openCollective}>Open Collective</a> is the other
+			option, and it sends invoices and receipts. Often neither needs a new vendor set up. For a
+			Partner or custom arrangement, or with questions,
+			<a class={link} href={contact.href}>get in touch</a>.
 		</p>
 		<p class="mt-4 leading-7">
 			There's no pressure either way. If someone else is the better person for this, I'd be grateful
@@ -428,12 +429,12 @@
 		<h2 class="mb-2 text-sm font-semibold text-foreground">Sources</h2>
 		<ul class="space-y-1.5">
 			<li>
-				<strong class="font-medium text-foreground">Downloads:</strong> GitHub release downloads,
-				Docker Hub pulls, and conda-forge, live as of {day(data.stats.updated)}. Vale's PyPI and npm
-				packages fetch the GitHub release when installed, so they aren't counted again. Homebrew
-				publishes no all-time counts, so it's left out of the total; its rank is by installs over
-				the past year, among homebrew-core formulae. The daily figure is GitHub release downloads
-				over the past year, divided by 365.
+				<strong class="font-medium text-foreground">Downloads:</strong> GitHub release downloads and
+				Docker Hub pulls, plus conda-forge. The counts are live as of {day(data.stats.updated)}.
+				Vale's PyPI and npm packages fetch the GitHub release when installed, so they aren't counted
+				again. Homebrew doesn't publish all-time counts, so it's left out of the total; its rank is
+				by installs over the past year, among homebrew-core formulae. The daily figure is GitHub
+				release downloads over the past year, divided by 365.
 			</li>
 			<li>
 				<strong class="font-medium text-foreground">Teams and docs pages:</strong> the
@@ -442,12 +443,13 @@
 				does.
 			</li>
 			<li>
-				<strong class="font-medium text-foreground">Model comparison and cost:</strong> one draft,
-				five model reviews, input tokens at list price ({modelReview.price.lowModel} to {modelReview
-					.price.highModel}), measured November 12, 2026, from
+				<strong class="font-medium text-foreground">Model comparison and cost:</strong> five model
+				reviews of one draft, measured November 12, 2026, from
 				<a class="underline" href="/blog/quality-gate"
 					>The model writes the rules. The rules check the docs.</a
-				> The yearly estimate prices each daily download as one review.
+				>
+				Costs count input tokens at list price ({modelReview.price.lowModel} to {modelReview.price
+					.highModel}). The yearly estimate prices each daily download as one review.
 			</li>
 			<li>
 				<strong class="font-medium text-foreground">Issues:</strong> issues and pull requests opened
@@ -463,8 +465,9 @@
 				GitHub Sponsors' monthly total times twelve.
 			</li>
 			<li>
-				<strong class="font-medium text-foreground">Commits:</strong> mine across Vale, libvale, its
-				packages and style library, its markup parsers, and this site, deduplicated.
+				<strong class="font-medium text-foreground">Commits:</strong> mine across Vale, libvale, and
+				this site, plus its packages and style library and its markup parsers. A commit that appears
+				in more than one of them counts once.
 			</li>
 			<li>
 				<strong class="font-medium text-foreground">AI phrasing:</strong> GitHub issues sampled from

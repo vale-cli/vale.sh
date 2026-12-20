@@ -28,7 +28,7 @@ export const tools = [
 		title: 'AI Writing Detector',
 		metaTitle: 'AI Writing Detector: Find the Phrases That Sound Like AI (Free)',
 		description:
-			'Paste text or drop a Word or PDF file to see every phrase and habit that makes writing read as AI-generated, highlighted with a fix for each. Free, no sign-up, nothing uploaded.',
+			'Paste text or drop a Word or PDF file to see every phrase and habit that makes writing read as AI-generated, highlighted with a fix for each. Free and private, without an account.',
 		blurb: 'Highlights the habits that make writing read as AI-generated, with a fix for each.'
 	},
 	{
@@ -48,7 +48,7 @@ export const tools = [
 		title: 'Character Counter',
 		metaTitle: 'Character Counter: With and Without Spaces, Against Every Limit',
 		description:
-			'Count characters with and without spaces as you type, and see what is left before the limit of a title tag, meta description, text message, or post. Free and private.',
+			'Count characters with and without spaces as you type, and see what’s left before the limit of a title tag, meta description, text message, or post. Free and private.',
 		blurb: 'Characters with and without spaces, against the limits of posts, titles, and texts.'
 	},
 	{
@@ -58,8 +58,9 @@ export const tools = [
 		title: 'Readability Checker',
 		metaTitle: 'Readability Checker: Flesch–Kincaid, Gunning Fog, SMOG, and More',
 		description:
-			'Score text, a Word document, or a PDF on seven readability formulas at once, including Flesch–Kincaid, and see which sentences to fix. Free, no sign-up.',
-		blurb: 'Seven readability scores at once, and the sentences dragging them down.'
+			'Score text, a Word document, or a PDF on seven readability formulas at once, including Flesch–Kincaid, and see which sentences to fix. Free, without an account.',
+		blurb:
+			'Scores text on seven readability formulas at once and marks the sentences that lower the scores.'
 	},
 	{
 		slug: 'title-case-converter',
@@ -88,7 +89,7 @@ export const tools = [
 		title: 'Reading Time Calculator',
 		metaTitle: 'Reading Time Calculator: How Long Does It Take to Read?',
 		description:
-			'Paste a text, drop a Word or PDF file, or enter a word count to see how long it takes to read, at the average reading speed or your own. Free, no sign-up.',
+			'Paste a text, drop a Word or PDF file, or enter a word count to see how long it takes to read, at the average reading speed or your own. Free, without an account.',
 		blurb: 'How long a text takes to read, at the average speed or your own.'
 	},
 	{
@@ -98,7 +99,7 @@ export const tools = [
 		title: 'Speech Time Calculator',
 		metaTitle: 'Speech Time Calculator: Convert Words to Minutes',
 		description:
-			'Paste a speech or enter a word count to see how long it takes to say, and how many words fit a 5, 10, or 20-minute slot at your pace. Free, no sign-up.',
+			'Paste a speech or enter a word count to see how long it takes to say, and how many words fit a 5, 10, or 20-minute slot at your pace. Free, without an account.',
 		blurb: 'How long a speech takes to say, and how many words fit your time limit.'
 	},
 	{
@@ -110,7 +111,7 @@ export const tools = [
 		title: 'Writing Voice Checker',
 		metaTitle: 'Writing Voice Checker: Hold a Draft to a Voice',
 		description:
-			'Pick a writing voice, such as direct, plain, or brief, and see every place your draft breaks it, with the reason and a fix. Free, no sign-up, nothing uploaded.',
+			'Pick a writing voice, such as direct, plain, or brief, and see every place your draft breaks it, with the reason and a fix. Free and private, without an account.',
 		blurb: 'Pick a voice and see every place a draft breaks it, with the reason for each.'
 	},
 	{

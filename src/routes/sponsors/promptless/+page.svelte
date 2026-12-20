@@ -125,7 +125,7 @@
 				<Screenshot
 					light={sponsor.shot?.light}
 					dark={sponsor.shot?.dark}
-					alt="A change arrives from a merged pull request, a Slack thread, or a ticket. Promptless reads it alongside context from Linear, Jira, Confluence, Notion, GitHub, GitLab, Google Drive, Slack, and Microsoft Teams, then drafts a pull request that cites its source. You review and edit it before it lands in your repo."
+					alt="A change arrives from a merged pull request, a Slack thread, or a ticket. Promptless reads it alongside context from Linear, Jira, Confluence, Notion, GitHub, GitLab, Google Drive, Slack, and Microsoft Teams, then drafts a pull request that cites its source. You review and edit it before it's merged into your repo."
 					caption="promptless.ai"
 					href="https://promptless.ai/"
 					brand={sponsor.brand}
@@ -172,7 +172,7 @@
 		</p>
 
 		<p class="mt-6 leading-7 text-muted-foreground">
-			Vale is one of several gates on a Promptless docs update, alongside persona reviews,
+			Vale is one of several checks a Promptless docs update must pass, alongside persona reviews,
 			broken-link checks, Doc Detective tests, and your existing CI jobs. Promptless iterates on
 			suggestions until the content clears all of them.
 		</p>
@@ -184,9 +184,8 @@
 				>developer</ExternalLink
 			>
 			documentation, with Vale enabled on each. Its <InlineCode>.vale.ini</InlineCode> sets
-			<InlineCode>MinAlertLevel = suggestion</InlineCode>, builds on Google's style package, and
-			adds a vocabulary of its own. Both repos are public, as are Promptless's style-conforming doc
-			updates.
+			<InlineCode>MinAlertLevel = suggestion</InlineCode> and uses Google's style package. It also adds
+			a vocabulary of its own. Both repos are public, as are Promptless's style-conforming doc updates.
 		</p>
 
 		<div class="mt-8">
@@ -246,8 +245,9 @@
 					</p>
 					<h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Sponsor Vale</h2>
 					<p class="mt-4 max-w-2xl text-pretty leading-7 text-muted-foreground">
-						Vale is free, open source, and primarily maintained by one person. Sponsorship buys the
-						focused maintenance time that keeps it fast, reliable, and independent.
+						Vale is free, open source, and primarily maintained by one person. Sponsorship pays for
+						focused maintenance time. That time goes to speed and reliability, and it lets Vale
+						remain independent.
 					</p>
 				</div>
 

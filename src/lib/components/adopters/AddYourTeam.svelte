@@ -10,7 +10,7 @@
 	id="add"
 	eyebrow="Contribute"
 	title="Add your team"
-	lede="If your team runs Vale and can point at a public config, style package, or write-up, it belongs here. Entries are one JSON object; the avatar is fetched for you."
+	lede="If your team runs Vale and has a public config, a style package, or a write-up to point at, it belongs here. Entries are one JSON object; the avatar is fetched for you."
 >
 	<div class="flex justify-center">
 		<a

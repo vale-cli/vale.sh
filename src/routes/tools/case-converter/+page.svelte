@@ -25,7 +25,7 @@ user account id`;
 	const faq = [
 		{
 			q: 'How do I change uppercase to lowercase without retyping?',
-			a: 'Paste the text and copy the lowercase or sentence case result. Sentence case is usually what you want after leaving caps lock on: it lowercases everything, then capitalizes the first word of each sentence and the word “I.”'
+			a: 'Paste the text and copy the lowercase or sentence case result. Sentence case is usually what you want after leaving caps lock on. It lowercases everything, then capitalizes the first word of each sentence and the word “I.”'
 		},
 		{
 			q: 'What is the difference between sentence case and title case?',
@@ -33,7 +33,7 @@ user account id`;
 		},
 		{
 			q: 'What are camelCase, PascalCase, snake_case, and kebab-case?',
-			a: 'Ways of writing a name of several words where spaces are not allowed. camelCase joins the words and capitalizes each one after the first. PascalCase capitalizes the first as well. snake_case joins lowercase words with underscores, and kebab-case joins them with hyphens. CONSTANT_CASE is snake case in capitals.'
+			a: 'Ways of writing a name of several words where spaces aren’t allowed. camelCase joins the words and capitalizes each one after the first. PascalCase capitalizes the first as well. snake_case joins lowercase words with underscores, and kebab-case joins them with hyphens. CONSTANT_CASE is snake case in capitals.'
 		},
 		{
 			q: 'Can I convert camelCase to snake_case?',
@@ -41,7 +41,7 @@ user account id`;
 		},
 		{
 			q: 'Does it keep names like iPhone and NASA?',
-			a: 'In sentence case and capitalized case, a word with a capital after its first letter, such as iPhone or GitHub, is left as typed, and so is an acronym standing alone in capitals. Two or more words in capitals side by side are treated as caps lock and re-cased.'
+			a: 'In sentence case and capitalized case, a word with a capital after its first letter, such as iPhone or GitHub, is left as typed, and so is one word in capitals, such as NASA. Two or more words in capitals side by side are treated as caps lock and re-cased.'
 		},
 		{
 			q: 'Is my text uploaded?',
@@ -96,15 +96,15 @@ user account id`;
 	{#snippet about()}
 		<h2>Which case to use</h2>
 		<p>
-			<strong>Sentence case</strong> is ordinary writing: a capital at the start of each sentence
-			and on proper nouns. It is also the heading style of most software documentation.
+			<strong>Sentence case</strong> is ordinary writing, with a capital at the start of each
+			sentence and on proper nouns. It’s also the heading style of most software documentation.
 			<strong>Title case</strong> is for headlines and the titles of books and articles.
-			<strong>Uppercase</strong> reads as shouting in running text and is harder to read at length, so
-			keep it for short labels and acronyms.
+			<strong>Uppercase</strong> reads as shouting in running text and is harder to read at length. Use
+			it for short labels and acronyms.
 		</p>
 		<p>
-			Title case has more than one definition. This page uses AP’s. To compare AP, APA, Chicago, and
-			MLA on the same headline, use the
+			Style guides define title case differently, and this page uses AP’s rules. To compare AP, APA,
+			Chicago, and MLA on the same headline, use the
 			<a href="/tools/title-case-converter">title case converter</a>.
 		</p>
 
@@ -123,7 +123,7 @@ user account id`;
 			convention to any other.
 		</p>
 
-		<h2>What the converter can’t know</h2>
+		<h2>Proper nouns</h2>
 		<p>
 			Sentence case can’t tell that “python” should be “Python” or that “paris” is a city. It keeps
 			the capitals you typed on names such as “iPhone,” but where the text arrives in capitals,
@@ -132,9 +132,9 @@ user account id`;
 
 		<h2>Keep capitalization consistent everywhere</h2>
 		<p>
-			Converting one line is easy. Keeping every heading in a set of docs in the same case is not.
-			Vale checks each heading against the style you pick and flags the ones that drift. To see what
-			each guide asks for, browse the <a href="/guides">style guide explorer</a>.
+			Converting one line is easy. Keeping every heading in a set of docs in the same case isn’t.
+			Vale checks each heading against the style you pick and flags the ones that drift. To compare
+			the guides’ rules, browse the <a href="/guides">style guide explorer</a>.
 		</p>
 	{/snippet}
 </ToolPage>

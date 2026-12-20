@@ -25,7 +25,7 @@ So here is what I am asking for. Pick a guide, turn the check on, and fix what i
 	const faq = [
 		{
 			q: 'How many words is a 5-minute speech?',
-			a: 'About 650 words at a comfortable presentation pace of 130 words per minute. At a conversational 150 words per minute it is about 750, and at a slow, formal 110 it is about 550.'
+			a: 'About 650 words at a comfortable presentation pace of 130 words per minute. At a conversational 150 words per minute it’s about 750, and at a slow, formal 110 it’s about 550.'
 		},
 		{
 			q: 'How long does it take to say 1,000 words?',
@@ -64,31 +64,32 @@ So here is what I am asking for. Pick a guide, turn the check on, and fix what i
 	/>
 
 	{#snippet about()}
-		<h2>How the speaking time is worked out</h2>
+		<h2>The calculation</h2>
 		<p>
 			The calculator counts the words in your script and divides by a speaking pace in words per
-			minute. The paces are rules of thumb: about 150 words a minute for conversation, and 110 to
-			140 for a prepared speech, where pauses take up part of every minute.
+			minute. The paces are rules of thumb. Conversation is about 150 words a minute. A prepared
+			speech is 110 to 140, because pauses take up part of every minute.
 		</p>
 
 		<h2>Writing to a time limit</h2>
 		<p>
 			Start from the limit. A five-minute slot at a presentation pace holds about 650 words, and a
-			twenty-minute talk about 2,600. Aim a little under: applause, a slide that will not advance,
-			and a slower pace on the day all cost time, and nobody minds a talk that ends early.
+			twenty-minute talk about 2,600. Aim a little under, since applause and a slide that doesn’t
+			advance cost time. Your pace may also be slower on the day, and nobody minds a talk that ends
+			early.
 		</p>
 		<p>
-			A script is not all spoken at one pace. Numbers, names, and anything read from a slide go
+			A script isn’t all spoken at one pace. Numbers, names, and anything read from a slide go
 			slower than the words around them. If the timing matters, read the draft aloud once and enter
 			the pace you measured.
 		</p>
 
 		<Formats verb="Time" />
 
-		<h2>Make it easier to say</h2>
+		<h2>Sentences that are easier to say</h2>
 		<p>
 			Long sentences are hard to read aloud and harder to follow by ear. The
-			<a href="/tools/readability-checker">readability checker</a> highlights the ones to split:
+			<a href="/tools/readability-checker">readability checker</a> highlights the ones to split, and
 			your text carries over. For an article, the
 			<a href="/tools/reading-time-calculator">reading time calculator</a> works from a reading speed.
 		</p>

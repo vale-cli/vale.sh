@@ -14,6 +14,7 @@
 		"validate": "node script/adopters.mjs",
 		"links": "node script/check-links.mjs",
 		"docs:graph": "node script/docs-graph.mjs",
+		"lint:copy": "vale --minAlertLevel=warning build",
 		"posts": "node script/lint-posts.mjs && node script/build-og.mjs && node script/build-og-brand.mjs",
 		"og:adopters": "node script/build-og-adopters.mjs",
 		"og:home": "node script/build-og-home.mjs",

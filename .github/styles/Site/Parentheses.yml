@@ -1,0 +1,8 @@
+# The 2022 site puts asides in parentheses 12.2 times per 1,000 words, such as
+# "(JSON or YAML)" or "(generally speaking)". The 2026 copy does it 3.4 times.
+extends: occurrence
+message: "Put an aside or a qualification in parentheses where a sentence has one."
+level: suggestion
+scope: summary
+min: 1
+token: '\([^()]{3,}\)'

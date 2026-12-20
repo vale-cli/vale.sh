@@ -9,12 +9,12 @@
 	// row moves columns, it is a different product and this diagram is a lie.
 	const stays = [
 		{ what: 'Your GitHub / GitLab token', how: 'held in your browser, sent to them, never to us' },
-		{ what: 'Your repository', how: 'we commit to it; we keep no second copy' },
+		{ what: 'Your repository', how: 'we commit to it and don’t keep a second copy' },
 		{ what: 'Your style guide', how: 'ordinary files, in your Git history' }
 	];
 
 	const passes = [
-		{ what: 'The text being linted', how: 'held only long enough to lint, then dropped' },
+		{ what: 'The text being linted', how: 'in memory while it’s linted, then dropped' },
 		{ what: 'Your rules, to compile', how: 'same — nothing is written down' }
 	];
 </script>
@@ -56,8 +56,8 @@
 				{/each}
 			</ul>
 			<div class="mt-4 border-t border-border/60 pt-3 text-xs leading-5 text-muted-foreground">
-				Stateless: each request carries what it needs, is processed in memory, and leaves nothing
-				behind.
+				Stateless: each request includes everything the engine needs and is processed in memory. The
+				engine doesn't save anything afterward.
 			</div>
 		</div>
 	</div>

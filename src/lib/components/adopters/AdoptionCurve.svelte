@@ -125,7 +125,7 @@
 			The first commit of each team's <code>.vale.ini</code>, or of the first CI file that names
 			Vale, in the repo checked; a style package counts from the day its repo was created.
 			{#if undated}
-				{undated} teams without a public repo are not dated.
+				{undated} teams without a public repo aren't dated.
 			{/if}
 		</p>
 

@@ -27,8 +27,8 @@
 		</p>
 		<p class="mt-6 text-lg/8 text-neutral-500">
 			Each of these is a <code class="font-mono text-base">SKILL.md</code> that a coding agent reads
-			while working in your repository. They run the Vale CLI, edit your files, and open your pull request&mdash;nothing
-			to sign up for.
+			while working in your repository. They run the Vale CLI to edit your files and open a pull request.
+			You don’t need an account.
 		</p>
 	</div>
 
@@ -45,7 +45,7 @@
 			<code class="font-mono">.claude/skills/</code> instead; for one with no skill support, hand it
 			<a href="/AGENTS.md" class="font-medium text-lime-600 hover:underline dark:text-lime-400"
 				>AGENTS.md</a
-			>, which covers the same ground as prose.
+			>, which gives the same instructions in prose.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-3">
@@ -69,11 +69,10 @@
 		</div>
 
 		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
-			Want the engine itself rather than the CLI&mdash;scaffolding rules, auditing a style, diffing
-			a rule change across a corpus? That is what
 			<a href="/agents#mcp" class="font-medium text-lime-600 hover:underline dark:text-lime-400"
-				>the MCP server</a
-			> is for. These skills stay on the command line.
+				>The MCP server</a
+			> gives an assistant the engine itself, for scaffolding rules and auditing a style, or diffing
+			a rule change across a corpus. These skills use the command line.
 		</p>
 	</div>
 

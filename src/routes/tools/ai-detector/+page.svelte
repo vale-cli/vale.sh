@@ -211,11 +211,11 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 	const faq = $derived([
 		{
 			q: 'How does this AI detector work?',
-			a: `It looks for Modelese: the habits that make writing read as generated. It searches your text for the patterns language models overuse, such as stock phrases (“delve into,” “rich tapestry”), formulas (“it’s not just X, it’s Y”), filler openings and closings, and marketing-style headings. Each match is highlighted with a suggested fix. It also measures the text as a whole, such as how much sentence lengths vary and how often words repeat, and places that against human writing. It describes how the text reads. It does not, and cannot, tell you who wrote it.`
+			a: `It looks for Modelese, the habits that make writing read as generated. It searches your text for the patterns language models overuse, such as stock phrases (“delve into,” “rich tapestry”), formulas (“it’s not just X, it’s Y”), filler openings and closings, and marketing-style headings. Each match is highlighted with a suggested fix. It also measures the text as a whole, such as how much sentence lengths vary and how often words repeat, and places that against human writing. It describes how the text reads. It doesn’t, and can’t, tell you who wrote it.`
 		},
 		{
 			q: 'Can it tell me for certain whether text was written by AI?',
-			a: 'No, and no detector can. People wrote these phrases long before language models existed, and models learned them from people. A high count means the text reads as machine-written to many readers. It is not proof of how it was produced, and it should never be used on its own to accuse someone.'
+			a: 'No, and no detector can. People wrote these phrases long before language models existed, and models learned them from people. A high count means the text reads as machine-written to many readers. It isn’t proof of how it was produced, and it should never be used on its own to accuse someone.'
 		},
 		{
 			q: 'Can I check a Word document or PDF for AI writing?',
@@ -223,7 +223,7 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 		},
 		{
 			q: 'Is this AI detector free?',
-			a: 'Yes. There is no sign-up, no word limit, and no daily cap. The patterns come from an open-source project, and the check runs on your own device.'
+			a: 'Yes. You don’t need an account, and there’s no limit on how much text you check or how often. The patterns come from an open-source project, and the check runs on your own device.'
 		},
 		{
 			q: 'Is my text stored or used to train AI?',
@@ -231,11 +231,11 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 		},
 		{
 			q: 'Does it catch text from the newest AI models?',
-			a: 'Often not, and nothing reliably does. Newer models have been trained away from the stock phrases older ones overused, and in our tests the text of a current frontier model reads, by these measures, like human writing. What this page finds is the writing readers react to, whoever or whatever produced it. Text without those habits passes, because it doesn’t read as generated.'
+			a: 'Often not, and nothing reliably does. Newer models have been trained away from the stock phrases older ones overused, and in our tests the text of a current frontier model reads, by these measures, like human writing. This page finds the habits readers react to, whoever or whatever produced the text. Text without those habits passes, because it doesn’t read as generated.'
 		},
 		{
 			q: 'How is this different from other AI detectors?',
-			a: 'Most return a probability that text is AI-generated, produced by a model you cannot inspect. This one shows you the exact phrases it found and why each was flagged, so you can check every result yourself and fix the ones that matter. It is built for editing your own drafts, not for grading someone else’s.'
+			a: 'Most return a probability that text is AI-generated, produced by a model you can’t inspect. This one shows you the exact phrases it found and why each was flagged, so you can check every result yourself and fix the ones that matter. It’s built for editing your own drafts, not for grading someone else’s.'
 		},
 		{
 			q: 'How do I make AI-assisted writing sound less like AI?',
@@ -247,7 +247,7 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 <ToolPage
 	tool={page}
 	wide
-	lede="Paste any text to see the phrases and habits that make it read as AI-written. Each one is highlighted where it sits, with the reason and how to fix it. Nothing leaves your browser."
+	lede="Paste any text to see the phrases and habits that make it read as AI-written. Each one is highlighted in the text, with the reason and how to fix it. The check runs in your browser, and your text isn’t sent anywhere."
 	{faq}
 >
 	<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
@@ -384,8 +384,8 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 						</ul>
 					{/if}
 					<p class="mt-3 border-t border-border/70 pt-3 text-xs leading-5 text-muted-foreground">
-						Measured against human writing: 1 text in 20 lands in the middle band or above, and 1 in
-						100 in the top one. It describes the writing, not who wrote it.
+						Measured against human writing: 1 text in 20 scores in the middle band or above, and 1
+						in 100 in the top one. It describes the writing. It can’t tell you who wrote it.
 					</p>
 				</div>
 			{/if}
@@ -414,11 +414,11 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 	</div>
 
 	{#snippet about()}
-		<h2>What this AI detector looks for</h2>
+		<h2>Patterns this detector checks</h2>
 		<p>
 			Legalese is how contracts read. Modelese is how unedited model output reads. Language models
-			have habits. They reach for the same vocabulary (“delve,” “tapestry,” “robust”), the same
-			sentence shapes (“it’s not just X, it’s Y”), and the same ways of opening and closing (“In
+			have habits. They overuse the same vocabulary (“delve,” “tapestry,” “robust”), the same
+			sentence formulas (“it’s not just X, it’s Y”), and the same ways of opening and closing (“In
 			today’s fast-paced world,” “I hope this helps!”). Readers have learned to spot these, and text
 			that uses them gets trusted less, whoever wrote it. This page finds those habits. It doesn’t
 			try to say who wrote the text, because no tool can do that reliably.
@@ -427,16 +427,16 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			It checks your text against {data.rules} of those patterns and shows you each match. The patterns
 			come from
 			<a href={data.homepage} target="_blank" rel="noreferrer">ai-tells</a>, an open-source
-			collection maintained in public, so you can read exactly what is being checked. Beside them
-			run the nine rules of
+			collection maintained in public, so you can read exactly what’s being checked. Beside them run
+			the nine rules of
 			<a href="https://github.com/jdkato/Modelese" target="_blank" rel="noreferrer">Modelese</a>,
 			each found by comparing what people and models wrote in answer to the same questions.
 		</p>
 
-		<h2>What the result means</h2>
+		<h2>The phrase count</h2>
 		<p>
-			The headline number is how many tells were found, and the rate is tells per 1,000 words so
-			that long and short texts compare. As a rule of thumb:
+			The large number on the card is how many tells were found, and the rate is tells per 1,000
+			words so that long and short texts compare. As a rule of thumb:
 		</p>
 		<ul>
 			<li><strong>None found:</strong> the text avoids the usual patterns.</li>
@@ -447,17 +447,18 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			<li><strong>Heavy</strong> (over 15): reads like unedited model output.</li>
 		</ul>
 		<p>
-			These bands are a reading aid, not a calibrated verdict. The page reports what is on the page.
-			It can’t know who put it there, and people who write formally, or in a second language, use
-			many of these phrases naturally.
+			Treat these bands as a rough guide. They aren’t a calibrated measure. The page reports what’s
+			on the page. It can’t know who put it there, and people who write formally, or in a second
+			language, use many of these phrases naturally.
 		</p>
 
 		<h2>The overall read</h2>
 		<p>
-			Beside the phrases, the page measures the text as a whole: how much sentence lengths vary, how
-			often words and word pairs repeat, how expected each word is, and how often common words and
-			punctuation marks appear. Each measure has a weight, and the weighted sum is placed against
-			where human writing lands. It needs at least fifty words.
+			Beside the phrases, the page measures the text as a whole. It measures how much sentence
+			lengths vary and how often words and word pairs repeat. It also scores how expected each word
+			is, and counts how often common words and punctuation marks appear. Each measure has a weight,
+			and the weighted sum is compared with the scores of human writing. It needs at least fifty
+			words.
 		</p>
 		<ul>
 			<li>
@@ -473,10 +474,10 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			issues, pull requests, and commit messages written before 2022. Text from a model or a kind of
 			writing unlike those is scored less reliably. On the model text in those collections, most of
 			it from older and smaller models, it separates the two well. On text from a current frontier
-			model it mostly does not: those models have been trained away from these habits, and their
-			writing lands in the human range. So a low score doesn’t mean a person wrote the text, only
-			that it doesn’t read as generated. The three lines under the result name what moved the score
-			most, so you can see why it landed where it did.
+			model it mostly doesn’t. Those models have been trained away from these habits, and their
+			writing scores in the human range. A low score doesn’t mean a person wrote the text, only that
+			it doesn’t read as generated. Under the result, up to three lines list the measures that moved
+			the score most.
 		</p>
 
 		<h2>Why not a percentage?</h2>
@@ -484,10 +485,10 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			Detectors that return “87% AI” are guessing from statistics you can’t see, and they are wrong
 			often enough that students have been falsely accused of cheating. A list of specific phrases
 			is something you can verify and act on. If the goal is better writing, the fix is the same
-			either way: replace the stock phrase with what you actually mean.
+			either way. Replace the stock phrase with what you actually mean.
 		</p>
 
-		<h2>How far these habits have spread</h2>
+		<h2>The habits in GitHub and arXiv</h2>
 		<p>
 			The same patterns have been run over two public archives. Across
 			<a href="https://jdkato.io/stories/github-ai-tells"

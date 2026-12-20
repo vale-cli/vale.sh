@@ -54,10 +54,10 @@ how to write with clarity in under a minute`;
 	const faq = [
 		{
 			q: 'What is title case?',
-			a: 'Title case capitalizes the first word, the last word, and every important word in between: nouns, verbs, adjectives, adverbs, and pronouns. Short function words such as “a,” “the,” “and,” “of,” and “to” stay lowercase. The style guides differ only on which short words count.'
+			a: 'Title case capitalizes the first word, the last word, and every important word in between (nouns, verbs, adjectives, adverbs, and pronouns). Short function words such as “a,” “the,” “and,” “of,” and “to” stay lowercase. The style guides differ only on which short words count.'
 		},
 		{
-			q: 'Which words are not capitalized in a title?',
+			q: 'Which words aren’t capitalized in a title?',
 			a: 'Articles (a, an, the), coordinating conjunctions (and, but, or, nor, for), and short prepositions (at, by, in, of, on, to, up) are lowercase in every major style, unless one is the first or last word. Longer prepositions such as “with,” “from,” and “between” depend on the guide: AP and APA capitalize any word of four letters or more, while MLA lowercases every preposition.'
 		},
 		{
@@ -66,11 +66,11 @@ how to write with clarity in under a minute`;
 		},
 		{
 			q: 'What is the difference between AP and Chicago title case?',
-			a: 'Length versus part of speech. AP capitalizes every word of four or more letters, so “With,” “From,” and “Over” are capitalized. Chicago lowercases prepositions of four letters or fewer, so those same words stay lowercase, but its 18th edition capitalizes longer ones such as “Between” and “Through.”'
+			a: 'Length versus part of speech. AP capitalizes every word of four or more letters, which includes “With,” “From,” and “Over.” Chicago lowercases prepositions of four letters or fewer, including those same words. Its 18th edition capitalizes longer ones such as “Between” and “Through.”'
 		},
 		{
 			q: 'Should I use title case or sentence case for headings?',
-			a: 'Sentence case is now the standard for software documentation and interfaces: Google, Microsoft, and Red Hat all use it, because it is easier to read and to apply consistently. Title case remains standard for book and article titles, academic papers, and many news sites.'
+			a: 'Sentence case is now the standard for software documentation and interfaces. Google, Microsoft, and Red Hat all use it, because it’s easier to read and to apply consistently. Title case remains standard for book and article titles, academic papers, and many news sites.'
 		},
 		{
 			q: 'Does the converter keep capitals in names like iPhone and NASA?',
@@ -165,26 +165,27 @@ how to write with clarity in under a minute`;
 			<p>{style.rule} Used for: {style.used.toLowerCase()}.</p>
 		{/each}
 
-		<h2>What the converter can’t know</h2>
+		<h2>Infinitives and phrasal verbs</h2>
 		<p>
-			Two rules depend on grammar that a converter can only guess at. Some guides capitalize “to” in
-			an infinitive (“How To Train”) but not as a preposition, and capitalize a word like “up” or
-			“on” when it is part of a verb (“Set Up Your Account”) but not otherwise. This converter
-			treats those words as prepositions. Check them by hand if your guide is strict about it.
+			A converter can only guess at grammar, and some guides have rules that depend on it. They
+			capitalize “to” in an infinitive (“How To Train”) but not as a preposition, and capitalize a
+			word like “up” or “on” when it’s part of a verb (“Set Up Your Account”) but not otherwise.
+			This converter treats those words as prepositions. Check them by hand if your guide is strict
+			about it.
 		</p>
 		<p>
-			Sentence case has the same limit with proper nouns: the converter keeps capitals such as
+			Sentence case has the same limit with proper nouns. The converter keeps capitals such as
 			“iPhone” and “NASA,” but can’t tell that “python” should be “Python.” Type names with their
 			capitals and they are kept.
 		</p>
 
 		<h2>Keep headings consistent across a whole site</h2>
 		<p>
-			Converting one title is easy. Keeping a thousand headings in one style is not. Vale checks
+			Converting one title is easy. Keeping a thousand headings in one style isn’t. Vale checks
 			every heading in your docs against the style you pick, with rules such as
 			<a href="/explorer/Google">Google’s</a> and <a href="/explorer/Microsoft">Microsoft’s</a>
-			sentence-case checks, and flags the ones that drift. To see what each guide asks for, on headings
-			and much else, browse the <a href="/guides">style guide explorer</a>.
+			sentence-case checks, and flags the ones that drift. To compare the guides’ rules on headings and
+			much else, browse the <a href="/guides">style guide explorer</a>.
 		</p>
 	{/snippet}
 </ToolPage>
