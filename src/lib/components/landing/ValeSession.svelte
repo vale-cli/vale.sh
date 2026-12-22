@@ -100,15 +100,16 @@
 	</div>
 </TermWindow>
 <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-	Choose an underlined word to see the rule that found it. A rule can be a few lines of YAML or a
+	Click on an underlined word to see its rule. Rules are written in YAML, and more complex ones can
+	include a
 	<a
 		href="/features/scripts"
 		class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
 		>script</a
-	>. Vale reads Markdown and
+	>. Vale understands Markdown and
 	<a
 		href="https://docs.vale.sh/formats/markdown"
 		class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
 		>{others.length} other formats</a
-	>, including source code.
+	> (including source code).
 </p>

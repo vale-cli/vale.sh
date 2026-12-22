@@ -36,7 +36,7 @@ export type IntegrationGroup = {
 export const integrationGroups: IntegrationGroup[] = [
 	{
 		title: 'Apps',
-		note: 'Wherever the prose gets written, with diagnostics as you type.',
+		note: 'Get real-time feedback while you write.',
 		items: [
 			{
 				// Chrome's listing: Edge and Firefox aren't live yet.
@@ -109,7 +109,7 @@ export const integrationGroups: IntegrationGroup[] = [
 	},
 	{
 		title: 'Automation',
-		note: 'The same run, before anything merges.',
+		note: 'Integrate Vale into your CI workflow.',
 		items: [
 			{
 				name: 'GitHub Actions',
@@ -133,7 +133,7 @@ export const integrationGroups: IntegrationGroup[] = [
 	},
 	{
 		title: 'Documentation platforms',
-		note: 'Hosted docs that run Vale for you.',
+		note: 'Use Vale with your hosted docs.',
 		items: [
 			{
 				name: 'Mintlify',

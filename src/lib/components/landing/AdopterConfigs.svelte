@@ -2,7 +2,6 @@
 	import type { AdopterBand } from '$lib/types/adopter-band';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
-	import InlineCode from '$lib/components/features/InlineCode.svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { quotes } from '$lib/data/quotes';
@@ -12,11 +11,12 @@
 	let { band, editorial = false }: { band: AdopterBand; editorial?: boolean } = $props();
 </script>
 
-{#snippet configsLede()}
-	Every team here publishes its <InlineCode>.vale.ini</InlineCode>, or a page about running it.
-{/snippet}
-
-<Section {editorial} id="configs" title="Read their configs" lede={configsLede}>
+<Section
+	{editorial}
+	id="configs"
+	title="Used around the world"
+	lede="Vale is trusted by thousands of writers, editors, and developers across the globe. Click on a logo below to learn more."
+>
 	<!--
 		Twelve marks in one color on a ruled grid. The tooltip is the receipt:
 		the repository and path, or the host, plus the team's own line. Nothing
@@ -94,14 +94,14 @@
 			href="/adopters"
 			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
 		>
-			Browse all {band.total}
+			Browse all {band.total} teams
 			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 		<a
 			href="/library"
 			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
 		>
-			More in the media library
+			Learn more about how Vale is being used
 			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 	</div>

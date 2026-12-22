@@ -9,8 +9,8 @@
 	editorial
 	layout="stack"
 	id="integrations"
-	title="Where Vale runs"
-	lede="Vale runs in the editor and notes apps you already use, and in CI before a change is merged."
+	title="One tool, every app"
+	lede="Vale is more than just a command-line interface. It integrates with many popular apps, browsers, and platforms (including VS Code, Google Chrome, and GitHub Actions)."
 >
 	<!--
 		A row per group and a link per integration. Each was a card with a

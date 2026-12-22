@@ -11,10 +11,10 @@
 <section id="how-it-works" class="workflow-shell">
 	<div class="landing-wrap workflow-grid">
 		<div class="section-heading">
-			<h2>A few lines of config.<br />A consistent first draft.</h2>
+			<h2>Ready to start linting?</h2>
 			<p>
-				Start with an existing style guide. Keep the configuration in your project so everyone runs
-				the same checks.
+				Start with an existing style guide, and keep the configuration in your project so that
+				everyone uses the same rules.
 			</p>
 			<ol class="steps">
 				<li>
@@ -25,18 +25,17 @@
 					>
 				</li>
 				<li>
-					<strong>Pick your styles.</strong><span
-						>Save this as <code>.vale.ini</code> in your project.</span
+					<strong>Choose your styles.</strong><span
+						>Save the example configuration as <code>.vale.ini</code> in the root of your project.</span
 					>
 				</li>
 				<li>
-					<strong>Sync and lint.</strong><span>Download the styles and check your docs.</span>
+					<strong>Sync and lint.</strong><span
+						>Run <code>vale sync</code> to download your styles, and then run <code>vale</code> on your
+						docs.</span
+					>
 				</li>
 			</ol>
-			<p class="agent-note">
-				Working with a coding assistant? <a href="/agents">Agent tools</a> has it do all three, then
-				lint every file it writes.
-			</p>
 			<div class="actions">
 				<Button size="lg" href="https://docs.vale.sh/topics/quickstart"
 					>Get started <ArrowRight data-icon="inline-end" /></Button
@@ -58,26 +57,24 @@
 				<div><span class="prompt"><Prompt /></span>{' '}vale docs/</div>
 			</div>
 			<details>
-				<summary>Make it your own with a YAML rule <span aria-hidden="true"></span></summary>
+				<summary>Create your own custom rules <span aria-hidden="true"></span></summary>
 				<div class="snippet"><CodeBlock html={snippets.rule} bare /></div>
 				<a class="text-link rule-link" href="https://docs.vale.sh/topics/styles"
-					>Learn to write rules →</a
+					>Learn more about rules →</a
 				>
-				<a class="text-link rule-link" href="/features/scripts"
-					>More than a pattern? Write the rule as a script →</a
-				>
+				<a class="text-link rule-link" href="/features/scripts">Learn more about scripts →</a>
 			</details>
 			<details>
-				<summary>Or have your assistant set it up <span aria-hidden="true"></span></summary>
+				<summary>Set up Vale with a coding agent <span aria-hidden="true"></span></summary>
 				<div class="snippet">
 					<pre class="agent-commands">/plugin marketplace add vale-cli/agent-tools
 /plugin install vale@agent-tools</pre>
 					<p class="agent-steps">
-						Type both in Claude Code, then run <code>/vale:onboard</code>. It shows one proposal and
-						writes nothing until you say yes.
+						Run both commands in Claude Code, and then run <code>/vale:onboard</code>. You'll see a
+						proposal first (it doesn't write anything until you approve it).
 					</p>
 				</div>
-				<a class="text-link rule-link" href="/agents">See the agent tools →</a>
+				<a class="text-link rule-link" href="/agents">Learn more about our agent tools →</a>
 			</details>
 		</div>
 	</div>
@@ -164,17 +161,6 @@
 		color: hsl(var(--foreground) / 0.8);
 		margin-top: 4px;
 		line-height: 1.6;
-	}
-	.agent-note {
-		margin-top: 28px;
-		font-size: 13px;
-		line-height: 1.6;
-	}
-	.agent-note a {
-		font-weight: 500;
-		text-decoration: underline;
-		text-decoration-color: hsl(var(--primary) / 0.5);
-		text-underline-offset: 4px;
 	}
 	.agent-commands {
 		overflow-x: auto;

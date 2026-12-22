@@ -27,14 +27,14 @@
 <Section
 	editorial
 	id="style-guides"
-	title="Where your rules come from"
-	lede="Start with a style guide that someone else published, or with your own writing."
+	title="Create your own style"
+	lede="Browse, learn from, or build upon published style guides, or create custom rules from your own writing."
 >
 	<div class="grid gap-4 {voice ? 'md:grid-cols-2' : ''}">
 		<div class={card}>
 			<h3 class="text-lg font-semibold">Style guide explorer</h3>
 			<p class="mt-1 text-sm leading-6 text-muted-foreground">
-				Look up a word and see what each of {explorer.guides} open guides says about it.
+				See what {explorer.guides} published style guides say about a word or phrase.
 			</p>
 			<!-- One real disagreement: each side's wording, and who writes it. -->
 			<dl class="my-5 grid grow content-start gap-3 border-y border-border py-4 text-sm">
@@ -64,8 +64,7 @@
 			<div class={card}>
 				<h3 class="text-lg font-semibold">Voice builder</h3>
 				<p class="mt-1 text-sm leading-6 text-muted-foreground">
-					Add three or more pieces you wrote, and Vale writes the rules that hold a new draft to
-					them.
+					Create custom rules from three or more samples of your own writing.
 				</p>
 				<dl class="my-5 grid grow content-start gap-3 border-y border-border py-4 text-sm">
 					{#each voice.ranges as r (r.label)}
@@ -77,12 +76,12 @@
 				</dl>
 				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
 					<a href="/tools/voice-builder" class={link}
-						>Build your voice <ArrowRight
+						>Open the voice builder <ArrowRight
 							class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
 							aria-hidden="true"
 						/></a
 					>
-					<span class="text-muted-foreground">Measured in {voice.pieces} sample posts</span>
+					<span class="text-muted-foreground">Based on {voice.pieces} sample posts</span>
 				</div>
 			</div>
 		{/if}

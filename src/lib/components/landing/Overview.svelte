@@ -27,15 +27,15 @@
 	const figures = $derived([
 		{
 			value: compact.format(stats.stars),
-			label: 'GitHub stars',
+			label: 'Stars on GitHub',
 			href: 'https://github.com/vale-cli/vale'
 		},
 		{
 			value: compact.format(stats.lifetime.value),
-			label: 'downloads',
+			label: 'Downloads',
 			href: 'https://github.com/vale-cli/vale/releases'
 		},
-		{ value: String(adopters), label: 'teams listed', href: '/adopters' }
+		{ value: String(adopters), label: 'Teams listed', href: '/adopters' }
 	]);
 
 	// The install command starts on the visitor's OS, and a picker switches
@@ -81,8 +81,9 @@
 			</dl>
 			<div class="hero-description">
 				<p class="intro">
-					Vale brings code-like linting to prose. Turn a team’s style guide, a company’s voice, or a
-					journal’s author guidelines into checks that run in your editor and alongside your code.
+					Vale is an open-source, command-line tool that brings your editorial style guide to life.
+					It checks your writing against your own rules in your editor, in CI, and in your coding
+					agent.
 				</p>
 				<div class="actions">
 					<Button size="lg" href="#how-it-works"
@@ -114,8 +115,7 @@
 					>
 						{#each managers as m (m.id)}<option value={m.id}>{m.name}</option>{/each}
 					</select>
-					· Open source ·
-					<a href="https://docs.vale.sh/topics/installation">All options</a>
+					· <a href="https://docs.vale.sh/topics/installation">All options</a>
 				</p>
 			</div>
 		</div>

@@ -37,7 +37,7 @@
 		{editorial}
 		accent={editorial}
 		title={many ? 'Sponsor spotlights' : 'Sponsor spotlight'}
-		lede="These companies support Vale's future — and put it to work in their own products today."
+		lede="Vale is supported by companies that also use it in their own products."
 	>
 		<div class={many ? 'grid gap-5 sm:grid-cols-2' : 'mx-auto max-w-2xl'}>
 			{#each sponsors as sponsor (sponsor.name)}
@@ -98,7 +98,7 @@
 				</span>
 				<span class="flex-1 text-pretty text-sm leading-6 text-muted-foreground">
 					<span class="font-medium text-foreground">Funded by FLOSS/fund.</span>
-					A $10,000 grant in the second 2025 tranche, alongside FFmpeg, Zig, Wireshark, and Blender.
+					Vale received a $10,000 grant in 2025 (alongside FFmpeg, Zig, Wireshark, and Blender).
 				</span>
 				<ArrowUpRight
 					class="h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-lime-600 dark:group-hover:text-lime-400"
@@ -114,16 +114,16 @@
 					href="/sponsor"
 					class="group/all inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 transition-colors hover:text-lime-600 dark:hover:text-lime-400"
 				>
-					See everyone who funds Vale
+					Learn more about our sponsors
 					<ArrowRight class="h-3.5 w-3.5 transition-transform group-hover/all:translate-x-0.5" />
 				</a>
 				<p class="text-sm text-muted-foreground">
-					Thanks to
+					Vale is also supported by
 					<a
 						href="https://claude.com/contact-sales/claude-for-oss"
 						class="underline decoration-border underline-offset-4 hover:text-foreground"
 						>Claude for Open Source</a
-					>, too.
+					>.
 				</p>
 			</div>
 		{/if}
