@@ -13,9 +13,10 @@
 
 <Section
 	{editorial}
+	layout="stack"
 	id="configs"
 	title="Used around the world"
-	lede="Vale is trusted by thousands of writers, editors, and developers across the globe. Click on a logo below to learn more."
+	lede="Click on a logo to see how each team uses Vale."
 >
 	<!--
 		Twelve marks in their own colors, each on a light plate. The plates stay

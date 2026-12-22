@@ -27,6 +27,7 @@
 <Section
 	editorial
 	tone="dark"
+	layout="stack"
 	id="agents"
 	title="Enforce your style on what an agent writes"
 	lede="Vale checks each file your agent writes against your own style guide (entirely offline), and returns any alerts for it to fix."

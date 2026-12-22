@@ -216,10 +216,15 @@
 	details {
 		border-top: 1px solid hsl(var(--border));
 	}
+	/* The plus sign is the marker, so the browser's triangle is off. */
 	summary {
+		list-style: none;
 		cursor: pointer;
 		padding: 20px 24px;
 		font-size: 12px;
+	}
+	summary::-webkit-details-marker {
+		display: none;
 	}
 	summary span {
 		float: right;

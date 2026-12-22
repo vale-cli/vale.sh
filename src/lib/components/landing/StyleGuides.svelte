@@ -26,6 +26,7 @@
 
 <Section
 	editorial
+	layout="stack"
 	id="style-guides"
 	title="Create your own style"
 	lede="Browse, learn from, or build upon published style guides, or create custom rules from your own writing."

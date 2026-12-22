@@ -35,6 +35,7 @@
 	<Section
 		id="spotlight"
 		{editorial}
+		layout="stack"
 		accent={editorial}
 		title={many ? 'Sponsor spotlights' : 'Sponsor spotlight'}
 		lede="Vale is supported by companies that also use it in their own products."
@@ -112,7 +113,7 @@
 			>
 				<a
 					href="/sponsor"
-					class="group/all inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+					class="group/all inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 				>
 					Sponsor Vale
 					<ArrowRight class="h-4 w-4 transition-transform group-hover/all:translate-x-0.5" />
