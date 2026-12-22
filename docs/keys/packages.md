@@ -257,6 +257,8 @@ W101 Skipped proselint.LexicalIllusions, which doesn't compile on this Vale; its
 
 This applies only to styles that `vale sync` installed, as recorded in `.vale-config/sync/stamp` in your `StylesPath`. A broken rule in a style of your own still stops the run.
 
+In CI, a run with a skipped rule still passes. Give Vale [`--no-skip`](../topics/cli.md#options) (v3.33.0 or later) to make it fail with exit code 2 and list every rule that doesn't compile.
+
 ## [Publishing a package](packages.md#publishing-a-package)
 
 A package is a release asset: a `.zip` whose single top-level folder is the package's name, attached to a release of a Git repository. The `releases/latest/download` URL then always points at the newest one. To make a package installable by name, add an entry for it to the [library](https://github.com/vale-cli/packages) in a pull request. The repository's README describes the entry.

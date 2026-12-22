@@ -338,7 +338,7 @@ A pattern gets 2 seconds for each search of a block. One written with a repeat i
 W101 Skipped House.Trailing on docs/reference.md, where one of its patterns did not finish within 2s.
 ```
 
-A rule that runs out of time on more than three files ends the run with an error. With [`--cache`](cli.md), a file that had a rule skipped is linted again on the next run. [`vale audit`](cli.md#commands) reports the patterns that can do this before they do.
+A rule that runs out of time on more than three files ends the run with an error. With [`--no-skip`](cli.md#options) (Vale v3.33.0 or later), running out of time on any file is an error. With [`--cache`](cli.md), a file that had a rule skipped is linted again on the next run. [`vale audit`](cli.md#commands) reports the patterns that can do this before they do.
 
 ## [The built-in style](styles.md#the-built-in-style)
 
