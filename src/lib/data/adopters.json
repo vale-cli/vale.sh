@@ -143,6 +143,14 @@
 		"icon": "ansys"
 	},
 	{
+		"name": "Anyscale",
+		"category": "AI & machine learning",
+		"context": "Lints the docs and example READMEs of its Terraform provider with its own AnyscaleProvider style.",
+		"url": "https://github.com/anyscale/terraform-provider-anyscale/blob/HEAD/.vale.ini",
+		"github": "anyscale",
+		"repo": "github.com/anyscale/terraform-provider-anyscale"
+	},
+	{
 		"name": "Apify",
 		"category": "Developer tools",
 		"context": "Publishes an Apify style guide package and runs it with Microsoft's style and write-good.",
@@ -256,6 +264,14 @@
 		"url": "https://github.com/bazel-contrib/bazel-lib/blob/HEAD/.vale.ini",
 		"github": "bazel-contrib",
 		"avatar": "/users/avatars/bazel-contrib.png"
+	},
+	{
+		"name": "Binero",
+		"category": "Cloud & infrastructure",
+		"context": "Lints its customer documentation with Red Hat's style, write-good, alex, and proselint.",
+		"url": "https://github.com/binerogroup/documentation/blob/HEAD/.vale.ini",
+		"github": "binerogroup",
+		"repo": "github.com/binerogroup/documentation"
 	},
 	{
 		"name": "BlackStork",
@@ -628,6 +644,14 @@
 		"avatar": "/users/avatars/DeterminateSystems.png"
 	},
 	{
+		"name": "DevExpress",
+		"category": "Developer tools",
+		"context": "Publishes its writing style guide as a DX style, used alongside Microsoft's.",
+		"url": "https://github.com/DevExpress/vale-styles/blob/HEAD/vale/.vale.ini",
+		"github": "DevExpress",
+		"repo": "github.com/DevExpress/vale-styles"
+	},
+	{
 		"name": "devvm",
 		"category": "Developer tools",
 		"context": "Lints its Hugo docs with a house style, with the shortcodes ignored.",
@@ -728,6 +752,14 @@
 		"avatar": "/users/avatars/arc53.png"
 	},
 	{
+		"name": "DrevOps",
+		"category": "Developer tools",
+		"context": "Lints the MDX docs of its Vortex template with Google's style and its own Vortex rules.",
+		"url": "https://github.com/drevops/vortex/blob/HEAD/.vortex/docs/.vale.ini",
+		"github": "drevops",
+		"repo": "github.com/drevops/vortex"
+	},
+	{
 		"name": "Drupalize.Me",
 		"category": "Developer tools",
 		"context": "Enforces its tutorial style guide automatically with Vale.",
@@ -751,6 +783,14 @@
 		"github": "e2b-dev",
 		"repo": "github.com/e2b-dev/E2B",
 		"avatar": "/users/avatars/e2b-dev.png"
+	},
+	{
+		"name": "Earendil Works",
+		"category": "Developer tools",
+		"context": "Lints component docs, READMEs, and agent instructions with its own Elanor style and ai-tells.",
+		"url": "https://github.com/earendil-works/elanor/blob/HEAD/.vale.ini",
+		"github": "earendil-works",
+		"repo": "github.com/earendil-works/elanor"
 	},
 	{
 		"name": "Earthly",
@@ -812,6 +852,14 @@
 		"icon": "elastic"
 	},
 	{
+		"name": "Embucket",
+		"category": "Data & observability",
+		"context": "Lints its Markdown and MDX with Google's style and write-good, with its own vocabulary.",
+		"url": "https://github.com/Embucket/embucket-labs/blob/HEAD/.vale.ini",
+		"github": "Embucket",
+		"repo": "github.com/Embucket/embucket-labs"
+	},
+	{
 		"name": "Engineering Handbook",
 		"category": "Open source & communities",
 		"context": "Lints an open system-design and AI engineering handbook with proselint, write-good, alex, and Readability.",
@@ -835,6 +883,14 @@
 		"github": "epics-docs",
 		"repo": "github.com/epics-docs/epics-docs",
 		"avatar": "/users/avatars/epics-docs.png"
+	},
+	{
+		"name": "esp-rs",
+		"category": "Open source & communities",
+		"context": "Lints the Rust on ESP book with Espressif's style and its own Rust rules.",
+		"url": "https://github.com/esp-rs/book/blob/HEAD/.vale.ini",
+		"github": "esp-rs",
+		"repo": "github.com/esp-rs/book"
 	},
 	{
 		"name": "Espressif",
@@ -885,6 +941,14 @@
 		"github": "fern-api",
 		"avatar": "/users/avatars/fern-api.png",
 		"repo": "github.com/fern-api/fern"
+	},
+	{
+		"name": "Firecrawl",
+		"category": "AI & machine learning",
+		"context": "Lints its Markdown and MDX docs with its own Firecrawl style.",
+		"url": "https://github.com/firecrawl/firecrawl-docs/blob/HEAD/.vale.ini",
+		"github": "firecrawl",
+		"repo": "github.com/firecrawl/firecrawl-docs"
 	},
 	{
 		"name": "Flipt",
@@ -958,6 +1022,14 @@
 		"avatar": "/users/avatars/foundriesio.png"
 	},
 	{
+		"name": "FRCSoftware",
+		"category": "Open source & communities",
+		"context": "Lints its MDX docs with Google's style, write-good, and its own list of banned terms.",
+		"url": "https://github.com/frcsoftware/frcsoftware.org/blob/HEAD/.vale.ini",
+		"github": "frcsoftware",
+		"repo": "github.com/frcsoftware/frcsoftware.org"
+	},
+	{
 		"name": "FreeBSD",
 		"category": "Open source & communities",
 		"context": "A FreeBSD style over the project's documentation tree.",
@@ -983,6 +1055,14 @@
 		"avatar": "/users/avatars/gardener.png"
 	},
 	{
+		"name": "GHGA",
+		"category": "Academia & public sector",
+		"context": "Checks Markdown and Python in the German Human Genome-Phenome Archive with rules from ai-tells.",
+		"url": "https://github.com/ghga-de/ghga/blob/HEAD/.vale.ini",
+		"github": "ghga-de",
+		"repo": "github.com/ghga-de/ghga"
+	},
+	{
 		"name": "Giant Swarm",
 		"category": "Cloud & infrastructure",
 		"context": "Lints its Hugo documentation content with the Microsoft package and a docs vocabulary, with several Microsoft rules turned off.",
@@ -990,6 +1070,14 @@
 		"github": "giantswarm",
 		"repo": "github.com/giantswarm/docs",
 		"avatar": "/users/avatars/giantswarm.png"
+	},
+	{
+		"name": "GitBook",
+		"category": "Developer tools",
+		"context": "Lints the pages each pull request changes in its public docs with Google's style and its own GitBook rules.",
+		"url": "https://github.com/GitbookIO/public-docs/blob/HEAD/vale/.vale.ini",
+		"icon": "gitbook",
+		"repo": "github.com/GitbookIO/public-docs"
 	},
 	{
 		"name": "GitHub",
@@ -1116,6 +1204,14 @@
 		"url": "https://github.com/huridocs/uwazi-knowledge-hub/blob/HEAD/.vale.ini",
 		"github": "huridocs",
 		"avatar": "/users/avatars/huridocs.png"
+	},
+	{
+		"name": "Hyperjump",
+		"category": "Developer tools",
+		"context": "Lints the website and design docs of its JSON Schema tools with proselint, Harper, and A11y.",
+		"url": "https://github.com/hyperjump-io/json-schema/blob/HEAD/.vale.ini",
+		"github": "hyperjump-io",
+		"repo": "github.com/hyperjump-io/json-schema"
 	},
 	{
 		"name": "Ibexa",
@@ -1292,6 +1388,14 @@
 		"github": "interledger",
 		"repo": "github.com/interledger/docs-styleguide",
 		"avatar": "/users/avatars/interledger.png"
+	},
+	{
+		"name": "IOMETE",
+		"category": "Data & observability",
+		"context": "Shares an opt-in Markdown check with Vale across its repositories.",
+		"url": "https://github.com/iomete/.github/blob/HEAD/markdown-checks/vale/.vale.ini",
+		"github": "iomete",
+		"repo": "github.com/iomete/.github"
 	},
 	{
 		"name": "IP Fabric",
@@ -1606,6 +1710,14 @@
 		"url": "https://github.com/mckinsey/vizro/blob/HEAD/.vale/.vale.ini",
 		"github": "mckinsey",
 		"avatar": "/users/avatars/mckinsey.png"
+	},
+	{
+		"name": "Median",
+		"category": "Developer tools",
+		"context": "Lints its MDX docs with its own Median style and vocabulary.",
+		"url": "https://github.com/gonativeio/docs/blob/HEAD/.vale.ini",
+		"github": "gonativeio",
+		"repo": "github.com/gonativeio/docs"
 	},
 	{
 		"name": "Medical Informatics Initiative",
@@ -2055,6 +2167,14 @@
 		"avatar": "/users/avatars/ufz.png"
 	},
 	{
+		"name": "OpenNDX",
+		"category": "Open source & communities",
+		"context": "Checks its Markdown docs with Vale's built-in rules and its own vocabulary.",
+		"url": "https://github.com/openndx/openndx/blob/HEAD/.vale.ini",
+		"github": "openndx",
+		"repo": "github.com/openndx/openndx"
+	},
+	{
 		"name": "OpenRouter",
 		"category": "AI & machine learning",
 		"context": "Lints its Markdown and MDX docs with Vale's built-in style.",
@@ -2317,6 +2437,14 @@
 		"avatar": "/users/avatars/Polkadot-Community-Foundation.png"
 	},
 	{
+		"name": "Polymath Robotics",
+		"category": "Hardware & semiconductors",
+		"context": "Ships its own Polymath style as a pre-commit hook in its shared code standard.",
+		"url": "https://github.com/polymathrobotics/polymath_code_standard/blob/HEAD/polymath_code_standard/checkers/prose/vale.ini",
+		"github": "polymathrobotics",
+		"repo": "github.com/polymathrobotics/polymath_code_standard"
+	},
+	{
 		"name": "PostHog",
 		"category": "Data & observability",
 		"context": "Documents Vale and prose linting in the public company handbook.",
@@ -2338,6 +2466,14 @@
 		"url": "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/HEAD/.vale.ini",
 		"github": "MicrosoftDocs",
 		"avatar": "/users/avatars/MicrosoftDocs.png"
+	},
+	{
+		"name": "PowerSync",
+		"category": "Data & observability",
+		"context": "Lints its MDX docs with its own PowerSync style and vocabulary.",
+		"url": "https://github.com/powersync-ja/powersync-docs/blob/HEAD/.vale.ini",
+		"github": "powersync-ja",
+		"repo": "github.com/powersync-ja/powersync-docs"
 	},
 	{
 		"name": "Prefect",
@@ -2478,6 +2614,14 @@
 		"icon": "rancher"
 	},
 	{
+		"name": "Rancher Government",
+		"category": "Cloud & infrastructure",
+		"context": "Lints the docs of its RKE2 Ansible playbooks with Readability and its own vocabulary.",
+		"url": "https://github.com/ranchergovernment/rke2-ansible/blob/HEAD/.vale.ini",
+		"github": "ranchergovernment",
+		"repo": "github.com/ranchergovernment/rke2-ansible"
+	},
+	{
 		"name": "RaspiBolt",
 		"category": "Web3 & blockchain",
 		"context": "Lints its Bitcoin node guide with its own RaspiBolt style.",
@@ -2516,6 +2660,14 @@
 		"url": "https://github.com/Redocly/redocly-cli/blob/main/.vale.ini",
 		"github": "Redocly",
 		"avatar": "/users/avatars/Redocly.png"
+	},
+	{
+		"name": "Relay Protocol",
+		"category": "Web3 & blockchain",
+		"context": "Lints its Markdown and MDX docs with its own Relay style and vocabulary.",
+		"url": "https://github.com/relayprotocol/relay-docs/blob/HEAD/.vale.ini",
+		"github": "relayprotocol",
+		"repo": "github.com/relayprotocol/relay-docs"
 	},
 	{
 		"name": "Remix",
@@ -2557,6 +2709,14 @@
 		"github": "Deltakit",
 		"repo": "github.com/Deltakit/deltakit",
 		"avatar": "/users/avatars/Deltakit.png"
+	},
+	{
+		"name": "RoboJackets",
+		"category": "Academia & public sector",
+		"context": "Lints the reStructuredText docs of Apiary with Google's style, ai-tells, and its own RoboJackets rules.",
+		"url": "https://github.com/RoboJackets/apiary/blob/HEAD/docs/.vale.ini",
+		"github": "RoboJackets",
+		"repo": "github.com/RoboJackets/apiary"
 	},
 	{
 		"name": "Rocky Linux",
@@ -2648,6 +2808,14 @@
 		"github": "saucelabs",
 		"repo": "github.com/saucelabs/sauce-docs",
 		"avatar": "/users/avatars/saucelabs.png"
+	},
+	{
+		"name": "Schuberg Philis",
+		"category": "Cloud & infrastructure",
+		"context": "Lints its AI training course with its own House style and rules from several packages.",
+		"url": "https://github.com/schubergphilis/ai-training/blob/HEAD/.vale.ini",
+		"github": "schubergphilis",
+		"repo": "github.com/schubergphilis/ai-training"
 	},
 	{
 		"name": "Score",
@@ -3168,6 +3336,14 @@
 		"url": "https://github.com/Uniswap/uniswap-ai/blob/HEAD/.vale.ini",
 		"github": "Uniswap",
 		"avatar": "/users/avatars/Uniswap.png"
+	},
+	{
+		"name": "United Manufacturing Hub",
+		"category": "Data & observability",
+		"context": "Checks the terminology in its docs on every pull request with its own UMH style.",
+		"url": "https://github.com/united-manufacturing-hub/united-manufacturing-hub/blob/HEAD/umh-core/docs/.vale.ini",
+		"github": "united-manufacturing-hub",
+		"repo": "github.com/united-manufacturing-hub/united-manufacturing-hub"
 	},
 	{
 		"name": "Utopia PHP",
