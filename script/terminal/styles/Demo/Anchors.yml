@@ -3,6 +3,7 @@ message: "Nothing on this page has the id '%s'."
 level: error
 scope: raw
 script: |
+  // Vale fills in `anchors` and `links` from the page.
   ids := {}
   for a in anchors {
     ids["#" + a.id] = a
