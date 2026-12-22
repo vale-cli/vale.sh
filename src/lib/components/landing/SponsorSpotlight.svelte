@@ -112,10 +112,10 @@
 			>
 				<a
 					href="/sponsor"
-					class="group/all inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 transition-colors hover:text-lime-600 dark:hover:text-lime-400"
+					class="group/all inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 				>
-					Learn more about our sponsors
-					<ArrowRight class="h-3.5 w-3.5 transition-transform group-hover/all:translate-x-0.5" />
+					Sponsor Vale
+					<ArrowRight class="h-4 w-4 transition-transform group-hover/all:translate-x-0.5" />
 				</a>
 				<p class="text-sm text-muted-foreground">
 					Vale is also supported by

@@ -5,6 +5,7 @@ import Package from 'lucide-svelte/icons/package';
 import Library from 'lucide-svelte/icons/library';
 import Newspaper from 'lucide-svelte/icons/newspaper';
 import PenLine from 'lucide-svelte/icons/pen-line';
+import Heart from 'lucide-svelte/icons/heart';
 
 // The documentation itself lives on docs.vale.sh, which GitBook publishes and
 // which carries its own navigation. This file is only the site's own top-level
@@ -46,6 +47,11 @@ export const docsConfig: DocsConfig = {
 			title: 'Blog',
 			href: '/blog',
 			icon: Newspaper
+		},
+		{
+			title: 'Sponsor',
+			href: '/sponsor',
+			icon: Heart
 		}
 	]
 };
