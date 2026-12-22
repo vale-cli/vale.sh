@@ -16,21 +16,17 @@
 		<Icons.logo class="h-6 w-6" />
 		<Icons.wordmark class="hidden h-[19px] w-auto lg:block" />
 	</a>
-	<!-- The icons show from xl up, and the links sit closer together at md:
-	     below those widths the header has no room to spare beside the search
-	     and the icon row. -->
+	<!-- The links sit closer together at md, where the header has no room to
+	     spare beside the search and the icon row. -->
 	<nav class="flex items-center gap-3 text-sm lg:gap-5">
 		{#each docsConfig.mainNav as item (item.href)}
 			<a
 				href={item.href}
 				class={cn(
-					'inline-flex items-center gap-1.5 transition-colors hover:text-foreground/80',
+					'transition-colors hover:text-foreground/80',
 					current(item.href, page.url.pathname) ? 'text-foreground' : 'text-foreground/60'
 				)}
 			>
-				{#if item.icon}
-					<item.icon class="hidden h-4 w-4 shrink-0 xl:block" aria-hidden="true" />
-				{/if}
 				{item.title}
 			</a>
 		{/each}

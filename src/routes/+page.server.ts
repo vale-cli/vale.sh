@@ -1,11 +1,8 @@
 import terminal from '$lib/data/terminal.json';
 import { highlight, highlightAll } from '$lib/server/highlight';
 import { getStats } from '$lib/server/stats';
-import { engineStaged } from '$lib/server/engine';
 import { adopterBand } from '$lib/server/adopter-band';
 import { guides, splits, totals } from '$lib/server/guides';
-import { MEASURES, ranges } from '$lib/tools/voice';
-import { example } from '$lib/tools/voice-example';
 import type { ExplorerBand } from '$lib/types/explorer-band';
 import type { PageServerLoad } from './$types';
 
@@ -29,19 +26,6 @@ function explorerBand(): ExplorerBand {
 					{ write: widest.pairs[0].a, guides: names(widest.avoid) }
 				]
 			: []
-	};
-}
-
-/** What the voice builder measures in its sample, as the ranges it would write. */
-function voiceBand() {
-	const range = ranges(example.map((e) => e.reading));
-	const shown = MEASURES.filter((m) => m.id === 'sentence' || m.id === 'paragraph');
-	return {
-		pieces: example.length,
-		ranges: shown.map((m) => ({
-			label: m.label,
-			range: `${range[m.id].min.toFixed(1)} to ${range[m.id].max.toFixed(1)}`
-		}))
 	};
 }
 
@@ -71,14 +55,6 @@ Packages = Microsoft
 [*.md]
 BasedOnStyles = Vale, Microsoft`,
 				lang: 'ini'
-			},
-			rule: {
-				code: `extends: substitution
-message: "Use '%s' instead of '%s'."
-level: warning
-swap:
-  utilize: use`,
-				lang: 'yaml'
 			}
 		})
 	]);
@@ -87,8 +63,6 @@ swap:
 		snippets,
 		rules: await demoRules(),
 		band: adopterBand(),
-		explorer: explorerBand(),
-		// The voice builder's page needs the browser engine.
-		voice: engineStaged ? voiceBand() : undefined
+		explorer: explorerBand()
 	};
 };
