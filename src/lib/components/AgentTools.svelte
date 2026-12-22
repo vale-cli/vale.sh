@@ -46,11 +46,11 @@
 	<div class="mx-auto max-w-2xl sm:text-center">
 		<h2 class="text-base/7 font-semibold text-lime-600 dark:text-lime-400">Vale for agents</h2>
 		<p class="mt-2 text-pretty text-4xl font-semibold tracking-tight sm:text-balance sm:text-5xl">
-			Your assistant writes the docs. Something should check them.
+			Enforce your style on what an agent writes
 		</p>
 		<p class="mt-6 text-lg/8 text-neutral-500">
-			A model will write you plausible prose and plausible linter rules with equal confidence. Vale
-			is what tells it which of those actually hold up&mdash;in the same turn, not in review.
+			Vale doesn’t write anything for you, but it can check what a coding agent writes (including
+			any rules it writes for Vale) as it works.
 		</p>
 	</div>
 

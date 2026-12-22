@@ -107,7 +107,7 @@
 			name: 'Gemini CLI',
 			snippet: 'mcpGemini' as const,
 			shell: true,
-			note: 'Run it from the project. It’s saved to .gemini/settings.json.'
+			note: 'Run it from the project, and it’s saved to .gemini/settings.json.'
 		}
 	];
 
@@ -125,12 +125,12 @@
 		{
 			id: 'vale-lsp',
 			title: 'The language server',
-			body: 'Alerts arrive as diagnostics after an edit, the way a type error does. It’s an alternative to the edit hook. Install one or the other.'
+			body: 'Alerts arrive as diagnostics after an edit, the way a type error does. It’s an alternative to the edit hook (you only need one of them).'
 		}
 	];
 
 	const description =
-		'Vale for coding agents: hooks that lint what the assistant writes and an MCP server built into Vale, plus thirteen skills that include one-prompt onboarding.';
+		'Vale works with coding agents. It has hooks that lint what the assistant writes and an MCP server built into Vale, plus thirteen skills that include one-prompt onboarding.';
 </script>
 
 <MetaTags
@@ -146,7 +146,7 @@
 				url: 'https://vale.sh/media/og/agents.png',
 				width: 1200,
 				height: 630,
-				alt: 'Your assistant writes the docs. Vale checks them.'
+				alt: 'Enforce your style on what an agent writes'
 			}
 		]
 	}}
@@ -183,13 +183,12 @@
 			</div>
 
 			<h1 class="mt-5 text-balance text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
-				Your assistant writes the docs. Something should check them.
+				Enforce your style on what an agent writes
 			</h1>
 			<p class="mt-6 text-pretty text-lg leading-8 text-foreground/85">
-				A model writes plausible prose and plausible linter rules with equal confidence. With the
+				Vale doesn’t write anything for you, but it can check what a coding agent writes. With the
 				agent tools, Vale checks each file and commit the assistant writes, and the assistant can
-				call Vale before it writes. One prompt sets Vale up for how your team writes. It’s all free
-				and runs on your machine.
+				call Vale before it writes. The tools are free, and Vale runs on your machine.
 			</p>
 
 			<CodeBlock html={data.html.install} code={data.code.install} class="mt-8" />
@@ -242,7 +241,7 @@
 	</header>
 
 	<Section
-		title="A style guide in the prompt is a request. A rule is a check."
+		title="Why not put your style guide in the prompt?"
 		lede="An assistant follows most of a style guide pasted into its instructions, most of the time. Vale reports the rest to you and to the assistant."
 	>
 		<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -265,7 +264,7 @@
 				812,
 				763,
 				'A Claude Code session. Asked to add a line about disk space to docs/install.md, the assistant makes the edit and reports that the Vale hook flagged the existing word whitelist on line 4. A second edit replaces it with allowlist.',
-				'A real session. The request was one line about disk space. The edit hook reported an error against the project’s style that was already in the file, and the assistant fixed it in the same turn.'
+				'In this session, we asked for one line about disk space. The edit hook reported an error against the project’s style that was already in the file, and the assistant fixed it in the same turn.'
 			)}
 			<p class="mt-8 text-sm leading-6 text-foreground/85">
 				The edit hook returns this to the assistant, word for word:
@@ -395,10 +394,10 @@
 			</div>
 
 			<p class="mt-10 max-w-2xl text-sm leading-6 text-foreground/85">
-				There are ten tools. <InlineCode>lint_text</InlineCode>,
+				There are ten tools, and four of them (<InlineCode>lint_text</InlineCode>,
 				<InlineCode>list_rules</InlineCode>, <InlineCode>explain_rule</InlineCode>, and
-				<InlineCode>sync</InlineCode> check the writing. The other six check the rules, from a starter
-				that compiles to what an edit changes over your documents.
+				<InlineCode>sync</InlineCode>) check the writing. The other six check the rules, from a
+				starter that compiles to what an edit changes over your documents.
 				<a
 					href="https://docs.vale.sh/guides/mcp#tools"
 					class="font-medium text-foreground underline decoration-lime-500/40 underline-offset-4"
@@ -497,9 +496,9 @@
 				</p>
 				<p>
 					<span class="font-medium text-foreground">From rules to a guide.</span>
-					<InlineCode>/vale:write-guide</InlineCode> writes the page a new contributor can read. It explains
-					what blocks a merge and why each style choice was made, and lists the words you use. The rule
-					table is read from the configuration by a script and goes between markers. The script can regenerate
+					<InlineCode>/vale:write-guide</InlineCode> writes a page for new contributors that explains
+					what blocks a merge, why each style choice was made, and which words you use. The rule table
+					is read from the configuration by a script and goes between markers. The script can regenerate
 					it without touching the prose.
 				</p>
 			</div>

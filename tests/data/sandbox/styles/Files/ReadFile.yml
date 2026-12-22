@@ -1,0 +1,7 @@
+extends: script
+message: "This page is mentioned in your notes."
+scope: text
+script: |
+  os := import("os")
+  notes := os.read_file("notes.txt")
+  matches := []

@@ -57,7 +57,7 @@ export const PAGES = [
 	{
 		name: 'agents',
 		path: '/agents',
-		head: ['Your assistant writes', 'the docs. Vale checks them.'],
+		head: ['Enforce your style', 'on what an agent writes'],
 		lines: [
 			'Skills, hooks, and an MCP server for coding agents,',
 			'installed as a Claude Code plugin.'

@@ -73,7 +73,7 @@
 
 	The order is the argument. The hero says what Vale is, shows a run in a
 	terminal, and ends on the ways in: a guide per kind of writing.
-	Then the proof, in two parts: the configs teams publish, with
+	Agents come next. Then the proof, in two parts: the configs teams publish, with
 	what they wrote about it, and the style guides those configs come from. The
 	sponsor band follows the proof, since that visibility is what a
 	sponsorship buys. The product sections come after, and Getting started
@@ -82,10 +82,10 @@
 -->
 <main>
 	<Overview stats={data.stats} adopters={data.band.total} rules={data.rules} />
+	<Agents />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} voice={data.voice} />
 	<SponsorSpotlight editorial />
 	<Integrations />
-	<Agents />
 	<HowItWorks snippets={data.snippets} />
 </main>

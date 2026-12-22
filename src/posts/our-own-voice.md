@@ -110,7 +110,7 @@ The copy also said "I" in places the 2022 docs never did. The page about sponsor
 
 In all, the 36 pages had 282 colons, 162 forms spelled out in full, and 37 uses of the first person outside that page.
 
-The check below is the one the site runs now (the `Site` style we describe in the next section), and it runs in your browser. Pick one of the site's sentences (from 2022 or 2026), or type your own:
+The check below uses three of the rules the site runs now (from the `Site` style we describe in the next section), and it runs in your browser. Pick one of the site's sentences (from 2022 or 2026), or type your own:
 
 <VoiceCheck caption="The 2026 samples are the site's copy before the rewrite, and the 2022 samples are from the documentation." />
 
@@ -179,30 +179,82 @@ When we run the same command now, we get the following:
 ```console
 $ pnpm run lint:copy
 ...
-✖ 0 errors, 217 warnings and 0 suggestions in 36 files.
+✖ 0 errors, 483 warnings and 0 suggestions in 46 files.
 ```
 
-Of the 217 warnings, 134 are colons (down from 282), 51 are forms spelled out in full (down from 162), and 32 are the first person (down from 37). Most of the colons are in labels (such as "Downloads:" on the page about sponsoring Vale), and most of the first person is in the questions of the FAQs ("Can I count the characters in a Word document or PDF?"). We decided to keep both.
+Of the 483 warnings, 142 come from a fifth rule that we added after the rewrite (more on that below). The rest are 200 colons, 99 forms spelled out in full, and 42 uses of the first person. The lint covers 46 pages now, instead of the 36 we started with, which means that these counts can't be compared with the earlier ones directly.
+
+Many of the colons are in labels (such as "Downloads:" on the page about sponsoring Vale), and most of the first person is in the questions of the FAQs ("Can I count the characters in a Word document or PDF?"). We decided to keep both.
 
 ## Did the voice come back?
 
-The warnings are one way to measure the rewrite. The other is to run the voice builder again, on the same 36 pages as they are now:
+The warnings are one way to measure the rewrite. The other is to run the voice builder again, on the 46 pages as they are now (the rates are per 1,000 words, so they can be compared with the ones from before):
 
 | Habit                            | 2022 | 2026, before | 2026, after |
 | -------------------------------- | ---: | -----------: | ----------: |
-| Contractions                     | 11.3 |          3.5 |         6.1 |
-| `do not`, `it is`, and so on     |  1.0 |          3.7 |         1.1 |
+| Contractions                     | 11.3 |          3.5 |         5.7 |
+| `do not`, `it is`, and so on     |  1.0 |          3.7 |         1.6 |
 | A colon inside a sentence        |  1.5 |          7.8 |         3.9 |
-| An aside in parentheses          | 11.7 |          3.4 |         3.6 |
-| The first person ("I")           |    0 |          1.3 |         1.2 |
-| A list with a comma before "and" |  5.6 |         10.1 |         9.7 |
-| A question                       |  0.8 |          2.3 |         2.2 |
+| An aside in parentheses          | 11.7 |          3.4 |         3.3 |
+| The first person ("I")           |    0 |          1.3 |         1.0 |
+| A list with a comma before "and" |  5.6 |         10.1 |         8.7 |
+| A question                       |  0.8 |          2.3 |         2.3 |
 
-The habits that `Site` reports as warnings moved most of the way back. The forms spelled out in full are at their 2022 rate again, the contractions nearly doubled, and the colons were cut in half.
+The habits that `Site` reports as warnings moved toward 2022. The forms spelled out in full are most of the way back to their old rate, the contractions went up by more than half, and the colons were cut in half.
 
 The rest barely moved, and for reasons in the config itself. `Parentheses` is only a suggestion, the first person is allowed on the page about sponsoring Vale (and in the questions of the FAQs), and `Site` doesn't check lists or questions at all.
 
 On its own, the config doesn't change how Claude writes. It reports what a draft does, and the draft is rewritten until the report is clean, which is why the habits it only suggests (or doesn't check at all) are the ones that stayed.
+
+## A fifth rule, written as a script
+
+After the rewrite, there were still lines on the site that didn't sound like us, and `Site` had nothing to say about them. Here are two from the home page:
+
+<!-- vale off -->
+
+> Your assistant writes the docs. Something should check them.
+
+> Most rules are a pattern. A script rule is code.
+
+<!-- vale on -->
+
+There's no colon, first person, or missing contraction in either one. The problem is the rhythm (two short sentences in a row, with the second one answering the first), and `ai-tells` and `Modelese` don't report it in these lines either.
+
+A pattern isn't a good fit for this, since a rule has to know where each sentence ends and how many words are in it. This is where [scripts](/features/scripts) come into play. We added one to `Site`, called `ShortPairs`, that asks Vale for the sentences in a block and counts the words in each one:
+
+```yaml
+extends: script
+message: 'Join these sentences, since both are %s words or fewer.'
+level: warning
+scope: text
+params:
+  limit: 8
+setup: |
+  vale := import("vale")
+  text := import("text")
+script: |
+  matches := []
+  before := undefined
+  for s in vale.sentences(scope) {
+    n := len(vale.words(s.text))
+    // A label, a question, or a two-word sentence isn't counted.
+    short := n > 2 && n <= limit && text.has_suffix(text.trim_space(s.text), ".")
+    if short && before != undefined {
+      matches = append(matches, {begin: before.begin, end: s.end, args: [string(limit)]})
+    }
+    before = short ? s : undefined
+  }
+```
+
+When we run it on the 2022 docs, it reports a single pair in all 39 pages. On the site, it reports 142 of them on 26 pages, even with the home page and the page for agents already rewritten (some of the 142 are sample text and labels, which we'll leave alone).
+
+The two lines from above are now the following:
+
+> Enforce your style on what an agent writes
+
+> A rule can be a script, written in Tengo (a Go-like scripting language).
+
+The second one borrows its aside from the 2022 docs, which introduced Tengo as "a Go-like scripting language."
 
 ## Using it with an agent
 

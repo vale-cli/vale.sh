@@ -261,13 +261,13 @@
 			{ text: 'Contractions', tone: 'name' },
 			{ text: '    11.3', tone: 'got' },
 			{ text: '    3.5', tone: 'fail' },
-			{ text: '    6.1', tone: 'name' }
+			{ text: '    5.7', tone: 'name' }
 		],
 		[
 			{ text: 'do not, it is', tone: 'name' },
 			{ text: '    1.0', tone: 'got' },
 			{ text: '    3.7', tone: 'fail' },
-			{ text: '    1.1', tone: 'name' }
+			{ text: '    1.6', tone: 'name' }
 		],
 		[
 			{ text: 'Colons', tone: 'name' },
@@ -279,7 +279,7 @@
 			{ text: 'First person', tone: 'name' },
 			{ text: '       0', tone: 'got' },
 			{ text: '    1.3', tone: 'fail' },
-			{ text: '    1.2', tone: 'name' }
+			{ text: '    1.0', tone: 'name' }
 		],
 		[],
 		[{ text: 'per 1,000 words', tone: 'muted' }]

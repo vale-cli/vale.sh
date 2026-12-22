@@ -133,6 +133,49 @@ script: |
     }
   }`
 		},
+		// The site's own rule, run from tests/data/pairs; tests/site-style.test.mjs checks both.
+		pairsRule: {
+			lang: 'yaml',
+			code: `extends: script
+message: "Join these sentences, since both are %s words or fewer."
+level: warning
+scope: text
+params:
+  limit: 8
+setup: |
+  vale := import("vale")
+  text := import("text")
+script: |
+  matches := []
+  before := undefined
+  for s in vale.sentences(scope) {
+    n := len(vale.words(s.text))
+    // A label, a question, or a two-word sentence isn't counted.
+    short := n > 2 && n <= limit && text.has_suffix(text.trim_space(s.text), ".")
+    if short && before != undefined {
+      matches = append(matches, {begin: before.begin, end: s.end, args: [string(limit)]})
+    }
+    before = short ? s : undefined
+  }`
+		},
+		pairsPage: {
+			lang: 'plaintext',
+			code: `# Overview
+
+Most tools see text. Vale sees a document.
+
+Vale parses your markup first, which means that a rule can apply to a heading
+or a list. Code is skipped.`
+		},
+		pairsOut: {
+			lang: 'console',
+			code: `$ vale overview.md
+
+ overview.md
+ 3:1  warning  Join these sentences, since both are 8 words or fewer.  Site.ShortPairs
+
+✖ 0 errors, 1 warning and 0 suggestions in 1 file.`
+		},
 		moduleCode: {
 			lang: 'go',
 			code: `text := import("text")
@@ -159,6 +202,47 @@ script: |
 if is_undefined(words) {
   words = vale.keep("words", scope, text.fields(scope))
 }`
+		},
+		// Run from tests/data/sandbox; tests/sandbox.test.mjs holds these to Vale's output.
+		fileRule: {
+			lang: 'yaml',
+			code: `extends: script
+message: "This page is mentioned in your notes."
+scope: text
+script: |
+  os := import("os")
+  notes := os.read_file("notes.txt")
+  matches := []`
+		},
+		fileOut: {
+			lang: 'console',
+			code: `$ vale install.md
+
+E201 Invalid value [styles/Files/ReadFile.yml:1:10]:
+
+   1* extends: script
+   2  message: "This page is mentioned in your notes."
+   3  scope: text
+
+import 'os': a rule in 'Files' imports from 'Files' only
+
+Execution stopped with code 2.`
+		},
+		loopRule: {
+			lang: 'yaml',
+			code: `extends: script
+message: "This rule never finishes."
+scope: text
+script: |
+  matches := []
+  for true { }`
+		},
+		loopOut: {
+			lang: 'console',
+			code: `$ vale install.md
+
+W101 Skipped Loop.Forever on install.md, where it did not finish within 2s. To give it longer: Loop.Forever[timeout] = 10
+✔ 0 errors, 0 warnings and 0 suggestions in 1 file.`
 		},
 		auditOut: {
 			lang: 'console',

@@ -1,0 +1,6 @@
+extends: script
+message: "This rule never finishes."
+scope: text
+script: |
+  matches := []
+  for true { }

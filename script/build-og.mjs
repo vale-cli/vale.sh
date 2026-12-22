@@ -321,10 +321,10 @@ function voice() {
 	// Each column is placed at its own x, so it lines up in any font.
 	const rows = [
 		['habit', '2022', '2026', 'now'],
-		['Contractions', '11.3', '3.5', '6.1'],
-		['do not, it is', '1.0', '3.7', '1.1'],
+		['Contractions', '11.3', '3.5', '5.7'],
+		['do not, it is', '1.0', '3.7', '1.6'],
 		['Colons', '1.5', '7.8', '3.9'],
-		['First person', '0', '1.3', '1.2']
+		['First person', '0', '1.3', '1.0']
 	];
 	const cols = [PANE.x + 400, PANE.x + 540, PANE.x + 680];
 	const tones = [C.lime, C.rose, C.fg];

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 // The Site style needs a Vale binary; without one there is nothing to run.
@@ -26,7 +27,13 @@ const lint = (path) => {
 test('each rule reports what is out of the voice', { skip: !vale }, () => {
 	assert.deepEqual(
 		lint('tests/data/site/off.md').map((a) => `${a.Line}:${a.Check}`),
-		['3:Site.Parentheses', '3:Site.Colon', '5:Site.Contractions', '7:Site.FirstPerson']
+		[
+			'3:Site.Parentheses',
+			'3:Site.Colon',
+			'5:Site.Contractions',
+			'7:Site.FirstPerson',
+			'9:Site.ShortPairs'
+		]
 	);
 });
 
@@ -44,6 +51,21 @@ test('the 2022 corpus rarely does what the voice reports', { skip: !vale }, () =
 	const words = 9146;
 
 	assert.equal(count('Site.FirstPerson'), 0);
+	assert.ok(count('Site.ShortPairs') <= 1, 'short pairs');
 	assert.ok((count('Site.Colon') / words) * 1000 < 1.7, 'colons');
 	assert.ok((count('Site.Contractions') / words) * 1000 < 1, 'contractions');
+});
+
+// /features/scripts prints the rule and a run of it.
+test('the scripts page shows the rule as it is', { skip: !vale }, () => {
+	const page = readFileSync('src/routes/features/scripts/+page.server.ts', 'utf8');
+	const rule = readFileSync('.github/styles/Site/ShortPairs.yml', 'utf8');
+	assert.ok(page.includes(rule.slice(rule.indexOf('extends:')).trim()));
+
+	const out = execFileSync('vale', ['--no-global', 'overview.md'], {
+		cwd: 'tests/data/pairs',
+		encoding: 'utf8',
+		env: { ...process.env, NO_COLOR: '1' }
+	});
+	assert.ok(page.includes(out.replace(/[ \t]+$/gm, '').replace(/^\n+|\n+$/g, '')), out);
 });

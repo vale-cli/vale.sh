@@ -1,0 +1,23 @@
+# Two short sentences in a row, such as "Most tools see text. Vale sees a
+# document." The 39 pages of the 2022 corpus do it once.
+extends: script
+message: "Join these sentences, since both are %s words or fewer."
+level: warning
+scope: text
+params:
+  limit: 8
+setup: |
+  vale := import("vale")
+  text := import("text")
+script: |
+  matches := []
+  before := undefined
+  for s in vale.sentences(scope) {
+    n := len(vale.words(s.text))
+    // A label, a question, or a two-word sentence isn't counted.
+    short := n > 2 && n <= limit && text.has_suffix(text.trim_space(s.text), ".")
+    if short && before != undefined {
+      matches = append(matches, {begin: before.begin, end: s.end, args: [string(limit)]})
+    }
+    before = short ? s : undefined
+  }

@@ -5,7 +5,7 @@
 		"author": "Chris Chinchilla",
 		"year": 2026,
 		"type": "video",
-		"description": "Vale checks text against configurable rules, but those rules are regular expressions and carry no sense of context. This talk pairs the Vale MCP server with open models to see how far a rule-based linter and an LLM get together — an open alternative to the proprietary grammar tools.",
+		"description": "A talk on using Vale's MCP server with open models, as an open-source alternative to proprietary grammar tools.",
 		"image": "https://img.youtube.com/vi/ObaNkZVEoDQ/hqdefault.jpg",
 		"site": "Everything Open"
 	},

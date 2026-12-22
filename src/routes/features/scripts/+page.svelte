@@ -45,7 +45,7 @@
 	const versus = [
 		{
 			what: 'Runs with',
-			vale: 'The vale binary. There’s nothing else to install.',
+			vale: 'The vale binary, with nothing else to install.',
 			other: 'An interpreter, and the packages the plugin imports.'
 		},
 		{
@@ -56,7 +56,7 @@
 		{
 			what: 'Is handed',
 			vale: 'Sections, links, sentences, and parts of speech, in every format Vale reads.',
-			other: 'Text, or a syntax tree for one format. A tagger is a library to add.'
+			other: 'Text, or a syntax tree for one format (a tagger is a library to add).'
 		},
 		{
 			what: 'Is shared as',
@@ -117,7 +117,7 @@
 >
 	<Section
 		title="Example run"
-		lede="Each alert below comes from a script rule. One checks grammar and another measures sentence length. The other two check the page’s structure."
+		lede="Each alert below comes from a script rule. One checks grammar, another measures sentence length, and the other two check the page’s structure."
 		wide
 	>
 		<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -171,6 +171,24 @@
 	</Section>
 
 	<Section
+		title="A rule we use on this site"
+		lede="We want the copy on this site to sound like the documentation we wrote in 2022, which rarely has two short sentences in a row. The following script splits the text into sentences, counts the words in each one, and reports a pair when both have eight words or fewer."
+		wide
+	>
+		{@render code('Site/ShortPairs.yml', data.html.pairsRule)}
+		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
+			We ran it on the 2022 documentation (39 pages), and it reported a single pair. The first line
+			of the page below used to be a heading on this site:
+		</p>
+		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<!-- vale off -->
+			{@render code('overview.md', data.html.pairsPage)}
+			{@render code('vale overview.md', data.html.pairsOut)}
+			<!-- vale on -->
+		</div>
+	</Section>
+
+	<Section
 		title="Setup runs once"
 		lede="A script runs on every block of its scope, and so does everything in it. setup declares what stays the same from block to block, such as imports, tables, functions, and patterns compiled with vale.regex. It runs once when the rule loads, and what it declares is there for the script each time."
 	>
@@ -219,6 +237,29 @@
 			>. A rule that runs out of time is skipped for that file with a warning that names it, and
 			every other rule still reports.
 		</p>
+	</Section>
+
+	<Section
+		title="Scripts run in a sandbox"
+		lede="A script doesn’t have access to your files, the network, or other programs, even if it comes from a package you didn’t write (or an agent wrote it for you). It’s given the page Vale is linting, and it can only report alerts and suggest fixes."
+		wide
+	>
+		<p class="text-sm leading-relaxed text-foreground/85">
+			For example, the following rule tries to read a file with Tengo’s <InlineCode>os</InlineCode> module.
+			Vale doesn’t make that module available, and it reports an error before linting anything:
+		</p>
+		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			{@render code('Files/ReadFile.yml', data.html.fileRule)}
+			{@render code('vale install.md', data.html.fileOut)}
+		</div>
+		<p class="mt-8 text-sm leading-relaxed text-foreground/85">
+			Scripts also have a time limit (two seconds for each block, by default). If a script never
+			finishes, Vale skips it for that file and still runs your other rules:
+		</p>
+		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			{@render code('Loop/Forever.yml', data.html.loopRule)}
+			{@render code('vale install.md', data.html.loopOut)}
+		</div>
 	</Section>
 
 	<Section

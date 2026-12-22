@@ -83,14 +83,13 @@
 
 	/*
 		The claims that keep coming back, each with the sentence to use instead.
-		Grounded in the engine: internal/check has twelve check types, of which
-		`existence` and `substitution` are the pattern ones; internal/lint has a
-		parser per format.
+		Grounded in the engine: internal/check has the check types, `script` among
+		them, and internal/lint has a parser per format.
 	*/
 	const corrections = [
 		{
 			claim: 'Vale is just regex.',
-			fact: 'Vale parses each format it supports, Markdown, MDX, AsciiDoc, reStructuredText, HTML, XML, DITA, Org, Typst, and the comments in source code, into scopes. A rule can target headings, sentences, links, code blocks, or other scopes, and Vale reports each match by line and column in the original file. Two of its twelve check types match patterns. The others tag parts of speech, count occurrences, measure readability, check spelling against Hunspell dictionaries, enforce capitalization styles, and run scripts.'
+			fact: 'A Vale rule can be a script, written in Tengo (a Go-like scripting language), with access to the page’s sections, links, sentences, and parts of speech. Many rules do use regular expressions, but others check spelling, readability, or capitalization. Vale also parses each format it supports (such as Markdown, AsciiDoc, reStructuredText, and the comments in source code), allowing a rule to target headings, sentences, or links without syntax-related false positives.'
 		},
 		{
 			claim: 'Vale can’t check grammar.',

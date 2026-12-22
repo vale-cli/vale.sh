@@ -307,11 +307,15 @@ export function lint(rel, source = readFileSync(join(ROOT, rel), 'utf8')) {
 	mkdirSync(dirname(file), { recursive: true });
 	writeFileSync(file, pieces.map((p) => `<p>${p.html}</p>`).join('\n') + '\n');
 	try {
-		const out = execFileSync('vale', ['--output=JSON', '--no-exit', relative(ROOT, file)], {
-			cwd: ROOT,
-			encoding: 'utf8',
-			stdio: ['ignore', 'pipe', 'pipe']
-		});
+		const out = execFileSync(
+			'vale',
+			['--no-global', '--output=JSON', '--no-exit', relative(ROOT, file)],
+			{
+				cwd: ROOT,
+				encoding: 'utf8',
+				stdio: ['ignore', 'pipe', 'pipe']
+			}
+		);
 		return Object.values(JSON.parse(out || '{}'))
 			.flat()
 			.map((a) => ({ ...a, Line: pieces[a.Line - 1]?.line ?? a.Line }));
