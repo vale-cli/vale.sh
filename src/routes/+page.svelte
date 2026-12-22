@@ -11,7 +11,6 @@
 	import Agents from '$lib/components/landing/Agents.svelte';
 	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
 	import Quotes from '$lib/components/landing/Quotes.svelte';
-	import Posts from '$lib/components/landing/Posts.svelte';
 	import { MetaTags } from 'svelte-meta-tags';
 
 	let { data }: { data: PageData } = $props();
@@ -93,7 +92,6 @@
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />
 	<Quotes />
-	<Posts />
 	<SponsorSpotlight editorial />
 	<Integrations />
 	<Agents />
