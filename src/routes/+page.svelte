@@ -2,6 +2,7 @@
 	import type { PageData } from './$types';
 	import BrandIcon from '$lib/components/landing/BrandIcon.svelte';
 	import Install from '$lib/components/landing/home/Install.svelte';
+	import Logos from '$lib/components/landing/home/Logos.svelte';
 	import MarkedFile from '$lib/components/landing/home/MarkedFile.svelte';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
 	import { fields } from '$lib/data/fields';
@@ -142,17 +143,9 @@ Vale reports 1 alert(s) at error level or above in this file:
 	<section id="configs" class="{band} scroll-mt-14">
 		<div class={wrap}>
 			<h2 class={h2}>Used around the world</h2>
-			<!-- Each name links to where a reader can check: a config, or a post. -->
 			<p class={copy}>
-				{#each data.band.marks as mark (mark.name)}<a
-						class={link}
-						href={mark.url}
-						title={mark.context}
-						target="_blank"
-						rel="noreferrer">{mark.name}</a
-					>,{' '}{/each}and
-				<a class={link} href="/adopters">{data.band.total - data.band.marks.length} more teams</a>
-				use Vale. It has
+				Click on a logo to see how the team uses Vale, or browse
+				<a class={link} href="/adopters">all {data.band.total} teams</a>. Vale has
 				<a class={link} href="https://github.com/vale-cli/vale"
 					>{compact.format(data.stats.stars)} stars</a
 				>
@@ -161,6 +154,7 @@ Vale reports 1 alert(s) at error level or above in this file:
 					>{compact.format(data.stats.lifetime.value)} downloads</a
 				>.
 			</p>
+			<div class="mt-8"><Logos band={data.band} /></div>
 			<figure class="mt-8 max-w-2xl border-l border-border pl-6">
 				<blockquote class="text-pretty leading-7">“{quote.text}”</blockquote>
 				<figcaption class="mt-2 text-sm text-muted-foreground">

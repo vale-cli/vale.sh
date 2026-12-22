@@ -1,0 +1,54 @@
+<script lang="ts">
+	import type { AdopterBand } from '$lib/types/adopter-band';
+	import BrandIcon from '$lib/components/landing/BrandIcon.svelte';
+	import * as Popover from '$lib/components/ui/popover';
+
+	// The band is chosen in $lib/server/adopter-band, at build time, so the
+	// page's script carries these entries and not the whole adopter list.
+	let { band }: { band: AdopterBand } = $props();
+</script>
+
+<!--
+		Twelve marks in their own colors, each on a light plate. The plates stay
+		light in dark mode, since the wordmarks are dark and would vanish, but
+		dimmed, so they don't glare. A click says how the team uses Vale and
+		links to the evidence.
+	-->
+<ul class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+	{#each band.marks as mark (mark.name)}
+		<li>
+			<Popover.Root>
+				<Popover.Trigger
+					class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 motion-reduce:transition-none dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
+					aria-label="How {mark.name} uses Vale"
+				>
+					{#if mark.logo}
+						<img src={mark.logo} alt="" class="h-6 w-full max-w-28 object-contain" loading="lazy" />
+					{:else}
+						<BrandIcon
+							name={mark.name}
+							slug={mark.slug}
+							avatar={mark.avatar}
+							size="h-5 w-5 sm:h-6 sm:w-6"
+							class="mix-blend-multiply"
+						/>
+						<span class="whitespace-nowrap text-xs font-semibold tracking-tight sm:text-sm"
+							>{mark.name}</span
+						>
+					{/if}
+				</Popover.Trigger>
+				<Popover.Content class="w-72">
+					<p class="text-sm font-semibold text-foreground">{mark.name}</p>
+					<p class="mt-1 text-pretty text-sm text-muted-foreground">{mark.context}</p>
+					<a
+						href={mark.url}
+						target="_blank"
+						rel="noreferrer"
+						class="mt-3 block break-words border-t border-border pt-3 font-mono text-xs text-lime-700 hover:underline dark:text-lime-400"
+						>{mark.receipt}</a
+					>
+				</Popover.Content>
+			</Popover.Root>
+		</li>
+	{/each}
+</ul>
