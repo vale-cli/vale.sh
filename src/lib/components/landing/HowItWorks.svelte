@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
@@ -11,7 +10,7 @@
 <section id="how-it-works" class="workflow-shell">
 	<div class="landing-wrap workflow-grid">
 		<div class="section-heading">
-			<h2>Ready to start linting?</h2>
+			<h2>Getting started</h2>
 			<p>
 				Start with an existing style guide, and keep the configuration in your project so that
 				everyone uses the same rules.
@@ -37,19 +36,13 @@
 				</li>
 			</ol>
 			<div class="actions">
-				<Button size="lg" href="https://docs.vale.sh/topics/quickstart"
-					>Get started <ArrowRight data-icon="inline-end" /></Button
-				>
-				<a class="text-link" href="https://github.com/vale-cli/vale"
-					>Check out the source code <span aria-hidden="true">→</span></a
-				>
+				<Button size="lg" href="https://docs.vale.sh/topics/quickstart">Get started</Button>
+				<a class="text-link" href="https://github.com/vale-cli/vale">Check out the source code</a>
 			</div>
 		</div>
 		<div class="config-example">
 			<div class="file-bar">
-				<span>.vale.ini</span><a href="https://docs.vale.sh/topics/quickstart"
-					>Config reference ↗</a
-				>
+				<span>.vale.ini</span><a href="https://docs.vale.sh/topics/quickstart">Config reference</a>
 			</div>
 			<div class="snippet"><CodeBlock html={snippets.config} bare /></div>
 			<div class="command-example">
@@ -60,9 +53,9 @@
 				<summary>Create your own custom rules <span aria-hidden="true"></span></summary>
 				<div class="snippet"><CodeBlock html={snippets.rule} bare /></div>
 				<a class="text-link rule-link" href="https://docs.vale.sh/topics/styles"
-					>Learn more about rules →</a
+					>Learn more about rules</a
 				>
-				<a class="text-link rule-link" href="/features/scripts">Learn more about scripts →</a>
+				<a class="text-link rule-link" href="/features/scripts">Learn more about scripts</a>
 			</details>
 			<details>
 				<summary>Set up Vale with a coding agent <span aria-hidden="true"></span></summary>
@@ -74,7 +67,7 @@
 						proposal first (it doesn't write anything until you approve it).
 					</p>
 				</div>
-				<a class="text-link rule-link" href="/agents">Learn more about our agent tools →</a>
+				<a class="text-link rule-link" href="/agents">Learn more about our agent tools</a>
 			</details>
 		</div>
 	</div>
@@ -88,7 +81,6 @@
 	}
 	/* The section above already draws its own bottom rule. */
 	.workflow-shell {
-		background: hsl(var(--muted));
 		border-bottom: 1px solid hsl(var(--border));
 		scroll-margin-top: 100px;
 	}
@@ -100,10 +92,10 @@
 		align-items: start;
 	}
 	.section-heading h2 {
-		font-size: clamp(2rem, 3.5vw, 2.9rem);
-		font-weight: 500;
-		line-height: 1.12;
-		letter-spacing: -0.045em;
+		font-size: clamp(1.625rem, 2.6vw, 2rem);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.025em;
 		margin-block: 0 18px;
 		text-wrap: balance;
 	}
@@ -145,17 +137,14 @@
 	.steps li {
 		display: grid;
 		grid-template-columns: 26px 1fr;
-		column-gap: 12px;
-		font-size: 13px;
+		column-gap: 4px;
+		font-size: 15px;
 	}
 	.steps li::before {
 		counter-increment: step;
-		content: counter(step, decimal-leading-zero);
+		content: counter(step) '.';
 		grid-row: span 2;
-		font:
-			11px/1.8 ui-monospace,
-			monospace;
-		color: hsl(var(--primary));
+		color: hsl(var(--muted-foreground));
 	}
 	.steps span {
 		color: hsl(var(--foreground) / 0.8);
@@ -181,7 +170,7 @@
 	.config-example {
 		min-width: 0;
 		border: 1px solid hsl(var(--border));
-		border-radius: 10px;
+		border-radius: 8px;
 		background: hsl(var(--card));
 		overflow: hidden;
 	}

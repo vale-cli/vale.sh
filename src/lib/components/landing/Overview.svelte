@@ -2,7 +2,6 @@
 	import Check from 'lucide-svelte/icons/check';
 	import Copy from 'lucide-svelte/icons/copy';
 	import { Button } from '$lib/components/ui/button';
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import type { Stats } from '$lib/types/stats';
 	import InstallCommand from '$lib/components/term/InstallCommand.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
@@ -70,7 +69,7 @@
 <section class="hero-shell">
 	<div class="landing-wrap hero-grid">
 		<div class="hero-copy">
-			<h1>Your style.<br /><span>Our editor.</span></h1>
+			<h1>Your style.<br />Our editor.</h1>
 			<dl class="figures">
 				{#each figures as f (f.label)}
 					<div>
@@ -86,9 +85,7 @@
 					agent.
 				</p>
 				<div class="actions">
-					<Button size="lg" href="#how-it-works"
-						>Get started <ArrowRight data-icon="inline-end" /></Button
-					>
+					<Button size="lg" href="#how-it-works">Get started</Button>
 				</div>
 				<!-- The command for the visitor's OS; the note says which, and
 				     links the rest. -->
@@ -158,7 +155,7 @@
 	}
 	.hero-grid {
 		position: relative;
-		padding-block: 96px 32px;
+		padding-block: 80px 32px;
 	}
 	.hero-copy {
 		display: grid;
@@ -170,13 +167,10 @@
 		margin-top: 56px;
 	}
 	h1 {
-		font-size: clamp(3.5rem, 7.5vw, 6rem);
+		font-size: clamp(2.75rem, 6vw, 4.5rem);
 		font-weight: 500;
-		line-height: 1;
-		letter-spacing: -0.065em;
-	}
-	h1 span {
-		color: hsl(var(--muted-foreground));
+		line-height: 1.05;
+		letter-spacing: -0.03em;
 	}
 	/*
 		Under the headline on a wide screen, where the taller right column
@@ -204,11 +198,10 @@
 	}
 	.figures dd {
 		margin: 0;
-		font-size: 28px;
+		font-size: 16px;
 		font-weight: 600;
-		letter-spacing: -0.02em;
 		font-variant-numeric: tabular-nums;
-		line-height: 1.1;
+		line-height: 1.5;
 	}
 	.figures dd a {
 		color: hsl(var(--foreground));
@@ -402,7 +395,7 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		h1 {
-			font-size: clamp(3.5rem, 12vw, 5rem);
+			font-size: 2.75rem;
 		}
 		.hero-copy {
 			grid-template-columns: 1fr;

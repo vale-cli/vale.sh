@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import type { ExplorerBand } from '$lib/types/explorer-band';
 	import Section from './Section.svelte';
 
@@ -19,7 +18,7 @@
 		voice?: { pieces: number; ranges: { label: string; range: string }[] };
 	} = $props();
 
-	const card = 'flex flex-col rounded-xl border border-border bg-card p-6';
+	const card = 'flex flex-col rounded-lg border border-border bg-card p-6';
 	const link =
 		'group inline-flex items-center gap-1 font-medium text-lime-600 underline-offset-4 hover:underline dark:text-lime-400';
 </script>
@@ -47,12 +46,7 @@
 				{/each}
 			</dl>
 			<div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-				<a href="/guides" class={link}
-					>Open the explorer <ArrowRight
-						class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-						aria-hidden="true"
-					/></a
-				>
+				<a href="/guides" class={link}>Open the explorer</a>
 				<a
 					href="/guides/disagreements"
 					class="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
@@ -76,12 +70,7 @@
 					{/each}
 				</dl>
 				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
-					<a href="/tools/voice-builder" class={link}
-						>Open the voice builder <ArrowRight
-							class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-							aria-hidden="true"
-						/></a
-					>
+					<a href="/tools/voice-builder" class={link}>Open the voice builder</a>
 					<span class="text-muted-foreground">Based on {voice.pieces} sample posts</span>
 				</div>
 			</div>

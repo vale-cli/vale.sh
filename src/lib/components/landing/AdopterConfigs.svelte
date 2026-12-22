@@ -3,7 +3,6 @@
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
 	import * as Popover from '$lib/components/ui/popover';
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { quotes } from '$lib/data/quotes';
 
 	// The band is chosen in $lib/server/adopter-band, at build time, so the
@@ -29,7 +28,7 @@
 			<li>
 				<Popover.Root>
 					<Popover.Trigger
-						class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 motion-reduce:transition-none dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
+						class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-shadow hover:ring-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
 						aria-label="How {mark.name} uses Vale"
 					>
 						{#if mark.logo}
@@ -102,14 +101,12 @@
 			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
 		>
 			Browse all {band.total} teams
-			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 		<a
 			href="/library"
 			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
 		>
 			Learn more about how Vale is being used
-			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 	</div>
 </Section>
