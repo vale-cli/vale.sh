@@ -1,27 +1,31 @@
 <script lang="ts">
 	/*
-		One Vale run: a Markdown file and what Vale reports in it, side by side.
+		A Markdown file with what Vale reports in it, one of the rules that
+		reported something, and the alert it made.
 
 		The file and its alerts come from src/lib/data/terminal.json, which
 		script/terminal.mjs writes by running Vale over script/terminal. Nothing
 		here is typed in: change a rule there and run the script, and this
 		follows.
 
-		Choosing an alert, in the output or in the file, opens a note under it:
-		what it took beyond a pattern.
+		Choosing an underlined word shows its rule and its alert. It opens on a
+		rule that's a script.
 	*/
 	import data from '$lib/data/terminal.json';
+	import CodeBlock from '$lib/components/CodeBlock.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
 	import TermWindow from '$lib/components/term/TermWindow.svelte';
-	import { others, segments, summary, type Demo } from '$lib/terminal-session';
+	import { others, segments, type Demo } from '$lib/terminal-session';
+
+	/** Each rule's source, highlighted, by the name of its check. */
+	let { rules }: { rules: Record<string, string> } = $props();
 
 	const demo = data as unknown as Demo;
 	const session = demo.formats.find((f) => f.id === 'md')!;
 	const rows = segments({ ...session, skips: [] });
 	const title = { mac: 'zsh — docs', windows: 'PowerShell', linux: 'bash — docs' };
 
-	// It opens on the verb "login", the alert a list of words can't make.
-	let chosen = $state(session.alerts.findIndex((a) => a.Check === 'Demo.Login'));
+	let chosen = $state(session.alerts.findIndex((a) => a.Check === 'Demo.Anchors'));
 	const alert = $derived(session.alerts[chosen]);
 
 	// Vale's colors for each level, in both themes.
@@ -62,6 +66,7 @@
 										session.alerts[seg.index]}<button
 										type="button"
 										onclick={() => (chosen = seg.index)}
+										aria-pressed={seg.index === chosen}
 										class="rounded-sm underline decoration-wavy decoration-from-font underline-offset-4 {level[
 											a.Severity
 										].line} {seg.index === chosen ? `${level[a.Severity].bg} text-foreground` : ''}"
@@ -74,46 +79,38 @@
 		</section>
 
 		<section
-			class="min-w-0 border-t border-border/60 p-4 font-mono text-[12.5px] leading-relaxed lg:border-t-0"
-			aria-label="Vale's output"
+			class="min-w-0 border-t border-border/60 p-4 lg:border-t-0"
+			aria-label="The rule behind the chosen alert"
 		>
-			<div class="text-foreground">
-				<span class="text-lime-600 dark:text-lime-400"><Prompt /></span>
-				vale {session.path}
+			<div class="mb-3 font-mono text-xs text-muted-foreground">
+				styles/{alert.Check.replace('.', '/')}.yml
 			</div>
-			<ol class="mt-3">
-				{#each session.alerts as a, i (i)}
-					<li>
-						<button
-							type="button"
-							onclick={() => (chosen = i)}
-							aria-expanded={i === chosen}
-							class="-mx-2 grid w-[calc(100%+1rem)] grid-cols-[3.25rem_5.75rem_minmax(0,1fr)] rounded-md px-2 py-1 text-left transition-colors {i ===
-							chosen
-								? level[a.Severity].bg
-								: 'hover:bg-muted/50'}"
-						>
-							<span class="text-muted-foreground">{a.Line}:{a.Span[0]}</span>
-							<span class={level[a.Severity].text}>{a.Severity}</span>
-							<span class="text-foreground">{a.Message}</span>
-						</button>
-						{#if i === chosen}
-							<p class="px-2 pb-2 pt-1 font-sans text-sm leading-snug text-foreground/85">
-								{demo.notes[a.Check].detail}
-							</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-			<div class="mt-3 text-muted-foreground">
-				<span class="text-red-600 dark:text-red-400">✖</span>
-				{summary(session.alerts)}
-			</div>
+			<CodeBlock html={rules[alert.Check]} bare />
 		</section>
+	</div>
+
+	<div
+		class="border-t border-border/60 p-4 font-mono text-[12.5px] leading-relaxed"
+		aria-live="polite"
+	>
+		<div class="text-foreground">
+			<span class="text-lime-600 dark:text-lime-400"><Prompt /></span>
+			vale {session.path}
+		</div>
+		<div class="mt-1 text-foreground">
+			<span class="text-muted-foreground">{alert.Line}:{alert.Span[0]}</span>
+			<span class="mx-2 {level[alert.Severity].text}">{alert.Severity}</span>
+			{alert.Message}
+		</div>
 	</div>
 </TermWindow>
 <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-	Vale also reads
+	Choose an underlined word to see the rule that found it. A rule can be a few lines of YAML or a
+	<a
+		href="/features/scripts"
+		class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
+		>script</a
+	>. Vale also reads
 	{#each others as [name, href], i (href)}<a
 			{href}
 			class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"

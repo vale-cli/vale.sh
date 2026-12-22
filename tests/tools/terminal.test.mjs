@@ -159,6 +159,15 @@ for (const session of demo.formats) {
 	});
 }
 
+test('each alert the hero shows has its rule, and the one it opens on is a script', () => {
+	for (const { Check } of demo.formats.find((f) => f.id === 'md').alerts) {
+		const file = `script/terminal/styles/${Check.replace('.', '/')}.yml`;
+		assert.equal(demo.rules[Check], readFileSync(file, 'utf8'));
+	}
+	assert.match(demo.rules['Demo.Anchors'], /^extends: script$/m);
+	assert.match(demo.rules['Demo.Anchors'], /\nscript: \|\n/);
+});
+
 test('the scopes view keeps every character and names what Vale reads', () => {
 	const label = (id, line) => reading(demo.formats.find((f) => f.id === id))[line - 1].label;
 	for (const f of demo.formats) {

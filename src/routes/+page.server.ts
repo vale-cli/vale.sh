@@ -1,4 +1,5 @@
-import { highlightAll } from '$lib/server/highlight';
+import terminal from '$lib/data/terminal.json';
+import { highlight, highlightAll } from '$lib/server/highlight';
 import { getStats } from '$lib/server/stats';
 import { engineStaged } from '$lib/server/engine';
 import { adopterBand } from '$lib/server/adopter-band';
@@ -32,6 +33,19 @@ function explorerBand(): ExplorerBand {
 	};
 }
 
+/** The hero demo's rules, highlighted: YAML, then its script, where it has one. */
+async function demoRules(): Promise<Record<string, string>> {
+	const md = terminal.formats.find((f) => f.id === 'md')!;
+	const rules: Record<string, string> = terminal.rules;
+	const out: Record<string, string> = {};
+	for (const { Check } of md.alerts) {
+		const [, yaml, script] = /^(.*?)(?:(?<=\nscript: \|)\n(.*))?$/s.exec(rules[Check].trimEnd())!;
+		out[Check] = await highlight(yaml, 'yaml');
+		if (script) out[Check] += await highlight(script, 'go');
+	}
+	return out;
+}
+
 // The page is prerendered, so this runs once per build.
 export const load: PageServerLoad = async ({ fetch }) => {
 	const [stats, snippets] = await Promise.all([
@@ -53,32 +67,13 @@ level: warning
 swap:
   utilize: use`,
 				lang: 'yaml'
-			},
-			// The script of a shorter form of the first rule on /features/scripts.
-			// Run on the same files, it reports the same three alerts the section
-			// shows.
-			scriptCode: {
-				code: `vale := import("vale")
-
-// A form of "be", then a past participle.
-be := {is: true, are: true, was: true, were: true, been: true}
-
-matches := []
-words := vale.tagged(scope)
-for i := 1; i < len(words); i++ {
-  prev := words[i-1]
-  w := words[i]
-  if w.tag == "VBN" && be[prev.text] {
-    matches = append(matches, {begin: prev.begin, end: w.end})
-  }
-}`,
-				lang: 'go'
 			}
 		})
 	]);
 	return {
 		stats,
 		snippets,
+		rules: await demoRules(),
 		band: adopterBand(),
 		explorer: explorerBand(),
 		// The style audit runs on the browser engine.

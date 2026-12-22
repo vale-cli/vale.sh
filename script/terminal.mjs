@@ -119,8 +119,9 @@ for (const scope of SCOPES) {
 		throw new Error(`no word is in the ${scope} scope`);
 }
 
-// The page shows what Vale reports, so the config, rules and templates stay here.
-const data = { notes, formats: sessions };
+// The page shows each alert with the rule that made it. The config and templates
+// stay here.
+const data = { notes, rules, formats: sessions };
 
 // Formatted as Prettier formats it, so `pnpm run lint` leaves the file alone.
 const prettier = await import('prettier');

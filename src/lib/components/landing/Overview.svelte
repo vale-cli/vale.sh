@@ -13,11 +13,14 @@
 
 	let {
 		stats,
-		adopters
+		adopters,
+		rules
 	}: {
 		stats: Stats;
 		/** How many teams the adopter list holds. */
 		adopters: number;
+		/** The demo's rules, highlighted, by the name of the check. */
+		rules: Record<string, string>;
 	} = $props();
 
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
@@ -124,11 +127,11 @@
 
 		<!--
 			Vale at work, as a CLI's page shows its tool: a real run over a
-			file, with each alert's reason. It's the
+			file, with the rule behind each alert. It's the
 			answer to "isn't Vale just regular expressions?"
 		-->
 		<div class="hero-terminal">
-			<ValeSession />
+			<ValeSession {rules} />
 		</div>
 
 		<!--
