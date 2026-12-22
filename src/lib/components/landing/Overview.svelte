@@ -181,11 +181,13 @@
 	/*
 		Under the headline on a wide screen, where the taller right column
 		would otherwise leave a gap; beside it on a narrower one, where the
-		headline alone would leave the right empty. The numbers are the only thing with weight.
+		headline alone would leave the right empty. Its foot lines up with the
+		right column's.
 	*/
 	.figures {
 		grid-column: 1;
-		grid-row: 3;
+		grid-row: 2;
+		align-self: end;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px 36px;
@@ -219,7 +221,7 @@
 	*/
 	.hero-description {
 		grid-column: 2;
-		grid-row: 2 / span 2;
+		grid-row: 1 / span 2;
 		align-self: center;
 		min-width: 0;
 	}
@@ -350,7 +352,7 @@
 		}
 		.figures {
 			grid-column: 2;
-			grid-row: 2;
+			grid-row: 1;
 			flex-direction: column;
 			align-self: end;
 			align-items: flex-end;
@@ -360,7 +362,7 @@
 		}
 		.hero-description {
 			grid-column: 1 / -1;
-			grid-row: 3;
+			grid-row: 2;
 			align-self: start;
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) auto;
@@ -409,7 +411,7 @@
 		   visit reads what Vale is before how many people use it. */
 		.figures {
 			grid-column: 1;
-			grid-row: 4;
+			grid-row: 3;
 			flex-direction: row;
 			align-items: flex-start;
 			gap: 12px 28px;
@@ -417,7 +419,7 @@
 			text-align: left;
 		}
 		.hero-description {
-			grid-row: 3;
+			grid-row: 2;
 			display: block;
 		}
 		.actions {
