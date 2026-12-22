@@ -42,7 +42,8 @@ test('place drops an alert that is not in the text, and sorts the rest', () => {
 
 test('fixFor reads a rule’s own action', () => {
 	const replace = alert(1, [1, 7], 'utilize', {
-		Action: { Name: 'replace', Params: ['use', 'apply'] }
+		Action: { Name: 'replace', Params: ['use', 'apply'] },
+		Suggestions: ['use', 'apply']
 	});
 	assert.deepEqual(fixFor(replace), { label: 'Use “use”', replacement: 'use' });
 	assert.deepEqual(fixFor(alert(1, [1, 4], 'very', { Action: { Name: 'remove', Params: null } })), {
@@ -50,8 +51,9 @@ test('fixFor reads a rule’s own action', () => {
 		replacement: ''
 	});
 	assert.equal(fixFor(alert(1, [1, 4], 'very')), undefined);
-	assert.equal(
-		fixFor(alert(1, [1, 3], 'use', { Action: { Name: 'replace', Params: ['use'] } })),
-		undefined
-	);
+	const same = { Action: { Name: 'replace', Params: ['use'] }, Suggestions: ['use'] };
+	assert.equal(fixFor(alert(1, [1, 3], 'use', same)), undefined);
+	// A dollar is escaped in the recipe, and plain in what it comes to.
+	const dollar = { Action: { Name: 'replace', Params: ['$$5'] }, Suggestions: ['$5'] };
+	assert.equal(fixFor(alert(1, [1, 10], 'five bucks', dollar)).replacement, '$5');
 });

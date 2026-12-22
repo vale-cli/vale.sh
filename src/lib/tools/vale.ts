@@ -23,6 +23,8 @@ export type ValeAlert = {
 	Severity: string;
 	Link?: string;
 	Action?: { Name: string; Params: string[] | null };
+	/** What the action comes to, ready to use; its `Params` are still a recipe. */
+	Suggestions?: string[];
 };
 
 /** A package archive and where it unpacks in the engine's filesystem. */
@@ -79,9 +81,9 @@ export function place(text: string, alerts: ValeAlert[]): Placed[] {
 
 /** The edit an alert's own action makes, when it is a plain replacement. */
 export function fixFor(alert: ValeAlert): { label: string; replacement: string } | undefined {
-	const params = alert.Action?.Params ?? [];
-	if (alert.Action?.Name === 'replace' && params.length && params[0] !== alert.Match) {
-		return { label: `Use “${params[0]}”`, replacement: params[0] };
+	const fix = alert.Suggestions?.[0];
+	if (alert.Action?.Name === 'replace' && fix !== undefined && fix !== alert.Match) {
+		return { label: `Use “${fix}”`, replacement: fix };
 	}
 	if (alert.Action?.Name === 'remove') return { label: 'Remove', replacement: '' };
 	return undefined;
