@@ -6,7 +6,7 @@ Vale is a program on your machine. It lints your files there, and the text it ch
 
 ## [Your text](security.md#your-text)
 
-Linting is local. `vale` reads files from disk or text from standard input, as does its [MCP server](../guides/mcp.md), and write alerts to standard output. Neither makes a network request while linting. Editors that use [`vale-ls`](../guides/lsp.md) lint with the same `vale` binary.
+Linting is local. `vale` reads files from disk or text from standard input, as does its [MCP server](../guides/mcp.md), and writes alerts to standard output. Neither makes a network request while linting. Editors that use [`vale-ls`](../guides/lsp.md) lint with the same `vale` binary.
 
 The [WebAssembly](wasm.md) build runs in the browser or Node process that loads it, and the text stays there. The [browser extension](https://vale.sh/privacy/extension) has its own privacy policy.
 
@@ -44,6 +44,10 @@ Run `vale sync` once where there is a network, and copy the [`StylesPath`](../ke
 
 A package is a `.zip` archive of styles, vocabularies, and configuration. `vale sync` unpacks it into your `StylesPath`, and stops on an archive whose files would land outside it.
 
+* Sync fetches and unpacks the packages in a temporary folder first. If one fails, your `StylesPath` stays as it was.
+* A package's name can't be a path, and a style can't take the place of the `config` folder.
+* An archive can be 2 GiB to download and 10 GiB unpacked. Packages that list other packages can nest ten deep.
+
 A release URL specifies a version, but the archive behind it can be replaced. To install only the archive you checked, [pin it to its SHA-256 digest](../keys/packages.md#pinning-a-version):
 
 ```ini
@@ -62,9 +66,11 @@ A [`script`](../checks/script.md) rule is a program, and it runs in a sandbox:
 * It can import the modules of its own style and those in `<StylesPath>/config/scripts`. A module is named by its place under the styles path, and a name with `..` or an absolute path is refused.
 * It sees the text of the block it's run on and what Vale parsed from the same file.
 * It's given two seconds on each block, unless the rule sets `timeout`, and a regular expression it searches with is held to the same time. A script that takes longer is skipped for that file, with a warning that names it.
-* Its source can be 1 MiB. Building a string past 64 MiB, or an array past 8 million items, stops the script with an error.
+* Its source, or a module it imports, can be 16 MiB. Building a string past 64 MiB, or an array past 8 million items, stops the script with an error.
 
 An [action](actions.md) script can import only `text`, `fmt`, and `math`, and is given two seconds for each match. A rule from a package you didn't write can report alerts and suggest fixes, but it can't write to a file or run a command.
+
+A skipped rule doesn't change the exit code. Where a rule has to run, as in a check on pull requests, [`--no-skip`](cli.md#options) makes the skip an error.
 
 [Grammars](../keys/grammars.md) are WebAssembly. Vale runs them in [wazero](https://wazero.io), with no access to files, the network, or the environment. A grammar has no time limit, so install one only from a source you trust.
 
@@ -78,16 +84,18 @@ Vale reads most formats itself. A few are converted by a program it finds on you
 | [DITA](../formats/dita.md) | `dita`, the DITA Open Toolkit |
 | [Typst](../formats/typst.md) | `typst2vast` |
 
-Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run. `xsltproc` is given a minute for a file, and `dita` five minutes for a topic.
+Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run. `xsltproc` is given a minute for a file, and `dita` five minutes for a topic. `typst2vast` has no time limit.
 
 ## [What Vale writes](security.md#what-vale-writes)
 
 Linting writes nothing to your project. Vale writes files in these places:
 
-* `vale sync` writes into your `StylesPath`.
+* `vale sync` writes into your `StylesPath`, and removes the files an earlier sync installed that are no longer part of a package you list.
 * `--cache` keeps results in `VALE_CACHE_DIR`, or in your user cache folder. Results unread for a month are removed.
 * Grammars are compiled the first time a machine runs them and kept in `vale/grammars` under your user cache folder.
 * `vale fix --apply` writes fixes into the files you name.
+
+The [MCP server](../guides/mcp.md#what-it-reads-and-writes) reads only the project's files and its `StylesPath`, and writes only through its `sync` tool.
 
 ## [Linting an untrusted project](security.md#linting-an-untrusted-project)
 

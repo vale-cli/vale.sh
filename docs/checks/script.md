@@ -624,13 +624,28 @@ W101 Skipped House.Sections on docs/reference.md, where it did not finish within
 
 A rule that runs out of time on more than three files ends the run with an error, since a script that never returns would otherwise be waited on for every file. With [`--no-skip`](../topics/cli.md#options) (Vale v3.33.0 or later), running out of time on any file is an error. With [`--cache`](../topics/cli.md), a file that had a rule skipped is linted again on the next run.
 
-A search with [`vale.regex`](script.md#regular-expressions) counts toward the script's time. A search of `scope` stops when the script's time is up; a search of any other string stops after 2 seconds (Vale v3.33.0 or later).
+A search with [`vale.regex`](script.md#regular-expressions) counts toward the script's time. A search of `scope` stops when the script's time is up; a search of any other string stops after 2 seconds (Vale v3.33.0 or later). So does a search with the `text` module, such as `text.re_find`.
 
 `timeout` raises the limit for one rule, to a minute at most, in the rule or from a configuration:
 
 ```ini
 House.Sections[timeout] = 10
 ```
+
+## [Size limits](script.md#size-limits)
+
+{% hint style="info" %}
+Requires Vale v3.33.0 or later.
+{% endhint %}
+
+A script past one of these limits is an error:
+
+| What | Limit |
+| ---- | ----- |
+| The script's source, or a module it imports | 16 MiB |
+| Brackets inside brackets | 1,000 deep |
+| A string it builds | 64 MiB |
+| An array it builds | 8 million items |
 
 ## [Errors](script.md#errors)
 
