@@ -1,6 +1,6 @@
 # Vale promo video
 
-The landing page's videos, built with [Remotion](https://www.remotion.dev).
+Vale's videos, built with [Remotion](https://www.remotion.dev).
 
 - **`ValePromo`** is the film, a little over a minute: each scene is a claim
   alone on the screen, then the shot that proves it.
@@ -21,10 +21,9 @@ npx remotion render src/index.ts ExtensionPromo out/vale-extension.mp4
 ```
 
 The film and loops are in `src/Promo.tsx`. The examples and figures are the landing
-page's own, so when one changes there, change it here and render again. The
-page plays compressed copies from `static/media` (`vale-promo.*` and
-`loops/*`), made from the renders with ffmpeg; its chapter list in
-`src/lib/components/landing/Promo.svelte` names where each scene starts.
+page's own, so when one changes there, change it here and render again.
+Compressed copies are in `static/media` (`vale-promo.*` and `loops/*`), made
+from the renders with FFmpeg. The landing page no longer plays the film.
 
 Remotion is free for individuals and small teams and needs a company license
 above that; see <https://www.remotion.dev/docs/license>.

@@ -4,7 +4,6 @@
 	import AuditBanner from '$lib/components/landing/AuditBanner.svelte';
 	import SponsorSpotlight from '$lib/components/landing/SponsorSpotlight.svelte';
 	import AdopterConfigs from '$lib/components/landing/AdopterConfigs.svelte';
-	import Promo from '$lib/components/landing/Promo.svelte';
 	import HowItWorks from '$lib/components/landing/HowItWorks.svelte';
 	import Scripts from '$lib/components/landing/Scripts.svelte';
 	import Integrations from '$lib/components/landing/Integrations.svelte';
@@ -75,8 +74,8 @@
 	the library, and the agent toolchain's detail on /agents.
 
 	The order is the argument. The hero says what Vale is, shows a run in a
-	terminal, and ends on the ways in: a guide per kind of writing. The
-	video shows the rest. Then the proof, in two parts: the configs teams publish, with
+	terminal, and ends on the ways in: a guide per kind of writing.
+	Then the proof, in two parts: the configs teams publish, with
 	what they wrote about it, and the style guides those configs come from. The
 	sponsor band follows the proof, since that visibility is what a
 	sponsorship buys. The product sections come after, and Getting started
@@ -86,7 +85,6 @@
 <main>
 	{#if data.engine}<AuditBanner />{/if}
 	<Overview stats={data.stats} adopters={data.band.total} />
-	<Promo />
 	<Scripts rule={data.snippets.scriptRule} code={data.snippets.scriptCode} />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />

@@ -1069,8 +1069,7 @@ export type SceneDef = {
 	claim?: [string, string?];
 };
 
-// The film: a claim, then the shot that proves it. The landing page's chapter
-// list (src/lib/components/landing/Promo.svelte) names where each starts.
+// The film: a claim, then the shot that proves it.
 export const SCENES: SceneDef[] = [
 	{ Shot: Intro, seconds: 3 },
 	{
