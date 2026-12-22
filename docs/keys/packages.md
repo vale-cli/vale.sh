@@ -257,7 +257,7 @@ W101 Skipped proselint.LexicalIllusions, which doesn't compile on this Vale; its
 
 This applies only to styles that `vale sync` installed, as recorded in `.vale-config/sync/stamp` in your `StylesPath`. A broken rule in a style of your own still stops the run.
 
-In CI, a run with a skipped rule still passes. Give Vale [`--no-skip`](../topics/cli.md#options) (v3.33.0 or later) to make it fail with exit code 2 and list every rule that doesn't compile.
+In CI, a run with a skipped rule still passes. Give Vale [`--no-skip`](../topics/cli.md#options) (v3.33.0 or later) to make it fail with exit code 2 and list every rule that doesn't compile. It also fails on a setting for a rule that an update has renamed or removed.
 
 ## [Publishing a package](packages.md#publishing-a-package)
 
