@@ -84,7 +84,7 @@ test('every format, rule and output is in the committed demo', () => {
 	);
 	// Every rule reports somewhere, and the markup rules where they should.
 	const rules = readdirSync('script/terminal/styles')
-		.filter((style) => !['config', 'Scopes'].includes(style))
+		.filter((style) => !style.startsWith('.') && !['config', 'Scopes'].includes(style))
 		.flatMap((style) =>
 			readdirSync(`script/terminal/styles/${style}`).map(
 				(name) => `${style}.${name.replace(/\.yml$/, '')}`

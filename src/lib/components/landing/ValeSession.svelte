@@ -13,7 +13,6 @@
 	*/
 	import data from '$lib/data/terminal.json';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
-	import Prompt from '$lib/components/term/Prompt.svelte';
 	import TermWindow from '$lib/components/term/TermWindow.svelte';
 	import { others, segments, type Demo } from '$lib/terminal-session';
 
@@ -94,11 +93,7 @@
 		aria-live="polite"
 	>
 		<div class="text-foreground">
-			<span class="text-lime-600 dark:text-lime-400"><Prompt /></span>
-			vale {session.path}
-		</div>
-		<div class="mt-1 text-foreground">
-			<span class="text-muted-foreground">{alert.Line}:{alert.Span[0]}</span>
+			<span class="text-muted-foreground">{session.path}:{alert.Line}:{alert.Span[0]}</span>
 			<span class="mx-2 {level[alert.Severity].text}">{alert.Severity}</span>
 			{alert.Message}
 		</div>
