@@ -85,24 +85,24 @@
 					agent.
 				</p>
 				<div class="actions">
-					<Button size="lg" href="#how-it-works">Get started</Button>
-				</div>
-				<!-- The command for the visitor's OS; the note says which, and
+					<Button size="lg" class="px-5 shadow-none" href="#how-it-works">Get started</Button>
+					<!-- The command for the visitor's OS; the note says which, and
 				     links the rest. -->
-				<button
-					type="button"
-					class="install"
-					onclick={copyInstall}
-					aria-label="Copy the install command: {current.command}"
-				>
-					<span class="prompt"><Prompt /></span>
-					<!-- Until a pick, the OS's command, chosen by CSS before hydration. -->
-					<code
-						>{#if picked}{current.command}{:else}<InstallCommand />{/if}</code
+					<button
+						type="button"
+						class="install"
+						onclick={copyInstall}
+						aria-label="Copy the install command: {current.command}"
 					>
-					{#if copied}<Check aria-hidden="true" />{:else}<Copy aria-hidden="true" />{/if}
-					<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
-				</button>
+						<span class="prompt"><Prompt /></span>
+						<!-- Until a pick, the OS's command, chosen by CSS before hydration. -->
+						<code
+							>{#if picked}{current.command}{:else}<InstallCommand />{/if}</code
+						>
+						{#if copied}<Check aria-hidden="true" />{:else}<Copy aria-hidden="true" />{/if}
+						<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
+					</button>
+				</div>
 				<p class="hero-note">
 					<label for="install-with">Install with</label>
 					<select
@@ -234,8 +234,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
-		margin-top: 20px;
-		padding: 8px 12px;
+		min-height: 40px;
+		padding: 0 12px;
 		border: 1px solid hsl(var(--border));
 		border-radius: 8px;
 		background: hsl(var(--card));
@@ -271,9 +271,8 @@
 	}
 	.hero-note {
 		margin-top: 12px;
-		font:
-			11px/1.8 ui-monospace,
-			monospace;
+		font-size: 13px;
+		line-height: 1.8;
 		color: hsl(var(--muted-foreground));
 	}
 	.hero-note select {
@@ -338,7 +337,7 @@
 	@media (max-width: 1000px) {
 		/* Two columns this narrow leave a hole under the headline, and one
 		   column leaves the right half empty. So the headline takes the full
-		   width, and under it the paragraph and the buttons share a row. */
+		   width, with the figures beside it, and the rest goes under. */
 		.hero-copy {
 			grid-template-columns: minmax(0, 1fr) auto;
 			gap: 24px 40px;
@@ -357,23 +356,9 @@
 			grid-column: 1 / -1;
 			grid-row: 2;
 			align-self: start;
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 20px 40px;
-			align-items: end;
-			padding-top: 0;
 		}
-		.actions {
-			margin-top: 0;
-		}
-		.install {
-			grid-column: 1 / -1;
-			justify-self: start;
-			margin-top: 0;
-		}
-		.hero-note {
-			grid-column: 1 / -1;
-			margin-top: -8px;
+		.intro {
+			max-width: 60ch;
 		}
 	}
 	@media (max-width: 700px) {
@@ -413,22 +398,12 @@
 		}
 		.hero-description {
 			grid-row: 2;
-			display: block;
-		}
-		.actions {
-			margin-top: 24px;
-		}
-		.install {
-			margin-top: 16px;
-		}
-		.hero-note {
-			margin-top: 12px;
 		}
 		.intro {
 			font-size: 16px;
 		}
 	}
-	@media (max-width: 400px) {
+	@media (max-width: 480px) {
 		.actions {
 			flex-direction: column;
 			align-items: stretch;

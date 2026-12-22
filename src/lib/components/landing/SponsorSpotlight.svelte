@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Button } from '$lib/components/ui/button';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
 	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
@@ -97,12 +98,9 @@
 					? 'justify-start'
 					: 'justify-center'}"
 			>
-				<a
-					href="/sponsor"
-					class="group/all inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+				<Button size="lg" variant="outline" class="px-5 shadow-none" href="/sponsor"
+					>Sponsor Vale</Button
 				>
-					Sponsor Vale
-				</a>
 				<p class="text-sm text-muted-foreground">
 					Vale is also supported by
 					<a

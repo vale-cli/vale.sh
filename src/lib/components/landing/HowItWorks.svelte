@@ -36,7 +36,9 @@
 				</li>
 			</ol>
 			<div class="actions">
-				<Button size="lg" href="https://docs.vale.sh/topics/quickstart">Get started</Button>
+				<Button size="lg" class="px-5 shadow-none" href="https://docs.vale.sh/topics/quickstart"
+					>Get started</Button
+				>
 				<a class="text-link" href="https://github.com/vale-cli/vale">Check out the source code</a>
 			</div>
 		</div>
@@ -115,8 +117,14 @@
 		display: inline-flex;
 		gap: 10px;
 		align-items: center;
-		font-size: 13px;
+		font-size: 14px;
 		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: hsl(var(--border));
+		text-underline-offset: 4px;
+	}
+	.text-link:hover {
+		text-decoration-color: currentColor;
 	}
 	a:hover {
 		text-decoration: underline;

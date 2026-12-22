@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Button } from '$lib/components/ui/button';
 	import type { AdopterBand } from '$lib/types/adopter-band';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
@@ -95,16 +96,17 @@
 		{/each}
 	</ul>
 
-	<div class="mt-10 flex flex-wrap gap-3 {editorial ? 'justify-start' : 'justify-center'}">
-		<a
-			href="/adopters"
-			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
-		>
+	<div
+		class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 {editorial
+			? 'justify-start'
+			: 'justify-center'}"
+	>
+		<Button size="lg" variant="outline" class="px-5 shadow-none" href="/adopters">
 			Browse all {band.total} teams
-		</a>
+		</Button>
 		<a
 			href="/library"
-			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
+			class="text-sm font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
 		>
 			Learn more about how Vale is being used
 		</a>
