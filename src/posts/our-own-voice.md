@@ -248,13 +248,13 @@ script: |
 
 When we run it on the 2022 docs, it reports a single pair in all 39 pages. On the site, it reports 142 of them on 26 pages, even with the home page and the page for agents already rewritten (some of the 142 are sample text and labels, which we'll leave alone).
 
-The two lines from above are now the following:
+The first line is now the following:
 
 > Enforce your style on what an agent writes
 
-> A rule can be a script, written in Tengo (a Go-like scripting language).
+The second one is no longer on the home page, but the [press page](/press) makes the same point with an aside borrowed from the 2022 docs (which introduced Tengo as "a Go-like scripting language"):
 
-The second one borrows its aside from the 2022 docs, which introduced Tengo as "a Go-like scripting language."
+> A Vale rule can be a script, written in Tengo (a Go-like scripting language), with access to the page’s sections, links, sentences, and parts of speech.
 
 ## Using it with an agent
 
