@@ -10,7 +10,6 @@
 	import Integrations from '$lib/components/landing/Integrations.svelte';
 	import Agents from '$lib/components/landing/Agents.svelte';
 	import StyleGuides from '$lib/components/landing/StyleGuides.svelte';
-	import Quotes from '$lib/components/landing/Quotes.svelte';
 	import { MetaTags } from 'svelte-meta-tags';
 
 	let { data }: { data: PageData } = $props();
@@ -77,8 +76,8 @@
 
 	The order is the argument. The hero says what Vale is, shows a run in a
 	terminal, and ends on the ways in: a guide per kind of writing. The
-	video shows the rest. Then the proof, in three parts: the configs teams publish, the style
-	guides those configs come from, and what the teams wrote about it. The
+	video shows the rest. Then the proof, in two parts: the configs teams publish, with
+	what they wrote about it, and the style guides those configs come from. The
 	sponsor band follows the proof, since that visibility is what a
 	sponsorship buys. The product sections come after, and Getting started
 	closes the page because the hero's button lands there. The blog is in
@@ -91,7 +90,6 @@
 	<Scripts rule={data.snippets.scriptRule} code={data.snippets.scriptCode} />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />
-	<Quotes />
 	<SponsorSpotlight editorial />
 	<Integrations />
 	<Agents />

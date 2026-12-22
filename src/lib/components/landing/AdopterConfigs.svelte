@@ -5,6 +5,7 @@
 	import InlineCode from '$lib/components/features/InlineCode.svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
+	import { quotes } from '$lib/data/quotes';
 
 	// The band is chosen in $lib/server/adopter-band, at build time, so the
 	// page's script carries these entries and not the whole adopter list.
@@ -99,12 +100,47 @@
 		</ul>
 	</Tooltip.Provider>
 
-	<div class="mt-8 flex {editorial ? 'justify-start' : 'justify-center'}">
+	<!-- What the teams wrote, each quote linked to the post it was taken from. -->
+	<ul class="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+		{#each quotes as quote (quote.url)}
+			<li>
+				<figure>
+					<blockquote class="text-pretty text-base leading-7 text-foreground">
+						“{quote.text}”
+					</blockquote>
+					<figcaption class="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+						<BrandIcon
+							name={quote.org}
+							slug={quote.mark.slug}
+							avatar={quote.mark.avatar}
+							size="h-5 w-5"
+						/>
+						<a
+							href={quote.url}
+							target="_blank"
+							rel="noreferrer"
+							class="underline decoration-border underline-offset-4 hover:text-foreground"
+							>{quote.by}, {quote.org}</a
+						>
+					</figcaption>
+				</figure>
+			</li>
+		{/each}
+	</ul>
+
+	<div class="mt-10 flex flex-wrap gap-3 {editorial ? 'justify-start' : 'justify-center'}">
 		<a
 			href="/adopters"
 			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
 		>
 			Browse all {band.total}
+			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+		</a>
+		<a
+			href="/library"
+			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
+		>
+			More in the media library
 			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 	</div>
