@@ -85,7 +85,7 @@
 <main>
 	{#if data.engine}<AuditBanner />{/if}
 	<Overview stats={data.stats} adopters={data.band.total} />
-	<Scripts rule={data.snippets.scriptRule} code={data.snippets.scriptCode} />
+	<Scripts code={data.snippets.scriptCode} />
 	<AdopterConfigs band={data.band} editorial />
 	<StyleGuides explorer={data.explorer} />
 	<SponsorSpotlight editorial />

@@ -123,8 +123,8 @@
 		</div>
 
 		<!--
-			Vale at work, as a CLI's page shows its tool: a real run over three
-			files, with each alert's reason and the scopes Vale reads. It's the
+			Vale at work, as a CLI's page shows its tool: a real run over a
+			file, with each alert's reason. It's the
 			answer to "isn't Vale just regular expressions?"
 		-->
 		<div class="hero-terminal">

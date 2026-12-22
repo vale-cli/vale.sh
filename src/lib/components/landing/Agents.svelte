@@ -5,22 +5,7 @@
 	import Server from 'lucide-svelte/icons/server';
 	import Section from './Section.svelte';
 	import TermWindow from '$lib/components/term/TermWindow.svelte';
-	import { counting } from '$lib/data/quality-gate';
 	import BrandIcon from './BrandIcon.svelte';
-
-	// The counting test from /blog/quality-gate: which of thirty sentences run
-	// past 25 words. Both found all fourteen; the bars are what it took.
-	const model = counting.filter((c) => c.tokens > 0);
-	const vale = counting.find((c) => c.tokens === 0)!;
-	const modelSeconds = model.reduce((n, c) => n + c.seconds, 0) / model.length;
-	const timing = [
-		{
-			label: 'A model',
-			seconds: modelSeconds,
-			note: `${Math.round(model[0].tokens / 1000)}k tokens`
-		},
-		{ label: 'Vale', seconds: vale.seconds, note: 'no tokens' }
-	];
 
 	// The clients /agents has setup for, in its order. Codex wears OpenAI's
 	// mark, which Simple Icons files under ChatGPT.
@@ -93,36 +78,6 @@
 					<div class="text-muted-foreground/70">&nbsp;&nbsp;↳ no output (nothing left to fix)</div>
 				</div>
 			</TermWindow>
-
-			<!-- Drawn, since it's the claim with a measurement behind it. -->
-			<figure class="mt-8">
-				<figcaption class="text-sm text-muted-foreground">
-					Which of 30 sentences run past 25 words? Both found all 14.
-				</figcaption>
-				<div class="mt-3 grid gap-2">
-					{#each timing as t (t.label)}
-						<div class="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 text-sm">
-							<span class="font-medium">{t.label}</span>
-							<span class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-								<span
-									class="h-5 shrink-0 rounded-sm {t.label === 'Vale'
-										? 'bg-lime-400'
-										: 'bg-muted-foreground/40'}"
-									style="width: max(3px, {(t.seconds / modelSeconds) * 60}%)"
-								></span>
-								<span class="whitespace-nowrap font-mono text-xs text-muted-foreground"
-									>{t.seconds < 1 ? t.seconds.toFixed(2) : t.seconds.toFixed(1)} s · {t.note}</span
-								>
-							</span>
-						</div>
-					{/each}
-				</div>
-				<a
-					href="/blog/quality-gate"
-					class="mt-3 inline-block text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
-					>From “The model writes the rules. The rules check the docs.”</a
-				>
-			</figure>
 		</div>
 
 		<ul class="divide-y divide-border border-y border-border">

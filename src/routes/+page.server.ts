@@ -54,16 +54,9 @@ swap:
   utilize: use`,
 				lang: 'yaml'
 			},
-			// A shorter form of the first rule on /features/scripts, with its
-			// script in a file of its own. Run on the same files, it reports the
-			// same three alerts the section shows.
-			scriptRule: {
-				code: `extends: script
-message: "'%s' is passive. Who does it?"
-scope: sentence
-script: Passive.tengo`,
-				lang: 'yaml'
-			},
+			// The script of a shorter form of the first rule on /features/scripts.
+			// Run on the same files, it reports the same three alerts the section
+			// shows.
 			scriptCode: {
 				code: `vale := import("vale")
 

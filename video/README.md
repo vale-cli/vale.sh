@@ -23,7 +23,7 @@ npx remotion render src/index.ts ExtensionPromo out/vale-extension.mp4
 The film and loops are in `src/Promo.tsx`. The examples and figures are the landing
 page's own, so when one changes there, change it here and render again.
 Compressed copies are in `static/media` (`vale-promo.*` and `loops/*`), made
-from the renders with FFmpeg. The landing page no longer plays the film.
+from the renders with `ffmpeg`. The landing page no longer plays the film.
 
 Remotion is free for individuals and small teams and needs a company license
 above that; see <https://www.remotion.dev/docs/license>.
