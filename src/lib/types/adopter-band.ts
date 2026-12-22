@@ -5,17 +5,7 @@
  * pulling in server-only code.
  */
 export type AdopterBand = {
-	/** One figure each, from the team's own page. */
-	stories: {
-		name: string;
-		figure: string;
-		label: string;
-		detail: string;
-		url: string;
-		icon?: string;
-		avatar?: string;
-	}[];
-	/** The marks under the stories; `receipt` names where to check. */
+	/** `receipt` names where to check. */
 	marks: {
 		name: string;
 		url: string;

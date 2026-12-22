@@ -9,13 +9,11 @@
 	editorial
 	layout="stack"
 	id="integrations"
-	eyebrow="One tool, every app"
-	accent
-	title="More than just a command-line interface."
+	title="Where Vale runs"
 	lede="Vale runs in the editor and notes apps you already use, and in CI before a change is merged."
 >
 	<!--
-		A row per group and a chip per integration. Each was a card with a
+		A row per group and a link per integration. Each was a card with a
 		line of detail; the detail now rides in the tooltip, and the whole list
 		fits in one screen.
 	-->
@@ -28,7 +26,7 @@
 						<span class="mt-1 block text-sm leading-6 text-muted-foreground">{group.note}</span>
 					</dt>
 					<dd>
-						<ul class="flex flex-wrap gap-2">
+						<ul class="flex flex-wrap gap-x-6 gap-y-3">
 							{#each group.items as item}
 								<li>
 									<a
@@ -36,7 +34,7 @@
 										target={item.href.startsWith('/') ? undefined : '_blank'}
 										rel={item.href.startsWith('/') ? undefined : 'noreferrer'}
 										title="{item.name} — {item.detail}"
-										class="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium transition-colors duration-200 hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+										class="group inline-flex items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
 									>
 										<BrandIcon
 											name={item.name}

@@ -1,13 +1,12 @@
 import adopters from '$lib/data/adopters.json';
-import stories from '$lib/data/stories.json';
 import type { AdopterBand } from '$lib/types/adopter-band';
 
 /**
  * The landing page's adopter band, worked out at build time.
  *
- * The band shows four stories, twelve marks, and a count per sector. Doing
+ * The band shows twelve marks and a total. Doing
  * the selection here keeps the full adopter list out of the page's script:
- * the browser gets the sixteen entries it draws and nothing else.
+ * the browser gets the twelve entries it draws and nothing else.
  */
 
 type Adopter = {
@@ -48,9 +47,7 @@ function receipt(url: string): string {
 /*
 	The biggest names, gated by proof: each mark has to land on a real
 	config or a CI job, since a visitor who clicks and finds a thin page
-	stops believing the rest. A team with a story card above is skipped
-	here, so no name appears twice; the list runs longer than twelve so
-	the row stays full whichever teams the cards take.
+	stops believing the rest. The first twelve are shown.
 */
 const FEATURED = [
 	'Amazon Web Services',
@@ -75,38 +72,23 @@ const FEATURED = [
 export function adopterBand(): AdopterBand {
 	const byName = new Map(all.map((a) => [a.name, a]));
 
-	/*
-		Four teams, one figure each, read from the team's own page: the number
-		leads, the way a customer page leads with "350 million daily users"
-		rather than a logo. Resolved against the data so the mark comes from
-		the adopter entry, and validated in script/adopters.mjs.
-	*/
-	const featuredStories = stories.flatMap((st) => {
-		const adopter = byName.get(st.name);
+	const marks = FEATURED.slice(0, 12).flatMap((name) => {
+		const adopter = byName.get(name);
 		if (!adopter) return [];
-		return [{ ...st, icon: adopter.icon, avatar: adopter.avatar }];
+		return [
+			{
+				name: adopter.name,
+				url: adopter.url,
+				context: adopter.context,
+				avatar: adopter.avatar,
+				receipt: receipt(adopter.url),
+				// BrandIcon resolves a Simple Icons glyph, then the avatar, then a
+				// monogram. Most entries name their glyph; fall back to the key the
+				// name implies for the ones that don't.
+				slug: adopter.icon ?? name.toLowerCase().replace(/[^a-z0-9]/g, '')
+			}
+		];
 	});
 
-	const storied = new Set(stories.map((st) => st.name));
-	const marks = FEATURED.filter((name) => !storied.has(name))
-		.slice(0, 12)
-		.flatMap((name) => {
-			const adopter = byName.get(name);
-			if (!adopter) return [];
-			return [
-				{
-					name: adopter.name,
-					url: adopter.url,
-					context: adopter.context,
-					avatar: adopter.avatar,
-					receipt: receipt(adopter.url),
-					// BrandIcon resolves a Simple Icons glyph, then the avatar, then a
-					// monogram. Most entries name their glyph; fall back to the key the
-					// name implies for the ones that don't.
-					slug: adopter.icon ?? name.toLowerCase().replace(/[^a-z0-9]/g, '')
-				}
-			];
-		});
-
-	return { stories: featuredStories, marks, total: all.length };
+	return { marks, total: all.length };
 }

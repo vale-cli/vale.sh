@@ -4,11 +4,13 @@ import { getStats } from '$lib/server/stats';
 import { engineStaged } from '$lib/server/engine';
 import { adopterBand } from '$lib/server/adopter-band';
 import { guides, splits, totals } from '$lib/server/guides';
+import { MEASURES, ranges } from '$lib/tools/voice';
+import { example } from '$lib/tools/voice-example';
 import type { ExplorerBand } from '$lib/types/explorer-band';
 import type { PageServerLoad } from './$types';
 
 /**
- * The style guide explorer's section: its totals, and the disagreement the
+ * The style guide explorer's section: how many guides, and the disagreement the
  * most guides take a side on, as the wording each side asks for.
  */
 function explorerBand(): ExplorerBand {
@@ -20,9 +22,6 @@ function explorerBand(): ExplorerBand {
 	const t = totals();
 	return {
 		guides: t.guides,
-		rules: t.rules,
-		terms: t.distinct,
-		opposed: all.reduce((n, s) => n + s.pairs.length, 0),
 		// `prefer` writes the pair's second wording; `avoid` writes its first.
 		split: widest
 			? [
@@ -30,6 +29,19 @@ function explorerBand(): ExplorerBand {
 					{ write: widest.pairs[0].a, guides: names(widest.avoid) }
 				]
 			: []
+	};
+}
+
+/** What the voice builder measures in its sample, as the ranges it would write. */
+function voiceBand() {
+	const range = ranges(example.map((e) => e.reading));
+	const shown = MEASURES.filter((m) => m.id === 'sentence' || m.id === 'paragraph');
+	return {
+		pieces: example.length,
+		ranges: shown.map((m) => ({
+			label: m.label,
+			range: `${range[m.id].min.toFixed(1)} to ${range[m.id].max.toFixed(1)}`
+		}))
 	};
 }
 
@@ -76,7 +88,7 @@ swap:
 		rules: await demoRules(),
 		band: adopterBand(),
 		explorer: explorerBand(),
-		// The style audit runs on the browser engine.
-		engine: engineStaged
+		// The voice builder's page needs the browser engine.
+		voice: engineStaged ? voiceBand() : undefined
 	};
 };

@@ -4,108 +4,87 @@
 	import Section from './Section.svelte';
 
 	/*
-		The style guide explorer, promoted from a line under the hero's cards
-		to a section. It follows the configs: those are what teams run, and
-		this is what their guides say.
+		The two places a team's rules come from: a published guide, in the
+		style guide explorer, and its own writing, in the voice builder.
 
-		Every number and the disagreement shown are computed from the
-		explorer's own data at build time, so the section can't drift from
-		the pages it links to.
+		The disagreement and the ranges shown are computed at build time from
+		the data the two pages use, so the section can't drift from them.
 	*/
-	let { explorer }: { explorer: ExplorerBand } = $props();
+	let {
+		explorer,
+		voice
+	}: {
+		explorer: ExplorerBand;
+		/** What the voice builder measures in its sample; absent in a build without the engine. */
+		voice?: { pieces: number; ranges: { label: string; range: string }[] };
+	} = $props();
 
-	const fmt = (n: number) => n.toLocaleString('en-US');
-	const figures = $derived([
-		{ value: fmt(explorer.guides), label: 'guides' },
-		{ value: fmt(explorer.rules), label: 'rules' },
-		{ value: fmt(explorer.terms), label: 'distinct terms' }
-	]);
+	const card = 'flex flex-col rounded-xl border border-border bg-card p-6';
+	const link =
+		'group inline-flex items-center gap-1 font-medium text-lime-600 underline-offset-4 hover:underline dark:text-lime-400';
 </script>
 
 <Section
 	editorial
-	layout="stack"
 	id="style-guides"
-	eyebrow="Style guide explorer"
-	accent
-	title="{explorer.guides} open style guides, side by side."
-	lede="What Google, Microsoft, GitLab, Red Hat, GOV.UK, and others tell their writers to do, read out of the rules each one publishes."
+	title="Where your rules come from"
+	lede="Start with a style guide that someone else published, or with your own writing."
 >
-	<div class="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-		<!-- One real disagreement, drawn as the two edits it comes to. -->
-		<a
-			href="/guides/disagreements"
-			class="group flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-lime-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 sm:p-8"
-		>
-			<span class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-				Where they disagree
-			</span>
-			<span class="mt-6 grid grow gap-6 sm:grid-cols-2">
-				{#each explorer.split as side, i (side.write)}
-					<span class="flex flex-col {i ? 'sm:border-l sm:border-border sm:pl-6' : ''}">
-						<span class="text-sm text-muted-foreground">
-							{side.guides.length}
-							{side.guides.length === 1 ? 'guide says' : 'guides say'} write
-						</span>
-						<!-- Marked as a copy editor would: the other side's word struck,
-						     this side's set in its place. -->
-						<span class="mt-3 font-mono text-sm text-muted-foreground" aria-hidden="true">
-							<span class="line-through decoration-red-500/70 decoration-2"
-								>{explorer.split[1 - i].write}</span
-							>
-						</span>
-						<span
-							class="text-3xl font-medium tracking-tight text-foreground underline decoration-wavy decoration-1 underline-offset-8 {i
-								? 'decoration-amber-500'
-								: 'decoration-lime-500'}"
-						>
-							{side.write}
-						</span>
-						<span class="mt-5 text-sm leading-6 text-muted-foreground">
-							{side.guides.join(', ')}
-						</span>
-					</span>
-				{/each}
-			</span>
-			<span
-				class="mt-8 inline-flex items-center gap-1 text-sm font-medium text-lime-600 dark:text-lime-400"
-			>
-				{explorer.opposed} word pairs preferred in opposite directions
-				<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-			</span>
-		</a>
-
-		<div class="flex flex-col rounded-xl border border-border bg-card p-6 sm:p-8">
-			<dl class="grid grid-cols-3 gap-4">
-				{#each figures as f (f.label)}
-					<div class="flex flex-col-reverse">
-						<dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-							{f.label}
-						</dt>
-						<dd class="text-3xl font-semibold tabular-nums tracking-tight text-foreground">
-							{f.value}
-						</dd>
+	<div class="grid gap-4 {voice ? 'md:grid-cols-2' : ''}">
+		<div class={card}>
+			<h3 class="text-lg font-semibold">Style guide explorer</h3>
+			<p class="mt-1 text-sm leading-6 text-muted-foreground">
+				Look up a word and see what each of {explorer.guides} open guides says about it.
+			</p>
+			<!-- One real disagreement: each side's wording, and who writes it. -->
+			<dl class="my-5 grid grow content-start gap-3 border-y border-border py-4 text-sm">
+				{#each explorer.split as side (side.write)}
+					<div class="grid grid-cols-[5rem_minmax(0,1fr)] items-baseline gap-3">
+						<dt class="text-base font-medium">{side.write}</dt>
+						<dd class="text-muted-foreground">{side.guides.join(', ')}</dd>
 					</div>
 				{/each}
 			</dl>
-			<p class="mt-6 grow text-sm leading-6 text-muted-foreground">
-				Browse a guide by topic, or look up a word and see what each guide says about it.
-			</p>
-			<div class="mt-6 flex flex-wrap gap-3">
-				<a
-					href="/guides"
-					class="group inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+			<div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+				<a href="/guides" class={link}
+					>Open the explorer <ArrowRight
+						class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+						aria-hidden="true"
+					/></a
 				>
-					Open the explorer
-					<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-				</a>
 				<a
-					href="/guides/terms"
-					class="inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+					href="/guides/disagreements"
+					class="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
+					>See where they disagree</a
 				>
-					Look up a word
-				</a>
 			</div>
 		</div>
+
+		{#if voice}
+			<div class={card}>
+				<h3 class="text-lg font-semibold">Voice builder</h3>
+				<p class="mt-1 text-sm leading-6 text-muted-foreground">
+					Add three or more pieces you wrote, and Vale writes the rules that hold a new draft to
+					them.
+				</p>
+				<dl class="my-5 grid grow content-start gap-3 border-y border-border py-4 text-sm">
+					{#each voice.ranges as r (r.label)}
+						<div class="flex items-baseline justify-between gap-3">
+							<dt>{r.label}</dt>
+							<dd class="tabular-nums text-muted-foreground">{r.range}</dd>
+						</div>
+					{/each}
+				</dl>
+				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+					<a href="/tools/voice-builder" class={link}
+						>Build your voice <ArrowRight
+							class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+							aria-hidden="true"
+						/></a
+					>
+					<span class="text-muted-foreground">Measured in {voice.pieces} sample posts</span>
+				</div>
+			</div>
+		{/if}
 	</div>
 </Section>

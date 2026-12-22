@@ -1,39 +1,22 @@
 <script lang="ts">
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
-	import Sparkles from 'lucide-svelte/icons/sparkles';
-	import Zap from 'lucide-svelte/icons/zap';
-	import Server from 'lucide-svelte/icons/server';
 	import Section from './Section.svelte';
 	import TermWindow from '$lib/components/term/TermWindow.svelte';
-	import BrandIcon from './BrandIcon.svelte';
-
-	// The clients /agents has setup for, in its order. Codex wears OpenAI's
-	// mark, which Simple Icons files under ChatGPT.
-	const clients = [
-		{ name: 'Claude Code', slug: 'claude', id: 'claude' },
-		{ name: 'Cursor', slug: 'cursor', id: 'cursor' },
-		{ name: 'VS Code', slug: 'vscode', id: 'vscode' },
-		{ name: 'Codex', slug: 'chatgpt', id: 'codex' },
-		{ name: 'Gemini CLI', slug: 'googlegemini', id: 'gemini' }
-	];
 
 	// The landing page's summary of /agents, in the order the loop meets the
 	// pieces.
 	const pieces = [
 		{
-			icon: Zap,
 			title: 'Hooks',
 			href: '/agents#hook',
 			body: 'Lint each file the assistant writes and each commit it makes, and hand the alerts back in the same turn.'
 		},
 		{
-			icon: Server,
 			title: 'MCP server',
 			href: '/agents#mcp',
 			body: 'Vale includes an MCP server that exposes its engine as tools. The assistant lints a draft with your rules, and a rule it writes is compiled and tested before you see it.'
 		},
 		{
-			icon: Sparkles,
 			title: 'Skills',
 			href: '/agents#skills',
 			body: 'One-prompt onboarding, style choices, rules from your style guide, fixes, CI, and commit messages, each run through the CLI in your repository.'
@@ -45,8 +28,6 @@
 	editorial
 	tone="dark"
 	id="agents"
-	eyebrow="Vale for agents"
-	accent
 	title="Your assistant writes the docs. Something should check them."
 	lede="A model writes plausible prose with confidence either way. Vale tells it which sentences break your style, in the turn it wrote them."
 >
@@ -69,8 +50,8 @@
 					<div class="mt-2 text-muted-foreground">
 						Vale reports 1 alert(s) at error level or above in this file:
 					</div>
-					<div class="text-red-400">
-						&nbsp;&nbsp;line 4: House.Terms [error] — Use 'allowlist' instead of 'whitelist'.
+					<div class="whitespace-normal pl-4 text-red-400">
+						line 4: House.Terms [error] — Use 'allowlist' instead of 'whitelist'.
 					</div>
 					<div class="mt-2">
 						<span class="text-lime-400">assistant</span> › Edit docs/install.md
@@ -87,11 +68,6 @@
 						href={piece.href}
 						class="group flex items-start gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
 					>
-						<span
-							class="mt-0.5 inline-flex shrink-0 rounded-lg bg-lime-500/10 p-2 text-lime-600 dark:text-lime-400"
-						>
-							<piece.icon class="size-4" />
-						</span>
 						<span class="min-w-0 flex-1">
 							<span class="block text-sm font-semibold">{piece.title}</span>
 							<span class="mt-1 block text-sm leading-6 text-muted-foreground">{piece.body}</span>
@@ -113,30 +89,5 @@
 			Install the agent tools
 			<ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
 		</a>
-
-		<!-- Marks only, in the text color: a row of logos in five brand colors
-		     would outshout the band. The name is the link's label. -->
-		<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-			<p
-				id="works-with"
-				class="font-mono text-[11px] uppercase tracking-[0.13em] text-muted-foreground"
-			>
-				Works with
-			</p>
-			<ul class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-labelledby="works-with">
-				{#each clients as client (client.id)}
-					<li>
-						<a
-							href="/agents#mcp"
-							title={client.name}
-							aria-label={client.name}
-							class="block text-muted-foreground/70 transition-colors hover:text-foreground"
-						>
-							<BrandIcon name={client.name} slug={client.slug} mono size="h-5 w-5" />
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
 	</div>
 </Section>

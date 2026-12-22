@@ -4,7 +4,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import type { Stats } from '$lib/types/stats';
-	import { assistants } from '$lib/assistants';
 	import InstallCommand from '$lib/components/term/InstallCommand.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
 	import { installs, platform } from '$lib/platform.svelte';
@@ -71,9 +70,6 @@
 <section class="hero-shell">
 	<div class="landing-wrap hero-grid">
 		<div class="hero-copy">
-			<a class="eyebrow" href="https://github.com/vale-cli/vale"
-				>OPEN SOURCE · MIT <span aria-hidden="true">↗</span></a
-			>
 			<h1>Your style.<br /><span>Our editor.</span></h1>
 			<dl class="figures">
 				{#each figures as f (f.label)}
@@ -92,7 +88,6 @@
 					<Button size="lg" href="#how-it-works"
 						>Get started <ArrowRight data-icon="inline-end" /></Button
 					>
-					<Button size="lg" variant="outline" href="https://docs.vale.sh">Read the docs</Button>
 				</div>
 				<!-- The command for the visitor's OS; the note says which, and
 				     links the rest. -->
@@ -119,7 +114,7 @@
 					>
 						{#each managers as m (m.id)}<option value={m.id}>{m.name}</option>{/each}
 					</select>
-					· Runs offline ·
+					· Open source ·
 					<a href="https://docs.vale.sh/topics/installation">All options</a>
 				</p>
 			</div>
@@ -143,26 +138,13 @@
 			<ul>
 				{#each fields as f (f.id)}
 					<li>
-						<a href="/for/{f.id}"><f.icon class="h-4 w-4" aria-hidden="true" />{f.label}</a>
+						<a href="/for/{f.id}">{f.label}</a>
 					</li>
 				{/each}
 			</ul>
 		</nav>
 	</div>
 </section>
-
-<div class="agent-strip landing-wrap">
-	<div>
-		<span>Setting up with an agent?</span>{#each assistants as assistant}<a
-				href={assistant.href}
-				target="_blank"
-				rel="noreferrer">{assistant.label} ↗</a
-			>{/each}<a href="/agents">Agent tools →</a>
-	</div>
-	<p>
-		Thanks to <a href="https://claude.com/contact-sales/claude-for-oss">Claude for Open Source</a>.
-	</p>
-</div>
 
 <style>
 	.landing-wrap {
@@ -173,30 +155,6 @@
 	.hero-shell {
 		position: relative;
 		border-bottom: 1px solid hsl(var(--border));
-	}
-	/*
-		A still backdrop: a fine dot grid that fades out toward the edges, and a
-		faint wash of the accent in the corner the headline sits under. Both
-		are pseudo-elements, so there is nothing in the DOM and nothing moves.
-	*/
-	.hero-shell::before,
-	.hero-shell::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-	}
-	.hero-shell::before {
-		background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1.2px);
-		background-size: 24px 24px;
-		mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 20%, transparent 75%);
-	}
-	.hero-shell::after {
-		background: radial-gradient(
-			ellipse 50% 60% at 12% 18%,
-			hsl(var(--primary) / 0.08),
-			transparent 70%
-		);
 	}
 	.hero-grid {
 		position: relative;
@@ -211,15 +169,6 @@
 	.hero-terminal {
 		margin-top: 56px;
 	}
-	.eyebrow {
-		grid-column: 1 / -1;
-		justify-self: start;
-		font:
-			500 11px/1.6 ui-monospace,
-			monospace;
-		letter-spacing: 0.08em;
-		color: hsl(var(--muted-foreground));
-	}
 	h1 {
 		font-size: clamp(3.5rem, 7.5vw, 6rem);
 		font-weight: 500;
@@ -232,8 +181,7 @@
 	/*
 		Under the headline on a wide screen, where the taller right column
 		would otherwise leave a gap; beside it on a narrower one, where the
-		headline alone would leave the right empty. Labels are set like the
-		eyebrow; the numbers are the only thing with weight.
+		headline alone would leave the right empty. The numbers are the only thing with weight.
 	*/
 	.figures {
 		grid-column: 1;
@@ -249,11 +197,7 @@
 		gap: 2px;
 	}
 	.figures dt {
-		font:
-			500 11px/1.6 ui-monospace,
-			monospace;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 14px;
 		color: hsl(var(--muted-foreground));
 	}
 	.figures dd {
@@ -374,11 +318,7 @@
 		border-top: 1px solid hsl(var(--border));
 	}
 	.hero-footer-title {
-		font:
-			500 11px/1.6 ui-monospace,
-			monospace;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 14px;
 		color: hsl(var(--muted-foreground));
 	}
 	.hero-footer ul {
@@ -397,35 +337,8 @@
 		white-space: nowrap;
 		color: hsl(var(--foreground));
 	}
-	.hero-footer a :global(svg) {
-		color: hsl(var(--primary));
-	}
 	.hero-footer a:hover {
 		color: hsl(var(--primary));
-	}
-	.agent-strip {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		padding-block: 20px;
-		font-size: 12px;
-		color: hsl(var(--muted-foreground));
-	}
-	.agent-strip > div {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px 22px;
-	}
-	.agent-strip a {
-		color: hsl(var(--foreground));
-		text-decoration: underline;
-		text-underline-offset: 4px;
-		text-decoration-color: hsl(var(--border));
-	}
-	.agent-strip > p {
-		font-size: 10px;
 	}
 	@media (max-width: 1000px) {
 		/* Two columns this narrow leave a hole under the headline, and one

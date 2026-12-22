@@ -13,57 +13,18 @@
 </script>
 
 {#snippet configsLede()}
-	Every team here publishes something you can open — the <InlineCode>.vale.ini</InlineCode> they run,
-	or the page they wrote about running it. Hover a mark for where.
+	Every team here publishes its <InlineCode>.vale.ini</InlineCode>, or a page about running it.
 {/snippet}
 
-<Section
-	{editorial}
-	eyebrow={editorial ? 'Used in production' : undefined}
-	accent={editorial}
-	id="configs"
-	title="Read their configs"
-	lede={configsLede}
->
+<Section {editorial} id="configs" title="Read their configs" lede={configsLede}>
 	<!--
-		Four stories with a figure each, then twelve marks in one color on a
-		ruled grid, so the wall reads as one object. The mark's tooltip is the
-		receipt:
+		Twelve marks in one color on a ruled grid. The tooltip is the receipt:
 		the repository and path, or the host, plus the team's own line. Nothing
-		scrolls; these are links and a moving row makes them a moving target.
+		scrolls, since these are links.
 	-->
-	<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-		{#each band.stories as story (story.name)}
-			<li>
-				<a
-					href={story.url}
-					target="_blank"
-					rel="noreferrer"
-					class="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime-500/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
-				>
-					<span class="flex items-center gap-2.5">
-						<BrandIcon name={story.name} slug={story.icon} avatar={story.avatar} size="h-6 w-6" />
-						<span class="text-sm font-medium text-foreground">{story.name}</span>
-					</span>
-					<span class="mt-5 text-4xl font-semibold tracking-tight text-foreground"
-						>{story.figure}</span
-					>
-					<span class="mt-1 text-sm font-medium text-foreground">{story.label}</span>
-					<span class="mt-2 grow text-sm leading-6 text-muted-foreground">{story.detail}</span>
-					<span
-						class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-lime-600 dark:text-lime-400"
-					>
-						Read the source
-						<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-					</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-
 	<Tooltip.Provider delayDuration={150}>
 		<ul
-			class="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-6"
+			class="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-6"
 		>
 			{#each band.marks as mark (mark.name)}
 				<li class="bg-background">

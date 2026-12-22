@@ -105,7 +105,11 @@
 				/>
 			</a>
 
-			<div class="mt-8 flex {editorial ? 'justify-start' : 'justify-center'}">
+			<div
+				class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 {editorial
+					? 'justify-start'
+					: 'justify-center'}"
+			>
 				<a
 					href="/sponsor"
 					class="group/all inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 transition-colors hover:text-lime-600 dark:hover:text-lime-400"
@@ -113,6 +117,14 @@
 					See everyone who funds Vale
 					<ArrowRight class="h-3.5 w-3.5 transition-transform group-hover/all:translate-x-0.5" />
 				</a>
+				<p class="text-sm text-muted-foreground">
+					Thanks to
+					<a
+						href="https://claude.com/contact-sales/claude-for-oss"
+						class="underline decoration-border underline-offset-4 hover:text-foreground"
+						>Claude for Open Source</a
+					>, too.
+				</p>
 			</div>
 		{/if}
 	</Section>

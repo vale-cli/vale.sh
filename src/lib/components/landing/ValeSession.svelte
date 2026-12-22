@@ -105,10 +105,10 @@
 		href="/features/scripts"
 		class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
 		>script</a
-	>. Vale also reads
-	{#each others as [name, href], i (href)}<a
-			{href}
-			class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
-			>{name}</a
-		>{i < others.length - 2 ? ', ' : i === others.length - 2 ? ', and ' : '.'}{/each}
+	>. Vale reads Markdown and
+	<a
+		href="https://docs.vale.sh/formats/markdown"
+		class="text-foreground/85 underline decoration-border underline-offset-4 hover:decoration-foreground"
+		>{others.length} other formats</a
+	>, including source code.
 </p>

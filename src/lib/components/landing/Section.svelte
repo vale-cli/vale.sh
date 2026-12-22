@@ -50,13 +50,10 @@
 		tone === 'dark' && 'dark bg-background text-foreground'
 	)}
 >
-	{#if tone === 'dark'}
-		<div aria-hidden="true" class="glow"></div>
-	{/if}
 	<div
 		class={cn(
-			'ticks relative mx-auto max-w-6xl border-border/60 px-6 py-12 sm:py-16 lg:px-8 lg:py-20',
-			!editorial && 'lg:border-x'
+			'relative mx-auto max-w-6xl border-border/60 px-6 py-12 sm:py-16 lg:px-8 lg:py-20',
+			!editorial && 'ticks lg:border-x'
 		)}
 	>
 		<div
@@ -147,17 +144,6 @@
 		.ticks::after {
 			right: -6px;
 		}
-	}
-	.glow {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		pointer-events: none;
-		background: radial-gradient(
-			ellipse 70% 55% at 70% 0%,
-			hsl(var(--primary) / 0.12),
-			transparent 70%
-		);
 	}
 	.editorial-heading {
 		display: grid;
