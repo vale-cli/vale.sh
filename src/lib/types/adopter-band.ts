@@ -11,6 +11,8 @@ export type AdopterBand = {
 		url: string;
 		context: string;
 		avatar?: string;
+		/** A wordmark, for the teams that have one checked in. */
+		logo?: string;
 		receipt: string;
 		slug: string;
 	}[];

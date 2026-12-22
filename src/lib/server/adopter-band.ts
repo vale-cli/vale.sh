@@ -24,7 +24,7 @@ const all = adopters as Adopter[];
 
 /*
 	A logo wall asserts that a company uses the tool; this band shows where to
-	go and check. Each mark's tooltip names the evidence:
+	go and check. Each mark's card names the evidence:
 
 	  - a .vale.ini in a public repo  -> the path and the repository
 	  - a page the team wrote about   -> the host
@@ -60,12 +60,11 @@ const FEATURED = [
 	'GitLab',
 	'Datadog',
 	'MongoDB',
-	'MetaMask',
+	'Grafana Labs',
 	'GOV.UK',
 	'Discord',
 	'SAP',
 	'Spotify',
-	'Grafana Labs',
 	'Texas Instruments'
 ];
 
@@ -81,6 +80,7 @@ export function adopterBand(): AdopterBand {
 				url: adopter.url,
 				context: adopter.context,
 				avatar: adopter.avatar,
+				logo: adopter.logo,
 				receipt: receipt(adopter.url),
 				// BrandIcon resolves a Simple Icons glyph, then the avatar, then a
 				// monogram. Most entries name their glyph; fall back to the key the

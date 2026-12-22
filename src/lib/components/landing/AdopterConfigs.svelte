@@ -2,7 +2,7 @@
 	import type { AdopterBand } from '$lib/types/adopter-band';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
-	import * as Tooltip from '$lib/components/ui/tooltip';
+	import * as Popover from '$lib/components/ui/popover';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { quotes } from '$lib/data/quotes';
 
@@ -18,48 +18,54 @@
 	lede="Vale is trusted by thousands of writers, editors, and developers across the globe. Click on a logo below to learn more."
 >
 	<!--
-		Twelve marks in one color on a ruled grid. The tooltip is the receipt:
-		the repository and path, or the host, plus the team's own line. Nothing
-		scrolls, since these are links.
+		Twelve marks in their own colors, each on a light plate. The plates stay
+		light in dark mode, since the wordmarks are dark and would vanish, but
+		dimmed, so they don't glare. A click says how the team uses Vale and
+		links to the evidence.
 	-->
-	<Tooltip.Provider delayDuration={150}>
-		<ul
-			class="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-6"
-		>
-			{#each band.marks as mark (mark.name)}
-				<li class="bg-background">
-					<Tooltip.Root>
-						<Tooltip.Trigger>
-							{#snippet child({ props })}
-								<a
-									{...props}
-									href={mark.url}
-									target="_blank"
-									rel="noreferrer"
-									class="mark group flex h-full flex-col items-center gap-3 px-2 py-6 text-center text-foreground/75 transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-500"
-								>
-									<BrandIcon
-										name={mark.name}
-										slug={mark.slug}
-										avatar={mark.avatar}
-										mono
-										size="h-9 w-9"
-									/>
-									<span class="text-xs font-medium tracking-tight text-muted-foreground"
-										>{mark.name}</span
-									>
-								</a>
-							{/snippet}
-						</Tooltip.Trigger>
-						<Tooltip.Content side="top" class="max-w-xs text-pretty">
-							<span class="block font-mono text-[11px] opacity-80">{mark.receipt}</span>
-							<span class="mt-1 block">{mark.context}</span>
-						</Tooltip.Content>
-					</Tooltip.Root>
-				</li>
-			{/each}
-		</ul>
-	</Tooltip.Provider>
+	<ul class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+		{#each band.marks as mark (mark.name)}
+			<li>
+				<Popover.Root>
+					<Popover.Trigger
+						class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 motion-reduce:transition-none dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
+						aria-label="How {mark.name} uses Vale"
+					>
+						{#if mark.logo}
+							<img
+								src={mark.logo}
+								alt=""
+								class="h-6 w-full max-w-28 object-contain"
+								loading="lazy"
+							/>
+						{:else}
+							<BrandIcon
+								name={mark.name}
+								slug={mark.slug}
+								avatar={mark.avatar}
+								size="h-5 w-5 sm:h-6 sm:w-6"
+								class="mix-blend-multiply"
+							/>
+							<span class="whitespace-nowrap text-xs font-semibold tracking-tight sm:text-sm"
+								>{mark.name}</span
+							>
+						{/if}
+					</Popover.Trigger>
+					<Popover.Content class="w-72">
+						<p class="text-sm font-semibold text-foreground">{mark.name}</p>
+						<p class="mt-1 text-pretty text-sm text-muted-foreground">{mark.context}</p>
+						<a
+							href={mark.url}
+							target="_blank"
+							rel="noreferrer"
+							class="mt-3 block break-words border-t border-border pt-3 font-mono text-xs text-lime-700 hover:underline dark:text-lime-400"
+							>{mark.receipt}</a
+						>
+					</Popover.Content>
+				</Popover.Root>
+			</li>
+		{/each}
+	</ul>
 
 	<!-- What the teams wrote, each quote linked to the post it was taken from. -->
 	<ul class="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -106,20 +112,3 @@
 		</a>
 	</div>
 </Section>
-
-<style>
-	/* An avatar is a picture, not a glyph: gray it to match the wall, and
-	   give it its color back on hover. */
-	.mark :global(img) {
-		filter: grayscale(1);
-		opacity: 0.8;
-		transition:
-			filter 0.2s,
-			opacity 0.2s;
-	}
-	.mark:hover :global(img),
-	.mark:focus-visible :global(img) {
-		filter: none;
-		opacity: 1;
-	}
-</style>

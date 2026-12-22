@@ -49,7 +49,7 @@ const MARKS = [
 	'GitLab',
 	'Datadog',
 	'MongoDB',
-	'MetaMask',
+	'Grafana Labs',
 	'GOV.UK'
 ];
 

@@ -1795,7 +1795,7 @@
 	{
 		"name": "MetaMask",
 		"category": "Web3 & blockchain",
-		"context": "Runs Vale on every changed page in CI and fails on errors.",
+		"context": "Runs Vale on every changed page in CI, with a style shared across the Consensys docs.",
 		"url": "https://github.com/MetaMask/metamask-docs/blob/HEAD/.github/workflows/ci.yml",
 		"github": "MetaMask",
 		"avatar": "/users/avatars/MetaMask.png"
@@ -2071,6 +2071,7 @@
 		"context": "All NeMo Agent Toolkit documentation is checked with Vale before it merges.",
 		"url": "https://docs.nvidia.com/nemo/agent-toolkit/1.2/resources/contributing.html#checks",
 		"icon": "nvidia",
+		"logo": "/users/NVIDIA.svg",
 		"repo": "github.com/NVIDIA/NeMo-Agent-Toolkit",
 		"projects": [
 			{
