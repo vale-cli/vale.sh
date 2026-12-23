@@ -45,7 +45,7 @@
 	};
 </script>
 
-<div class="overflow-hidden rounded-lg border border-border bg-card">
+<div class="overflow-hidden border border-foreground bg-card dark:border-border">
 	<div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:divide-x lg:divide-border/60">
 		<section class="min-w-0 py-4" aria-label="The file, {session.path}">
 			<div class="mb-3 px-4 font-mono text-xs text-muted-foreground">{session.path}</div>

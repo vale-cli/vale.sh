@@ -29,16 +29,42 @@
 	title="Enforce your style on what an agent writes"
 	lede="Vale checks each file your agent writes against your own style guide (entirely offline), and returns any alerts for it to fix."
 >
-	<div class="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+	<!-- One block of the brand color, beside the hook at work. -->
+	<div class="grid dark:border dark:border-border lg:grid-cols-2">
+		<div class="flex flex-col bg-primary p-6 text-primary-foreground sm:p-8">
+			<ul class="space-y-5">
+				{#each pieces as piece (piece.title)}
+					<li>
+						<a
+							href={piece.href}
+							class="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
+						>
+							<span
+								class="text-lg font-semibold underline decoration-primary-foreground/40 underline-offset-4 transition-colors group-hover:decoration-primary-foreground"
+								>{piece.title}</span
+							>
+							<span class="mt-1 block text-[15px] leading-6">{piece.body}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<a
+				href="/agents"
+				class="mt-8 self-start text-[15px] font-semibold underline decoration-primary-foreground/40 underline-offset-4 transition-colors hover:decoration-primary-foreground"
+			>
+				Learn more about our agent tools
+			</a>
+		</div>
+
 		<!--
 			The hook's own wording, from the run pictured on /agents. A clean file
 			gets no output at all, which is why the last line is a note and not a
 			check mark.
 		-->
-		<div class="min-w-0">
-			<div class="rounded-lg border border-border bg-card">
+		<div class="dark flex min-w-0 items-center bg-[hsl(90_20%_7%)] text-foreground">
+			<div class="min-w-0">
 				<div
-					class="p-4 font-mono text-[13px] leading-[1.75]"
+					class="p-6 font-mono text-[13px] leading-[1.75] sm:p-8"
 					role="img"
 					aria-label="The edit hook at work. The agent edits docs/install.md, Vale reports a House.Terms error on line 4, use allowlist instead of whitelist, the agent edits the file again, and the hook has nothing left to report."
 				>
@@ -58,33 +84,5 @@
 				</div>
 			</div>
 		</div>
-
-		<ul class="divide-y divide-border border-y border-border">
-			{#each pieces as piece (piece.title)}
-				<li>
-					<a
-						href={piece.href}
-						class="group flex items-start gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
-					>
-						<span class="min-w-0 flex-1">
-							<span
-								class="text-sm font-semibold underline decoration-border underline-offset-4 transition-colors group-hover:decoration-foreground"
-								>{piece.title}</span
-							>
-							<span class="mt-1 block text-sm leading-6 text-muted-foreground">{piece.body}</span>
-						</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</div>
-
-	<div class="mt-8">
-		<a
-			href="/agents"
-			class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 transition-colors hover:text-lime-600 dark:hover:text-lime-400"
-		>
-			Learn more about our agent tools
-		</a>
 	</div>
 </Section>
