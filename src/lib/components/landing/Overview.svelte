@@ -166,7 +166,7 @@
 		max-width: none;
 		height: auto;
 		transform: translateX(-50%);
-		opacity: 0.1;
+		opacity: 0.045;
 		pointer-events: none;
 	}
 	.hero-grid {
