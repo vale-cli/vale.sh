@@ -37,7 +37,7 @@
 <!--
 	The landing page's rhythm: full-bleed band, hairline rule underneath, one
 	container width. Sections differ in their body and their heading's
-	layout; one is dark.
+	layout.
 
 	`scroll-mt` clears the sticky header: without it a jump to #id puts the
 	heading underneath the bar, which reads as having landed in the wrong
@@ -166,15 +166,16 @@
 		min-width: 0;
 		max-width: 640px;
 		text-wrap: balance;
-		font-size: clamp(2rem, 3.4vw, 2.8rem);
-		line-height: 1.12;
-		letter-spacing: -0.045em;
+		font-size: clamp(1.625rem, 2.6vw, 2rem);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.025em;
 	}
 	.editorial-heading > :global(p:last-child:not(:first-child)) {
 		margin: 0;
-		font-size: 15px;
-		line-height: 1.8;
-		max-width: 440px;
+		font-size: 16px;
+		line-height: 1.75;
+		max-width: 600px;
 	}
 	.editorial-heading[data-layout='center'] {
 		justify-items: center;

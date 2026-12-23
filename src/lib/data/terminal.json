@@ -56,7 +56,7 @@
 	},
 	"rules": {
 		"Demo.Acronyms": "extends: conditional\nmessage: \"Spell out '%s' the first time you use it.\"\nlevel: warning\nignorecase: false\nfirst: '\\b([A-Z]{2,5})\\b'\nsecond: '(?:\\b[A-Z][a-z]+ )+\\(([A-Z]{2,5})\\)'\nexceptions:\n  - CLI\n",
-		"Demo.Anchors": "extends: script\nmessage: \"Nothing on this page has the id '%s'.\"\nlevel: error\nscope: raw\nscript: |\n  ids := {}\n  for a in anchors {\n    ids[\"#\" + a.id] = a\n  }\n\n  matches := []\n  for l in links {\n    if l.target[:1] == \"#\" && !ids[l.target] {\n      matches = append(matches, {\n        begin: l.begin, end: l.end, args: [l.target[1:]]\n      })\n    }\n  }\n",
+		"Demo.Anchors": "extends: script\nmessage: \"Nothing on this page has the id '%s'.\"\nlevel: error\nscope: raw\nscript: |\n  // Vale fills in `anchors` and `links` from the page.\n  ids := {}\n  for a in anchors {\n    ids[\"#\" + a.id] = a\n  }\n\n  matches := []\n  for l in links {\n    if l.target[:1] == \"#\" && !ids[l.target] {\n      matches = append(matches, {\n        begin: l.begin, end: l.end, args: [l.target[1:]]\n      })\n    }\n  }\n",
 		"Demo.Email": "extends: consistency\nmessage: \"Inconsistent spelling of '%s'.\"\nlevel: warning\neither:\n  email: e-mail\n",
 		"Demo.Headings": "extends: capitalization\nmessage: \"'%s' should be in sentence case.\"\nlevel: warning\nscope: heading\nmatch: $sentence\nexceptions:\n  - CLI\n",
 		"Demo.Login": "extends: sequence\nmessage: \"Use 'log in' as a verb. 'Login' is the noun.\"\nlevel: error\ntokens:\n  - tag: MD|TO\n  - pattern: login\n",

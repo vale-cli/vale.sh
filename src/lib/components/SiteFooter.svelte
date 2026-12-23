@@ -2,24 +2,18 @@
 	import { page } from '$app/state';
 	import { siteConfig } from '$lib/config/site.js';
 	import { Icons } from '$lib/components/icons';
-	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
-	import PackageSearch from 'lucide-svelte/icons/package-search';
-	import WandSparkles from 'lucide-svelte/icons/wand-sparkles';
-	import Sparkles from 'lucide-svelte/icons/sparkles';
-	import PenLine from 'lucide-svelte/icons/pen-line';
 
 	/*
-		Two bands. The first is the brand beside a toolbar of the site's own
-		apps: those are things you open, so they get buttons rather than a
-		column of links. The second is three columns grouped by what someone is
+		Two bands. The first is the brand beside the site's own
+		apps. The second is three columns grouped by what someone is
 		trying to do, so docs.vale.sh and /library sit together under Resources
 		even though one is a different host.
 	*/
-	const tools: { label: string; href: string; icon: typeof PackageSearch; external?: boolean }[] = [
-		{ label: 'Style Explorer', href: '/explorer', icon: PackageSearch },
-		{ label: 'Config Generator', href: '/generator', icon: WandSparkles },
-		{ label: 'Agent Tools', href: '/agents', icon: Sparkles },
-		{ label: 'Writing Tools', href: '/tools', icon: PenLine }
+	const tools: { label: string; href: string; external?: boolean }[] = [
+		{ label: 'Style Explorer', href: '/explorer' },
+		{ label: 'Config Generator', href: '/generator' },
+		{ label: 'Agent Tools', href: '/agents' },
+		{ label: 'Writing Tools', href: '/tools' }
 	];
 
 	const columns = [
@@ -89,13 +83,12 @@
 	// the footer says so (see /blog/our-own-voice).
 	const drafted = $derived(!page.url.pathname.startsWith('/blog'));
 
-	const eyebrow =
-		'font-mono text-xs font-semibold uppercase tracking-[0.14em] text-lime-600 dark:text-lime-400';
+	const eyebrow = 'text-sm font-semibold text-foreground';
 </script>
 
 <footer class="border-t border-border/40">
-	<div class="mx-auto max-w-6xl border-border/40 px-6 lg:border-x lg:px-8">
-		<!-- Brand and toolbar -->
+	<div class="mx-auto max-w-6xl px-6 lg:px-8">
+		<!-- Brand and tools -->
 		<div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between">
 			<div class="max-w-sm">
 				<a href="/" class="inline-flex items-center gap-2" aria-label="Vale">
@@ -107,37 +100,28 @@
 					{siteConfig.description.trim()}
 				</p>
 
-				<!-- Same pill language as the hero eyebrow. -->
 				<a
 					href="https://github.com/vale-cli/vale/blob/master/LICENSE"
 					target="_blank"
 					rel="noreferrer"
-					class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 py-1 pl-2.5 pr-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted"
+					class="mt-3 inline-block text-sm text-muted-foreground transition-colors hover:text-foreground"
 				>
-					<span class="h-1.5 w-1.5 rounded-full bg-lime-500"></span>
 					MIT licensed
 				</a>
 			</div>
 
 			<nav aria-label="Tools" class="lg:max-w-lg">
 				<h2 class={eyebrow}>Tools</h2>
-				<ul class="mt-4 flex flex-wrap gap-2">
+				<ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
 					{#each tools as tool (tool.label)}
-						{@const Glyph = tool.icon}
 						<li>
 							<a
 								href={tool.href}
 								target={tool.external ? '_blank' : undefined}
 								rel={tool.external ? 'noreferrer' : undefined}
-								class="group inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-lime-500/40 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+								class="text-sm text-muted-foreground transition-colors hover:text-foreground"
 							>
-								<Glyph class="h-4 w-4 text-lime-600 dark:text-lime-400" />
 								{tool.label}
-								{#if tool.external}
-									<ArrowUpRight
-										class="h-3.5 w-3.5 text-muted-foreground/60 transition-colors group-hover:text-foreground"
-									/>
-								{/if}
 							</a>
 						</li>
 					{/each}

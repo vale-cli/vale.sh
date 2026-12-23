@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
 	import { integrationGroups } from '$lib/data/integrations';
@@ -9,8 +8,8 @@
 	editorial
 	layout="stack"
 	id="integrations"
-	title="One tool, every app"
-	lede="Vale is more than just a command-line interface. It integrates with many popular apps, browsers, and platforms (including VS Code, Google Chrome, and GitHub Actions)."
+	title="Integrations"
+	lede="Vale integrates with many popular apps, browsers, and platforms (including VS Code, Google Chrome, and GitHub Actions)."
 >
 	<!--
 		A row per group and a link per integration. Each was a card with a
@@ -60,7 +59,6 @@
 			class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-lime-500/40 underline-offset-4 transition-colors hover:text-lime-600 dark:hover:text-lime-400"
 		>
 			Learn more about our integrations
-			<ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
 		</a>
 	</div>
 </Section>

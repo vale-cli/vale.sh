@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { Button } from '$lib/components/ui/button';
 	import type { AdopterBand } from '$lib/types/adopter-band';
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
 	import * as Popover from '$lib/components/ui/popover';
-	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import { quotes } from '$lib/data/quotes';
 
 	// The band is chosen in $lib/server/adopter-band, at build time, so the
@@ -13,9 +13,10 @@
 
 <Section
 	{editorial}
+	layout="stack"
 	id="configs"
 	title="Used around the world"
-	lede="Vale is trusted by thousands of writers, editors, and developers across the globe. Click on a logo below to learn more."
+	lede="Click on a logo to see how each team uses Vale."
 >
 	<!--
 		Twelve marks in their own colors, each on a light plate. The plates stay
@@ -28,7 +29,7 @@
 			<li>
 				<Popover.Root>
 					<Popover.Trigger
-						class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 motion-reduce:transition-none dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
+						class="flex h-14 w-full items-center justify-center gap-1.5 rounded-lg bg-white px-2 text-zinc-900 ring-1 ring-black/[0.06] transition-shadow hover:ring-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-zinc-300 dark:ring-white/10 sm:gap-2 sm:px-4"
 						aria-label="How {mark.name} uses Vale"
 					>
 						{#if mark.logo}
@@ -95,20 +96,19 @@
 		{/each}
 	</ul>
 
-	<div class="mt-10 flex flex-wrap gap-3 {editorial ? 'justify-start' : 'justify-center'}">
-		<a
-			href="/adopters"
-			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
-		>
+	<div
+		class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 {editorial
+			? 'justify-start'
+			: 'justify-center'}"
+	>
+		<Button size="lg" variant="outline" class="px-5 shadow-none" href="/adopters">
 			Browse all {band.total} teams
-			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-		</a>
+		</Button>
 		<a
 			href="/library"
-			class="group inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
+			class="text-sm font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
 		>
 			Learn more about how Vale is being used
-			<ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 		</a>
 	</div>
 </Section>

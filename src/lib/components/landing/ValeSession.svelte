@@ -11,9 +11,9 @@
 		Choosing an underlined word shows its rule and its alert. It opens on a
 		rule that's a script.
 	*/
+	import { tick } from 'svelte';
 	import data from '$lib/data/terminal.json';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
-	import TermWindow from '$lib/components/term/TermWindow.svelte';
 	import { others, segments, type Demo } from '$lib/terminal-session';
 
 	/** Each rule's source, highlighted, by the name of its check. */
@@ -22,10 +22,20 @@
 	const demo = data as unknown as Demo;
 	const session = demo.formats.find((f) => f.id === 'md')!;
 	const rows = segments({ ...session, skips: [] });
-	const title = { mac: 'zsh — docs', windows: 'PowerShell', linux: 'bash — docs' };
 
 	let chosen = $state(session.alerts.findIndex((a) => a.Check === 'Demo.Anchors'));
 	const alert = $derived(session.alerts[chosen]);
+
+	// On a narrow screen the rule sits under the file, often out of sight, so
+	// a tap brings it into view. Side by side, the page stays where it is.
+	let panel: HTMLElement;
+	async function choose(index: number) {
+		chosen = index;
+		if (matchMedia('(min-width: 1024px)').matches) return;
+		await tick();
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+	}
 
 	// Vale's colors for each level, in both themes.
 	const level: Record<string, { text: string; line: string; bg: string }> = {
@@ -47,9 +57,10 @@
 	};
 </script>
 
-<TermWindow {title} size="md">
+<div class="overflow-hidden rounded-lg border border-border bg-card">
 	<div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:divide-x lg:divide-border/60">
 		<section class="min-w-0 py-4" aria-label="The file, {session.path}">
+			<div class="mb-3 px-4 font-mono text-xs text-muted-foreground">{session.path}</div>
 			<div class="overflow-x-auto font-mono text-[12.5px] leading-6">
 				{#each rows as segs, i (i)}
 					<div
@@ -64,7 +75,7 @@
 							>{#each segs as seg, j (j)}{#if seg.kind === 'alert'}{@const a =
 										session.alerts[seg.index]}<button
 										type="button"
-										onclick={() => (chosen = seg.index)}
+										onclick={() => choose(seg.index)}
 										aria-pressed={seg.index === chosen}
 										class="rounded-sm underline decoration-wavy decoration-from-font underline-offset-4 {level[
 											a.Severity
@@ -78,7 +89,8 @@
 		</section>
 
 		<section
-			class="min-w-0 border-t border-border/60 p-4 lg:border-t-0"
+			bind:this={panel}
+			class="min-w-0 scroll-mt-20 border-t border-border/60 p-4 lg:border-t-0"
 			aria-label="The rule behind the chosen alert"
 		>
 			<div class="mb-3 font-mono text-xs text-muted-foreground">
@@ -98,7 +110,7 @@
 			{alert.Message}
 		</div>
 	</div>
-</TermWindow>
+</div>
 <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 	Click on an underlined word to see its rule. Rules are written in YAML, and more complex ones can
 	include a
