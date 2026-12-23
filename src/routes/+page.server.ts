@@ -45,15 +45,20 @@ function voiceBand() {
 	};
 }
 
-/** The hero demo's rules, highlighted: YAML, then its script, where it has one. */
+/** The hero demo's rules, highlighted: YAML, with its setup and script as code. */
 async function demoRules(): Promise<Record<string, string>> {
 	const md = terminal.formats.find((f) => f.id === 'md')!;
 	const rules: Record<string, string> = terminal.rules;
 	const out: Record<string, string> = {};
 	for (const { Check } of md.alerts) {
-		const [, yaml, script] = /^(.*?)(?:(?<=\nscript: \|)\n(.*))?$/s.exec(rules[Check].trimEnd())!;
-		out[Check] = await highlight(yaml, 'yaml');
-		if (script) out[Check] += await highlight(script, 'go');
+		// The indented lines under `setup: |` or `script: |` are the code.
+		const parts = rules[Check].trimEnd().split(
+			/(?<=^(?:setup|script): \|)\n((?:(?: .*)?(?:\n|$))+)/m
+		);
+		out[Check] = '';
+		for (const [i, part] of parts.entries()) {
+			if (part) out[Check] += await highlight(part.trimEnd(), i % 2 ? 'go' : 'yaml');
+		}
 	}
 	return out;
 }

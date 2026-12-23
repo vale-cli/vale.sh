@@ -60,6 +60,7 @@
 	.code.bare :global(pre) {
 		border: 0;
 		border-radius: 0;
+		box-shadow: none;
 		padding: 0;
 		background-color: transparent !important;
 	}
