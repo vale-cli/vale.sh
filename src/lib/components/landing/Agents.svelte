@@ -1,5 +1,15 @@
 <script lang="ts">
+	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
+
+	// The assistants /agents has setup steps for, in its order.
+	const assistants: { name: string; slug: string }[] = [
+		{ name: 'Claude Code', slug: 'claudecode' },
+		{ name: 'Cursor', slug: 'cursor' },
+		{ name: 'VS Code', slug: 'vscode' },
+		{ name: 'Codex', slug: 'openai' },
+		{ name: 'Gemini CLI', slug: 'googlegemini' }
+	];
 
 	// The landing page's summary of /agents, in the order the loop meets the
 	// pieces.
@@ -29,6 +39,18 @@
 	title="Enforce your style on what an agent writes"
 	lede="Vale checks each file your agent writes against your own style guide (entirely offline), and returns any alerts for it to fix."
 >
+	<div class="mb-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+		<span class="text-sm text-muted-foreground">Works with</span>
+		<ul class="flex flex-wrap gap-x-8 gap-y-3">
+			{#each assistants as a (a.name)}
+				<li class="inline-flex items-center gap-2 text-sm font-medium">
+					<BrandIcon name={a.name} slug={a.slug} />
+					{a.name}
+				</li>
+			{/each}
+		</ul>
+	</div>
+
 	<div class="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 		<!--
 			The hook's own wording, from the run pictured on /agents. A clean file

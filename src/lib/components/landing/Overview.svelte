@@ -2,6 +2,7 @@
 	import Check from 'lucide-svelte/icons/check';
 	import Copy from 'lucide-svelte/icons/copy';
 	import { Button } from '$lib/components/ui/button';
+	import { Icons } from '$lib/components/icons';
 	import type { Stats } from '$lib/types/stats';
 	import InstallCommand from '$lib/components/term/InstallCommand.svelte';
 	import Prompt from '$lib/components/term/Prompt.svelte';
@@ -67,6 +68,8 @@
 </script>
 
 <section class="hero-shell">
+	<!-- The mark, larger than the page, as the page's own background. -->
+	<Icons.logo class="hero-mark" aria-hidden="true" />
 	<div class="landing-wrap hero-grid">
 		<div class="hero-copy">
 			<h1>Your style.<br />Our editor.</h1>
@@ -151,7 +154,20 @@
 	}
 	.hero-shell {
 		position: relative;
+		overflow: hidden;
 		border-bottom: 1px solid hsl(var(--border));
+	}
+	/* A tint, not a drawing: text on it keeps its contrast in both themes. */
+	.hero-shell > :global(.hero-mark) {
+		position: absolute;
+		top: -40px;
+		left: 50%;
+		width: 1500px;
+		max-width: none;
+		height: auto;
+		transform: translateX(-50%);
+		opacity: 0.1;
+		pointer-events: none;
 	}
 	.hero-grid {
 		position: relative;
@@ -370,6 +386,10 @@
 		}
 		.hero-terminal {
 			margin-top: 32px;
+		}
+		.hero-shell > :global(.hero-mark) {
+			top: 0;
+			width: 760px;
 		}
 		.hero-footer {
 			margin-top: 40px;

@@ -11,6 +11,7 @@
 		Choosing an underlined word shows its rule and its alert. It opens on a
 		rule that's a script.
 	*/
+	import { tick } from 'svelte';
 	import data from '$lib/data/terminal.json';
 	import CodeBlock from '$lib/components/CodeBlock.svelte';
 	import { others, segments, type Demo } from '$lib/terminal-session';
@@ -24,6 +25,17 @@
 
 	let chosen = $state(session.alerts.findIndex((a) => a.Check === 'Demo.Anchors'));
 	const alert = $derived(session.alerts[chosen]);
+
+	// On a narrow screen the rule sits under the file, often out of sight, so
+	// a tap brings it into view. Side by side, the page stays where it is.
+	let panel: HTMLElement;
+	async function choose(index: number) {
+		chosen = index;
+		if (matchMedia('(min-width: 1024px)').matches) return;
+		await tick();
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+	}
 
 	// Vale's colors for each level, in both themes.
 	const level: Record<string, { text: string; line: string; bg: string }> = {
@@ -63,7 +75,7 @@
 							>{#each segs as seg, j (j)}{#if seg.kind === 'alert'}{@const a =
 										session.alerts[seg.index]}<button
 										type="button"
-										onclick={() => (chosen = seg.index)}
+										onclick={() => choose(seg.index)}
 										aria-pressed={seg.index === chosen}
 										class="rounded-sm underline decoration-wavy decoration-from-font underline-offset-4 {level[
 											a.Severity
@@ -77,7 +89,8 @@
 		</section>
 
 		<section
-			class="min-w-0 border-t border-border/60 p-4 lg:border-t-0"
+			bind:this={panel}
+			class="min-w-0 scroll-mt-20 border-t border-border/60 p-4 lg:border-t-0"
 			aria-label="The rule behind the chosen alert"
 		>
 			<div class="mb-3 font-mono text-xs text-muted-foreground">
