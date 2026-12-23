@@ -2,16 +2,18 @@ extends: script
 message: "Nothing on this page has the id '%s'."
 level: error
 scope: raw
-script: |
+setup: |
   // Vale fills in `anchors` and `links` from the page.
-  ids := {}
-  for a in anchors {
-    ids["#" + a.id] = a
+  has := func(id) {
+    for a in anchors {
+      if a.id == id { return true }
+    }
+    return false
   }
-
+script: |
   matches := []
   for l in links {
-    if l.target[:1] == "#" && !ids[l.target] {
+    if l.target[:1] == "#" && !has(l.target[1:]) {
       matches = append(matches, {
         begin: l.begin, end: l.end, args: [l.target[1:]]
       })
