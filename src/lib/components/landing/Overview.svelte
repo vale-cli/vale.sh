@@ -84,22 +84,25 @@
 					It checks your writing against your own rules in your editor, in CI, and in your coding
 					agent.
 				</p>
-				<!-- The command for the visitor's OS; the note says which, and
+				<div class="actions">
+					<Button size="lg" class="px-5 shadow-none" href="#how-it-works">Get started</Button>
+					<!-- The command for the visitor's OS; the note says which, and
 				     links the rest. -->
-				<button
-					type="button"
-					class="install"
-					onclick={copyInstall}
-					aria-label="Copy the install command: {current.command}"
-				>
-					<span class="prompt"><Prompt /></span>
-					<!-- Until a pick, the OS's command, chosen by CSS before hydration. -->
-					<code
-						>{#if picked}{current.command}{:else}<InstallCommand />{/if}</code
+					<button
+						type="button"
+						class="install"
+						onclick={copyInstall}
+						aria-label="Copy the install command: {current.command}"
 					>
-					{#if copied}<Check aria-hidden="true" />{:else}<Copy aria-hidden="true" />{/if}
-					<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
-				</button>
+						<span class="prompt"><Prompt /></span>
+						<!-- Until a pick, the OS's command, chosen by CSS before hydration. -->
+						<code
+							>{#if picked}{current.command}{:else}<InstallCommand />{/if}</code
+						>
+						{#if copied}<Check aria-hidden="true" />{:else}<Copy aria-hidden="true" />{/if}
+						<span class="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
+					</button>
+				</div>
 				<p class="hero-note">
 					<label for="install-with">Install with</label>
 					<select
@@ -111,12 +114,6 @@
 					</select>
 					· <a href="https://docs.vale.sh/topics/installation">All options</a>
 				</p>
-				<div class="actions">
-					<Button size="lg" class="px-5 shadow-none" href="#how-it-works">Get started</Button>
-					<Button size="lg" variant="secondary" class="px-5 shadow-none" href="https://docs.vale.sh"
-						>Read the docs</Button
-					>
-				</div>
 			</div>
 		</div>
 
@@ -233,30 +230,24 @@
 		gap: 12px;
 		margin-top: 24px;
 	}
-	/* The way in, so it's the heaviest thing here: ink in both themes. */
 	.install {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		gap: 12px;
-		width: 100%;
-		min-height: 56px;
-		margin-top: 28px;
-		padding: 0 18px;
-		border: 1px solid hsl(90 20% 7%);
-		background: hsl(90 20% 7%);
-		font:
-			15px/1.5 ui-monospace,
-			monospace;
-		text-align: left;
-		color: hsl(80 34% 96.5%);
-		cursor: copy;
-	}
-	:global(.dark) .install {
-		border-color: hsl(var(--border));
+		gap: 10px;
+		min-height: 40px;
+		padding: 0 12px;
+		border: 1px solid hsl(var(--border));
+		border-radius: 8px;
 		background: hsl(var(--card));
+		font:
+			13px/1.5 ui-monospace,
+			monospace;
+		color: hsl(var(--foreground));
+		cursor: copy;
+		transition: border-color 0.2s;
 	}
-	.install:hover :global(svg) {
-		color: hsl(80 34% 96.5%);
+	.install:hover {
+		border-color: hsl(var(--primary) / 0.5);
 	}
 	.install:focus-visible {
 		outline: 2px solid hsl(var(--ring));
@@ -266,19 +257,17 @@
 		max-width: 100%;
 	}
 	.install code {
-		flex: 1;
 		min-width: 0;
 		overflow-x: auto;
 		white-space: nowrap;
 	}
 	.install .prompt {
-		color: hsl(92 60% 58%);
+		color: hsl(var(--primary));
 	}
 	.install :global(svg) {
-		flex-shrink: 0;
-		width: 16px;
-		height: 16px;
-		color: hsl(80 34% 96.5% / 0.65);
+		width: 14px;
+		height: 14px;
+		color: hsl(var(--muted-foreground));
 	}
 	.hero-note {
 		margin-top: 12px;
@@ -290,6 +279,7 @@
 		margin-left: 4px;
 		padding: 2px 4px;
 		border: 1px solid hsl(var(--border));
+		border-radius: 6px;
 		background: hsl(var(--card));
 		font: inherit;
 		color: hsl(var(--foreground));

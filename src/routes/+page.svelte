@@ -80,8 +80,7 @@
 	closes the page because the hero's button lands there. The blog is in
 	the header.
 -->
-<!-- Square corners on this page: the cards and buttons read --radius. -->
-<main style="--radius: 0px">
+<main>
 	<Overview stats={data.stats} adopters={data.band.total} rules={data.rules} />
 	<Agents />
 	<AdopterConfigs band={data.band} editorial />

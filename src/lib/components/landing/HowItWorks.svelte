@@ -177,12 +177,10 @@
 	}
 	.config-example {
 		min-width: 0;
-		border: 1px solid hsl(var(--foreground));
+		border: 1px solid hsl(var(--border));
+		border-radius: 8px;
 		background: hsl(var(--card));
 		overflow: hidden;
-	}
-	:global(.dark) .config-example {
-		border-color: hsl(var(--border));
 	}
 	.file-bar {
 		display: flex;
