@@ -837,5 +837,45 @@
 		"description": "An introduction for docs teams: installation, community style packages, custom rules, editor and CI integration, and advice on adopting it.",
 		"image": "",
 		"site": "devtoolsguide.com"
+	},
+	{
+		"title": "Please Stop the Slop: What AI Slop Is and How to Spot It",
+		"url": "https://tej.as/blog/please-stop-the-slop",
+		"author": "Tejas Kumar",
+		"year": 2026,
+		"type": "post",
+		"description": "What AI slop is and how to spot it, with a section on linting drafts like code: 39 custom Vale rules that run on every post.",
+		"image": "",
+		"site": "tej.as"
+	},
+	{
+		"title": "My Development Setup in 2026",
+		"url": "https://www.joekarlsson.com/blog/my-development-setup-2026/",
+		"author": "Joe Karlsson",
+		"year": 2026,
+		"type": "post",
+		"description": "A full development setup with Vale as the writing check: rules for the author's own voice and for AI slop, run in the editor, before commits, and in CI.",
+		"image": "",
+		"site": "joekarlsson.com"
+	},
+	{
+		"title": "Building a Claude Code Blog Skill",
+		"url": "https://www.joekarlsson.com/blog/building-a-claude-code-blog-skill-what-i-learned-systematizing-content-creation/",
+		"author": "Joe Karlsson",
+		"year": 2025,
+		"type": "post",
+		"description": "A Claude Code skill for writing blog posts, where a draft has to pass Vale with no errors before it becomes a pull request.",
+		"image": "",
+		"site": "joekarlsson.com"
+	},
+	{
+		"title": "The Free Claude and Codex Skills That Improve Writing",
+		"url": "https://www.digitalapplied.com/blog/free-skills-that-improve-ai-writing",
+		"author": "Digital Applied",
+		"year": 2026,
+		"type": "post",
+		"description": "A survey of free tools that improve AI writing, with Vale among the rule-based prose linters.",
+		"image": "",
+		"site": "digitalapplied.com"
 	}
 ]
