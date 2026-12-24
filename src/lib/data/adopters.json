@@ -197,7 +197,8 @@
 		"context": "Lints its Markdown with its own Atlas style.",
 		"url": "https://github.com/Atlas-OS/Atlas/blob/HEAD/.vale.ini",
 		"github": "Atlas-OS",
-		"repo": "github.com/Atlas-OS/Atlas"
+		"repo": "github.com/Atlas-OS/Atlas",
+		"avatar": "/users/avatars/Atlas-OS.png"
 	},
 	{
 		"name": "Atuin",
@@ -255,7 +256,8 @@
 		"context": "Lints the AxoSyslog docs with a Vale configuration kept in its docs theme.",
 		"url": "https://github.com/axoflow/axosyslog-core-docs/blob/HEAD/.vale.ini",
 		"github": "axoflow",
-		"repo": "github.com/axoflow/axosyslog-core-docs"
+		"repo": "github.com/axoflow/axosyslog-core-docs",
+		"avatar": "/users/avatars/axoflow.png"
 	},
 	{
 		"name": "Axon Framework",
@@ -280,7 +282,8 @@
 		"context": "Lints its engineering blog with the Google and write-good styles.",
 		"url": "https://github.com/Backbase/backbase.github.io/blob/HEAD/.vale.ini",
 		"github": "Backbase",
-		"repo": "github.com/Backbase/backbase.github.io"
+		"repo": "github.com/Backbase/backbase.github.io",
+		"avatar": "/users/avatars/Backbase.png"
 	},
 	{
 		"name": "Bazel Contrib",
@@ -296,7 +299,8 @@
 		"context": "Lints its Markdown and MDX docs with a Berachain vocabulary.",
 		"url": "https://github.com/berachain/docs/blob/HEAD/.vale.ini",
 		"github": "berachain",
-		"repo": "github.com/berachain/docs"
+		"repo": "github.com/berachain/docs",
+		"avatar": "/users/avatars/berachain.png"
 	},
 	{
 		"name": "Binero",
@@ -373,7 +377,8 @@
 		"context": "Lints its docs with write-good.",
 		"url": "https://github.com/cachix/docs.cachix.org/blob/HEAD/vale.ini",
 		"github": "cachix",
-		"repo": "github.com/cachix/docs.cachix.org"
+		"repo": "github.com/cachix/docs.cachix.org",
+		"avatar": "/users/avatars/cachix.png"
 	},
 	{
 		"name": "Camunda",
@@ -562,7 +567,8 @@
 		"context": "Spell-checks its docs with its own Conjure style, and covers Vale in its contributor guide.",
 		"url": "https://github.com/conjure-cp/conjure-oxide/blob/HEAD/.vale.ini",
 		"github": "conjure-cp",
-		"repo": "github.com/conjure-cp/conjure-oxide"
+		"repo": "github.com/conjure-cp/conjure-oxide",
+		"avatar": "/users/avatars/conjure-cp.png"
 	},
 	{
 		"name": "Consensys",
@@ -665,7 +671,8 @@
 		"context": "Spell-checks docs pull requests with Mintlify's Vale configuration and its own vocabulary.",
 		"url": "https://github.com/datum-cloud/docs/blob/HEAD/.vale.ini",
 		"github": "datum-cloud",
-		"repo": "github.com/datum-cloud/docs"
+		"repo": "github.com/datum-cloud/docs",
+		"avatar": "/users/avatars/datum-cloud.png"
 	},
 	{
 		"name": "dbt Labs",
@@ -690,7 +697,8 @@
 		"context": "Lints its AsciiDoc docs with Google's style, alex, and a Decidim vocabulary.",
 		"url": "https://github.com/decidim/documentation/blob/HEAD/vale.ini",
 		"github": "decidim",
-		"repo": "github.com/decidim/documentation"
+		"repo": "github.com/decidim/documentation",
+		"avatar": "/users/avatars/decidim.png"
 	},
 	{
 		"name": "Defra",
@@ -824,7 +832,8 @@
 		"context": "Lints its guides with Microsoft's style and its own Docusaurus style.",
 		"url": "https://github.com/DocusaurusCommunity/website/blob/HEAD/.vale.ini",
 		"github": "DocusaurusCommunity",
-		"repo": "github.com/DocusaurusCommunity/website"
+		"repo": "github.com/DocusaurusCommunity/website",
+		"avatar": "/users/avatars/DocusaurusCommunity.png"
 	},
 	{
 		"name": "DrevOps",
@@ -1036,7 +1045,8 @@
 		"context": "Lints its docs with alex and its own Flanksource style.",
 		"url": "https://github.com/flanksource/docs/blob/HEAD/.vale.ini",
 		"github": "flanksource",
-		"repo": "github.com/flanksource/docs"
+		"repo": "github.com/flanksource/docs",
+		"avatar": "/users/avatars/flanksource.png"
 	},
 	{
 		"name": "Flipt",
@@ -1099,7 +1109,8 @@
 		"context": "Lints its Markdown and MDX docs with Vale's built-in style and a Formo vocabulary.",
 		"url": "https://github.com/getformo/docs.formo.so/blob/HEAD/.vale.ini",
 		"github": "getformo",
-		"repo": "github.com/getformo/docs.formo.so"
+		"repo": "github.com/getformo/docs.formo.so",
+		"avatar": "/users/avatars/getformo.png"
 	},
 	{
 		"name": "FOSS United",
@@ -1157,7 +1168,8 @@
 		"context": "Checks its governance documents with its own Gem.coop style in CI.",
 		"url": "https://github.com/gem-coop/governance/blob/HEAD/.vale.ini",
 		"github": "gem-coop",
-		"repo": "github.com/gem-coop/governance"
+		"repo": "github.com/gem-coop/governance",
+		"avatar": "/users/avatars/gem-coop.png"
 	},
 	{
 		"name": "GHGA",
@@ -1207,7 +1219,8 @@
 		"context": "Enforces its written style guide with its own HouseStyle rules.",
 		"url": "https://github.com/ConfigButler/gitops-reverser/blob/HEAD/.vale.ini",
 		"github": "ConfigButler",
-		"repo": "github.com/ConfigButler/gitops-reverser"
+		"repo": "github.com/ConfigButler/gitops-reverser",
+		"avatar": "/users/avatars/ConfigButler.png"
 	},
 	{
 		"name": "GoDaddy",
@@ -1310,7 +1323,8 @@
 		"context": "Ships word-limit rules for docs in its code-slop plugin, each naming the source of its limit.",
 		"url": "https://github.com/se-uhd/code-slop-skill/blob/HEAD/.vale.ini",
 		"github": "se-uhd",
-		"repo": "github.com/se-uhd/code-slop-skill"
+		"repo": "github.com/se-uhd/code-slop-skill",
+		"avatar": "/users/avatars/se-uhd.png"
 	},
 	{
 		"name": "Homebrew",
@@ -1385,7 +1399,8 @@
 		"context": "Runs Vale in GitLab CI on the docs for its O3R perception platform.",
 		"url": "https://github.com/ifm/documentation/blob/HEAD/.gitlab-ci.yml",
 		"github": "ifm",
-		"repo": "github.com/ifm/documentation"
+		"repo": "github.com/ifm/documentation",
+		"avatar": "/users/avatars/ifm.png"
 	},
 	{
 		"name": "IISER Mohali",
@@ -1585,7 +1600,8 @@
 		"context": "Checks API docs pull requests with its own Junction style.",
 		"url": "https://github.com/tryVital/docs/blob/HEAD/.vale.ini",
 		"github": "tryVital",
-		"repo": "github.com/tryVital/docs"
+		"repo": "github.com/tryVital/docs",
+		"avatar": "/users/avatars/tryVital.png"
 	},
 	{
 		"name": "K8up",
@@ -1676,7 +1692,8 @@
 		"context": "Lints the Markdown in its Resource State Metrics project with Vale's built-in style.",
 		"url": "https://github.com/kubernetes-sigs/resource-state-metrics/blob/HEAD/.vale.ini",
 		"github": "kubernetes-sigs",
-		"repo": "github.com/kubernetes-sigs/resource-state-metrics"
+		"repo": "github.com/kubernetes-sigs/resource-state-metrics",
+		"avatar": "/users/avatars/kubernetes-sigs.png"
 	},
 	{
 		"name": "kubernetes-mixin",
@@ -1741,7 +1758,8 @@
 		"context": "Checks agent-written pull request descriptions and review comments with its own LeSkills style.",
 		"url": "https://github.com/learningequality/le-skills/blob/HEAD/vale/.vale.ini",
 		"github": "learningequality",
-		"repo": "github.com/learningequality/le-skills"
+		"repo": "github.com/learningequality/le-skills",
+		"avatar": "/users/avatars/learningequality.png"
 	},
 	{
 		"name": "LibreTime",
@@ -1775,7 +1793,8 @@
 		"context": "Checks changes to its AsciiDoc docs, including the DRBD user guides, in GitLab CI.",
 		"url": "https://github.com/LINBIT/linbit-documentation/blob/HEAD/.gitlab-ci.yml",
 		"github": "LINBIT",
-		"repo": "github.com/LINBIT/linbit-documentation"
+		"repo": "github.com/LINBIT/linbit-documentation",
+		"avatar": "/users/avatars/LINBIT.png"
 	},
 	{
 		"name": "Linode",
@@ -1881,7 +1900,8 @@
 		"context": "Lints its learning modules with the Google and write-good styles in CI.",
 		"url": "https://github.com/McMasterRS/lm_reproducible-rs/blob/HEAD/.vale.ini",
 		"github": "McMasterRS",
-		"repo": "github.com/McMasterRS/lm_reproducible-rs"
+		"repo": "github.com/McMasterRS/lm_reproducible-rs",
+		"avatar": "/users/avatars/McMasterRS.png"
 	},
 	{
 		"name": "Median",
@@ -2113,7 +2133,8 @@
 		"context": "Lints its unified docs build with Microsoft's style and its own rules.",
 		"url": "https://github.com/netfoundry/docusaurus-shared/blob/HEAD/docs-linter/.vale.ini",
 		"github": "netfoundry",
-		"repo": "github.com/netfoundry/docusaurus-shared"
+		"repo": "github.com/netfoundry/docusaurus-shared",
+		"avatar": "/users/avatars/netfoundry.png"
 	},
 	{
 		"name": "Netlify",
@@ -2191,7 +2212,8 @@
 				"url": "https://github.com/NHSDigital/nhs-notify-web-cms/blob/HEAD/scripts/config/vale/vale.ini",
 				"repo": "github.com/NHSDigital/nhs-notify-web-cms"
 			}
-		]
+		],
+		"avatar": "/users/avatars/nhs-england-tools.png"
 	},
 	{
 		"name": "Nightscout",
@@ -2296,7 +2318,8 @@
 		"context": "Publishes its writing style guide as a Vale package.",
 		"url": "https://github.com/exploreomni/omni-style-guide",
 		"github": "exploreomni",
-		"repo": "github.com/exploreomni/omni-style-guide"
+		"repo": "github.com/exploreomni/omni-style-guide",
+		"avatar": "/users/avatars/exploreomni.png"
 	},
 	{
 		"name": "Omnia",
@@ -2304,7 +2327,8 @@
 		"context": "Checks the lines each docs pull request changes for internal language and unfinished text, with its own Omnia style.",
 		"url": "https://github.com/omniaintranet/OmniaDocsG2/blob/HEAD/.github/docs-review/vale/.vale.ini",
 		"github": "omniaintranet",
-		"repo": "github.com/omniaintranet/OmniaDocsG2"
+		"repo": "github.com/omniaintranet/OmniaDocsG2",
+		"avatar": "/users/avatars/omniaintranet.png"
 	},
 	{
 		"name": "Onetime Secret",
@@ -2312,7 +2336,8 @@
 		"context": "Checks brand and product terms in its docs with its own OnetimeSecret style in CI.",
 		"url": "https://github.com/onetimesecret/docs.onetimesecret.com/blob/HEAD/.vale.ini",
 		"github": "onetimesecret",
-		"repo": "github.com/onetimesecret/docs.onetimesecret.com"
+		"repo": "github.com/onetimesecret/docs.onetimesecret.com",
+		"avatar": "/users/avatars/onetimesecret.png"
 	},
 	{
 		"name": "Ontario Tech University",
@@ -2436,7 +2461,8 @@
 		"context": "Lints its docs with Microsoft's style, alex, and an OpenSPP vocabulary.",
 		"url": "https://github.com/OpenSPP/documentation/blob/HEAD/.vale.ini",
 		"github": "OpenSPP",
-		"repo": "github.com/OpenSPP/documentation"
+		"repo": "github.com/OpenSPP/documentation",
+		"avatar": "/users/avatars/OpenSPP.png"
 	},
 	{
 		"name": "openSUSE",
@@ -2628,7 +2654,8 @@
 		"context": "Lints its site and guides with Google's style and Readability.",
 		"url": "https://github.com/PiRogueToolSuite/piroguetoolsuite.github.io/blob/HEAD/.vale.ini",
 		"github": "PiRogueToolSuite",
-		"repo": "github.com/PiRogueToolSuite/piroguetoolsuite.github.io"
+		"repo": "github.com/PiRogueToolSuite/piroguetoolsuite.github.io",
+		"avatar": "/users/avatars/PiRogueToolSuite.png"
 	},
 	{
 		"name": "Platform One",
@@ -2943,7 +2970,8 @@
 		"context": "Lints its manufacturing data hub docs with Vale's built-in style.",
 		"url": "https://github.com/libremfg/rhize-docs/blob/HEAD/vale.ini",
 		"github": "libremfg",
-		"repo": "github.com/libremfg/rhize-docs"
+		"repo": "github.com/libremfg/rhize-docs",
+		"avatar": "/users/avatars/libremfg.png"
 	},
 	{
 		"name": "RISC-V",
@@ -3026,7 +3054,8 @@
 		"context": "Lints its developer docs with Vale's built-in style.",
 		"url": "https://github.com/wegift/api-docs/blob/HEAD/.vale.ini",
 		"github": "wegift",
-		"repo": "github.com/wegift/api-docs"
+		"repo": "github.com/wegift/api-docs",
+		"avatar": "/users/avatars/wegift.png"
 	},
 	{
 		"name": "Runpod",
@@ -3176,7 +3205,8 @@
 		"context": "Lints its handbook with proselint, write-good, and alex through pre-commit.",
 		"url": "https://github.com/software-gardening/almanack/blob/HEAD/.vale.ini",
 		"github": "software-gardening",
-		"repo": "github.com/software-gardening/almanack"
+		"repo": "github.com/software-gardening/almanack",
+		"avatar": "/users/avatars/software-gardening.png"
 	},
 	{
 		"name": "Spectro Cloud",
@@ -3208,7 +3238,8 @@
 		"context": "Lints its docs with Microsoft's style, locally and in CI.",
 		"url": "https://github.com/springwolf/springwolf.github.io/blob/HEAD/.vale.ini",
 		"github": "springwolf",
-		"repo": "github.com/springwolf/springwolf.github.io"
+		"repo": "github.com/springwolf/springwolf.github.io",
+		"avatar": "/users/avatars/springwolf.png"
 	},
 	{
 		"name": "Spryker",
@@ -3411,7 +3442,8 @@
 		"context": "Lints the docs for HPCPerfStats, its cluster monitoring tool, with its own HPC style.",
 		"url": "https://github.com/TACC/HPCPerfStats/blob/HEAD/.vale.ini",
 		"github": "TACC",
-		"repo": "github.com/TACC/HPCPerfStats"
+		"repo": "github.com/TACC/HPCPerfStats",
+		"avatar": "/users/avatars/TACC.png"
 	},
 	{
 		"name": "Texas Instruments",
@@ -3428,7 +3460,8 @@
 		"context": "Publishes a shared Vale package for its repositories, covering docs, code comments, website copy, and pull requests.",
 		"url": "https://github.com/ONEcampaign/ci-tools/blob/HEAD/.vale.ini",
 		"github": "ONEcampaign",
-		"repo": "github.com/ONEcampaign/ci-tools"
+		"repo": "github.com/ONEcampaign/ci-tools",
+		"avatar": "/users/avatars/ONEcampaign.png"
 	},
 	{
 		"name": "Theengs",
@@ -3462,7 +3495,8 @@
 		"context": "Lints its documentation site with its own thothtech style.",
 		"url": "https://github.com/thoth-tech/ThothTech-Documentation-Website/blob/HEAD/.vale.ini",
 		"github": "thoth-tech",
-		"repo": "github.com/thoth-tech/ThothTech-Documentation-Website"
+		"repo": "github.com/thoth-tech/ThothTech-Documentation-Website",
+		"avatar": "/users/avatars/thoth-tech.png"
 	},
 	{
 		"name": "ThoughtSpot",
@@ -3512,7 +3546,8 @@
 		"context": "Lints its docs with Google's style, write-good, and its own rules, before each commit and in CI.",
 		"url": "https://github.com/tilebox/docs/blob/HEAD/.vale.ini",
 		"github": "tilebox",
-		"repo": "github.com/tilebox/docs"
+		"repo": "github.com/tilebox/docs",
+		"avatar": "/users/avatars/tilebox.png"
 	},
 	{
 		"name": "Timescale",
@@ -3595,7 +3630,8 @@
 		"context": "Lints the docs for canVODpy, its remote-sensing software, with Google's style.",
 		"url": "https://github.com/TUW-GEO/canvodpy/blob/HEAD/.vale.ini",
 		"github": "TUW-GEO",
-		"repo": "github.com/TUW-GEO/canvodpy"
+		"repo": "github.com/TUW-GEO/canvodpy",
+		"avatar": "/users/avatars/TUW-GEO.png"
 	},
 	{
 		"name": "TuxCare",
@@ -3669,7 +3705,8 @@
 		"context": "Lints its LLM framework's docs with Google's style, proselint, write-good, alex, and Readability.",
 		"url": "https://github.com/upmem/upmem_llm_framework/blob/HEAD/.vale.ini",
 		"github": "upmem",
-		"repo": "github.com/upmem/upmem_llm_framework"
+		"repo": "github.com/upmem/upmem_llm_framework",
+		"avatar": "/users/avatars/upmem.png"
 	},
 	{
 		"name": "Utopia PHP",
@@ -3762,7 +3799,8 @@
 		"context": "Lints its docs with its own VillageSQL style and vocabulary.",
 		"url": "https://github.com/villagesql/villagesql-docs/blob/HEAD/.vale.ini",
 		"github": "villagesql",
-		"repo": "github.com/villagesql/villagesql-docs"
+		"repo": "github.com/villagesql/villagesql-docs",
+		"avatar": "/users/avatars/villagesql.png"
 	},
 	{
 		"name": "Virtool",
@@ -3795,7 +3833,8 @@
 		"context": "Checks its guide for content editors with its own Guide style.",
 		"url": "https://github.com/wagtail/guide/blob/HEAD/.vale.ini",
 		"github": "wagtail",
-		"repo": "github.com/wagtail/guide"
+		"repo": "github.com/wagtail/guide",
+		"avatar": "/users/avatars/wagtail.png"
 	},
 	{
 		"name": "wasmCloud",
@@ -3821,7 +3860,8 @@
 		"context": "Lints its docs and blog with Google's style and its own webforJ style.",
 		"url": "https://github.com/webforj/webforj-documentation/blob/HEAD/.vale.ini",
 		"github": "webforj",
-		"repo": "github.com/webforj/webforj-documentation"
+		"repo": "github.com/webforj/webforj-documentation",
+		"avatar": "/users/avatars/webforj.png"
 	},
 	{
 		"name": "webpack",
