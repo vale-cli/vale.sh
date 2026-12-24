@@ -837,5 +837,15 @@
 		"description": "An introduction for docs teams: installation, community style packages, custom rules, editor and CI integration, and advice on adopting it.",
 		"image": "",
 		"site": "devtoolsguide.com"
+	},
+	{
+		"title": "My Development Setup in 2026",
+		"url": "https://www.joekarlsson.com/blog/my-development-setup-2026/",
+		"author": "Joe Karlsson",
+		"year": 2026,
+		"type": "post",
+		"description": "A full development setup with Vale as the writing check: rules for the author's own voice and for AI slop, run in the editor, before commits, and in CI.",
+		"image": "",
+		"site": "joekarlsson.com"
 	}
 ]
