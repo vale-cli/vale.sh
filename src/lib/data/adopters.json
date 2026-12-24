@@ -291,6 +291,14 @@
 		"avatar": "/users/avatars/bazel-contrib.png"
 	},
 	{
+		"name": "Berachain",
+		"category": "Web3 & blockchain",
+		"context": "Lints its Markdown and MDX docs with a Berachain vocabulary.",
+		"url": "https://github.com/berachain/docs/blob/HEAD/.vale.ini",
+		"github": "berachain",
+		"repo": "github.com/berachain/docs"
+	},
+	{
 		"name": "Binero",
 		"category": "Cloud & infrastructure",
 		"context": "Lints its customer documentation with Red Hat's style, write-good, alex, and proselint.",
@@ -358,6 +366,14 @@
 		"github": "cppalliance",
 		"repo": "github.com/cppalliance/corosio",
 		"avatar": "/users/avatars/cppalliance.png"
+	},
+	{
+		"name": "Cachix",
+		"category": "Developer tools",
+		"context": "Lints its docs with write-good.",
+		"url": "https://github.com/cachix/docs.cachix.org/blob/HEAD/vale.ini",
+		"github": "cachix",
+		"repo": "github.com/cachix/docs.cachix.org"
 	},
 	{
 		"name": "Camunda",
@@ -1078,6 +1094,14 @@
 		"avatar": "/users/avatars/theforeman.png"
 	},
 	{
+		"name": "Formo",
+		"category": "Web3 & blockchain",
+		"context": "Lints its Markdown and MDX docs with Vale's built-in style and a Formo vocabulary.",
+		"url": "https://github.com/getformo/docs.formo.so/blob/HEAD/.vale.ini",
+		"github": "getformo",
+		"repo": "github.com/getformo/docs.formo.so"
+	},
+	{
 		"name": "FOSS United",
 		"category": "Open source & communities",
 		"context": "Runs Red Hat, proselint, write-good, alex, and Joblint over its platform docs.",
@@ -1178,6 +1202,14 @@
 		"repo": "gitlab.com/gitlab-org/gitlab"
 	},
 	{
+		"name": "GitOps Reverser",
+		"category": "Cloud & infrastructure",
+		"context": "Enforces its written style guide with its own HouseStyle rules.",
+		"url": "https://github.com/ConfigButler/gitops-reverser/blob/HEAD/.vale.ini",
+		"github": "ConfigButler",
+		"repo": "github.com/ConfigButler/gitops-reverser"
+	},
+	{
 		"name": "GoDaddy",
 		"category": "Cloud & infrastructure",
 		"context": "Lints the guides built into its CLI with its own style.",
@@ -1271,6 +1303,14 @@
 		"github": "headlamp-k8s",
 		"repo": "github.com/headlamp-k8s/headlamp-website",
 		"avatar": "/users/avatars/headlamp-k8s.png"
+	},
+	{
+		"name": "Heidelberg University Software Engineering",
+		"category": "Academia & public sector",
+		"context": "Ships word-limit rules for docs in its code-slop plugin, each naming the source of its limit.",
+		"url": "https://github.com/se-uhd/code-slop-skill/blob/HEAD/.vale.ini",
+		"github": "se-uhd",
+		"repo": "github.com/se-uhd/code-slop-skill"
 	},
 	{
 		"name": "Homebrew",
@@ -2066,6 +2106,14 @@
 		"github": "nest",
 		"repo": "github.com/nest/nest-simulator",
 		"avatar": "/users/avatars/nest.png"
+	},
+	{
+		"name": "NetFoundry",
+		"category": "Cloud & infrastructure",
+		"context": "Lints its unified docs build with Microsoft's style and its own rules.",
+		"url": "https://github.com/netfoundry/docusaurus-shared/blob/HEAD/docs-linter/.vale.ini",
+		"github": "netfoundry",
+		"repo": "github.com/netfoundry/docusaurus-shared"
 	},
 	{
 		"name": "Netlify",
@@ -3375,6 +3423,14 @@
 		"logo": "/users/Texas Instruments.svg"
 	},
 	{
+		"name": "The ONE Campaign",
+		"category": "Academia & public sector",
+		"context": "Publishes a shared Vale package for its repositories, covering docs, code comments, website copy, and pull requests.",
+		"url": "https://github.com/ONEcampaign/ci-tools/blob/HEAD/.vale.ini",
+		"github": "ONEcampaign",
+		"repo": "github.com/ONEcampaign/ci-tools"
+	},
+	{
 		"name": "Theengs",
 		"category": "Open source & communities",
 		"context": "Checks its gateway docs against Google's style with a Theengs vocabulary.",
@@ -3399,6 +3455,14 @@
 		"github": "BruceEckel",
 		"avatar": "/users/avatars/BruceEckel.png",
 		"repo": "github.com/BruceEckel/ThinkingInPython"
+	},
+	{
+		"name": "Thoth Tech",
+		"category": "Academia & public sector",
+		"context": "Lints its documentation site with its own thothtech style.",
+		"url": "https://github.com/thoth-tech/ThothTech-Documentation-Website/blob/HEAD/.vale.ini",
+		"github": "thoth-tech",
+		"repo": "github.com/thoth-tech/ThothTech-Documentation-Website"
 	},
 	{
 		"name": "ThoughtSpot",
@@ -3524,6 +3588,14 @@
 		"url": "https://github.com/trussworks/Engineering-Playbook/blob/main/.vale.ini",
 		"github": "trussworks",
 		"avatar": "/users/avatars/trussworks.png"
+	},
+	{
+		"name": "TU Wien CLIMERS",
+		"category": "Academia & public sector",
+		"context": "Lints the docs for canVODpy, its remote-sensing software, with Google's style.",
+		"url": "https://github.com/TUW-GEO/canvodpy/blob/HEAD/.vale.ini",
+		"github": "TUW-GEO",
+		"repo": "github.com/TUW-GEO/canvodpy"
 	},
 	{
 		"name": "TuxCare",
