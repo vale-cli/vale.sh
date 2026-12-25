@@ -19,7 +19,7 @@
 
 	// Vale's audit of the package, run when the site was built.
 	const audit = $derived(pkg.audit);
-	const words = Math.round(measuredWith.sample.words / 1000) * 1000;
+	const words = (Math.round(measuredWith.sample.words / 1000) * 1000).toLocaleString('en-US');
 	const multiple = (n: number) => (n >= 10 ? Math.round(n) : n.toFixed(1));
 
 	// The newest release's date, for the stats row.
@@ -159,7 +159,7 @@
 					href="/explorer/{data.deprecated.by}"
 					class="font-medium text-lime-600 hover:underline dark:text-lime-400"
 					>{data.deprecated.by}</a
-				>. <code>vale sync</code> still installs it, but it gets no further changes: name
+				>. <code>vale sync</code> still installs it, but it gets no further changes. Name
 				<code>{data.deprecated.by}</code> under <code>Packages</code> instead.
 			</p>
 		</div>
@@ -356,7 +356,7 @@
 			<div class="flex items-center gap-4 text-sm">
 				{#each counts as c}
 					{#if c.n}
-						<span class={levelClass[c.level]}>{c.n} {c.level}</span>
+						<span class={levelClass[c.level]}>{c.n} {c.level}{c.n === 1 ? '' : 's'}</span>
 					{/if}
 				{/each}
 			</div>

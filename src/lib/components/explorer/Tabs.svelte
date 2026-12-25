@@ -27,7 +27,7 @@
 			id: 'assets',
 			href: '/explorer/assets',
 			icon: FileCode,
-			title: 'Views, filters & templates',
+			title: 'Assets',
 			count: assets.length
 		},
 		{ id: 'rules', href: '/explorer/rules', icon: Wand, title: 'Rules', count: rules.length }
@@ -35,23 +35,21 @@
 </script>
 
 <nav aria-label="Explorer sections" class="flex justify-center">
-	<!-- The three titles are wider than a phone, so they stack below `sm`. -->
-	<ul
-		class="flex w-full flex-col gap-1 rounded-lg bg-muted p-1 text-sm text-muted-foreground sm:inline-flex sm:w-auto sm:flex-row sm:items-center"
-	>
+	<!-- Short titles, so the three fit in one row on a phone too. -->
+	<ul class="inline-flex items-center gap-1 rounded-lg bg-muted p-1 text-sm text-muted-foreground">
 		{#each tabs as tab (tab.id)}
 			<li>
 				<a
 					href={tab.href}
 					aria-current={active === tab.id ? 'page' : undefined}
-					class="flex items-center gap-2 rounded-md px-3 py-2 font-medium transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 sm:whitespace-nowrap sm:py-1.5 {active ===
+					class="flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-1.5 font-medium transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 {active ===
 					tab.id
 						? 'bg-background text-foreground shadow'
 						: ''}"
 				>
 					<tab.icon class="size-4" aria-hidden="true" />
 					{tab.title}
-					<span class="ml-auto text-xs text-muted-foreground sm:ml-0">{tab.count}</span>
+					<span class="text-xs text-muted-foreground">{tab.count}</span>
 				</a>
 			</li>
 		{/each}

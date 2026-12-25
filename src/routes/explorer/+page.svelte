@@ -102,12 +102,13 @@
 
 	const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 
+	// Topic slugs as labels. Acronyms are written out; the rest are
+	// capitalized ('inclusive-language' → 'Inclusive language').
+	const ACRONYMS: Record<string, string> = { all: 'All', ai: 'AI', api: 'API', ux: 'UX' };
 	const fmt = (t: string) =>
-		t === 'all'
-			? 'All'
-			: t === 'ai'
-				? 'AI'
-				: t.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+		ACRONYMS[t] ?? t.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 	let copied = $state('');
 	let copyTimeout: ReturnType<typeof setTimeout>;
@@ -320,8 +321,8 @@
 						<p
 							class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground"
 						>
-							{#if pkg.rules?.length}<span>{pkg.rules.length} rules</span>{/if}
-							{#if pkg.assets?.length}<span>{pkg.assets.length} assets</span>{/if}
+							{#if pkg.rules?.length}<span>{plural(pkg.rules.length, 'rule')}</span>{/if}
+							{#if pkg.assets?.length}<span>{plural(pkg.assets.length, 'asset')}</span>{/if}
 							{#if pkg.stars !== undefined}
 								<span
 									class="inline-flex items-center gap-1"
