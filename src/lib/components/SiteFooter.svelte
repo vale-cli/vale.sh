@@ -10,7 +10,7 @@
 		even though one is a different host.
 	*/
 	const tools: { label: string; href: string; external?: boolean }[] = [
-		{ label: 'Style Explorer', href: '/explorer' },
+		{ label: 'Package Explorer', href: '/explorer' },
 		{ label: 'Config Generator', href: '/generator' },
 		{ label: 'Agent Tools', href: '/agents' },
 		{ label: 'Writing Tools', href: '/tools' }

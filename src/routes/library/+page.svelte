@@ -321,8 +321,7 @@
 				<Popover.Root>
 					<Popover.Trigger class="font-medium text-lime-600 hover:underline dark:text-lime-400"
 						>search tips</Popover.Trigger
-					>
-					<Popover.Content class="prose prose-sm dark:prose-invert">
+					><Popover.Content class="prose prose-sm dark:prose-invert">
 						<ul class="list-disc">
 							<li>Misspellings still match: <code>lintr</code> finds <code>linter</code></li>
 							<li>Exact phrase: <code>"documentation as code"</code></li>
@@ -335,7 +334,7 @@
 					target="_blank"
 					rel="noreferrer"
 					class="whitespace-nowrap hover:text-foreground">Search by Algolia</a
-				>
+				>.
 			</p>
 		</div>
 
@@ -451,7 +450,7 @@
 				Full-text search couldn't be reached, so these match titles, authors, and sources only{/if}.
 		{:else}
 			{visible.length}
-			{visible.length === 1 ? 'entry' : 'entries'}, newest first.
+			{visible.length === 1 ? 'entry' : 'entries'}, by year.
 		{/if}
 	</p>
 

@@ -2,7 +2,7 @@
  * The generator's options, built from the two datasets the site already has
  * rather than from hand-written blurbs.
  *
- * `packages.json` is what the Style Explorer runs on: the real description,
+ * `packages.json` is what the Package Explorer runs on: the real description,
  * the real rule list, and the severity each rule fires at. `config-stats.json`
  * is what 55 public `.vale.ini` files in the adopters list actually select.
  *
@@ -28,7 +28,7 @@ export type Option = {
 	adoption: number;
 	/** The styles it most often appears alongside, commonest first. */
 	pairedWith: { name: string; count: number }[];
-	/** Its Style Explorer page, when the package is one we index. */
+	/** Its Package Explorer page, when the package is one we index. */
 	explorer: string | null;
 	/** Where the style comes from: the guide or the repository behind it. */
 	homepage: string | null;
@@ -128,11 +128,11 @@ export const supplementaryStyles: Option[] = [
  */
 const fiction = build(
 	'Fiction',
-	'Filter words, told emotions, stock phrases, and dialogue punctuation: the checks most fiction editors agree on.'
+	'The checks most fiction editors agree on, such as filter words, told emotions, stock phrases, and dialogue punctuation.'
 );
 const journals = build(
 	'Journals',
-	'The conventions every journal shares: units, numbers, statistics, figure references, and citations.'
+	'The conventions every journal shares (units, numbers, statistics, figure references, and citations).'
 );
 
 const inFiction = (value: string, description: string) => build(value, description, 'Fiction');
@@ -140,7 +140,7 @@ const inJournals = (value: string, description: string) => build(value, descript
 
 const harper = build(
 	'Harper',
-	'Grammar: agreement, articles, and the slips a spell checker misses.'
+	'Grammar checks for agreement, articles, and the slips a spell checker misses.'
 );
 const aiTells = build(
 	'ai-tells',
@@ -196,15 +196,15 @@ export const presets: Preset[] = [
 		supplementary: [
 			inFiction(
 				'Leonard',
-				'Elmore Leonard’s ten rules: no weather in the opening, only “said”, no adverb on a tag, exclamation points capped.'
+				'Elmore Leonard’s ten rules, such as no weather in the opening, only “said”, no adverb on a tag, and few exclamation points.'
 			),
 			inFiction(
 				'Palahniuk',
-				'Chuck Palahniuk’s thought verbs: thinks, knows, realizes, wants, remembers, loves, hates.'
+				'Chuck Palahniuk’s thought verbs (thinks, knows, realizes, wants, remembers, loves, and hates).'
 			),
 			inFiction(
 				'Strunk',
-				'Strunk’s 1918 Elements of Style: the active voice, positive form, needless words, and the misused words of Chapter V.'
+				'Strunk’s 1918 Elements of Style, with the active voice, positive form, needless words, and the misused words of Chapter V.'
 			),
 			proselint,
 			writeGood,
@@ -213,7 +213,7 @@ export const presets: Preset[] = [
 			readability,
 			alexStyle
 		],
-		baseBlurb: 'The core every fiction editor shares. Vale’s own rules run either way.',
+		baseBlurb: 'The core every fiction editor shares (Vale’s own rules run either way).',
 		supplementaryBlurb:
 			'A writer’s own rules, and general checks that sit on top. Add as many as you like.',
 		counted: false
@@ -232,7 +232,7 @@ export const presets: Preset[] = [
 			),
 			inJournals(
 				'Nature',
-				'Nature’s formatting guide: title and summary limits, superscript citations, Fig. 1, 37 °C.'
+				'Nature’s formatting guide, from title and summary limits to superscript citations, Fig. 1, and 37 °C.'
 			),
 			inJournals(
 				'PLOS',
@@ -245,7 +245,7 @@ export const presets: Preset[] = [
 			harper,
 			aiTells
 		],
-		baseBlurb: 'The conventions every journal shares. Vale’s own rules run either way.',
+		baseBlurb: 'The conventions every journal shares (Vale’s own rules run either way).',
 		supplementaryBlurb:
 			'A structure, a journal, or a reporting checklist, and general checks. Add as many as you like.',
 		counted: false
@@ -281,7 +281,7 @@ export const alertLevels: LevelOption[] = (
 		{
 			value: 'error',
 			label: 'Error',
-			description: 'Only what a style calls an error. Common when the run gates a build.'
+			description: 'Only what a style calls an error, which is common when the run gates a build.'
 		}
 	] as const
 ).map((l) => ({
