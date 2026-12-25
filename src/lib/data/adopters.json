@@ -35,6 +35,12 @@
 		"avatar": "/users/avatars/ActianCorp.png"
 	},
 	{
+		"name": "Admiral",
+		"category": "Enterprise software",
+		"context": "Lints its posts and emails, and checks Google Ads headlines with six rules of its own.",
+		"url": "https://meetadmiral.com/blog/google-ads-character-limit"
+	},
+	{
 		"name": "Agno",
 		"category": "AI & machine learning",
 		"context": "Lints its MDX docs with its own AgnoStyle rules.",
