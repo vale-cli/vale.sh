@@ -72,7 +72,15 @@
 		"context": "Resources and docs for projects on the Aiven platform.",
 		"url": "https://github.com/aiven/devportal/blob/main/.vale.ini",
 		"github": "aiven",
-		"avatar": "/users/avatars/aiven.png"
+		"avatar": "/users/avatars/aiven.png",
+		"projects": [
+			{
+				"name": "Karapace",
+				"context": "Checks the website docs in CI with Google, proselint, and a Karapace style.",
+				"url": "https://github.com/Aiven-Open/karapace/blob/HEAD/website/.vale.ini",
+				"repo": "github.com/Aiven-Open/karapace"
+			}
+		]
 	},
 	{
 		"name": "Akka",
@@ -290,6 +298,15 @@
 		"github": "Backbase",
 		"repo": "github.com/Backbase/backbase.github.io",
 		"avatar": "/users/avatars/Backbase.png"
+	},
+	{
+		"name": "Bauplan",
+		"category": "Data & observability",
+		"context": "Runs the Vale Action on every docs pull request, with the Google style for Markdown and MDX and its own vocabulary.",
+		"url": "https://github.com/BauplanLabs/bauplan/blob/HEAD/.vale.ini",
+		"github": "BauplanLabs",
+		"repo": "github.com/BauplanLabs/bauplan",
+		"avatar": "/users/avatars/BauplanLabs.png"
 	},
 	{
 		"name": "Bazel Contrib",
@@ -859,6 +876,15 @@
 		"avatar": "/users/avatars/DrupalizeMe.png"
 	},
 	{
+		"name": "DruxtJS",
+		"category": "Open source & communities",
+		"context": "Lints its Markdown, changesets, and source comments with ai-tells and a druxtjs style of its own.",
+		"url": "https://github.com/druxt/druxt.js/blob/HEAD/.vale.ini",
+		"github": "druxt",
+		"repo": "github.com/druxt/druxt.js",
+		"avatar": "/users/avatars/druxt.png"
+	},
+	{
 		"name": "DuckDB",
 		"category": "Data & observability",
 		"context": "A root .vale.ini setting the alert level and skipping front matter.",
@@ -1019,6 +1045,15 @@
 		"url": "https://github.com/expo/expo/blob/HEAD/docs/.vale.ini",
 		"github": "expo",
 		"avatar": "/users/avatars/expo.png"
+	},
+	{
+		"name": "Extension.js",
+		"category": "Developer tools",
+		"context": "Checks its MDX docs and blog against its own rules and a subset of Simplified Technical English.",
+		"url": "https://github.com/extension-js/extension.js.org/blob/HEAD/.vale.ini",
+		"github": "extension-js",
+		"repo": "github.com/extension-js/extension.js.org",
+		"avatar": "/users/avatars/extension-js.png"
 	},
 	{
 		"name": "Fedora Linux",
@@ -1860,6 +1895,15 @@
 		"github": "marigold-ui",
 		"repo": "github.com/marigold-ui/marigold",
 		"avatar": "/users/avatars/marigold-ui.png"
+	},
+	{
+		"name": "Marmot Data",
+		"category": "Data & observability",
+		"context": "Numbers its writing rules in RULES.md, and lints the docs, UI strings, plugin READMEs, and agent instructions with a Vale rule for each.",
+		"url": "https://github.com/marmotdata/marmot/blob/HEAD/tools/vale/vale.ini",
+		"github": "marmotdata",
+		"repo": "github.com/marmotdata/marmot",
+		"avatar": "/users/avatars/marmotdata.png"
 	},
 	{
 		"name": "Mastra",
@@ -2733,6 +2777,15 @@
 		"icon": "postman"
 	},
 	{
+		"name": "Powerhouse",
+		"category": "Developer tools",
+		"context": "Lints its Academy docs with the Google style and its own rules for terms, link text, and filler.",
+		"url": "https://github.com/powerhouse-inc/powerhouse/blob/HEAD/apps/academy/vale/.vale.ini",
+		"github": "powerhouse-inc",
+		"repo": "github.com/powerhouse-inc/powerhouse",
+		"avatar": "/users/avatars/powerhouse-inc.png"
+	},
+	{
 		"name": "PowerShell Docs",
 		"category": "Developer tools",
 		"context": "A PowerShell-Docs style distributed to writers as a Vale package.",
@@ -2984,7 +3037,15 @@
 		"category": "Hardware & semiconductors",
 		"context": "Publishes a riscv package and lints its AsciiDoc specifications with it.",
 		"url": "https://github.com/riscv/docs-dev-guide/blob/HEAD/.vale.ini",
-		"icon": "riscv"
+		"icon": "riscv",
+		"projects": [
+			{
+				"name": "Boot and Runtime Services",
+				"context": "Lints the specification on every pull request through a workflow shared by RISC-V repositories.",
+				"url": "https://github.com/riscv-non-isa/riscv-brs/blob/HEAD/.vale.ini",
+				"repo": "github.com/riscv-non-isa/riscv-brs"
+			}
+		]
 	},
 	{
 		"name": "Riverlane",

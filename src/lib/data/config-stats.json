@@ -1,23 +1,29 @@
 {
-	"sampleSize": 357,
-	"adopterCount": 404,
+	"sampleSize": 425,
+	"adopterCount": 480,
 	"styles": {
 		"434": 1,
-		"Google": 85,
-		"write-good": 61,
-		"Microsoft": 60,
-		"proselint": 48,
-		"alex": 26,
-		"Readability": 13,
-		"RedHat": 11,
-		"Joblint": 10,
-		"docs": 8,
-		"ai-tells": 7,
+		"Google": 100,
+		"write-good": 71,
+		"Microsoft": 64,
+		"proselint": 54,
+		"alex": 34,
+		"Readability": 17,
+		"RedHat": 13,
+		"ai-tells": 11,
+		"Joblint": 11,
+		"docs": 9,
 		"AsciiDoc": 3,
 		"vale": 3,
+		"A11y": 2,
 		"base": 2,
+		"Core": 2,
+		"Espressif-latest": 2,
 		"gitlab_base": 2,
+		"Harper": 2,
+		"HouseStyle": 2,
 		"Polkadot": 2,
+		"signs-of-ai-writing": 2,
 		"StyleGuide": 2,
 		"3rd-party-products": 1,
 		"ADI": 1,
@@ -29,13 +35,17 @@
 		"ai-tells-overrides": 1,
 		"Aiven": 1,
 		"Akka": 1,
+		"alcf-style": 1,
 		"all": 1,
+		"AnyscaleProvider": 1,
 		"Apify": 1,
 		"ApifyDocs": 1,
 		"Atlantis": 1,
+		"Atlas": 1,
 		"Aurae": 1,
 		"AxonIQ": 1,
 		"Badgeware": 1,
+		"Blog": 1,
 		"Botpress": 1,
 		"bruin": 1,
 		"Buildkite": 1,
@@ -48,13 +58,14 @@
 		"Colyseus": 1,
 		"commercetools": 1,
 		"common": 1,
-		"Core": 1,
+		"Conjure": 1,
 		"Corosio": 1,
 		"CrateDB": 1,
 		"Crossplane": 1,
 		"crucible": 1,
 		"custom": 1,
 		"Custom": 1,
+		"custom-rules": 1,
 		"CustomStyles": 1,
 		"Cypress": 1,
 		"DA": 1,
@@ -74,24 +85,35 @@
 		"Docker": 1,
 		"DocsGPT": 1,
 		"docStyles": 1,
+		"Docusaurus": 1,
+		"druxtjs": 1,
+		"DX": 1,
 		"EDB": 1,
+		"Elanor": 1,
 		"Elastic": 1,
-		"Espressif-latest": 1,
 		"examples": 1,
+		"Explanation": 1,
+		"ExplanationReadability": 1,
 		"expo-docs": 1,
+		"ExtensionJS": 1,
 		"FernStyles": 1,
 		"Fio-docs": 1,
+		"Firecrawl": 1,
+		"Flanksource": 1,
 		"Flipt": 1,
 		"FluentBit": 1,
 		"Fly": 1,
 		"flyway": 1,
 		"foreman-documentation": 1,
 		"Formatting": 1,
+		"Frcsoftware": 1,
 		"FreeBSD": 1,
 		"from-microsoft": 1,
 		"from-write-good": 1,
 		"Gardener": 1,
 		"GddyCli": 1,
+		"Gem.coop": 1,
+		"GitBook": 1,
 		"gitlab": 1,
 		"gitlab_docs": 1,
 		"gitlab_release_index": 1,
@@ -99,23 +121,33 @@
 		"Grafana": 1,
 		"Grammar": 1,
 		"Graphile": 1,
+		"Guide": 1,
 		"handbook": 1,
 		"Hazelcast": 1,
 		"Hemingway": 1,
 		"Homebrew": 1,
-		"HouseStyle": 1,
+		"Homotechsual": 1,
+		"House": 1,
+		"HowTo": 1,
+		"HowToReadability": 1,
+		"HPC": 1,
 		"hyperlint": 1,
 		"IBMQuantum": 1,
 		"icalendar": 1,
 		"iDempiere": 1,
 		"IDM": 1,
+		"Immich": 1,
+		"Inclusive": 1,
 		"inclusive-language": 1,
 		"Inclusivity": 1,
 		"Infisical": 1,
 		"Infrahub": 1,
+		"IOMETE": 1,
 		"IPA": 1,
 		"ipf": 1,
+		"Jans": 1,
 		"JTE": 1,
+		"Junction": 1,
 		"kaia-docs": 1,
 		"Kedro": 1,
 		"Konflux": 1,
@@ -126,8 +158,10 @@
 		"LanceDB": 1,
 		"LangChain": 1,
 		"Lean": 1,
+		"LeSkills": 1,
 		"LibreTime": 1,
 		"Lightbend": 1,
+		"Lightdash": 1,
 		"Linode": 1,
 		"local": 1,
 		"Loft": 1,
@@ -137,10 +171,12 @@
 		"Marigold": 1,
 		"Mark": 1,
 		"Markup": 1,
+		"Marmot": 1,
 		"Mastra": 1,
 		"Matter": 1,
 		"Mattermost": 1,
 		"Mautic": 1,
+		"Median": 1,
 		"Mendix": 1,
 		"Mesa": 1,
 		"messaging": 1,
@@ -168,6 +204,7 @@
 		"Nhost": 1,
 		"NL": 1,
 		"Nocturne": 1,
+		"NONE": 1,
 		"Nordic": 1,
 		"Notebooks": 1,
 		"Novu": 1,
@@ -176,7 +213,9 @@
 		"Observed": 1,
 		"OCAH": 1,
 		"Omni": 1,
+		"Omnia": 1,
 		"OnboardKit": 1,
+		"OnetimeSecret": 1,
 		"OPA": 1,
 		"Openly": 1,
 		"OpenSAFELY": 1,
@@ -195,14 +234,20 @@
 		"PHB": 1,
 		"PhotoPrism": 1,
 		"PingCAP": 1,
+		"PipeCD": 1,
+		"Plain": 1,
 		"PlainLanguage": 1,
 		"Platform": 1,
 		"pnpm": 1,
+		"Polymath": 1,
 		"PostHogBase": 1,
 		"PostHogDocs": 1,
 		"PostHogEditorial": 1,
 		"Postman": 1,
+		"Powerhouse": 1,
 		"PowerShell-Docs": 1,
+		"PowerSync": 1,
+		"Prompts": 1,
 		"PSDK": 1,
 		"Pulumi": 1,
 		"pyos-styles": 1,
@@ -212,14 +257,19 @@
 		"RaspiBolt": 1,
 		"Ray": 1,
 		"Redocly-Docs": 1,
+		"Reference": 1,
+		"ReferenceReadability": 1,
+		"Relay": 1,
 		"ReleaseNotes": 1,
 		"Remix": 1,
 		"Renovate": 1,
 		"Replicated": 1,
 		"riscv": 1,
 		"RLlib": 1,
+		"RoboJackets": 1,
 		"rOpenSci": 1,
 		"RSP": 1,
+		"Rust": 1,
 		"SAP": 1,
 		"sauce": 1,
 		"Score": 1,
@@ -228,17 +278,16 @@
 		"Semmle": 1,
 		"Sensible": 1,
 		"ShellHub": 1,
-		"signs-of-ai-writing": 1,
 		"Smallstep": 1,
 		"smart-marks": 1,
 		"SmartWallets": 1,
-		"Snowplow": 1,
 		"Speciesism": 1,
 		"spectrocloud-docs-internal": 1,
 		"spelling": 1,
 		"Spelling": 1,
 		"Spryker": 1,
 		"Std": 1,
+		"STE": 1,
 		"Style": 1,
 		"StyleRules": 1,
 		"Styles": 1,
@@ -253,6 +302,7 @@
 		"Terms": 1,
 		"TestNG": 1,
 		"Tether": 1,
+		"thothtech": 1,
 		"ThunderID": 1,
 		"TitleCase": 1,
 		"TODO": 1,
@@ -263,9 +313,12 @@
 		"ts-internal": 1,
 		"ttd-light": 1,
 		"Tune": 1,
+		"Tutorial": 1,
+		"TutorialReadability": 1,
 		"TuxCare": 1,
 		"Tyk": 1,
 		"UmbracoDocs": 1,
+		"UMH": 1,
 		"Unikraft": 1,
 		"Utopia": 1,
 		"Uwazi": 1,
@@ -274,9 +327,12 @@
 		"Velociraptor": 1,
 		"Viam": 1,
 		"VijilStyle": 1,
+		"VillageSQL": 1,
 		"Virtool": 1,
 		"Voices": 1,
+		"Vortex": 1,
 		"wasmCloud": 1,
+		"webforJ": 1,
 		"Wikimedia": 1,
 		"Winterbloom": 1,
 		"WordUsage": 1,
@@ -286,29 +342,33 @@
 		"Xorq": 1,
 		"XQuad": 1,
 		"Yellow": 1,
+		"Yii": 1,
 		"Yugabyte": 1,
 		"zammad": 1
 	},
 	"packages": {
-		"Google": 68,
-		"write-good": 46,
-		"Microsoft": 42,
-		"proselint": 38,
-		"alex": 23,
-		"Readability": 14,
-		"MDX": 13,
-		"RedHat": 12,
-		"Hugo": 9,
-		"Joblint": 9,
-		"ai-tells": 6,
+		"Google": 85,
+		"write-good": 56,
+		"proselint": 46,
+		"Microsoft": 45,
+		"alex": 32,
+		"Readability": 21,
+		"RedHat": 15,
+		"MDX": 14,
+		"ai-tells": 10,
+		"Hugo": 10,
+		"Joblint": 10,
 		"AsciiDoc": 4,
 		"ai-tells-commits": 2,
+		"Espressif-latest": 2,
+		"A11y": 1,
 		"ApifyStyleGuide": 1,
 		"AsciiDocDITA": 1,
 		"axoniq-vale-package": 1,
 		"config": 1,
 		"Docker": 1,
-		"Espressif-latest": 1,
+		"Harper": 1,
+		"Hyperjump": 1,
 		"Moose": 1,
 		"nf-core": 1,
 		"OpenShiftAsciiDoc": 1,
@@ -323,33 +383,36 @@
 		"WritingRules": 1
 	},
 	"formats": {
-		"md": 273,
-		"mdx": 96,
-		"rst": 27,
-		"adoc": 23,
-		"txt": 12,
+		"md": 328,
+		"mdx": 119,
+		"rst": 32,
+		"adoc": 25,
+		"txt": 15,
 		"ts": 8,
+		"claude": 7,
 		"rs": 7,
+		"agents": 6,
 		"html": 6,
+		"py": 6,
 		"qmd": 6,
-		"py": 5,
-		"agents": 4,
-		"claude": 4,
+		"yaml": 5,
 		"tsx": 4,
-		"yaml": 4,
+		"yml": 4,
 		"docs": 3,
 		"go": 3,
 		"ini": 3,
 		"org": 3,
-		"yml": 3,
+		"rb": 3,
 		"blog": 2,
 		"csv": 2,
 		"cts": 2,
 		"java": 2,
+		"js": 2,
 		"json": 2,
 		"jsx": 2,
+		"mdoc": 2,
 		"mts": 2,
-		"rb": 2,
+		"readme": 2,
 		"swift": 2,
 		"zh": 2,
 		"adr": 1,
@@ -370,6 +433,7 @@
 		"en": 1,
 		"erb": 1,
 		"es": 1,
+		"github": 1,
 		"guide": 1,
 		"guides": 1,
 		"home": 1,
@@ -378,13 +442,13 @@
 		"htm": 1,
 		"ja": 1,
 		"jl": 1,
-		"js": 1,
 		"jsonc": 1,
 		"kt": 1,
 		"lib": 1,
 		"lua": 1,
-		"mdoc": 1,
+		"mjs": 1,
 		"notes": 1,
+		"pdf": 1,
 		"php": 1,
 		"pl": 1,
 		"pnpm": 1,
@@ -392,74 +456,83 @@
 		"psr": 1,
 		"public": 1,
 		"r": 1,
-		"readme": 1,
 		"rfc": 1,
 		"rmd": 1,
+		"rules": 1,
 		"sh": 1,
+		"skill": 1,
+		"styles": 1,
 		"svg": 1,
 		"svx": 1,
+		"test": 1,
 		"themes": 1,
 		"todo": 1,
 		"toml": 1,
 		"tree": 1,
 		"uicopy": 1,
+		"vue": 1,
 		"xml": 1,
 		"zsh": 1
 	},
 	"minAlertLevels": {
-		"suggestion": 213,
-		"warning": 74,
-		"error": 40,
+		"suggestion": 250,
+		"warning": 92,
+		"error": 47,
 		"suggestions": 1
 	},
 	"keys": {
-		"BasedOnStyles": 352,
-		"StylesPath": 350,
-		"MinAlertLevel": 328,
-		"Vocab": 221,
-		"Packages": 152,
-		"TokenIgnores": 125,
-		"BlockIgnores": 89,
-		"IgnoredScopes": 68,
-		"SkippedScopes": 47,
-		"CommentDelimiters": 12,
+		"BasedOnStyles": 417,
+		"StylesPath": 417,
+		"MinAlertLevel": 390,
+		"Vocab": 259,
+		"Packages": 175,
+		"TokenIgnores": 149,
+		"BlockIgnores": 100,
+		"IgnoredScopes": 76,
+		"SkippedScopes": 54,
+		"CommentDelimiters": 15,
 		"IgnoredClasses": 7,
 		"WordTemplate": 6,
 		"IgnorePatterns": 4,
 		"IgnoredPaths": 3,
+		"View": 3,
+		"Grammars": 2,
 		"spelling": 2,
 		"Vale": 2,
-		"View": 2,
 		"Checks": 1,
 		"CodeDirectives": 1,
 		"experimental": 1,
 		"Formats": 1,
-		"Grammars": 1,
 		"ignored": 1,
 		"Ignored": 1,
+		"IgnoreFiles": 1,
 		"Markup": 1,
 		"mdx": 1,
 		"MoppoSTE": 1,
+		"Readability": 1,
 		"Skips": 1,
 		"Transform": 1
 	},
-	"pathScoped": 108,
+	"pathScoped": 136,
 	"pairedWith": {
 		"434": {},
 		"Google": {
-			"write-good": 25,
-			"proselint": 14,
-			"alex": 10,
-			"Readability": 9,
+			"write-good": 31,
+			"proselint": 17,
+			"alex": 13,
+			"Readability": 12,
 			"Microsoft": 8,
-			"Joblint": 5,
-			"ai-tells": 3,
+			"Joblint": 6,
+			"ai-tells": 5,
+			"docs": 2,
 			"RedHat": 2,
+			"A11y": 1,
 			"ADI": 1,
 			"aether": 1,
 			"Agora": 1,
 			"ai-tells-experimental": 1,
 			"AxonIQ": 1,
+			"Blog": 1,
 			"bruin": 1,
 			"commercetools": 1,
 			"Core": 1,
@@ -470,12 +543,15 @@
 			"DigitalAsset": 1,
 			"Direct": 1,
 			"DocDetective": 1,
-			"docs": 1,
+			"Frcsoftware": 1,
+			"GitBook": 1,
 			"gitlab": 1,
 			"gitlab_base": 1,
 			"Grammar": 1,
+			"Harper": 1,
 			"Hazelcast": 1,
 			"Inclusivity": 1,
+			"Jans": 1,
 			"kaia-docs": 1,
 			"KubeRay": 1,
 			"Kuma": 1,
@@ -487,19 +563,21 @@
 			"Metalbear": 1,
 			"Modelplane": 1,
 			"Moose": 1,
+			"NONE": 1,
 			"Novu": 1,
 			"Omni": 1,
 			"Pantheon": 1,
 			"Polkadot": 1,
+			"Powerhouse": 1,
 			"Pulumi": 1,
 			"Qdrant": 1,
 			"Ray": 1,
 			"RLlib": 1,
+			"RoboJackets": 1,
 			"RSP": 1,
 			"Score": 1,
 			"Sensible": 1,
 			"Smallstep": 1,
-			"Snowplow": 1,
 			"spectrocloud-docs-internal": 1,
 			"Spelling": 1,
 			"Spryker": 1,
@@ -512,6 +590,8 @@
 			"Tune": 1,
 			"Virtool": 1,
 			"Voices": 1,
+			"Vortex": 1,
+			"webforJ": 1,
 			"Winterbloom": 1,
 			"WordUsage": 1,
 			"Xorq": 1
@@ -525,7 +605,7 @@
 		"Microsoft": {
 			"write-good": 21,
 			"proselint": 16,
-			"alex": 10,
+			"alex": 11,
 			"Google": 8,
 			"Joblint": 4,
 			"Readability": 4,
@@ -536,9 +616,12 @@
 			"ApifyDocs": 1,
 			"CodenameOneRules": 1,
 			"Crossplane": 1,
+			"custom-rules": 1,
 			"DA": 1,
 			"DE": 1,
 			"docs": 1,
+			"Docusaurus": 1,
+			"DX": 1,
 			"Flipt": 1,
 			"flyway": 1,
 			"Formatting": 1,
@@ -546,6 +629,7 @@
 			"gitlab": 1,
 			"Graphile": 1,
 			"Hemingway": 1,
+			"Homotechsual": 1,
 			"icalendar": 1,
 			"IDM": 1,
 			"inclusive-language": 1,
@@ -568,18 +652,19 @@
 			"ts-internal": 1,
 			"ttd-light": 1,
 			"Unikraft": 1,
-			"wasmCloud": 1
+			"wasmCloud": 1,
+			"Yii": 1
 		},
 		"write-good": {
-			"proselint": 27,
-			"Google": 25,
+			"proselint": 32,
+			"Google": 31,
+			"alex": 23,
 			"Microsoft": 21,
-			"alex": 18,
-			"Readability": 11,
-			"Joblint": 9,
-			"ai-tells": 5,
-			"RedHat": 4,
-			"docs": 3,
+			"Readability": 13,
+			"Joblint": 10,
+			"ai-tells": 7,
+			"RedHat": 6,
+			"docs": 4,
 			"vale": 3,
 			"ai-tells-overrides": 1,
 			"Akka": 1,
@@ -591,22 +676,25 @@
 			"DeadlineSamples": 1,
 			"DependencyTrack": 1,
 			"Elastic": 1,
+			"Frcsoftware": 1,
 			"gitlab": 1,
 			"IDM": 1,
+			"Jans": 1,
 			"LangChain": 1,
 			"Lightbend": 1,
 			"Mastra": 1,
 			"Metalbear": 1,
 			"Modelplane": 1,
+			"NONE": 1,
 			"Notebooks": 1,
 			"Novu": 1,
 			"Postman": 1,
 			"Pulumi": 1,
 			"Qdrant": 1,
+			"RoboJackets": 1,
 			"rOpenSci": 1,
 			"signs-of-ai-writing": 1,
 			"Smallstep": 1,
-			"Snowplow": 1,
 			"spectrocloud-docs-internal": 1,
 			"Tether": 1,
 			"ttd-light": 1,
@@ -624,15 +712,16 @@
 		"ah-technology": {},
 		"SmartWallets": {},
 		"proselint": {
-			"write-good": 27,
-			"alex": 19,
+			"write-good": 32,
+			"alex": 24,
+			"Google": 17,
 			"Microsoft": 16,
-			"Google": 14,
-			"Joblint": 8,
-			"Readability": 8,
-			"RedHat": 5,
-			"ai-tells": 3,
+			"Joblint": 9,
+			"Readability": 9,
+			"RedHat": 7,
+			"ai-tells": 4,
 			"vale": 2,
+			"A11y": 1,
 			"AxonIQ": 1,
 			"CodenameOneRules": 1,
 			"Crossplane": 1,
@@ -640,12 +729,14 @@
 			"Elastic": 1,
 			"flyway": 1,
 			"gitlab": 1,
+			"Harper": 1,
 			"inclusive-language": 1,
 			"kaia-docs": 1,
 			"LangChain": 1,
 			"Lean": 1,
 			"Modelplane": 1,
 			"Openverse": 1,
+			"RoboJackets": 1,
 			"rOpenSci": 1,
 			"Speciesism": 1,
 			"Tether": 1,
@@ -658,6 +749,7 @@
 			"Google": 1
 		},
 		"MoppoSTE": {},
+		"AnyscaleProvider": {},
 		"Apify": {
 			"ApifyDocs": 1,
 			"Microsoft": 1,
@@ -668,43 +760,54 @@
 			"Microsoft": 1,
 			"write-good": 1
 		},
+		"alcf-style": {},
 		"Atlantis": {},
+		"Atlas": {},
 		"alex": {
-			"proselint": 19,
-			"write-good": 18,
-			"Google": 10,
-			"Microsoft": 10,
-			"Joblint": 9,
-			"Readability": 8,
-			"RedHat": 4,
-			"ai-tells": 2,
+			"proselint": 24,
+			"write-good": 23,
+			"Google": 13,
+			"Microsoft": 11,
+			"Joblint": 10,
+			"Readability": 9,
+			"RedHat": 6,
+			"ai-tells": 3,
 			"Crossplane": 1,
 			"Direct": 1,
 			"DocDetective": 1,
 			"Elastic": 1,
+			"Flanksource": 1,
 			"gitlab": 1,
 			"Modelplane": 1,
 			"Moose": 1,
 			"OutSystems": 1,
+			"RoboJackets": 1,
 			"rOpenSci": 1,
 			"spectrocloud-docs-internal": 1,
 			"Voices": 1
 		},
 		"Aurae": {},
 		"ai-tells": {
-			"write-good": 5,
-			"Google": 3,
-			"proselint": 3,
-			"alex": 2,
+			"write-good": 7,
+			"Google": 5,
+			"proselint": 4,
+			"alex": 3,
+			"Readability": 2,
 			"ai-tells-experimental": 1,
 			"ai-tells-overrides": 1,
 			"DeadlineSamples": 1,
+			"druxtjs": 1,
+			"Elanor": 1,
 			"Elastic": 1,
 			"gitlab_base": 1,
+			"Jans": 1,
+			"Joblint": 1,
 			"Mastra": 1,
 			"Microsoft": 1,
 			"Modelplane": 1,
-			"Readability": 1,
+			"NONE": 1,
+			"Prompts": 1,
+			"RoboJackets": 1,
 			"signs-of-ai-writing": 1,
 			"Tractorbeam": 1,
 			"write-good-overrides": 1
@@ -714,15 +817,30 @@
 			"write-good": 1
 		},
 		"docs": {
-			"write-good": 3,
+			"write-good": 4,
+			"Google": 2,
 			"base": 1,
-			"Google": 1,
 			"Microsoft": 1,
 			"proselint": 1
 		},
 		"AxonIQ": {
 			"Google": 1,
 			"proselint": 1
+		},
+		"RedHat": {
+			"proselint": 7,
+			"alex": 6,
+			"write-good": 6,
+			"Joblint": 4,
+			"AsciiDoc": 2,
+			"Google": 2,
+			"Microsoft": 2,
+			"Readability": 2,
+			"foreman-documentation": 1,
+			"Konflux": 1,
+			"OpenShiftAsciiDoc": 1,
+			"PaaC": 1,
+			"PSDK": 1
 		},
 		"Botpress": {},
 		"bruin": {
@@ -745,15 +863,17 @@
 		},
 		"Coder": {},
 		"Readability": {
-			"write-good": 11,
-			"Google": 9,
-			"alex": 8,
-			"proselint": 8,
+			"write-good": 13,
+			"Google": 12,
+			"alex": 9,
+			"proselint": 9,
 			"Joblint": 5,
 			"Microsoft": 4,
+			"ai-tells": 2,
 			"RedHat": 2,
-			"ai-tells": 1,
 			"Elastic": 1,
+			"Jans": 1,
+			"NONE": 1,
 			"Qdrant": 1
 		},
 		"Colyseus": {},
@@ -761,6 +881,7 @@
 			"Google": 1,
 			"write-good": 1
 		},
+		"Conjure": {},
 		"CrateDB": {},
 		"Crossplane": {
 			"alex": 1,
@@ -779,16 +900,18 @@
 			"write-good": 1
 		},
 		"Joblint": {
-			"alex": 9,
-			"write-good": 9,
-			"proselint": 8,
-			"Google": 5,
+			"alex": 10,
+			"write-good": 10,
+			"proselint": 9,
+			"Google": 6,
 			"Readability": 5,
 			"Microsoft": 4,
 			"RedHat": 4,
+			"ai-tells": 1,
 			"Direct": 1,
 			"DocDetective": 1,
 			"Moose": 1,
+			"RoboJackets": 1,
 			"vale": 1,
 			"Voices": 1
 		},
@@ -808,6 +931,9 @@
 		"custom": {},
 		"Defra": {},
 		"DetSys": {},
+		"DX": {
+			"Microsoft": 1
+		},
 		"devvm": {},
 		"DigitalAsset": {
 			"Google": 1
@@ -847,22 +973,29 @@
 		},
 		"Docker": {},
 		"DocsGPT": {},
-		"HouseStyle": {},
-		"RedHat": {
-			"proselint": 5,
-			"alex": 4,
-			"Joblint": 4,
-			"write-good": 4,
-			"AsciiDoc": 2,
-			"Google": 2,
-			"Microsoft": 2,
-			"Readability": 2,
-			"foreman-documentation": 1,
-			"Konflux": 1,
-			"OpenShiftAsciiDoc": 1,
-			"PaaC": 1,
-			"PSDK": 1
+		"Docusaurus": {
+			"Homotechsual": 1,
+			"Microsoft": 1
 		},
+		"Homotechsual": {
+			"Docusaurus": 1,
+			"Microsoft": 1
+		},
+		"Vortex": {
+			"Google": 1
+		},
+		"druxtjs": {
+			"ai-tells": 1
+		},
+		"Elanor": {
+			"ai-tells": 1,
+			"Prompts": 1
+		},
+		"Prompts": {
+			"ai-tells": 1,
+			"Elanor": 1
+		},
+		"HouseStyle": {},
 		"Custom": {
 			"EDB": 1
 		},
@@ -870,9 +1003,24 @@
 			"Custom": 1
 		},
 		"Lore": {},
-		"Espressif-latest": {},
+		"Espressif-latest": {
+			"Rust": 1
+		},
+		"Rust": {
+			"Espressif-latest": 1
+		},
 		"expo-docs": {},
+		"ExtensionJS": {
+			"STE": 1
+		},
+		"STE": {
+			"ExtensionJS": 1
+		},
 		"FernStyles": {},
+		"Firecrawl": {},
+		"Flanksource": {
+			"alex": 1
+		},
 		"Flipt": {
 			"Microsoft": 1,
 			"Openly": 1
@@ -898,8 +1046,16 @@
 			"RedHat": 1
 		},
 		"Fio-docs": {},
+		"Frcsoftware": {
+			"Google": 1,
+			"write-good": 1
+		},
 		"FreeBSD": {},
 		"Gardener": {},
+		"Gem.coop": {},
+		"GitBook": {
+			"Google": 1
+		},
 		"Semmle": {},
 		"gitlab_base": {
 			"ai-tells": 1,
@@ -945,10 +1101,43 @@
 		},
 		"Homebrew": {},
 		"Uwazi": {},
+		"Harper": {
+			"A11y": 2,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Google": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"proselint": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"A11y": {
+			"Harper": 2,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Google": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"proselint": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
 		"icalendar": {
 			"Microsoft": 1
 		},
 		"iDempiere": {},
+		"Immich": {},
 		"Infisical": {},
 		"Infrahub": {},
 		"IPA": {
@@ -965,6 +1154,7 @@
 			"write-good": 1
 		},
 		"docStyles": {},
+		"IOMETE": {},
 		"ipf": {
 			"Hemingway": 1,
 			"Microsoft": 1
@@ -973,9 +1163,24 @@
 			"ipf": 1,
 			"Microsoft": 1
 		},
+		"Jans": {
+			"ai-tells": 1,
+			"Google": 1,
+			"NONE": 1,
+			"Readability": 1,
+			"write-good": 1
+		},
+		"NONE": {
+			"ai-tells": 1,
+			"Google": 1,
+			"Jans": 1,
+			"Readability": 1,
+			"write-good": 1
+		},
 		"JTE": {
 			"Microsoft": 1
 		},
+		"Junction": {},
 		"kaia-docs": {
 			"Google": 1,
 			"proselint": 1
@@ -1012,17 +1217,20 @@
 		"Lean": {
 			"proselint": 1
 		},
+		"LeSkills": {},
 		"LibreTime": {
 			"Microsoft": 1
 		},
 		"Lightbend": {
 			"write-good": 1
 		},
+		"Lightdash": {},
 		"Linode": {},
 		"Logos": {
 			"Google": 1
 		},
 		"Marigold": {},
+		"Marmot": {},
 		"write-good-overrides": {
 			"ai-tells": 1,
 			"ai-tells-overrides": 1,
@@ -1038,9 +1246,21 @@
 			"write-good-overrides": 1
 		},
 		"signs-of-ai-writing": {
+			"A11y": 1,
 			"ai-tells": 1,
 			"ai-tells-overrides": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
 			"Mastra": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1,
 			"write-good": 1,
 			"write-good-overrides": 1
 		},
@@ -1056,6 +1276,7 @@
 		"Mautic": {
 			"Google": 1
 		},
+		"Median": {},
 		"aether": {
 			"Google": 1
 		},
@@ -1108,6 +1329,9 @@
 		"Neo4j": {},
 		"Neon": {},
 		"nest-styles": {},
+		"custom-rules": {
+			"Microsoft": 1
+		},
 		"netlify-terms": {
 			"base": 1,
 			"smart-marks": 1
@@ -1138,6 +1362,8 @@
 		"Nuclio": {},
 		"Nx": {},
 		"TitleCase": {},
+		"Omnia": {},
+		"OnetimeSecret": {},
 		"handbook": {},
 		"WordUsage": {
 			"Google": 1,
@@ -1211,12 +1437,14 @@
 		"PhotoPrism": {},
 		"Badgeware": {},
 		"PingCAP": {},
+		"PipeCD": {},
 		"Platform": {},
 		"pnpm": {},
 		"Polkadot": {
 			"Google": 1,
 			"StyleGuide": 1
 		},
+		"Polymath": {},
 		"PostHogBase": {
 			"PostHogDocs": 1,
 			"PostHogEditorial": 1
@@ -1233,7 +1461,11 @@
 			"Microsoft": 1,
 			"write-good": 1
 		},
+		"Powerhouse": {
+			"Google": 1
+		},
 		"PowerShell-Docs": {},
+		"PowerSync": {},
 		"CustomStyles": {
 			"Google": 1
 		},
@@ -1306,11 +1538,20 @@
 			"Train": 1
 		},
 		"Redocly-Docs": {},
+		"Relay": {},
 		"Remix": {},
 		"Renovate": {},
 		"Replicated": {},
 		"riscv": {
 			"AsciiDoc": 1
+		},
+		"RoboJackets": {
+			"ai-tells": 1,
+			"alex": 1,
+			"Google": 1,
+			"Joblint": 1,
+			"proselint": 1,
+			"write-good": 1
 		},
 		"rOpenSci": {
 			"alex": 1,
@@ -1323,6 +1564,7 @@
 		"SAP": {},
 		"spelling": {},
 		"sauce": {},
+		"House": {},
 		"Score": {
 			"Google": 1
 		},
@@ -1334,10 +1576,6 @@
 		},
 		"ShellHub": {},
 		"Smallstep": {
-			"Google": 1,
-			"write-good": 1
-		},
-		"Snowplow": {
 			"Google": 1,
 			"write-good": 1
 		},
@@ -1355,6 +1593,146 @@
 			"Spryker": 1
 		},
 		"local": {},
+		"Inclusive": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"Plain": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"Tutorial": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"TutorialReadability": 1
+		},
+		"TutorialReadability": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1
+		},
+		"HowTo": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"HowToReadability": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"Reference": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"ReferenceReadability": {
+			"A11y": 1,
+			"Explanation": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"Explanation": {
+			"A11y": 1,
+			"ExplanationReadability": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
+		"ExplanationReadability": {
+			"A11y": 1,
+			"Explanation": 1,
+			"Harper": 1,
+			"HowTo": 1,
+			"HowToReadability": 1,
+			"Inclusive": 1,
+			"Plain": 1,
+			"Reference": 1,
+			"ReferenceReadability": 1,
+			"signs-of-ai-writing": 1,
+			"Tutorial": 1,
+			"TutorialReadability": 1
+		},
 		"Formatting": {
 			"DA": 1,
 			"DE": 1,
@@ -1439,10 +1817,12 @@
 			"proselint": 1,
 			"write-good": 1
 		},
+		"HPC": {},
 		"PSDK": {
 			"RedHat": 1
 		},
 		"PHB": {},
+		"thothtech": {},
 		"ts-docs": {
 			"Google": 1,
 			"Microsoft": 1,
@@ -1481,6 +1861,7 @@
 			"Microsoft": 1,
 			"write-good": 1
 		},
+		"UMH": {},
 		"Utopia": {},
 		"Vaadin": {},
 		"Loft": {
@@ -1501,6 +1882,7 @@
 			"proselint": 1,
 			"write-good": 1
 		},
+		"VillageSQL": {},
 		"Virtool": {
 			"Google": 1,
 			"write-good": 1
@@ -1508,8 +1890,17 @@
 		"Omni": {
 			"Google": 1
 		},
+		"Guide": {},
 		"wasmCloud": {
 			"Microsoft": 1
+		},
+		"webforJ": {
+			"Blog": 1,
+			"Google": 1
+		},
+		"Blog": {
+			"Google": 1,
+			"webforJ": 1
 		},
 		"Speciesism": {
 			"proselint": 1
@@ -1529,6 +1920,9 @@
 			"Google": 1
 		},
 		"Yellow": {},
+		"Yii": {
+			"Microsoft": 1
+		},
 		"Yugabyte": {},
 		"zammad": {}
 	},
@@ -1694,6 +2088,14 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Anyscale",
+			"url": "https://github.com/anyscale/terraform-provider-anyscale/blob/HEAD/.vale.ini",
+			"styles": ["AnyscaleProvider"],
+			"formats": [],
+			"keys": ["StylesPath", "MinAlertLevel", "IgnoredScopes", "BasedOnStyles", "BlockIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Apify",
 			"url": "https://github.com/apify/apify-docs/blob/HEAD/.vale.ini",
 			"styles": ["Apify", "ApifyDocs", "write-good", "Microsoft"],
@@ -1726,6 +2128,14 @@
 			"minAlertLevel": "error"
 		},
 		{
+			"name": "Argonne Leadership Computing Facility",
+			"url": "https://github.com/argonne-lcf/user-guides/blob/HEAD/.vale.ini",
+			"styles": ["alcf-style"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Armory",
 			"url": "https://github.com/armory/docs/blob/master/.vale.ini",
 			"styles": ["Google"],
@@ -1748,6 +2158,14 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "error"
+		},
+		{
+			"name": "Atlas OS",
+			"url": "https://github.com/Atlas-OS/Atlas/blob/HEAD/.vale.ini",
+			"styles": ["Atlas"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "Atuin",
@@ -1790,11 +2208,43 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Axoflow",
+			"url": "https://github.com/axoflow/axosyslog-core-docs/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": [],
+			"keys": [],
+			"minAlertLevel": null
+		},
+		{
 			"name": "Axon Framework",
 			"url": "https://github.com/AxonFramework/extension-mongo/blob/HEAD/docs/_playbook/.vale.ini",
 			"styles": ["AxonIQ", "proselint", "Google"],
 			"formats": ["adoc", "html"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Backbase",
+			"url": "https://github.com/Backbase/backbase.github.io/blob/HEAD/.vale.ini",
+			"styles": ["Google", "write-good"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Bauplan",
+			"url": "https://github.com/BauplanLabs/bauplan/blob/HEAD/.vale.ini",
+			"styles": ["Google"],
+			"formats": ["md", "mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"IgnoredScopes",
+				"SkippedScopes",
+				"Packages",
+				"Vocab",
+				"BasedOnStyles"
+			],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -1804,6 +2254,22 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "IgnoredScopes", "Vocab", "BlockIgnores", "BasedOnStyles"],
 			"minAlertLevel": null
+		},
+		{
+			"name": "Berachain",
+			"url": "https://github.com/berachain/docs/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Binero",
+			"url": "https://github.com/binerogroup/documentation/blob/HEAD/.vale.ini",
+			"styles": ["RedHat", "write-good", "alex", "proselint"],
+			"formats": ["md", "rst"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "BlackStork",
@@ -1870,6 +2336,14 @@
 			"formats": ["adoc"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles", "TokenIgnores"],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Cachix",
+			"url": "https://github.com/cachix/docs.cachix.org/blob/HEAD/vale.ini",
+			"styles": ["write-good"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "BasedOnStyles"],
+			"minAlertLevel": null
 		},
 		{
 			"name": "Camunda",
@@ -1994,7 +2468,7 @@
 			"name": "Codacy",
 			"url": "https://github.com/codacy/docs/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft", "alex"],
-			"formats": ["readme"],
+			"formats": ["readme", "md"],
 			"keys": [
 				"StylesPath",
 				"MinAlertLevel",
@@ -2072,6 +2546,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Conjure Oxide",
+			"url": "https://github.com/conjure-cp/conjure-oxide/blob/HEAD/.vale.ini",
+			"styles": ["Conjure"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": null
+		},
+		{
 			"name": "Cornell EmPRISE Lab",
 			"url": "https://github.com/empriselab/mote/blob/HEAD/.vale.ini",
 			"styles": ["proselint"],
@@ -2143,12 +2625,37 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Datum",
+			"url": "https://github.com/datum-cloud/docs/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"IgnoredScopes",
+				"SkippedScopes",
+				"Vocab",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "dbt Labs",
 			"url": "https://github.com/dbt-labs/docs.getdbt.com/blob/HEAD/.vale.ini",
 			"styles": ["custom"],
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Decidim",
+			"url": "https://github.com/decidim/documentation/blob/HEAD/vale.ini",
+			"styles": ["alex", "Google"],
+			"formats": ["adoc"],
+			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "Defra",
@@ -2171,6 +2678,14 @@
 			"styles": ["DetSys"],
 			"formats": ["md", "mdx"],
 			"keys": ["MinAlertLevel", "StylesPath", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "DevExpress",
+			"url": "https://github.com/DevExpress/vale-styles/blob/HEAD/vale/.vale.ini",
+			"styles": ["DX", "Microsoft"],
+			"formats": ["md", "txt"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -2201,7 +2716,7 @@
 			"name": "DigitalService",
 			"url": "https://github.com/digitalservicebund/a2j-basisdienst-erv-versand/blob/HEAD/.vale.ini",
 			"styles": ["proselint", "alex"],
-			"formats": ["json", "jsonc", "yaml", "yml", "dic", "aff", "ts"],
+			"formats": ["json", "jsonc", "yaml", "yml", "pdf", "dic", "aff", "ts"],
 			"keys": ["StylesPath", "Packages", "Vocab", "BasedOnStyles", "TokenIgnores", "BlockIgnores"],
 			"minAlertLevel": null
 		},
@@ -2281,6 +2796,38 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Docusaurus Community",
+			"url": "https://github.com/DocusaurusCommunity/website/blob/HEAD/.vale.ini",
+			"styles": ["Docusaurus", "Homotechsual", "Microsoft"],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "DrevOps",
+			"url": "https://github.com/drevops/vortex/blob/HEAD/.vortex/docs/.vale.ini",
+			"styles": ["Google", "Vortex"],
+			"formats": ["mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Vocab",
+				"Packages",
+				"SkippedScopes",
+				"BasedOnStyles",
+				"BlockIgnores"
+			],
+			"minAlertLevel": "warning"
+		},
+		{
+			"name": "DruxtJS",
+			"url": "https://github.com/druxt/druxt.js/blob/HEAD/.vale.ini",
+			"styles": ["ai-tells", "druxtjs"],
+			"formats": ["md", "js", "mjs", "vue"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "error"
+		},
+		{
 			"name": "DuckDB",
 			"url": "https://github.com/duckdb/duckdb-web/blob/HEAD/.vale.ini",
 			"styles": [],
@@ -2303,6 +2850,14 @@
 			"formats": ["md", "ts", "py"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Earendil Works",
+			"url": "https://github.com/earendil-works/elanor/blob/HEAD/.vale.ini",
+			"styles": ["Elanor", "ai-tells", "Prompts"],
+			"formats": ["claude", "skill", "agents"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Earthly",
@@ -2370,6 +2925,22 @@
 			"minAlertLevel": null
 		},
 		{
+			"name": "Embucket",
+			"url": "https://github.com/Embucket/embucket-labs/blob/HEAD/.vale.ini",
+			"styles": ["Google", "write-good"],
+			"formats": ["md", "mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Packages",
+				"Vocab",
+				"BasedOnStyles",
+				"CommentDelimiters",
+				"TokenIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Engineering Handbook",
 			"url": "https://github.com/handbook-academy/engineering-handbook/blob/main/.vale.ini",
 			"styles": ["proselint", "write-good"],
@@ -2397,6 +2968,14 @@
 			"url": "https://github.com/epics-docs/epics-docs/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft", "proselint", "write-good", "alex", "Joblint"],
 			"formats": [],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "esp-rs",
+			"url": "https://github.com/esp-rs/book/blob/HEAD/.vale.ini",
+			"styles": ["Espressif-latest", "Rust"],
+			"formats": ["md", "rst"],
 			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
@@ -2441,12 +3020,36 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Extension.js",
+			"url": "https://github.com/extension-js/extension.js.org/blob/HEAD/.vale.ini",
+			"styles": ["ExtensionJS", "STE"],
+			"formats": ["mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "error"
+		},
+		{
 			"name": "Fern",
 			"url": "https://buildwithfern.com/learn/docs/developer-tools/vale",
 			"styles": ["FernStyles"],
 			"formats": ["md", "mdx"],
 			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Firecrawl",
+			"url": "https://github.com/firecrawl/firecrawl-docs/blob/HEAD/.vale.ini",
+			"styles": ["Firecrawl"],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Flanksource",
+			"url": "https://github.com/flanksource/docs/blob/HEAD/.vale.ini",
+			"styles": ["Flanksource", "alex"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "Packages", "BasedOnStyles"],
+			"minAlertLevel": null
 		},
 		{
 			"name": "Flipt",
@@ -2523,6 +3126,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Formo",
+			"url": "https://github.com/getformo/docs.formo.so/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "FOSS United",
 			"url": "https://github.com/fossunited/fossunited/blob/develop/.vale.ini",
 			"styles": ["RedHat", "proselint", "write-good", "alex", "Joblint"],
@@ -2537,6 +3148,14 @@
 			"formats": ["md", "rst"],
 			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "FRCSoftware",
+			"url": "https://github.com/frcsoftware/frcsoftware.org/blob/HEAD/.vale.ini",
+			"styles": ["Google", "write-good", "Frcsoftware"],
+			"formats": ["mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "FreeBSD",
@@ -2578,6 +3197,22 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "gem.coop",
+			"url": "https://github.com/gem-coop/governance/blob/HEAD/.vale.ini",
+			"styles": ["Gem.coop"],
+			"formats": ["md", "rb"],
+			"keys": ["StylesPath", "BasedOnStyles"],
+			"minAlertLevel": null
+		},
+		{
+			"name": "GHGA",
+			"url": "https://github.com/ghga-de/ghga/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md", "py"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Giant Swarm",
 			"url": "https://github.com/giantswarm/docs/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft"],
@@ -2590,6 +3225,22 @@
 				"BasedOnStyles",
 				"BlockIgnores",
 				"TokenIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "GitBook",
+			"url": "https://github.com/GitbookIO/public-docs/blob/HEAD/vale/.vale.ini",
+			"styles": ["Google", "GitBook"],
+			"formats": ["md"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Vocab",
+				"Packages",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores"
 			],
 			"minAlertLevel": "suggestion"
 		},
@@ -2607,6 +3258,14 @@
 			"styles": ["gitlab_base", "gitlab_docs", "gitlab_release_notes", "gitlab_release_index"],
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "IgnoredScopes", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "GitOps Reverser",
+			"url": "https://github.com/ConfigButler/gitops-reverser/blob/HEAD/.vale.ini",
+			"styles": ["HouseStyle"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -2732,6 +3391,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Heidelberg University Software Engineering",
+			"url": "https://github.com/se-uhd/code-slop-skill/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel"],
+			"minAlertLevel": "error"
+		},
+		{
 			"name": "Homebrew",
 			"url": "https://github.com/Homebrew/brew/blob/HEAD/.vale.ini",
 			"styles": ["Homebrew"],
@@ -2754,6 +3421,14 @@
 				"BlockIgnores"
 			],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Hyperjump",
+			"url": "https://github.com/hyperjump-io/json-schema/blob/HEAD/.vale.ini",
+			"styles": ["Google", "proselint", "Harper", "A11y"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "icalendar",
@@ -2800,6 +3475,14 @@
 			"styles": ["Microsoft", "write-good"],
 			"formats": [],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "error"
+		},
+		{
+			"name": "Immich",
+			"url": "https://github.com/immich-app/immich/blob/HEAD/docs/.vale.ini",
+			"styles": ["Immich"],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles", "TokenIgnores"],
 			"minAlertLevel": "error"
 		},
 		{
@@ -2907,6 +3590,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "IOMETE",
+			"url": "https://github.com/iomete/.github/blob/HEAD/markdown-checks/vale/.vale.ini",
+			"styles": ["IOMETE"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": null
+		},
+		{
 			"name": "IP Fabric",
 			"url": "https://github.com/ipfabric/docs/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft", "ipf", "Hemingway"],
@@ -2931,6 +3622,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Janssen Project",
+			"url": "https://github.com/JanssenProject/jans/blob/HEAD/.vale.ini",
+			"styles": ["Jans", "Google", "write-good", "ai-tells", "Readability", "NONE"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles", "Readability"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "Jenkins Templating Engine",
 			"url": "https://jenkinsci.github.io/templating-engine-plugin/2.5/contributing/docs/vale/",
 			"styles": ["Microsoft", "JTE"],
@@ -2945,6 +3644,14 @@
 			"formats": ["md", "jl"],
 			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles", "TokenIgnores"],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "Junction",
+			"url": "https://github.com/tryVital/docs/blob/HEAD/.vale.ini",
+			"styles": ["Junction"],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "error"
 		},
 		{
 			"name": "K8up",
@@ -3044,6 +3751,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Kubernetes SIGs",
+			"url": "https://github.com/kubernetes-sigs/resource-state-metrics/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "error"
+		},
+		{
 			"name": "kubernetes-mixin",
 			"url": "https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/HEAD/.vale.ini",
 			"styles": ["Readability", "write-good", "alex"],
@@ -3133,6 +3848,14 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Learning Equality",
+			"url": "https://github.com/learningequality/le-skills/blob/HEAD/vale/.vale.ini",
+			"styles": ["LeSkills"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "error"
+		},
+		{
 			"name": "LibreTime",
 			"url": "https://github.com/libretime/libretime/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft", "LibreTime"],
@@ -3159,6 +3882,14 @@
 			"minAlertLevel": "error"
 		},
 		{
+			"name": "Lightdash",
+			"url": "https://github.com/lightdash/mintlify-docs/blob/HEAD/.vale.ini",
+			"styles": ["Lightdash"],
+			"formats": ["md", "mdx", "claude", "github", "test", "styles"],
+			"keys": ["StylesPath", "MinAlertLevel", "IgnoredScopes", "SkippedScopes", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "Linode",
 			"url": "https://github.com/linode/docs/blob/develop/.vale.ini",
 			"styles": ["Linode"],
@@ -3172,14 +3903,6 @@
 				"IgnorePatterns"
 			],
 			"minAlertLevel": "error"
-		},
-		{
-			"name": "Linux Foundation",
-			"url": "https://github.com/linuxfoundation/lfx-architecture-decisions/blob/HEAD/.vale.ini",
-			"styles": ["Microsoft"],
-			"formats": [],
-			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
-			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "LinuxBoot",
@@ -3220,6 +3943,14 @@
 			"formats": ["mdx", "md", "themes", "config"],
 			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Marmot Data",
+			"url": "https://github.com/marmotdata/marmot/blob/HEAD/tools/vale/vale.ini",
+			"styles": ["Marmot"],
+			"formats": ["md", "agents", "rules", "claude"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles", "TokenIgnores", "View"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Mastra",
@@ -3267,6 +3998,22 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "McMaster Research Software Development",
+			"url": "https://github.com/McMasterRS/lm_reproducible-rs/blob/HEAD/.vale.ini",
+			"styles": ["Google", "write-good"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Median",
+			"url": "https://github.com/gonativeio/docs/blob/HEAD/.vale.ini",
+			"styles": ["Median"],
+			"formats": ["mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Medical Informatics Initiative",
@@ -3544,6 +4291,21 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "NetFoundry",
+			"url": "https://github.com/netfoundry/docusaurus-shared/blob/HEAD/docs-linter/.vale.ini",
+			"styles": ["Microsoft", "custom-rules"],
+			"formats": ["md", "mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Vocab",
+				"Packages",
+				"IgnoredScopes",
+				"BasedOnStyles"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Netlify",
 			"url": "https://github.com/netlify/cli/blob/HEAD/.vale.ini",
 			"styles": ["base", "netlify-terms", "smart-marks"],
@@ -3614,6 +4376,14 @@
 			"formats": ["md", "mdx"],
 			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "TokenIgnores", "BasedOnStyles"],
 			"minAlertLevel": "warning"
+		},
+		{
+			"name": "NHS England",
+			"url": "https://github.com/nhs-england-tools/repository-template/blob/HEAD/scripts/config/vale/vale.ini",
+			"styles": [],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "Nightscout",
@@ -3712,6 +4482,38 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Omnia",
+			"url": "https://github.com/omniaintranet/OmniaDocsG2/blob/HEAD/.github/docs-review/vale/.vale.ini",
+			"styles": ["Omnia"],
+			"formats": ["rst", "txt"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Onetime Secret",
+			"url": "https://github.com/onetimesecret/docs.onetimesecret.com/blob/HEAD/.vale.ini",
+			"styles": ["OnetimeSecret"],
+			"formats": ["md", "mdoc"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Ontario Tech University",
+			"url": "https://github.com/uoitsci/pi-labs/blob/HEAD/.vale.ini",
+			"styles": ["alex", "write-good", "RedHat", "proselint"],
+			"formats": ["md", "txt", "rst", "adoc"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Packages",
+				"SkippedScopes",
+				"IgnoredScopes",
+				"BasedOnStyles",
+				"TokenIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Onyx",
 			"url": "https://github.com/onyx-dot-app/onyx/blob/main/documentation/.vale.ini",
 			"styles": [],
@@ -3777,6 +4579,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "OpenNDX",
+			"url": "https://github.com/openndx/openndx/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "OpenRouter",
 			"url": "https://github.com/OpenRouterTeam/docs/blob/HEAD/.vale.ini",
 			"styles": [],
@@ -3814,6 +4624,14 @@
 			"styles": ["RedHat", "AsciiDoc", "OpenShiftAsciiDoc"],
 			"formats": ["adoc"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "OpenSPP",
+			"url": "https://github.com/OpenSPP/documentation/blob/HEAD/.vale.ini",
+			"styles": ["Microsoft", "alex"],
+			"formats": [],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -3994,6 +4812,22 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "PipeCD",
+			"url": "https://github.com/pipe-cd/pipecd/blob/HEAD/docs/.vale.ini",
+			"styles": ["PipeCD"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "PiRogue Tool Suite",
+			"url": "https://github.com/PiRogueToolSuite/piroguetoolsuite.github.io/blob/HEAD/.vale.ini",
+			"styles": ["Google", "Readability"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Platform.sh",
 			"url": "https://github.com/platformsh/platformsh-docs/blob/main/.vale.ini",
 			"styles": ["Platform"],
@@ -4055,6 +4889,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Polymath Robotics",
+			"url": "https://github.com/polymathrobotics/polymath_code_standard/blob/HEAD/polymath_code_standard/checkers/prose/vale.ini",
+			"styles": ["Polymath"],
+			"formats": ["md", "mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "PostHog",
 			"url": "https://posthog.com/handbook/wizard-and-docs/vale",
 			"styles": ["PostHogBase", "PostHogDocs", "PostHogEditorial"],
@@ -4080,11 +4922,37 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Powerhouse",
+			"url": "https://github.com/powerhouse-inc/powerhouse/blob/HEAD/apps/academy/vale/.vale.ini",
+			"styles": ["Google", "Powerhouse"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "PowerShell Docs",
 			"url": "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/HEAD/.vale.ini",
 			"styles": ["PowerShell-Docs"],
 			"formats": ["md"],
 			"keys": ["StylesPath", "Packages", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "PowerSync",
+			"url": "https://github.com/powersync-ja/powersync-docs/blob/HEAD/.vale.ini",
+			"styles": ["PowerSync"],
+			"formats": ["mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"IgnoredScopes",
+				"SkippedScopes",
+				"Vocab",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores",
+				"CommentDelimiters"
+			],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -4166,14 +5034,6 @@
 			"minAlertLevel": null
 		},
 		{
-			"name": "QGroundControl",
-			"url": "https://github.com/mavlink/qgroundcontrol/blob/HEAD/.vale.ini",
-			"styles": ["Google", "write-good"],
-			"formats": ["md", "txt"],
-			"keys": ["StylesPath", "MinAlertLevel", "Packages", "BasedOnStyles"],
-			"minAlertLevel": "warning"
-		},
-		{
 			"name": "Qiskit",
 			"url": "https://github.com/Qiskit/qiskit-ibm-runtime/blob/HEAD/docs/.vale.ini",
 			"styles": ["IBMQuantum"],
@@ -4219,6 +5079,14 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "mdx", "BasedOnStyles"],
 			"minAlertLevel": null
+		},
+		{
+			"name": "Rancher Government",
+			"url": "https://github.com/ranchergovernment/rke2-ansible/blob/HEAD/.vale.ini",
+			"styles": ["Readability"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "RaspiBolt",
@@ -4292,6 +5160,21 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Relay Protocol",
+			"url": "https://github.com/relayprotocol/relay-docs/blob/HEAD/.vale.ini",
+			"styles": ["Relay"],
+			"formats": ["md", "mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Vocab",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Remix",
 			"url": "https://github.com/remix-project-org/remix-ide/blob/HEAD/vale.ini",
 			"styles": ["Remix"],
@@ -4325,6 +5208,21 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "Rhize",
+			"url": "https://github.com/libremfg/rhize-docs/blob/HEAD/vale.ini",
+			"styles": [],
+			"formats": ["md"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Vocab",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "RISC-V",
 			"url": "https://github.com/riscv/docs-dev-guide/blob/HEAD/.vale.ini",
 			"styles": ["riscv", "AsciiDoc"],
@@ -4348,6 +5246,14 @@
 			"formats": ["md", "txt", "rst"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "error"
+		},
+		{
+			"name": "RoboJackets",
+			"url": "https://github.com/RoboJackets/apiary/blob/HEAD/docs/.vale.ini",
+			"styles": ["Google", "proselint", "write-good", "alex", "Joblint", "ai-tells", "RoboJackets"],
+			"formats": ["rst"],
+			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "Packages", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "Ronin",
@@ -4388,6 +5294,22 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "BasedOnStyles"],
 			"minAlertLevel": null
+		},
+		{
+			"name": "Runa",
+			"url": "https://github.com/wegift/api-docs/blob/HEAD/.vale.ini",
+			"styles": [],
+			"formats": ["md", "mdx"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"BasedOnStyles",
+				"CommentDelimiters",
+				"TokenIgnores",
+				"BlockIgnores",
+				"IgnoreFiles"
+			],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "Runpod",
@@ -4443,6 +5365,14 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "IgnoredScopes", "BasedOnStyles", "TokenIgnores"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Schuberg Philis",
+			"url": "https://github.com/schubergphilis/ai-training/blob/HEAD/.vale.ini",
+			"styles": ["House"],
+			"formats": ["md", "mdx", "yaml", "yml"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Score",
@@ -4556,12 +5486,12 @@
 			"minAlertLevel": "warning"
 		},
 		{
-			"name": "Snowplow",
-			"url": "https://github.com/snowplow/documentation/blob/HEAD/.vale.ini",
-			"styles": ["Snowplow", "Google", "write-good"],
+			"name": "Software Gardening Almanack",
+			"url": "https://github.com/software-gardening/almanack/blob/HEAD/.vale.ini",
+			"styles": ["proselint", "write-good", "alex"],
 			"formats": ["md"],
-			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
-			"minAlertLevel": "suggestion"
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles"],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Spectro Cloud",
@@ -4588,6 +5518,14 @@
 			"minAlertLevel": null
 		},
 		{
+			"name": "Springwolf",
+			"url": "https://github.com/springwolf/springwolf.github.io/blob/HEAD/.vale.ini",
+			"styles": ["Microsoft"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "Packages", "BasedOnStyles", "BlockIgnores"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "Spryker",
 			"url": "https://github.com/spryker/spryker-docs/blob/HEAD/.vale.ini",
 			"styles": ["Google", "Spryker", "terms"],
@@ -4611,6 +5549,28 @@
 			"formats": ["md", "mdx", "en", "zh", "ja"],
 			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "error"
+		},
+		{
+			"name": "Super Productivity",
+			"url": "https://github.com/super-productivity/super-productivity/blob/HEAD/docs/public/.meta/vale/.vale.ini",
+			"styles": [
+				"A11y",
+				"Harper",
+				"signs-of-ai-writing",
+				"Inclusive",
+				"Plain",
+				"Tutorial",
+				"TutorialReadability",
+				"HowTo",
+				"HowToReadability",
+				"Reference",
+				"ReferenceReadability",
+				"Explanation",
+				"ExplanationReadability"
+			],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
 		},
 		{
 			"name": "SuperOffice",
@@ -4764,11 +5724,27 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Texas Advanced Computing Center",
+			"url": "https://github.com/TACC/HPCPerfStats/blob/HEAD/.vale.ini",
+			"styles": ["HPC"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Texas Instruments",
 			"url": "https://github.com/TexasInstruments/processor-sdk-doc/blob/master/.vale.ini",
 			"styles": ["RedHat", "PSDK"],
 			"formats": ["md", "rst"],
 			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "The ONE Campaign",
+			"url": "https://github.com/ONEcampaign/ci-tools/blob/HEAD/.vale.ini",
+			"styles": ["Core"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -4792,6 +5768,14 @@
 				"TokenIgnores",
 				"BlockIgnores"
 			],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Thoth Tech",
+			"url": "https://github.com/thoth-tech/ThothTech-Documentation-Website/blob/HEAD/.vale.ini",
+			"styles": ["thothtech"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles", "TokenIgnores"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -4848,6 +5832,24 @@
 			"formats": ["md"],
 			"keys": ["StylesPath", "Vocab", "MinAlertLevel", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "Tilebox",
+			"url": "https://github.com/tilebox/docs/blob/HEAD/.vale.ini",
+			"styles": ["Google", "write-good", "docs"],
+			"formats": ["mdx"],
+			"keys": [
+				"StylesPath",
+				"Vocab",
+				"Packages",
+				"IgnoredScopes",
+				"SkippedScopes",
+				"MinAlertLevel",
+				"BasedOnStyles",
+				"TokenIgnores",
+				"BlockIgnores"
+			],
+			"minAlertLevel": "warning"
 		},
 		{
 			"name": "Timescale",
@@ -4943,6 +5945,22 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "TU Wien CLIMERS",
+			"url": "https://github.com/TUW-GEO/canvodpy/blob/HEAD/.vale.ini",
+			"styles": ["Google"],
+			"formats": ["md", "readme"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Packages",
+				"Vocab",
+				"BasedOnStyles",
+				"BlockIgnores",
+				"TokenIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "TuxCare",
 			"url": "https://github.com/cloudlinux/tuxcare-documentation/blob/HEAD/.vale.ini",
 			"styles": ["TuxCare"],
@@ -5007,6 +6025,22 @@
 			"styles": [],
 			"formats": ["md"],
 			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles", "TokenIgnores"],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "United Manufacturing Hub",
+			"url": "https://github.com/united-manufacturing-hub/united-manufacturing-hub/blob/HEAD/umh-core/docs/.vale.ini",
+			"styles": ["UMH"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
+			"name": "UPMEM",
+			"url": "https://github.com/upmem/upmem_llm_framework/blob/HEAD/.vale.ini",
+			"styles": ["Google", "proselint", "write-good", "alex", "Readability"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "Packages", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -5105,6 +6139,14 @@
 			"minAlertLevel": "suggestion"
 		},
 		{
+			"name": "VillageSQL",
+			"url": "https://github.com/villagesql/villagesql-docs/blob/HEAD/.vale.ini",
+			"styles": ["VillageSQL"],
+			"formats": ["mdx"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
+			"minAlertLevel": "suggestion"
+		},
+		{
 			"name": "Virtool",
 			"url": "https://github.com/virtool/virtool/blob/HEAD/.vale.ini",
 			"styles": ["Virtool", "Google", "write-good"],
@@ -5129,6 +6171,14 @@
 			"minAlertLevel": "warning"
 		},
 		{
+			"name": "Wagtail",
+			"url": "https://github.com/wagtail/guide/blob/HEAD/.vale.ini",
+			"styles": ["Guide"],
+			"formats": ["md"],
+			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"minAlertLevel": "warning"
+		},
+		{
 			"name": "wasmCloud",
 			"url": "https://github.com/wasmCloud/wasmcloud.com/blob/HEAD/.vale.ini",
 			"styles": ["Microsoft", "wasmCloud"],
@@ -5148,8 +6198,23 @@
 				"Vocab",
 				"IgnoredPaths",
 				"BasedOnStyles",
-				"TokenIgnores",
-				"BlockIgnores"
+				"TokenIgnores"
+			],
+			"minAlertLevel": "suggestion"
+		},
+		{
+			"name": "webforJ",
+			"url": "https://github.com/webforj/webforj-documentation/blob/HEAD/.vale.ini",
+			"styles": ["Google", "webforJ", "Blog"],
+			"formats": ["md", "txt", "mdx"],
+			"keys": [
+				"StylesPath",
+				"Vocab",
+				"MinAlertLevel",
+				"Packages",
+				"BasedOnStyles",
+				"BlockIgnores",
+				"TokenIgnores"
 			],
 			"minAlertLevel": "suggestion"
 		},
@@ -5213,7 +6278,15 @@
 			"url": "https://github.com/workfloworchestrator/lso/blob/main/.vale.ini",
 			"styles": ["proselint", "Microsoft"],
 			"formats": [],
-			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "Packages", "BasedOnStyles", "TokenIgnores"],
+			"keys": [
+				"StylesPath",
+				"MinAlertLevel",
+				"Grammars",
+				"Vocab",
+				"Packages",
+				"BasedOnStyles",
+				"TokenIgnores"
+			],
 			"minAlertLevel": "suggestion"
 		},
 		{
@@ -5270,9 +6343,9 @@
 		{
 			"name": "Yii",
 			"url": "https://github.com/yiisoft/docs/blob/HEAD/.vale.ini",
-			"styles": ["Microsoft"],
+			"styles": ["Microsoft", "Yii"],
 			"formats": ["md"],
-			"keys": ["StylesPath", "MinAlertLevel", "BasedOnStyles"],
+			"keys": ["StylesPath", "MinAlertLevel", "Vocab", "BasedOnStyles"],
 			"minAlertLevel": "suggestion"
 		},
 		{
