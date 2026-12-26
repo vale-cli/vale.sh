@@ -3,7 +3,7 @@ title: 'Linting data, not just documents'
 description: 'A tutorial on Views: lint the prose inside YAML, JSON, TOML, and notebook files, with each alert reported at its exact location.'
 date: '2026-12-26'
 release: 'v3.33.2'
-draft: true
+draft: false
 tags: ['releases', 'tutorials', 'formats']
 motif: 'data'
 imageAlt: 'A workflow file with only its job and step names highlighted, each carrying an alert at its exact location.'
