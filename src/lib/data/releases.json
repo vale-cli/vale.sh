@@ -1,4 +1,13 @@
 {
+	"v3.33.2": {
+		"highlights": [
+			"**Faster on large projects.** Vale decides whether a text can match a pattern with a table of states. Projects with many patterns, where v3.33.1 was slower than v3.32.0, are back to their earlier cost or better, and every alert is the same.",
+			"**[`vale sync`](https://docs.vale.sh/keys/packages) stays in its StylesPath.** A package can't write into a project's `.git` directory or through a link that leaves the StylesPath, and only `.ini` files in `.vale-config` are read as package settings. `--if-needed` syncs again when an installed file is missing.",
+			"**Packages over plain HTTP.** Vale warns when a package without a digest is fetched from an `http://` address.",
+			"**[Views](https://docs.vale.sh/topics/views) in file order.** A `dasel` View's values are read in the order the file has them, so two runs report the same alerts in the same order. Selectors written for Dasel v2 keep working.",
+			"**Capitals kept by fixes.** A suggested fix that changes the start of a sentence keeps its capital letter."
+		]
+	},
 	"v3.32.0": {
 		"highlights": [
 			"**[Documentation comments](https://docs.vale.sh/formats/code#documentation-comments).** A comment that its language marks as documentation adds `doc` to its scope: a Go comment above a declaration, `/**` in Java, Kotlin, JavaScript, TypeScript, and PHP, `///` in Rust, C, C++, and C#, a Python docstring, and Lua's `---`. `comment.doc` selects them in every language.",
