@@ -47,7 +47,7 @@
 		});
 
 	// The newest study leads; the rest run as a strip of marks under it, each
-	// the team the post is about, and are shelved again in their sector's band.
+	// the team the post is about.
 	const featured = $derived(posts[0]);
 	const marks = new Map(
 		adopters.map((a) => [a.name, a as { name: string; icon?: string; avatar?: string }])
@@ -106,8 +106,8 @@
 			One study, the newest, as a single wide banner. The hero is where a
 			visitor decides whether the list is worth reading, and a post that
 			explains one team's setup end to end is the strongest answer. It stays
-			this size however long the series gets: the rest are shelved in their
-			sector's band, and the count here says how many there are.
+			this size however long the series gets: the rest are the
+			strip of marks below, and the count here says how many there are.
 		-->
 		<div class="mx-auto max-w-5xl px-6 pb-16 lg:px-8">
 			<div class="mb-4 flex items-baseline justify-between">

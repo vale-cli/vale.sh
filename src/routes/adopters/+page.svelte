@@ -8,7 +8,7 @@
 	import Header from '$lib/components/adopters/Header.svelte';
 	import Figures from '$lib/components/adopters/Figures.svelte';
 	import AdoptionCurve from '$lib/components/adopters/AdoptionCurve.svelte';
-	import SectorBands from '$lib/components/adopters/SectorBands.svelte';
+	import SectorTiles from '$lib/components/adopters/SectorTiles.svelte';
 	import UsageChart from '$lib/components/adopters/UsageChart.svelte';
 	import AddYourTeam from '$lib/components/adopters/AddYourTeam.svelte';
 
@@ -16,7 +16,7 @@
 
 	const total = adopters.length;
 
-	// The directory's sector chip. Each band links to its sector's own page.
+	// The directory's sector chip. Each tile links to its sector's own page.
 	let category = $state('All');
 
 	// The directory's "how it's used" chips, owned here so a bar in the usage
@@ -51,37 +51,35 @@
 />
 
 {#snippet sectorsLede()}
-	Every team, grouped by the sector it works in, with what its repos do counted rather than claimed.
 	Each sector has its own page with the whole roster and its adoption curve, along with what its
 	teams run.
 {/snippet}
-
-<!--
-	The page is composition: each section is its own component under
-	src/lib/components/adopters. Each band summarizes a sector and links to
-	its page under /adopters/sector, which reuses the same components.
--->
-<Header {total} sectors={sectors.length} posts={data.posts} />
-
-<Section id="sectors" eyebrow="Sectors" title="Teams by sector" lede={sectorsLede}>
-	<AdoptionCurve />
-	<div class="mt-3">
-		<Figures />
-	</div>
-	<div class="mt-12">
-		<SectorBands posts={data.posts} />
-	</div>
-</Section>
 
 {#snippet usageLede()}
 	Counted from each team's public repository and config, with the same tests the directory filters
 	by. Pick a bar to see the teams behind it.
 {/snippet}
 
-<Section id="usage" eyebrow="In practice" title="What teams actually run" lede={usageLede}>
-	<UsageChart onpick={showFacet} />
-</Section>
+<!--
+	The page is composition: each section is its own component. The directory
+	leads, and the sector tiles link to the pages under /adopters/sector.
+-->
+<Header {total} sectors={sectors.length} posts={data.posts} />
 
 <AdopterExplorer bind:activeCategory={category} bind:facets studied={data.studied} />
+
+<Section id="sectors" eyebrow="Sectors" title="Teams by sector" lede={sectorsLede}>
+	<SectorTiles studied={data.studied} />
+</Section>
+
+<Section id="usage" eyebrow="In practice" title="What teams actually run" lede={usageLede}>
+	<UsageChart onpick={showFacet} />
+	<div class="mt-12">
+		<Figures />
+	</div>
+	<div class="mt-3">
+		<AdoptionCurve />
+	</div>
+</Section>
 
 <AddYourTeam />

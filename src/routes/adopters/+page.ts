@@ -39,7 +39,7 @@ export const load: PageLoad = () => {
 				description,
 				date,
 				tags: tags ?? [],
-				// The adopter the study is about, so a sector band can shelve it.
+				// The adopter the study is about, so the hero can show its mark.
 				brand: brand ?? null,
 				// The branded card for a case study; a post without one gets no picture.
 				image: image ?? null,

@@ -1,4 +1,5 @@
 import stats from '$lib/data/adopter-stats.json';
+import { byExample } from './example-score';
 
 /**
  * The "how it's used" facets on the directory, each a test over the record
@@ -34,6 +35,8 @@ export type Usage = {
 	ci: boolean | null;
 	preCommit: boolean | null;
 	house: boolean | null;
+	stars: number | null;
+	runs30: number | null;
 };
 
 export type Facet = { id: string; label: string; test: (u: Usage) => boolean };
@@ -141,6 +144,34 @@ export function usageOf(name: string): Set<string> {
 	}
 	return ids;
 }
+
+/** Teams with the most to copy first. `studied` maps a team to its case study. */
+export function rankExamples<T extends { name: string }>(
+	teams: T[],
+	studied: Record<string, string> = {}
+): T[] {
+	return teams
+		.map((team) => ({
+			team,
+			name: team.name,
+			practices: usageOf(team.name),
+			studied: team.name in studied,
+			runs30: records[team.name]?.runs30 ?? null,
+			stars: records[team.name]?.stars ?? null
+		}))
+		.sort(byExample)
+		.map((e) => e.team);
+}
+
+const PROOF: Record<string, string> = {
+	config: 'Vale config',
+	package: 'Style package',
+	repo: 'Repository',
+	writeup: 'Write-up'
+};
+
+/** What a team's own link opens, in a word or two. */
+export const proofLabel = (name: string) => PROOF[records[name]?.proof ?? ''] ?? 'Source';
 
 export type FileLink = { label: string; url: string };
 
