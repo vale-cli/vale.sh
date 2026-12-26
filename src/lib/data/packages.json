@@ -1365,8 +1365,8 @@
     "host": "github",
     "site": "conorbronsdon/avoid-ai-writing/tree/main/vale",
     "repo": "conorbronsdon/avoid-ai-writing",
-    "version": "v3.42.0",
-    "released": "2026-12-13",
+    "version": "v3.43.0",
+    "released": "2026-12-24",
     "rules": [
       {
         "style": "AvoidAIWriting",
@@ -1910,6 +1910,15 @@
       },
       {
         "style": "AvoidAIWriting",
+        "name": "RoleInflation",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Role inflation: '%s'.",
+        "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"
+      },
+      {
+        "style": "AvoidAIWriting",
         "name": "SignificanceInflation",
         "extends": "existence",
         "level": "warning",
@@ -2047,13 +2056,13 @@
     "assets": [],
     "valeVersion": ">=3.24.0",
     "audit": {
-      "rules": 75,
+      "rules": 76,
       "score": 87,
       "defects": 10,
       "upgrades": 1,
-      "compileMs": 5.1,
-      "lintMs": 36,
-      "times": 3.1
+      "compileMs": 4.9,
+      "lintMs": 31.5,
+      "times": 3.2
     }
   },
   {
@@ -4288,6 +4297,692 @@
       "compileMs": 3.2,
       "lintMs": 21.5,
       "times": 2.2
+    }
+  },
+  {
+    "name": "FictionSlopLint",
+    "description": "Stock phrases, cliche beats and body-language habits in fiction prose, exported from the fiction-slop-lint rules, with the rules that cannot be expressed in Vale listed in a manifest. Not an AI detector.",
+    "homepage": "https://github.com/grades2018/fiction-slop-lint/tree/main/vale",
+    "url": "https://github.com/grades2018/fiction-slop-lint/releases/latest/download/FictionSlopLint.zip",
+    "logo": "https://github.com/grades2018.png",
+    "tags": [
+      "style",
+      "creative"
+    ],
+    "host": "github",
+    "site": "grades2018/fiction-slop-lint/tree/main/vale",
+    "repo": "grades2018/fiction-slop-lint",
+    "version": "v0.2.2",
+    "released": "2026-12-14",
+    "rules": [
+      {
+        "style": "FictionSlopLint",
+        "name": "body-breath-caught",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Breath catching or hitching. Matched: %s. Vary or cut.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-chill-goosebumps",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Goosebumps, chills, raised neck hairs. Matched: %s. Cut or make it specific to the scene.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-electric-touch",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Touch that sends electricity, sparks or a jolt through a character. Matched: %s. Name the specific, physical thing the touch changes, or let the character react in a choice instead of a current.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-eyes-gesture",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Narrowing, widening, flashing or rolling eyes. Matched: %s. Eye gestures carry too much of the dialogue in many drafts.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-gave-a-nod",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "'Gave a small nod/shrug/smile' light-verb beat. Matched: %s. Use the verb directly: she nodded.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-hand-hair",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Running a hand through hair or down the face. Matched: %s. Stock gesture. Replace or cut.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-heartbeat",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Heart pounding, racing or skipping. Matched: %s. Pick one fresh physical sign or none.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-hung-in-air",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Words or tension hanging in the air. Matched: %s. Show the reaction instead.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-jaw",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Clenched, tightened or ticking jaw. Matched: %s. A very common beat. Show anger in a choice.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-knuckles-white",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "White knuckles. Matched: %s. Try what the hand does with the object.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-lips-smile",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Lips curving, smile tugging. Matched: %s. Prefer a specific, character-driven reaction.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-shoulders-tense",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Shoulders tensing, sagging or squaring. Matched: %s. Common default beat.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-silence",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Silence stretching, hanging or settling. Matched: %s. Describe what is audible in the quiet.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-stomach",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Stomach dropping, churning or knotting. Matched: %s. Replace with a particular sensation.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-tears",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Tears pricking, welling or spilling. Matched: %s. Let the reader get there from the situation.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-throat-lump",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Swallowing hard, lump in the throat. Matched: %s. Vary the nervous tell.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-time-stopped",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Time slowing or the world falling away. Matched: %s. Use sparingly, once per book at most.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-tired-gestures",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Pinching the nose bridge, rubbing the temples. Matched: %s. Stock stress gestures.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "body-voice-quality",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Voice cracking, wavering, dropping. Matched: %s. Let the words carry the tone.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "dialogue-air-quotes-meta",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Dialogue that announces its own emotion. Matched: %s. If the line needs a label, rewrite the line.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "dialogue-bookisms",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Showy speech verbs in place of 'said'. Matched: %s. 'Said' disappears, which is usually what you want.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "dialogue-nonspeech-tag",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Smile, nod or sigh used as a speech tag. Matched: %s. Split the action into its own sentence.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "dialogue-on-the-nose",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Stock on-the-nose dialogue lines. Matched: %s. Let characters talk around the issue.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "dialogue-voice-tag-tail",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Tag followed by a voice description clause. Matched: %s. One voice note per scene is plenty.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-air-thick-with",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Air thick with tension, heavy with something. Matched: %s. Show what people do when tension is in the room.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-assistant-leak",
+        "extends": "existence",
+        "level": "error",
+        "scope": "text",
+        "message": "Chatbot or editing-prompt text left in the manuscript. Matched: %s. Delete leftover assistant text before sending the manuscript anywhere.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-barely-whisper",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Barely-above-a-whisper voice. Matched: %s. Use the line of dialogue itself to carry the quiet.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-beacon-of-hope",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Beacon of hope, ray of light. Matched: %s. Be specific about what she hopes for.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-breath-not-know",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "The breath-you-did-not-know-you-were-holding line. Matched: %s. Cut it. If the character is tense, show the tension another way.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-couldnt-help-but",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "'Couldn't help but' is a weak filler construction. Matched: %s. Use the direct verb.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-emotion-etched",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Emotion etched, flickered or crossed a face. Matched: %s. Describe what the face actually does.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-ethereal-vocab",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Vague elevated adjectives. Matched: %s. Describe the thing itself.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-exhale-breath",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Let out a slow breath, a shaky exhale. Matched: %s. Characters breathe constantly. Keep it for moments where it changes something.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-eyes-sparkled",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Sparkling, twinkling or dancing eyes. Matched: %s. Pick a behaviour that shows the mood.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-foreshadow-cliche",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Stock ominous foreshadowing. Matched: %s. Trust the plot to carry the stakes.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-intricate-labyrinth",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Intricate web, labyrinth, dance. Matched: %s. Say what exactly tangles.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-little-did-she-know",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Narrator-wink foreshadowing. Matched: %s. Let the later scene prove it instead of announcing it.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-maybe-just-maybe",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "'Maybe, just maybe' hope beat, or 'for the first time in a long time'. Matched: %s. Let the hope show in a choice or an action, and cut the hedge.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-meta-narration",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Narrator addressing the reader or announcing the theme. Matched: %s. Cut the throat-clearing and go straight to the point.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-ministrations-orbs",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Over-poetic words for ordinary things. Matched: %s. Use the plain word.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-mix-of-emotions",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "'A mix of X and Y' emotion label. Matched: %s. Show one precise action instead of naming two feelings.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-moral-ending",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Tidy lesson or 'journey just begun' closing line. Matched: %s. End the scene on an image or an action, not a summary lesson.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-myriad",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "'Myriad' is a frequent filler. Matched: %s. Say how many, or name two.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-palpable-sense-of",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Palpable tension, or a sense of something washing over a character. Matched: %s. Name the physical detail that makes the feeling real instead of labelling it.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-realm-of",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "'Realm of' as filler. Matched: %s. Say it directly.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-stock-character-names",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Names that language models reach for by default. Fine if intentional. Matched: %s. Check whether the name is a deliberate choice.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-stock-place-names",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Place names that language models reach for by default. Matched: %s. Check whether the name is a deliberate choice.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-symphony-of",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Symphony, kaleidoscope or dance of abstractions. Matched: %s. List one or two concrete things instead.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-tapestry",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Figurative 'tapestry' (a tapestry of, a rich tapestry) is a frequent filler. Matched: %s. Name the actual voices or details.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-testament-to",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Stock praise phrase. A plain verb usually says it better. Matched: %s. Say what the thing shows, with a concrete detail.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-uniquely-him",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "'Something uniquely him' or 'every fiber of her being' standing in for a real detail. Matched: %s. Name the actual smell, habit or urge.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-wave-of-emotion",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "A wave, rush or surge of emotion. Matched: %s. Show the reaction in the body or in a choice.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-weight-of",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "The weight of something as a figurative load. Matched: %s. Use only if the weight is literal or earned.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "llm-whispers-of",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Whispers of the past or ancient things. Matched: %s. Name the memory or object.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-animal-stock",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Stock animal comparisons. Matched: %s. Use a comparison only your narrator would make.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-cold-as-ice",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Stock temperature or colour simile. Matched: %s. Invent something that belongs to your setting.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-light-shadow",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Dancing light, creeping shadow. Matched: %s. Be specific about the source and the room.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-opening-cliche",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Wake-up, alarm or mirror scene opening. Matched: %s. Start the scene later, in motion.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-punch-to-gut",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Like a punch or knife to the gut. Matched: %s. Use a literal reaction.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-quiet-as",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Quiet-as-the-grave style simile. Matched: %s. Describe the actual sounds.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-sharp-as",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Sharp-as-a-razor style simile. Matched: %s. Replace with a specific detail.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-stock-comparison",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Over-used time and speed comparisons. Matched: %s. Replace the proverb with a concrete image.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "simile-weather-sky",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Stock sky and weather lines. Matched: %s. Name something only this place has.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "structure-asking-narrator",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Rhetorical question aimed at the reader. Matched: %s. Rhetorical question chains are a common AI tell. Use sparingly.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "structure-colon-reveal",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Colon followed by a dramatic reveal. Matched: %s. Check that the reveal earns the drumroll.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "summary-character-label",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Character introduced by a type label. Matched: %s. Show the trait in an action.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "summary-memory-flood",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Memories flooding back. Matched: %s. Give one concrete memory.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "summary-routine",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Habitual routine summary. Matched: %s. Pick one specific morning and play it.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "summary-scene-opening-weather",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Scene opening with a stock time or weather line. Matched: %s. Open on a character doing something.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "summary-time-skip",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Summary time-skip phrasing in place of a scene. Matched: %s. If it matters, dramatize one moment of the period.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "telling-epiphany",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Announced realization. Matched: %s. Let readers make the connection from the evidence.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "telling-named-emotion",
+        "extends": "existence",
+        "level": "suggestion",
+        "scope": "text",
+        "message": "Emotion stated directly as a label. Matched: %s. Show it with a choice or an action.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      },
+      {
+        "style": "FictionSlopLint",
+        "name": "telling-vague-something",
+        "extends": "existence",
+        "level": "warning",
+        "scope": "text",
+        "message": "Vague 'something shifted/unreadable' phrasing. Matched: %s. Name the detail the viewpoint character actually notices.",
+        "link": "https://github.com/grades2018/fiction-slop-lint/blob/main/docs/RULES.md"
+      }
+    ],
+    "assets": [],
+    "valeVersion": ">=3.0.0",
+    "audit": {
+      "rules": 73,
+      "score": 99,
+      "defects": 1,
+      "upgrades": 1,
+      "compileMs": 8,
+      "lintMs": 63.1,
+      "times": 5
     }
   },
   {
