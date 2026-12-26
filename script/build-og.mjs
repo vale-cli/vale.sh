@@ -292,6 +292,32 @@ function scriptRule() {
 	]);
 }
 
+function data() {
+	// The post's workflow as its View reads it: names lit, settings dark, and
+	// each alert at its line. Mirrors PostBanner.
+	return runLines([
+		[['jobs:', C.muted]],
+		[['  test:', C.muted]],
+		[
+			['    name: ', C.muted],
+			['run the tests', C.lime],
+			['               6:11', C.rose]
+		],
+		[['    steps:', C.muted]],
+		[
+			['      - name: ', C.muted],
+			['Check out the the code', C.lime],
+			['  9:25', C.rose]
+		],
+		[['        uses: actions/checkout@v5', C.muted]],
+		[
+			['      - name: ', C.muted],
+			['setup Go', C.lime],
+			['               12:15', C.rose]
+		]
+	]);
+}
+
 function npmInstall() {
 	// The install and the run from the post's example. Mirrors PostBanner.
 	return runLines([
@@ -622,9 +648,11 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 											? 'npm install'
 											: meta.motif === 'voice'
 												? 'vale.sh, 2022 / 2026 / now'
-												: meta.motif === 'spelling' || meta.motif === 'markup'
-													? 'vale docs/'
-													: `vale ${slug}.md`;
+												: meta.motif === 'data'
+													? 'vale ci.yml'
+													: meta.motif === 'spelling' || meta.motif === 'markup'
+														? 'vale docs/'
+														: `vale ${slug}.md`;
 	const art =
 		meta.motif === 'savings'
 			? savings()
@@ -650,11 +678,13 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 													? npmInstall()
 													: meta.motif === 'voice'
 														? voice()
-														: meta.motif === 'spelling'
-															? spelling()
-															: meta.motif === 'markup'
-																? markup()
-																: sketch(slug);
+														: meta.motif === 'data'
+															? data()
+															: meta.motif === 'spelling'
+																? spelling()
+																: meta.motif === 'markup'
+																	? markup()
+																	: sketch(slug);
 
 	const lines = wrap(meta.title);
 	const text = lines

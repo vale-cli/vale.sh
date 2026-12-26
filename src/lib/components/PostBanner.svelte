@@ -34,6 +34,7 @@
 		// 'onboard': an agent's setup proposal, errors before and after the baseline.
 		// 'script': a rule's setup with its token pattern, and the alert it raises.
 		// 'npm': the package installed as a dev dependency, then run with npx.
+		// 'data': a workflow file with its names lit, settings dark, and the post's three alerts.
 		// 'voice': the habits the Site style checks, in the 2022 docs, Claude's 2026 copy, and the copy now.
 		motif?: string;
 		alt?: string;
@@ -250,6 +251,30 @@
 		],
 		[],
 		[{ text: '✖ 1 error, 2 warnings and 1 suggestion in 1 file.', tone: 'fail' }]
+	];
+
+	// The 'data' motif: the post's workflow as its View reads it. The names
+	// are lit, the settings are dark, and each alert is at its line.
+	const dataLines: TestRun[][] = [
+		[{ text: 'jobs:', tone: 'muted' }],
+		[{ text: '  test:', tone: 'muted' }],
+		[
+			{ text: '    name: ', tone: 'muted' },
+			{ text: 'run the tests', tone: 'got' },
+			{ text: '               6:11', tone: 'fail' }
+		],
+		[{ text: '    steps:', tone: 'muted' }],
+		[
+			{ text: '      - name: ', tone: 'muted' },
+			{ text: 'Check out the the code', tone: 'got' },
+			{ text: '  9:25', tone: 'fail' }
+		],
+		[{ text: '        uses: actions/checkout@v5', tone: 'muted' }],
+		[
+			{ text: '      - name: ', tone: 'muted' },
+			{ text: 'setup Go', tone: 'got' },
+			{ text: '               12:15', tone: 'fail' }
+		]
 	];
 
 	// The 'voice' motif: the post's finding, per 1,000 words. The 2022 docs
@@ -503,7 +528,9 @@
 													? 'npm install'
 													: motif === 'voice'
 														? 'vale.sh, 2022 / 2026 / now'
-														: `vale ${seed}.md`
+														: motif === 'data'
+															? 'vale ci.yml'
+															: `vale ${seed}.md`
 	);
 </script>
 
@@ -642,11 +669,11 @@
 						</div>
 					{/each}
 				</div>
-			{:else if motif === 'test' || motif === 'onboard' || motif === 'script' || motif === 'npm' || motif === 'voice'}
+			{:else if motif === 'test' || motif === 'onboard' || motif === 'script' || motif === 'npm' || motif === 'voice' || motif === 'data'}
 				<div
 					class="flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-4 py-2 font-mono text-[10px] leading-[1.6] sm:text-[11px]"
 				>
-					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : motif === 'npm' ? npmLines : motif === 'voice' ? voiceLines : onboardLines as runs, i (i)}
+					{#each motif === 'test' ? testLines : motif === 'script' ? scriptLines : motif === 'npm' ? npmLines : motif === 'voice' ? voiceLines : motif === 'data' ? dataLines : onboardLines as runs, i (i)}
 						<div class="truncate whitespace-pre">
 							{#each runs as run, j (j)}<span class={toneClass[run.tone]}>{run.text}</span
 								>{:else}{' '}{/each}

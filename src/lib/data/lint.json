@@ -1,6 +1,6 @@
 {
-	"vale": "3.32.0",
-	"generated": "2026-12-22",
+	"vale": "master",
+	"generated": "2026-12-26",
 	"posts": {
 		"case-study-epic-lore": {
 			"errors": 0,
@@ -12,7 +12,7 @@
 			"smog": 10.5,
 			"complex": 8,
 			"minutes": 6,
-			"ms": 1806
+			"ms": 309
 		},
 		"case-study-gov-uk": {
 			"errors": 0,
@@ -24,7 +24,7 @@
 			"smog": 10.7,
 			"complex": 8,
 			"minutes": 5,
-			"ms": 1953
+			"ms": 254
 		},
 		"case-study-mastra": {
 			"errors": 0,
@@ -36,7 +36,7 @@
 			"smog": 10,
 			"complex": 8,
 			"minutes": 6,
-			"ms": 972
+			"ms": 262
 		},
 		"case-study-pnpm": {
 			"errors": 0,
@@ -48,7 +48,7 @@
 			"smog": 9.4,
 			"complex": 5,
 			"minutes": 10,
-			"ms": 1534
+			"ms": 265
 		},
 		"case-study-rubin-observatory": {
 			"errors": 0,
@@ -60,7 +60,7 @@
 			"smog": 10,
 			"complex": 7,
 			"minutes": 8,
-			"ms": 981
+			"ms": 245
 		},
 		"commits": {
 			"errors": 0,
@@ -72,7 +72,19 @@
 			"smog": 9.6,
 			"complex": 5,
 			"minutes": 7,
-			"ms": 807
+			"ms": 229
+		},
+		"data": {
+			"errors": 0,
+			"words": 937,
+			"sentences": 43,
+			"paragraphs": 29,
+			"grade": 10.5,
+			"ease": 58.6,
+			"smog": 12.4,
+			"complex": 10,
+			"minutes": 5,
+			"ms": 229
 		},
 		"diataxis": {
 			"errors": 0,
@@ -84,7 +96,7 @@
 			"smog": 11.3,
 			"complex": 8,
 			"minutes": 6,
-			"ms": 647
+			"ms": 212
 		},
 		"journals": {
 			"errors": 0,
@@ -96,7 +108,7 @@
 			"smog": 11.2,
 			"complex": 10,
 			"minutes": 7,
-			"ms": 588
+			"ms": 235
 		},
 		"markup": {
 			"errors": 0,
@@ -108,7 +120,7 @@
 			"smog": 8.1,
 			"complex": 6,
 			"minutes": 8,
-			"ms": 631
+			"ms": 242
 		},
 		"npm": {
 			"errors": 0,
@@ -120,7 +132,7 @@
 			"smog": 10.5,
 			"complex": 8,
 			"minutes": 3,
-			"ms": 550
+			"ms": 207
 		},
 		"onboard": {
 			"errors": 0,
@@ -132,7 +144,7 @@
 			"smog": 9.6,
 			"complex": 6,
 			"minutes": 11,
-			"ms": 687
+			"ms": 257
 		},
 		"openapi": {
 			"errors": 0,
@@ -144,7 +156,7 @@
 			"smog": 12.3,
 			"complex": 11,
 			"minutes": 3,
-			"ms": 491
+			"ms": 205
 		},
 		"our-own-voice": {
 			"errors": 0,
@@ -156,7 +168,7 @@
 			"smog": 7.5,
 			"complex": 3,
 			"minutes": 13,
-			"ms": 559
+			"ms": 242
 		},
 		"quality-gate": {
 			"errors": 0,
@@ -168,7 +180,7 @@
 			"smog": 10.5,
 			"complex": 6,
 			"minutes": 8,
-			"ms": 510
+			"ms": 239
 		},
 		"scripts": {
 			"errors": 0,
@@ -180,7 +192,7 @@
 			"smog": 8.9,
 			"complex": 4,
 			"minutes": 6,
-			"ms": 455
+			"ms": 224
 		},
 		"spelling": {
 			"errors": 0,
@@ -192,7 +204,7 @@
 			"smog": 9.8,
 			"complex": 9,
 			"minutes": 7,
-			"ms": 499
+			"ms": 229
 		},
 		"std": {
 			"errors": 0,
@@ -204,7 +216,7 @@
 			"smog": 9.9,
 			"complex": 6,
 			"minutes": 5,
-			"ms": 457
+			"ms": 216
 		},
 		"testing-rules": {
 			"errors": 0,
@@ -216,7 +228,7 @@
 			"smog": 8.4,
 			"complex": 4,
 			"minutes": 4,
-			"ms": 576
+			"ms": 211
 		},
 		"voices": {
 			"errors": 0,
@@ -228,7 +240,7 @@
 			"smog": 9.8,
 			"complex": 7,
 			"minutes": 9,
-			"ms": 430
+			"ms": 244
 		}
 	}
 }
