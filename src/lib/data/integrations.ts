@@ -21,6 +21,8 @@ export type Integration = {
 	/** What it runs in, or which versions -- the line under the name. */
 	detail: string;
 	href: string;
+	/** The same thing's Firefox listing, linked for visitors on Firefox. */
+	firefox?: string;
 	slug?: string;
 	/** For a brand Simple Icons does not carry -- see static/users/avatars. */
 	avatar?: string;
@@ -39,10 +41,12 @@ export const integrationGroups: IntegrationGroup[] = [
 		note: 'Get real-time feedback while you write.',
 		items: [
 			{
-				// Chrome's listing: Edge and Firefox aren't live yet.
+				// Chrome's listing, or Firefox's for a visitor on Firefox. Edge
+				// isn't live yet.
 				name: 'Browser',
-				detail: 'Chrome',
+				detail: 'Chrome, Firefox',
 				href: 'https://chromewebstore.google.com/detail/style-guide-spell-checker/kfmjcegeklidlnjoechfggipjjjahedj',
+				firefox: 'https://addons.mozilla.org/en-US/firefox/addon/style-guide-spell-checker-vale/',
 				slug: 'browser'
 			},
 			{
