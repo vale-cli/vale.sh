@@ -1,6 +1,7 @@
 {
 	"v3.33.2": {
 		"highlights": [
+			"**Security.** This release fixes [GHSA-2rjx-pr55-38x5](https://github.com/vale-cli/vale/security/advisories/GHSA-2rjx-pr55-38x5), which affects `vale sync` in v3.33.1 and earlier. Upgrade if you sync packages you don't control.",
 			"**Faster on large projects.** Vale decides whether a text can match a pattern with a table of states. Projects with many patterns, where v3.33.1 was slower than v3.32.0, are back to their earlier cost or better, and every alert is the same.",
 			"**[`vale sync`](https://docs.vale.sh/keys/packages) stays in its StylesPath.** A package can't write into a project's `.git` directory or through a link that leaves the StylesPath, and only `.ini` files in `.vale-config` are read as package settings. `--if-needed` syncs again when an installed file is missing.",
 			"**Packages over plain HTTP.** Vale warns when a package without a digest is fetched from an `http://` address.",
