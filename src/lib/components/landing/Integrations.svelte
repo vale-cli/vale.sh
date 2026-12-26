@@ -2,6 +2,13 @@
 	import BrandIcon from './BrandIcon.svelte';
 	import Section from './Section.svelte';
 	import { integrationGroups } from '$lib/data/integrations';
+
+	// The page is prerendered with each item's main link. On Firefox, an item
+	// with a Firefox listing links there once the page is hydrated.
+	let onFirefox = $state(false);
+	$effect(() => {
+		onFirefox = /Firefox\//.test(navigator.userAgent);
+	});
 </script>
 
 <Section
@@ -9,7 +16,7 @@
 	layout="stack"
 	id="integrations"
 	title="Integrations"
-	lede="Vale integrates with many popular apps, browsers, and platforms (including VS Code, Google Chrome, and GitHub Actions)."
+	lede="Vale integrates with many popular apps, browsers, and platforms (including VS Code, Chrome, Firefox, and GitHub Actions)."
 >
 	<!--
 		A row per group and a link per integration. Each was a card with a
@@ -29,7 +36,7 @@
 							{#each group.items as item}
 								<li>
 									<a
-										href={item.href}
+										href={onFirefox && item.firefox ? item.firefox : item.href}
 										target={item.href.startsWith('/') ? undefined : '_blank'}
 										rel={item.href.startsWith('/') ? undefined : 'noreferrer'}
 										title="{item.name} — {item.detail}"

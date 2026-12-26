@@ -29,8 +29,13 @@
 					external: true
 				},
 				{
-					label: 'Browser Extension',
+					label: 'Chrome Extension',
 					href: 'https://chromewebstore.google.com/detail/style-guide-spell-checker/kfmjcegeklidlnjoechfggipjjjahedj',
+					external: true
+				},
+				{
+					label: 'Firefox Add-on',
+					href: 'https://addons.mozilla.org/en-US/firefox/addon/style-guide-spell-checker-vale/',
 					external: true
 				},
 				{ label: 'Vale CMS', href: '/cms' }
