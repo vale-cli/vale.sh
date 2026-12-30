@@ -69,8 +69,8 @@
 	{
 		"name": "Aiven",
 		"category": "Data & observability",
-		"context": "Resources and docs for projects on the Aiven platform.",
-		"url": "https://github.com/aiven/devportal/blob/main/.vale.ini",
+		"context": "Lints its MDX docs with Google's style, an Aiven style, and a project vocabulary.",
+		"url": "https://github.com/aiven/aiven-docs/blob/HEAD/.vale.ini",
 		"github": "aiven",
 		"avatar": "/users/avatars/aiven.png",
 		"projects": [
@@ -80,7 +80,8 @@
 				"url": "https://github.com/Aiven-Open/karapace/blob/HEAD/website/.vale.ini",
 				"repo": "github.com/Aiven-Open/karapace"
 			}
-		]
+		],
+		"repo": "github.com/aiven/aiven-docs"
 	},
 	{
 		"name": "Akka",
@@ -123,7 +124,8 @@
 		"url": "https://docs.aws.amazon.com/eks/latest/userguide/vale-local.html",
 		"github": "aws",
 		"avatar": "/users/avatars/aws.png",
-		"logo": "/users/Amazon Web Services.svg"
+		"logo": "/users/Amazon Web Services.svg",
+		"repo": "github.com/awsdocs/amazon-eks-user-guide"
 	},
 	{
 		"name": "AMD",
@@ -233,10 +235,11 @@
 	{
 		"name": "Auth0",
 		"category": "Developer tools",
-		"context": "Lints the Auth0 documentation content repository with Vale.",
-		"url": "https://github.com/auth0/docs-v2",
+		"context": "Checked its Auth for GenAI docs in CI with its own AuthDocs style.",
+		"url": "https://github.com/auth0/docs-v2/blob/fb697102ec/.vale.ini",
 		"github": "auth0",
-		"avatar": "/users/avatars/auth0.png"
+		"avatar": "/users/avatars/auth0.png",
+		"repo": "github.com/auth0/docs-v2"
 	},
 	{
 		"name": "Avoid AI Writing",
@@ -276,10 +279,10 @@
 	{
 		"name": "Axon Framework",
 		"category": "Developer tools",
-		"context": "Lints its AsciiDoc docs with the AxonIQ Vale package, proselint, and Google's style.",
-		"url": "https://github.com/AxonFramework/extension-mongo/blob/HEAD/docs/_playbook/.vale.ini",
+		"context": "Lints its AsciiDoc docs with the AxonIQ Vale package.",
+		"url": "https://github.com/AxonIQ/axoniq-framework/blob/HEAD/docs/_playbook/.vale.ini",
 		"github": "AxonFramework",
-		"repo": "github.com/AxonFramework/extension-mongo",
+		"repo": "github.com/AxonIQ/axoniq-framework",
 		"avatar": "/users/avatars/AxonFramework.png"
 	},
 	{
@@ -404,6 +407,15 @@
 		"avatar": "/users/avatars/cachix.png"
 	},
 	{
+		"name": "Caffeine",
+		"category": "Developer tools",
+		"context": "Lints the Java caching library's docs and its Java and Kotlin comments in CI with its own style.",
+		"url": "https://github.com/ben-manes/caffeine/blob/HEAD/.vale.ini",
+		"github": "ben-manes",
+		"repo": "github.com/ben-manes/caffeine",
+		"avatar": "/users/avatars/ben-manes.png"
+	},
+	{
 		"name": "Camunda",
 		"category": "Enterprise software",
 		"context": "Every rule on by default, relaxed only for generated SDK reference.",
@@ -426,15 +438,6 @@
 				"repo": "github.com/ubuntu/ubuntu-desktop-documentation"
 			}
 		]
-	},
-	{
-		"name": "Canton Network",
-		"category": "Web3 & blockchain",
-		"context": "Lints the Splice repository's reStructuredText docs with Google's style and a Digital Asset style.",
-		"url": "https://github.com/canton-network/splice/blob/HEAD/canton/.vale.ini",
-		"github": "canton-network",
-		"repo": "github.com/canton-network/splice",
-		"avatar": "/users/avatars/canton-network.png"
 	},
 	{
 		"name": "Canvas Medical",
@@ -490,9 +493,10 @@
 		"name": "ClickHouse",
 		"category": "Data & observability",
 		"context": "A single in-house ClickHouse style over the documentation site.",
-		"url": "https://github.com/clickhouse/clickhouse-docs/blob/HEAD/.vale.ini",
+		"url": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/docs/_site/styles/.vale.ini",
 		"github": "ClickHouse",
-		"avatar": "/users/avatars/ClickHouse.png"
+		"avatar": "/users/avatars/ClickHouse.png",
+		"repo": "github.com/ClickHouse/ClickHouse"
 	},
 	{
 		"name": "Cloud Native Buildpacks",
@@ -704,15 +708,6 @@
 		"url": "https://github.com/dbt-labs/docs.getdbt.com/blob/HEAD/.vale.ini",
 		"github": "dbt-labs",
 		"avatar": "/users/avatars/dbt-labs.png"
-	},
-	{
-		"name": "Decathlon",
-		"category": "Enterprise software",
-		"context": "Lints the Markdown docs of its open-source internal developer platform with the Google and proselint packages and a project vocabulary.",
-		"url": "https://github.com/Decathlon/internal-developer-platform/blob/HEAD/.vale.ini",
-		"github": "Decathlon",
-		"repo": "github.com/Decathlon/internal-developer-platform",
-		"avatar": "/users/avatars/Decathlon.png"
 	},
 	{
 		"name": "Decidim",
@@ -1059,8 +1054,9 @@
 		"name": "Fedora Linux",
 		"category": "Open source & communities",
 		"context": "Part of the Fedora docs contributor toolchain.",
-		"url": "https://docs.fedoraproject.org/en-US/fedora-docs/contributing-docs/tools-vale-linter/",
-		"icon": "fedora"
+		"url": "https://gitlab.com/fedora/docs/community-tools/documentation-contributors-guide/-/blob/main/.vale.ini",
+		"icon": "fedora",
+		"repo": "gitlab.com/fedora/docs/community-tools/documentation-contributors-guide"
 	},
 	{
 		"name": "Fern",
@@ -1185,6 +1181,15 @@
 		"url": "https://github.com/freebsd/freebsd-doc/blob/HEAD/.vale.ini",
 		"github": "freebsd",
 		"avatar": "/users/avatars/freebsd.png"
+	},
+	{
+		"name": "FreeMoCap",
+		"category": "Open source & communities",
+		"context": "Checks the motion-capture project's docs in CI with Google's style and its own FreeMoCap style.",
+		"url": "https://github.com/freemocap/freemocap.github.io/blob/HEAD/.vale.ini",
+		"github": "freemocap",
+		"repo": "github.com/freemocap/freemocap.github.io",
+		"avatar": "/users/avatars/freemocap.png"
 	},
 	{
 		"name": "Galileo",
@@ -1494,14 +1499,6 @@
 		"avatar": "/users/avatars/Infisical.png"
 	},
 	{
-		"name": "InfluxData",
-		"category": "Data & observability",
-		"context": "Google, write-good and a Hugo package, plus an InfluxDataDocs style.",
-		"url": "https://github.com/influxdata/docs-v2/blob/HEAD/.vale.ini",
-		"github": "influxdata",
-		"avatar": "/users/avatars/influxdata.png"
-	},
-	{
 		"name": "Infrahub",
 		"category": "Cloud & infrastructure",
 		"context": "An Infrahub style over both Markdown and MDX, with imports ignored.",
@@ -1702,14 +1699,6 @@
 		"icon": "kong"
 	},
 	{
-		"name": "Konstruct",
-		"category": "Cloud & infrastructure",
-		"context": "Lints the kubefirst GitOps catalog with a custom style.",
-		"url": "https://github.com/konstructio/gitops-catalog/blob/HEAD/.vale.ini",
-		"github": "konstructio",
-		"avatar": "/users/avatars/konstructio.png"
-	},
-	{
 		"name": "Kosli",
 		"category": "Developer tools",
 		"context": "Checks its Markdown and MDX docs against its own Kosli style.",
@@ -1848,9 +1837,10 @@
 	{
 		"name": "Linux Foundation",
 		"category": "Open source & communities",
-		"context": "Lints its LFX architecture decisions with Microsoft's style.",
-		"url": "https://github.com/linuxfoundation/lfx-architecture-decisions/blob/HEAD/.vale.ini",
-		"icon": "linuxfoundation"
+		"context": "Lints its LFX v2 Helm charts repo with Microsoft's style.",
+		"url": "https://github.com/linuxfoundation/lfx-v2-helm/blob/HEAD/.vale.ini",
+		"icon": "linuxfoundation",
+		"repo": "github.com/linuxfoundation/lfx-v2-helm"
 	},
 	{
 		"name": "LinuxBoot",
@@ -1932,9 +1922,10 @@
 	{
 		"name": "Mautic",
 		"category": "Open source & communities",
-		"context": "User documentation for the Mautic project.",
-		"url": "https://github.com/mautic/mautic-documentation/blob/main/.vale.ini",
-		"icon": "mautic"
+		"context": "Checks its user docs in CI with Google's style and a Mautic style.",
+		"url": "https://github.com/mautic/user-documentation/blob/HEAD/.vale.ini",
+		"icon": "mautic",
+		"repo": "github.com/mautic/user-documentation"
 	},
 	{
 		"name": "McKinsey",
@@ -2055,7 +2046,15 @@
 		"url": "https://github.com/microsoft/Documentarian",
 		"github": "microsoft",
 		"avatar": "/users/avatars/microsoft.png",
-		"logo": "/users/Microsoft.svg"
+		"logo": "/users/Microsoft.svg",
+		"projects": [
+			{
+				"name": "Azure Arc Jumpstart",
+				"context": "Lints the Jumpstart docs with Microsoft's style and a project vocabulary.",
+				"url": "https://github.com/Azure/arc_jumpstart_docs/blob/HEAD/.vale.ini",
+				"repo": "github.com/Azure/arc_jumpstart_docs"
+			}
+		]
 	},
 	{
 		"name": "Midnight",
@@ -2113,6 +2112,24 @@
 		"url": "https://github.com/mui/material-ui/blob/HEAD/.vale.ini",
 		"github": "mui",
 		"avatar": "/users/avatars/mui.png"
+	},
+	{
+		"name": "MuleSoft",
+		"category": "Enterprise software",
+		"context": "Publishes its technical writing style guide as a Vale style package.",
+		"url": "https://github.com/mulesoft/mulesoft-docs-writing-style",
+		"github": "mulesoft",
+		"repo": "github.com/mulesoft/mulesoft-docs-writing-style",
+		"avatar": "/users/avatars/mulesoft.png"
+	},
+	{
+		"name": "MySQLTuner",
+		"category": "Data & observability",
+		"context": "Runs the Vale Action on its docs with Google's style and its own vocabulary.",
+		"url": "https://github.com/major/MySQLTuner-perl/blob/HEAD/.vale.ini",
+		"github": "major",
+		"repo": "github.com/major/MySQLTuner-perl",
+		"avatar": "/users/avatars/major.png"
 	},
 	{
 		"name": "n8n",
@@ -2324,17 +2341,23 @@
 	{
 		"name": "NVIDIA",
 		"category": "AI & machine learning",
-		"context": "All NeMo Agent Toolkit documentation is checked with Vale before it merges.",
-		"url": "https://docs.nvidia.com/nemo/agent-toolkit/1.2/resources/contributing.html#checks",
+		"context": "Checks the cuOpt docs in pre-commit with its own cuOpt style.",
+		"url": "https://github.com/NVIDIA/cuopt/blob/HEAD/.vale.ini",
 		"icon": "nvidia",
 		"logo": "/users/NVIDIA.svg",
-		"repo": "github.com/NVIDIA/NeMo-Agent-Toolkit",
+		"repo": "github.com/NVIDIA/cuopt",
 		"projects": [
 			{
 				"name": "Elements",
 				"context": "Lints the design system's Markdown and TypeScript comments with its own Elements style, Google, and write-good.",
 				"url": "https://github.com/NVIDIA/elements/blob/HEAD/.vale.ini",
 				"repo": "github.com/NVIDIA/elements"
+			},
+			{
+				"name": "Cumulus networking docs",
+				"context": "Lints its networking docs with an NVIDIA style, Google, and write-good.",
+				"url": "https://github.com/CumulusNetworks/docs/blob/HEAD/utils/.vale/.vale.ini",
+				"repo": "github.com/CumulusNetworks/docs"
 			}
 		]
 	},
@@ -2381,6 +2404,15 @@
 		"avatar": "/users/avatars/omniaintranet.png"
 	},
 	{
+		"name": "OmniRoute",
+		"category": "AI & machine learning",
+		"context": "Checks its docs in CI with Microsoft's style and its own vocabulary.",
+		"url": "https://github.com/cheaper-inference/OmniRoute/blob/HEAD/.vale.ini",
+		"github": "cheaper-inference",
+		"repo": "github.com/cheaper-inference/OmniRoute",
+		"avatar": "/users/avatars/cheaper-inference.png"
+	},
+	{
 		"name": "Onetime Secret",
 		"category": "Developer tools",
 		"context": "Checks brand and product terms in its docs with its own OnetimeSecret style in CI.",
@@ -2405,14 +2437,6 @@
 		"url": "https://github.com/onyx-dot-app/onyx/blob/main/documentation/.vale.ini",
 		"github": "onyx-dot-app",
 		"avatar": "/users/avatars/onyx-dot-app.png"
-	},
-	{
-		"name": "Open Energy Transition",
-		"category": "Open source & communities",
-		"context": "Lints its Hugo handbook with a house style.",
-		"url": "https://github.com/open-energy-transition/oet-hugo-handbook/blob/HEAD/.vale.ini",
-		"github": "open-energy-transition",
-		"avatar": "/users/avatars/open-energy-transition.png"
 	},
 	{
 		"name": "Open Liberty",
@@ -2606,6 +2630,15 @@
 		"icon": "pantheon"
 	},
 	{
+		"name": "Paradev",
+		"category": "AI & machine learning",
+		"context": "Checks its marketing site in CI with its own style, plus proselint, write-good, and alex.",
+		"url": "https://github.com/ParadevAI/Paradev/blob/HEAD/apps/marketing/vale.ini",
+		"github": "ParadevAI",
+		"repo": "github.com/ParadevAI/Paradev",
+		"avatar": "/users/avatars/ParadevAI.png"
+	},
+	{
 		"name": "Paralect",
 		"category": "Developer tools",
 		"context": "Lints the Ship docs' Markdown and MDX with Vale's built-in style.",
@@ -2622,6 +2655,14 @@
 		"github": "Parcels-code",
 		"repo": "github.com/Parcels-code/Parcels",
 		"avatar": "/users/avatars/Parcels-code.png"
+	},
+	{
+		"name": "PayPal",
+		"category": "Enterprise software",
+		"context": "Keeps a Vale config for its Mirakl connector's docs, with Microsoft's style, proselint, write-good, and a project vocabulary.",
+		"url": "https://github.com/paypal/mirakl-hyperwallet-connector/blob/HEAD/docs/.vale/vale.ini",
+		"icon": "paypal",
+		"repo": "github.com/paypal/mirakl-hyperwallet-connector"
 	},
 	{
 		"name": "Pelican",
@@ -2888,7 +2929,7 @@
 		"name": "QGroundControl",
 		"category": "Open source & communities",
 		"context": "Lints its Markdown with Google's style and write-good.",
-		"url": "https://github.com/mavlink/qgroundcontrol/blob/HEAD/.vale.ini",
+		"url": "https://github.com/mavlink/qgroundcontrol/blob/HEAD/tools/configs/vale.ini",
 		"github": "mavlink",
 		"repo": "github.com/mavlink/qgroundcontrol",
 		"avatar": "/users/avatars/mavlink.png"
@@ -2979,7 +3020,21 @@
 		"url": "https://redhat-documentation.github.io/vale-at-red-hat/",
 		"icon": "redhat",
 		"logo": "/users/Red Hat.svg",
-		"repo": "github.com/redhat-documentation/vale-at-red-hat"
+		"repo": "github.com/redhat-documentation/vale-at-red-hat",
+		"projects": [
+			{
+				"name": "Developer Hub",
+				"context": "Checks its AsciiDoc docs in CI with Red Hat's style and a DeveloperHub style.",
+				"url": "https://github.com/redhat-developer/red-hat-developers-documentation-rhdh/blob/HEAD/.vale.ini",
+				"repo": "github.com/redhat-developer/red-hat-developers-documentation-rhdh"
+			},
+			{
+				"name": "Quay",
+				"context": "Reviews its AsciiDoc docs with Vale on pull requests.",
+				"url": "https://github.com/quay/quay-docs/blob/HEAD/.vale.ini",
+				"repo": "github.com/quay/quay-docs"
+			}
+		]
 	},
 	{
 		"name": "Redocly",
@@ -3071,6 +3126,15 @@
 		"context": "Publishes a guide for setting up Vale in Neovim via NvChad.",
 		"url": "https://docs.rockylinux.org/10/books/nvchad/vale_nvchad/",
 		"icon": "rockylinux"
+	},
+	{
+		"name": "Rome",
+		"category": "AI & machine learning",
+		"context": "Lints its Markdown and TypeScript comments in CI with its own Rome style.",
+		"url": "https://github.com/rome-os/rome/blob/HEAD/.vale.ini",
+		"github": "rome-os",
+		"repo": "github.com/rome-os/rome",
+		"avatar": "/users/avatars/rome-os.png"
 	},
 	{
 		"name": "Ronin",
@@ -3234,13 +3298,6 @@
 		"avatar": "/users/avatars/shellhub-io.png"
 	},
 	{
-		"name": "Shopify",
-		"category": "Enterprise software",
-		"context": "Publishes its own Vale rules package.",
-		"url": "https://github.com/Shopify/shopify-vale",
-		"icon": "shopify"
-	},
-	{
 		"name": "SixLabors",
 		"category": "Open source & communities",
 		"context": "API docs and tutorials for ImageSharp and related projects.",
@@ -3258,13 +3315,12 @@
 		"avatar": "/users/avatars/smallstep.png"
 	},
 	{
-		"name": "Snowplow",
-		"category": "Data & observability",
-		"context": "Lints its documentation site with a Snowplow house style alongside the Google and write-good packages and a Snowplow vocabulary.",
-		"url": "https://github.com/snowplow/documentation/blob/HEAD/.vale.ini",
-		"github": "snowplow",
-		"repo": "github.com/snowplow/documentation",
-		"avatar": "/users/avatars/snowplow.png"
+		"name": "SNCF",
+		"category": "Enterprise software",
+		"context": "Holds design docs in its developer tools to a reading-time budget in CI, with its own Vale rules.",
+		"url": "https://github.com/SNCFdevelopers/regis/blob/HEAD/.vale.ini",
+		"icon": "sncf",
+		"repo": "github.com/SNCFdevelopers/regis"
 	},
 	{
 		"name": "Software Gardening Almanack",
@@ -3331,14 +3387,6 @@
 		"url": "https://github.com/StarRocks/starrocks/blob/HEAD/docs/.vale.ini",
 		"github": "StarRocks",
 		"avatar": "/users/avatars/StarRocks.png"
-	},
-	{
-		"name": "Steel",
-		"category": "AI & machine learning",
-		"context": "Lints its MDX docs with a Steel style built on Google and the MDX package.",
-		"url": "https://github.com/steel-dev/docs/blob/main/.vale.ini",
-		"github": "steel-dev",
-		"avatar": "/users/avatars/steel-dev.png"
 	},
 	{
 		"name": "Stoplight",
@@ -3551,7 +3599,7 @@
 		"name": "Thinking in Python",
 		"category": "Open source & communities",
 		"context": "Bruce Eckel lints the manuscript of his book for house style, with spelling left to codespell.",
-		"url": "https://github.com/BruceEckel/ThinkingInPython/blob/main/.vale.ini",
+		"url": "https://github.com/BruceEckel/ThinkingInPython/blob/HEAD/.vale.ini",
 		"github": "BruceEckel",
 		"avatar": "/users/avatars/BruceEckel.png",
 		"repo": "github.com/BruceEckel/ThinkingInPython"
@@ -3619,9 +3667,10 @@
 	{
 		"name": "Timescale",
 		"category": "Data & observability",
-		"context": "Style enforcement for Timescale product documentation.",
-		"url": "https://github.com/timescale/docs/blob/latest/.vale.ini",
-		"icon": "timescale"
+		"context": "A single in-house TigerData style over the MDX documentation.",
+		"url": "https://github.com/timescale/Tiger-Data-Docs/blob/HEAD/.vale.ini",
+		"icon": "timescale",
+		"repo": "github.com/timescale/Tiger-Data-Docs"
 	},
 	{
 		"name": "tlsfuzzer",
@@ -3732,7 +3781,15 @@
 		"context": "Runs proselint over its template for new research-software Python packages.",
 		"url": "https://github.com/UCL-ARC/python-tooling/blob/HEAD/.vale.ini",
 		"github": "UCL-ARC",
-		"avatar": "/users/avatars/UCL-ARC.png"
+		"avatar": "/users/avatars/UCL-ARC.png",
+		"projects": [
+			{
+				"name": "Open Source Programme Office",
+				"context": "Checks its open-source guidance in CI with proselint.",
+				"url": "https://github.com/UCL/open-source/blob/HEAD/.vale.ini",
+				"repo": "github.com/UCL/open-source"
+			}
+		]
 	},
 	{
 		"name": "Umbraco",
@@ -4029,6 +4086,14 @@
 		"avatar": "/users/avatars/yiisoft.png"
 	},
 	{
+		"name": "Yocto Project",
+		"category": "Open source & communities",
+		"context": "Style-checks its manuals through a make target, with Red Hat's style and several others.",
+		"url": "https://docs.yoctoproject.org/migration-guides/release-notes-5.0.html",
+		"github": "yoctoproject",
+		"avatar": "/users/avatars/yoctoproject.png"
+	},
+	{
 		"name": "YugabyteDB",
 		"category": "Data & observability",
 		"context": "A Yugabyte style beside Vale's built-in rules, scoped to docs.",
@@ -4044,14 +4109,5 @@
 		"github": "zammad",
 		"repo": "github.com/zammad/zammad-org",
 		"avatar": "/users/avatars/zammad.png"
-	},
-	{
-		"name": "Zeabur",
-		"category": "Cloud & infrastructure",
-		"context": "Lints English and Chinese docs and interface strings with its own styles for each language.",
-		"url": "https://github.com/zeabur-oss/zeabur/blob/HEAD/.vale.ini",
-		"github": "zeabur-oss",
-		"repo": "github.com/zeabur-oss/zeabur",
-		"avatar": "/users/avatars/zeabur-oss.png"
 	}
 ]

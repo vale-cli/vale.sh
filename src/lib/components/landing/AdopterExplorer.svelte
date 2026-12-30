@@ -10,6 +10,7 @@
 		rankExamples
 	} from '$lib/data/usage';
 	import { slugOf } from '$lib/data/adopter-slug';
+	import { featuredFirst } from '$lib/data/featured';
 	import BrandIcon from './BrandIcon.svelte';
 	import ArrowRight from 'lucide-svelte/icons/arrow-right';
 	import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right';
@@ -32,8 +33,8 @@
 	};
 
 	/*
-		The directory opens on the teams with the most to copy, across every
-		sector. A sector page fixes the category instead.
+		The directory opens on the best-known teams, across every sector.
+		A sector page fixes the category instead.
 	*/
 	let {
 		activeCategory = $bindable('All'),
@@ -51,7 +52,7 @@
 	} = $props();
 
 	// Ranked once; every filter below keeps this order.
-	const all = $derived(rankExamples(adopters as Adopter[], studied));
+	const all = $derived(featuredFirst(rankExamples(adopters as Adopter[], studied)));
 
 	let query = $state('');
 	let input: HTMLInputElement | undefined = $state();
@@ -158,8 +159,9 @@
 {#snippet adopterLede()}
 	Every entry links to a public <code class="rounded bg-muted px-1.5 py-0.5 text-base"
 		>.vale.ini</code
-	>, style package, or write-up. Teams with the most to copy come first, such as those with a case
-	study, their own rules, a CI job that still runs, or instructions for AI agents.
+	>, style package, or write-up. The best-known teams come first, then the ones with the most to
+	copy, such as a case study, their own rules, a CI job that still runs, or instructions for AI
+	agents.
 {/snippet}
 
 <Section

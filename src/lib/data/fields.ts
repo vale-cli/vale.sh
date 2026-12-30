@@ -366,9 +366,9 @@ BasedOnStyles = Vale, Microcopy, GlobalEnglish`
 			{ label: 'MDX', href: docs('formats/mdx'), note: 'Component docs' }
 		],
 		posts: ['spelling'],
-		adopters: ['SuperTokens', 'Zeabur', 'NASA', 'Cypress', 'Semrush', 'Marigold', 'MUI', 'Netwrix'],
+		adopters: ['SuperTokens', 'NASA', 'Cypress', 'Semrush', 'Marigold', 'MUI', 'Netwrix'],
 		adoptersNote:
-			'Teams who lint the text of a product, such as error strings in TSX, interface strings in two languages, and the UI components in a design system, along with the docs beside them.',
+			'Teams who lint the text of a product, such as error strings in TSX and the UI components in a design system, along with the docs beside them.',
 		integrations: ['Browser', 'VS Code', 'GitHub Actions', 'pre-commit', 'Language server'],
 		integrationsNote:
 			'The browser extension checks a string where it’s typed, in a pull request or a design tool’s comment box. In the repository, the same config runs on the locale files in the editor and in CI.',
@@ -483,7 +483,6 @@ BasedOnStyles = Changelog`
 			'Matter',
 			'Stakater',
 			'Engineering Handbook',
-			'Open Energy Transition',
 			'PostHog'
 		],
 		adoptersNote:

@@ -1,4 +1,5 @@
 import adopters from '$lib/data/adopters.json';
+import { FEATURED } from '$lib/data/featured';
 import type { AdopterBand } from '$lib/types/adopter-band';
 
 /**
@@ -43,30 +44,6 @@ function receipt(url: string): string {
 	if (repo) return repo[1];
 	return new URL(url).hostname.replace(/^www\./, '');
 }
-
-/*
-	The biggest names, gated by proof: each mark has to land on a real
-	config or a CI job, since a visitor who clicks and finds a thin page
-	stops believing the rest. The first twelve are shown.
-*/
-const FEATURED = [
-	'Amazon Web Services',
-	'Microsoft',
-	'NVIDIA',
-	'Epic Games',
-	'GitHub',
-	'Docker',
-	'Red Hat',
-	'GitLab',
-	'Datadog',
-	'MongoDB',
-	'Grafana Labs',
-	'GOV.UK',
-	'Discord',
-	'SAP',
-	'Spotify',
-	'Texas Instruments'
-];
 
 export function adopterBand(): AdopterBand {
 	const byName = new Map(all.map((a) => [a.name, a]));

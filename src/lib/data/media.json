@@ -81,6 +81,27 @@
 		"site": "joanayebola.vercel.app"
 	},
 	{
+		"title": "Adding an automated prose checker for my posts",
+		"url": "https://www.technowizardry.net/2026/11/adding-an-automated-prose-checker-for-my-posts",
+		"author": "Adam",
+		"year": 2026,
+		"type": "post",
+		"description": "A personal blog adds Vale one step at a time, from repeated words to spelling and custom rules, with a separate LLM review for the content.",
+		"image": "https://www.technowizardry.net/2026/11/adding-an-automated-prose-checker-for-my-posts/og.png",
+		"site": "technowizardry.net"
+	},
+	{
+		"title": "Vale and prose linting",
+		"url": "https://posthog.com/handbook/wizard-and-docs/vale",
+		"author": "PostHog",
+		"year": 2026,
+		"type": "post",
+		"description": "The page in PostHog's public handbook on how it lints its docs, blog, and newsletters: Vale finds the problems, and LLMs help fix them.",
+		"image": "",
+		"site": "posthog.com",
+		"adopter": "PostHog"
+	},
+	{
 		"title": "Upgrade your Docs-As-Code Foo with the Vale Text Linter",
 		"url": "https://2025.everythingopen.au/schedule/presentation/63/",
 		"author": "Alec Clews",
