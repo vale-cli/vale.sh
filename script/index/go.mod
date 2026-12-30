@@ -1,8 +1,6 @@
 module vale.sh/script/index
 
-go 1.23
-
-toolchain go1.24.7
+go 1.25.0
 
 require (
 	github.com/advancedlogic/GoOse v0.0.0-20210820140952-9d5822d4a625
@@ -24,5 +22,5 @@ require (
 	github.com/ssor/bom v0.0.0-20170718123548-6386211fdfcf // indirect
 	github.com/stretchr/testify v1.10.0 // indirect
 	golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4 // indirect
-	golang.org/x/text v0.8.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 )
