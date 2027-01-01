@@ -1,9 +1,9 @@
 ---
 title: 'One rule for every form of a word'
 description: 'How to write a word once in a Vale rule, match every form the dictionary gives it, and do the same in a vocab.yml vocabulary.'
-date: '2026-12-30'
+date: '2027-01-01'
 release: 'v3.34.0'
-draft: true
+draft: false
 tags: ['releases', 'tutorials']
 motif: 'forms'
 imageAlt: 'A single swap, utilize to use, above the three forms it matches and the matching replacement for each.'
