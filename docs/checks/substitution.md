@@ -92,6 +92,8 @@ swap:
   try/D: test/D          # tried → tested
 ```
 
+From v3.34.0, `*` stands for the flags the dictionary gives a word, on either side: `gehen/*: laufen/*`.
+
 The key and each `|`-separated alternative of the value may have one flagged word. A flagged value needs a flagged key. In a value, write a literal slash as `\/`.
 
 ## Multiple suggestions

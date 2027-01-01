@@ -111,6 +111,19 @@ In a phrase, each word with flags expands on its own, and the rest of the token 
 
 `en_US-web` is the affix file of Vale's built-in dictionary. Any other name is looked up as a `.aff` file in `<StylesPath>/config/dictionaries/`, then in `$DICPATH`, the same way as the [dictionaries](spelling.md) of a spelling rule.
 
+{% hint style="info" %}
+`word/*` requires Vale v3.34.0 or later.
+{% endhint %}
+
+To use the endings the dictionary already gives a word, write `*` in place of its flags:
+
+```yaml
+tokens:
+  - use/*               # use, used, uses, use's, using
+```
+
+The word has to be in the `.dic` file beside the affix file. Prefixes are left out, so `use/*` doesn't match "reuse", and `happy/*` doesn't match "unhappy". Write the flags yourself to match fewer forms, or to include a prefix.
+
 In a rule that sets `affix`, an unescaped `/` in a space-separated word of a token separates the word from its flags, and the word must be plain text. Write a literal slash as `\/`: `and\/or`. A token without a slash is a pattern as usual.
 
 The same goes for `exceptions`, in this check and in [substitution](substitution.md): `leverage/DG` excepts leverage, leveraged, and leveraging.

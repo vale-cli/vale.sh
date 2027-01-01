@@ -342,6 +342,29 @@ function npmInstall() {
 	]);
 }
 
+function forms() {
+	// The post's one swap, and what it suggests for each form in the example.
+	// Mirrors PostBanner's 'forms' motif.
+	const row = (at, found, use) => [
+		[`  ${at}  `, C.muted],
+		[found.padEnd(9), C.rose],
+		['  →  ', C.muted],
+		[use, C.lime]
+	];
+	return runLines([
+		[['swap:', C.muted]],
+		[
+			['  utilize/*', C.rose],
+			[': ', C.muted],
+			['use/*', C.lime]
+		],
+		[],
+		row('1:12', 'utilizes', 'uses'),
+		row('1:33', 'utilized', 'used'),
+		row('1:62', 'utilizing', 'using')
+	]);
+}
+
 function voice() {
 	// The post's finding, per 1,000 words. Mirrors PostBanner's 'voice' motif.
 	// Each column is placed at its own x, so it lines up in any font.
@@ -650,9 +673,11 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 												? 'vale.sh, 2022 / 2026 / now'
 												: meta.motif === 'data'
 													? 'vale ci.yml'
-													: meta.motif === 'spelling' || meta.motif === 'markup'
-														? 'vale docs/'
-														: `vale ${slug}.md`;
+													: meta.motif === 'forms'
+														? 'vale guide.md'
+														: meta.motif === 'spelling' || meta.motif === 'markup'
+															? 'vale docs/'
+															: `vale ${slug}.md`;
 	const art =
 		meta.motif === 'savings'
 			? savings()
@@ -680,11 +705,13 @@ for (const file of readdirSync(`${root}src/posts`).sort()) {
 														? voice()
 														: meta.motif === 'data'
 															? data()
-															: meta.motif === 'spelling'
-																? spelling()
-																: meta.motif === 'markup'
-																	? markup()
-																	: sketch(slug);
+															: meta.motif === 'forms'
+																? forms()
+																: meta.motif === 'spelling'
+																	? spelling()
+																	: meta.motif === 'markup'
+																		? markup()
+																		: sketch(slug);
 
 	const lines = wrap(meta.title);
 	const text = lines

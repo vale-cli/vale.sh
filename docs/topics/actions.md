@@ -75,6 +75,14 @@ A `replace` action respects [`matchcase`](styles.md#the-header): with it set, `A
 
 ## [Fixes in the CLI and editors](actions.md#fixes-in-the-cli-and-editors)
 
-**The CLI** shows it in the message, as above, and in JSON output as `Suggestions`.
+**The CLI** shows it in the message, as above, and in JSON output as `Suggestions`. `vale fix` works on files and folders (Vale v3.34.0 or later):
+
+| Command                       | Description                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `vale fix docs`               | Show each fix, marked `safe` or `ask`, without writing it. Add `--output=JSON` for a script. |
+| `vale fix --apply docs`       | Make the safe fixes, and list the rest.                                                       |
+| `vale fix --apply --all docs` | Make the others too, except spelling suggestions and alerts with several replacements.        |
+
+A safe fix keeps the words and changes only their case, punctuation, spacing, or formatting. Contracting a "not", such as `does not` to `doesn't`, is safe too. Any other fix is marked `ask`, since a word removed or replaced can change the meaning.
 
 **Editors** get the fix as a quick fix through [`vale-ls`](../guides/lsp.md): a replacement to choose from, or a deletion. A `remove` applied from an editor takes one neighboring space with the word, so a deletion does not leave two behind.

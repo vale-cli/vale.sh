@@ -84,7 +84,7 @@ Vale reads most formats itself. A few are converted by a program it finds on you
 | [DITA](../formats/dita.md) | `dita`, the DITA Open Toolkit |
 | [Typst](../formats/typst.md) | `typst2vast` |
 
-Vale runs a program only for a file in its format, and with the file's text as input. A configuration can't name another program to run. `xsltproc` is given a minute for a file, and `dita` five minutes for a topic. `typst2vast` has no time limit.
+Vale runs a program only for a file in its format, and with the file's text as input. An XML document is read with the declarations written in it: Vale doesn't open a DTD or an entity file that its `<!DOCTYPE>` names. A configuration can't name another program to run. `xsltproc` is given a minute for a file, and `dita` five minutes for a topic. `typst2vast` has no time limit.
 
 ## [What Vale writes](security.md#what-vale-writes)
 
@@ -97,11 +97,21 @@ Linting writes nothing to your project. Vale writes files in these places:
 
 The [MCP server](../guides/mcp.md#what-it-reads-and-writes) reads only the project's files and its `StylesPath`, and writes only through its `sync` tool.
 
+## [Documents](security.md#documents)
+
+A document is data. Linting one reports on it and does nothing else: a document can't make Vale read another file or use the network. It starts one program at most, its format's converter. An `include` in AsciiDoc or reStructuredText isn't followed.
+
+Text from a document is printed with its control characters written out, as `\x1b` is for an escape, so a terminal or a build log shows them and doesn't act on them. JSON output has the text as it is.
+
+Vale follows symbolic links. A link in a project is linted as the file it leads to, and `vale fix --apply` writes to that file.
+
 ## [Linting an untrusted project](security.md#linting-an-untrusted-project)
 
 Vale reads the [`.vale.ini`](.vale.ini.md) it finds, and a project's configuration sets what `vale sync` downloads and which rules run. Its scripts run in the [sandbox](security.md#rules-and-scripts), and its rules and scripts stop at their [time limits](security.md#rules-and-scripts). Its `Transform` stylesheet runs in `xsltproc` without network access or writes.
 
 Before you run `vale sync` in a project you didn't write, read its `Packages`. To lint with your own configuration instead, pass `--config`.
+
+A configuration also chooses the files Vale reads. Its `StylesPath`, dictionaries, and stylesheet are allowed anywhere on the machine. Review a change to one as you would a change to a build script. To keep links out of a checkout, clone it with `git clone -c core.symlinks=false`, which checks them out as plain files.
 
 ## [Reporting a vulnerability](security.md#reporting-a-vulnerability)
 

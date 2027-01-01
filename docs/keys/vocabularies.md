@@ -103,9 +103,9 @@ accept:
   - Node.js               # literal: the period is not a wildcard
   - Grafana/M             # Grafana, Grafana's
   - CI\/CD                # a literal slash
-  - kubectl: {nosuggest: true}
-  - GitHub: {ignorecase: true}
-  - '[Oo]nboard': {regex: true}
+  - kubectl: nosuggest
+  - GitHub: [ignorecase, nosuggest]
+  - '[Oo]nboard': regex
 reject:
   - whitelist
 ```
@@ -116,7 +116,9 @@ reject:
 | `regex`      | Reads the term as a regular expression, as a `.txt` entry is.                                                  |
 | `nosuggest`  | Accepts the term but never offers it as a spelling [suggestion](../fixes/suggest.md#spellings). For `accept` only. |
 
-In a file that sets `affix`, an entry written as `word/FLAGS` accepts or rejects every form its Hunspell [affix flags](../guides/hunspell.md) name, as in a `.dic` file. `en_US-web` is the affix file of Vale's built-in dictionary. Any other name is looked up as a `.aff` file in `<StylesPath>/config/dictionaries/`, then in `$DICPATH`. In such a file, write a literal slash as `\/`. A `regex` entry takes no flags, so a slash in it is text.
+Before v3.34.0, write options as a map: `kubectl: {nosuggest: true}`. That form still works.
+
+In a file that sets `affix`, an entry written as `word/FLAGS` accepts or rejects every form its Hunspell [affix flags](../guides/hunspell.md) name, as in a `.dic` file. `en_US-web` is the affix file of Vale's built-in dictionary. Any other name is looked up as a `.aff` file in `<StylesPath>/config/dictionaries/`, then in `$DICPATH`. In such a file, write a literal slash as `\/`. From v3.34.0, the flags can go on any one word of a phrase: `data plane/S`, `node/S group`. A `regex` entry takes no flags, so a slash in it is text.
 
 Without `affix`, a slash is always text, so `CI/CD` is accepted as written.
 
