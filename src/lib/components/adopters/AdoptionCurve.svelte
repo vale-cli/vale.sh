@@ -73,7 +73,7 @@
 	<figure class="rounded-xl border border-border bg-card p-5">
 		<figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 			<span class="text-sm font-medium text-foreground">
-				{dated.length} teams, by the date their config first landed
+				{dated.length} teams, by the date their config was first committed
 			</span>
 			<span class="text-xs text-muted-foreground">
 				{yearOf(dated[0].since)} to {yearOf(end)}
@@ -84,7 +84,7 @@
 			viewBox="0 0 {W} {H}"
 			class="mt-4 h-auto w-full"
 			role="img"
-			aria-label="Teams running Vale, cumulative by the date each one's config first landed, from {yearOf(
+			aria-label="Teams running Vale, cumulative by the date each one's config was first committed, from {yearOf(
 				dated[0].since
 			)} to {yearOf(end)}"
 		>

@@ -75,7 +75,7 @@
 </script>
 
 <MetaTags
-	title="Scripts — Vale"
+	title="Scripts | Vale"
 	{description}
 	canonical="https://vale.sh/features/scripts"
 	openGraph={{
@@ -195,7 +195,7 @@
 		<p class="text-sm leading-relaxed text-foreground/85">
 			The passive rule above builds its table of <em>be</em> in <InlineCode>setup</InlineCode>, and
 			the script that runs on each sentence only reads it. Vale runs a rule on several blocks at
-			once, each with its own copy, so what <InlineCode>setup</InlineCode> declares is read, not changed.
+			once, each with its own copy, so what <InlineCode>setup</InlineCode> declares is only read.
 		</p>
 	</Section>
 
@@ -301,8 +301,8 @@
 		lede="A script rule has a message, a level, and a scope, and a project turns it on, off, or down the same way it does any rule. Its parameters are set from .vale.ini, its alerts can include fixes, and its tests run with vale test."
 	>
 		<p class="text-sm leading-relaxed text-foreground/85">
-			Cases listed under a rule’s <InlineCode>tests</InlineCode> lint their input with the real script
-			and compare the alerts, so a script can change without a rule quietly going wrong.
+			Cases listed under a rule’s <InlineCode>tests</InlineCode> lint their input with the script and
+			compare the alerts, so a change to a script that breaks a rule fails a test.
 		</p>
 	</Section>
 </FeatureShell>

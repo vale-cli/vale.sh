@@ -1,1 +1,1 @@
-not (.Name matches "^(ai-tells|Modelese|Prompts|Blog)[.]")
+not (.Name matches "^(ai-tells|AiTells|Modelese|Prompts|Blog)[.]")

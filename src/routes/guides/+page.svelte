@@ -827,7 +827,7 @@
 			<dd class="text-foreground/85">
 				Alerts per 1,000 words from {data.sample?.vale ?? 'Vale'} over one shared sample of Vale’s docs{data.sample
 					? ` (${fmt.format(data.sample.words)} words)`
-					: ''}, spelling off. Low can mean narrow, not lenient.
+					: ''}, spelling off. A low figure can mean a narrow guide as easily as a lenient one.
 			</dd>
 			<dt class="font-medium">Rules changed</dt>
 			<dd class="text-foreground/85">The newest commit to a guide’s rule files.</dd>

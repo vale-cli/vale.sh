@@ -82,7 +82,7 @@
 </script>
 
 <MetaTags
-	title="Code-aware linting — Vale"
+	title="Code-aware linting | Vale"
 	{description}
 	canonical="https://vale.sh/features/code"
 	openGraph={{
@@ -107,7 +107,7 @@
 >
 	<Section
 		title="A grammar draws the boundary"
-		lede="Vale parses the file with tree-sitter and runs a query against the parse tree. A comment is whatever the language's own grammar calls a comment—which is why a delimiter inside a string literal stays where it belongs."
+		lede="Vale parses the file with tree-sitter and runs a query against the parse tree. A comment is whatever the language's own grammar calls a comment, which is why a delimiter inside a string literal isn't read as one."
 	>
 		<div class="rounded-2xl border border-border bg-card">
 			<div
@@ -205,7 +205,7 @@
 		</ol>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Once a format is associated, its features come with it—including
+			Once a format is associated, its features come with it, including
 			<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">TokenIgnores</code> and
 			<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">BlockIgnores</code>, which
 			are otherwise unavailable in source code because they work by wrapping a match in the format's
@@ -241,8 +241,8 @@
 					{/each}
 				</div>
 				<p class="mt-4 text-sm leading-relaxed text-foreground/85">
-					A paragraph followed by a two-item list—not one seven-item list, which is what the
-					decoration would otherwise produce.
+					A paragraph followed by a two-item list, rather than one seven-item list, which is what
+					the decoration would otherwise produce.
 				</p>
 			</div>
 		</div>
@@ -294,7 +294,7 @@
 		</div>
 
 		<p class="mt-8 text-sm leading-relaxed text-foreground/85">
-			The rest are handled by delimiter scanning—still comment-aware, but without a parse tree
+			The rest are handled by delimiter scanning, still comment-aware, but without a parse tree
 			behind it:
 		</p>
 		<div class="mt-4 flex flex-wrap gap-2">

@@ -184,7 +184,7 @@
 	<Card.Header>
 		<Card.Title>Try it</Card.Title>
 		<Card.Description>
-			Edit the text to see what {pkg} flags. Vale runs entirely in your browser—nothing is uploaded.
+			Edit the text to see what {pkg} flags. Vale runs entirely in your browser, and nothing is uploaded.
 		</Card.Description>
 	</Card.Header>
 

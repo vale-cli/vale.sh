@@ -46,7 +46,7 @@
 		{
 			source: 'Promptless',
 			title: 'How Promptless works',
-			body: 'Listen, draft, review, publish — the four steps an update passes through.',
+			body: 'Listen, draft, review, and publish are the four steps an update passes through.',
 			href: 'https://promptless.ai/'
 		}
 	];
@@ -74,7 +74,7 @@
 </script>
 
 <MetaTags
-	title="Promptless — Vale sponsors"
+	title="Promptless | Vale sponsors"
 	{description}
 	canonical="https://vale.sh/sponsors/promptless"
 	openGraph={{

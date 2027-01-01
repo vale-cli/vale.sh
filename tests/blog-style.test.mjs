@@ -46,7 +46,7 @@ test('each rule reports what is out of it', { skip: !vale }, () => {
 });
 
 // `vale sync` writes the packages; a checkout that hasn't run it has none.
-const synced = existsSync('.github/styles/ai-tells') && existsSync('.github/styles/Modelese');
+const synced = ['ai-tells', 'AiTells', 'Modelese'].every((s) => existsSync(`.github/styles/${s}`));
 
 test(
 	'the corpus is inside its own measures, and no package rule reports it',
@@ -62,7 +62,7 @@ test(
 		const checks = Object.values(JSON.parse(out || '{}'))
 			.flat()
 			.map((a) => a.Check)
-			.filter((c) => /^(ai-tells|Modelese)\./.test(c) || MEASURES.test(c));
+			.filter((c) => /^(ai-tells|AiTells|Modelese)\./.test(c) || MEASURES.test(c));
 		assert.deepEqual([...new Set(checks)].sort(), []);
 	}
 );

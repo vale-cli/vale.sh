@@ -24,9 +24,8 @@
 			</h1>
 
 			<p class="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
-				Vale CMS is the hosted editor for your whole Vale project, with the real engine linting as
-				you type. Rules get checked as they are written, so one that silently never fires can't
-				reach your repo.
+				Vale CMS is the hosted editor for your whole Vale project, with Vale's engine linting as you
+				type. Rules are checked as you write them, so a rule that never fires can't reach your repo.
 			</p>
 
 			<div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -59,7 +58,7 @@
 		<div class="mt-14 sm:mt-16">
 			<EditorShot />
 			<p class="mx-auto mt-4 max-w-2xl text-center text-sm text-muted-foreground">
-				A sequence rule matching a "be" verb, an optional adverb, and a past participle — with the
+				A sequence rule matching a "be" verb, an optional adverb, and a past participle, with the
 				token sequence the engine resolved it to, and the alerts it produces, live.
 			</p>
 		</div>

@@ -11,7 +11,7 @@
 			icon: MonitorSmartphone,
 			eyebrow: 'You write',
 			title: 'The hosted editor',
-			body: 'Your whole Vale project in the browser — config, rules, vocabularies, dictionaries, filters, templates. The engine lints every keystroke and rejects a rule that doesn’t compile.',
+			body: 'Your whole Vale project in the browser (config, rules, vocabularies, dictionaries, filters, templates). The engine lints every keystroke and rejects a rule that doesn’t compile.',
 			href: '#assets',
 			cta: 'What you can edit'
 		},
@@ -19,7 +19,7 @@
 			icon: Bot,
 			eyebrow: 'Your assistant writes',
 			title: "Vale's MCP server",
-			body: 'The same engine, as tools your assistant calls on your own machine. It writes a rule, the engine tells it whether that rule compiles and what it actually matches, and it fixes its own mistake before you ever see one. It’s part of Vale, and free.',
+			body: 'The same engine, as tools your assistant calls on your own machine. It writes a rule, the engine tells it whether that rule compiles and what it matches, and it fixes its own mistake before you see it. It’s part of Vale, and free.',
 			href: '/agents#mcp',
 			cta: 'How it works'
 		}
@@ -33,8 +33,8 @@
 				One engine for you and your assistant.
 			</p>
 			<p class="mt-3 text-pretty leading-7 text-muted-foreground">
-				Both run Vale's engine itself — the twelve check types, the same regex compilation, the same
-				scopes. Whoever writes the rule, the linter checks that it compiles and what it matches.
+				Both run Vale's engine itself (the twelve check types, the same regex compilation, the same
+				scopes). Whoever writes the rule, the linter checks that it compiles and what it matches.
 			</p>
 		</div>
 

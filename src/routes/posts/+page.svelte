@@ -13,7 +13,7 @@
 </script>
 
 <MetaTags
-	title="What people say — Vale"
+	title="What people say | Vale"
 	{description}
 	canonical="https://vale.sh/posts"
 	openGraph={{

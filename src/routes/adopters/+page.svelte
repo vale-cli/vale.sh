@@ -72,7 +72,7 @@
 	<SectorTiles studied={data.studied} />
 </Section>
 
-<Section id="usage" eyebrow="In practice" title="What teams actually run" lede={usageLede}>
+<Section id="usage" eyebrow="In practice" title="What teams run" lede={usageLede}>
 	<UsageChart onpick={showFacet} />
 	<div class="mt-12">
 		<Figures />

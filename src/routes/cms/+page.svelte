@@ -10,11 +10,11 @@
 	import CTA from '$lib/components/cms/CTA.svelte';
 
 	const description =
-		'Vale CMS is the hosted editor for your whole Vale project — config, rules, vocabularies, and every asset — with the real engine linting as you type, and changes committed straight to your repo.';
+		'Vale CMS is the hosted editor for your whole Vale project (config, rules, vocabularies, and every asset) with the real engine linting as you type, and changes committed straight to your repo.';
 </script>
 
 <MetaTags
-	title="Vale CMS — author your style guide with the linter running"
+	title="Vale CMS: Author your style guide with the linter running"
 	{description}
 	canonical="https://vale.sh/cms"
 	openGraph={{

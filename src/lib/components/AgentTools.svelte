@@ -34,7 +34,7 @@
 		{
 			icon: Server,
 			title: 'MCP server',
-			body: 'The engine itself, as tools an assistant can call — so a rule it writes gets compiled, tested, and costed before it reaches your repository.',
+			body: 'The engine itself, as tools an assistant can call, so a rule it writes gets compiled, tested, and costed before it reaches your repository.',
 			href: '/agents#mcp',
 			cta: 'What it can check',
 			external: false

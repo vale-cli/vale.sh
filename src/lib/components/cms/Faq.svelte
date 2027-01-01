@@ -10,15 +10,15 @@
 	const faqs = [
 		{
 			q: 'Do I need Vale CMS to use Vale?',
-			a: 'No, and that’s deliberate. Vale is MIT licensed and always will be, from the CLI to the styles. Vale CMS is a hosted place to author the project. Everything it writes is ordinary files in your repository that the free CLI reads.'
+			a: 'No. Vale is MIT licensed and always will be, from the CLI to the styles. Vale CMS is a hosted place to author the project. Everything it writes is ordinary files in your repository that the free CLI reads.'
 		},
 		{
 			q: 'Does it replace Vale in my CI?',
-			a: 'No. Enforcement stays with the Vale CLI on your own runners, where it belongs. Vale CMS is where rules get written and proved before they get there, so CI stops being the place you discover a rule never compiled.'
+			a: 'No. The Vale CLI still enforces your rules on your own runners. Vale CMS is where you write and test rules before they get there, so you don’t find out in CI that a rule doesn’t compile.'
 		},
 		{
 			q: 'What happens to my work if I cancel?',
-			a: 'Nothing. Your style guide is stored in your Git repository the whole time — there’s no second copy on our side to export, and no format only we can read. Cancelling costs you the editor, not your project.'
+			a: 'Nothing. Your style guide is stored in your Git repository the whole time, so there’s no second copy on our side to export, and no format only we can read. If you cancel, you lose the editor and keep your project.'
 		},
 		{
 			q: 'Does my assistant need a subscription?',
@@ -26,11 +26,11 @@
 		},
 		{
 			q: 'What can I do without paying?',
-			a: 'Open your own folders and zips, lint them against the real engine, and read the full sample project. It’s read-only until you subscribe — editing and Git are the paid parts.'
+			a: 'Open your own folders and zips, lint them with Vale’s engine, and read the full sample project. It’s read-only until you subscribe, since editing and Git are the paid parts.'
 		},
 		{
 			q: 'Is there a Team plan?',
-			a: 'Not any more. Per-seat pricing meant counting who was allowed to write a rule, which is a strange thing to meter on a docs team — and it left automated accounts with no seat to hold. Site covers everyone at your domain instead, for a flat $1,000 a year.'
+			a: 'Not any more. Per-seat pricing meant counting who was allowed to write a rule, which is a strange thing to meter on a docs team, and it left automated accounts without a seat. Site covers everyone at your domain instead, for a flat $1,000 a year.'
 		}
 	];
 </script>

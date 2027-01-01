@@ -563,7 +563,8 @@
 			<FileUp class="h-7 w-7 text-lime-600 dark:text-lime-400" aria-hidden="true" />
 			<p class="text-base font-medium text-foreground">Drop your file to open it</p>
 			<p class="max-w-xs text-xs text-muted-foreground">
-				Word, PDF, Markdown, HTML, LaTeX, and more. It is read here, not uploaded.
+				Word, PDF, Markdown, HTML, LaTeX, and more. The file is read in your browser and isn't
+				uploaded.
 			</p>
 		</div>
 	{/if}

@@ -29,7 +29,7 @@
 			<span class="min-w-0 truncate text-muted-foreground">
 				<span class="font-medium text-foreground">Need more than a rule playground?</span>
 				<span class="hidden md:inline">
-					Author full projects — config, rules, vocabularies, and tests.
+					Author full projects (config, rules, vocabularies, and tests).
 				</span>
 			</span>
 

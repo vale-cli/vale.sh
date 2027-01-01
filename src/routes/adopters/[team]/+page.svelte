@@ -69,7 +69,7 @@
 </script>
 
 <MetaTags
-	title="{team.name} — Vale adopters"
+	title="{team.name} | Vale adopters"
 	{description}
 	canonical={slugUrl}
 	openGraph={{ url: slugUrl, title: `${team.name} runs Vale`, description }}

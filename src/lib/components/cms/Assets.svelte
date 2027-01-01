@@ -25,33 +25,33 @@
 	const tools = [
 		{
 			title: 'It shows the regex the engine built',
-			body: 'A rule isn’t the YAML you typed. It’s the pattern the engine compiles out of it, word boundaries, alternation, wrapper and all. That compiled source is on screen, highlighted, with each construct explained on hover.',
-			why: 'Most rules that "look right and never fire" are wrong in the part you never see.'
+			body: 'The engine compiles the YAML you typed into a pattern, and adds word boundaries, alternation, and a wrapper. That compiled source is on screen, highlighted, with each construct explained on hover.',
+			why: 'Most rules that "look right and never fire" are wrong in the compiled pattern.'
 		},
 		{
 			title: 'It knows which affixes apply to a word',
-			body: 'Type a word into a Hunspell dictionary and the affix classes that actually apply to it light up — conditions checked, not guessed — with a preview of the forms each flag buys. If a shorter stem already derives it, it offers that instead.',
-			why: 'deploy/D looks fine and never produces "deployed". The condition excludes it.'
+			body: 'Type a word into a Hunspell dictionary and Vale CMS checks the conditions of each affix class, highlights the ones that apply, and previews the forms each flag adds. If a shorter stem already derives it, it offers that instead.',
+			why: 'deploy/D looks fine, but the condition excludes it and "deployed" isn’t produced.'
 		},
 		{
 			title: 'It answers the reverse question too',
-			body: 'Given a word, which dictionary entry generates it — and through which affix? A reverse lookup across the whole dictionary, including imported ones large enough that nothing precomputes an index for them.',
+			body: 'Given a word, which dictionary entry generates it, and through which affix? A reverse lookup across the whole dictionary, including imported ones large enough that nothing precomputes an index for them.',
 			why: 'The fastest way to find out why the spell-checker accepts something it shouldn’t.'
 		},
 		{
 			title: 'It resolves the config instead of describing it',
-			body: 'Styles, per-rule toggles and format sections cascade. The visualizer shows the state each rule ends up in, per glob, after all of it — beside a grounded preview of what your ignore patterns actually swallow.',
+			body: 'Styles, per-rule toggles and format sections cascade. The visualizer shows the state each rule ends up in, per glob, after all of it, beside a preview of the text your ignore patterns skip.',
 			why: 'The .vale.ini text can’t tell you which rules run in this file, at what level.'
 		},
 		{
 			title: 'Filters, views and templates get live previews',
-			body: 'A filter expression evaluated against your resolved rules, showing exactly which survive. A view run over a sample, showing what each scope extracts. A template rendered against real alerts — or the error it fails with.',
-			why: 'All three are the kind of asset you otherwise write blind and debug in CI.'
+			body: 'A filter expression evaluated against your resolved rules, showing which ones remain. A view run over a sample, showing what each scope extracts. A template rendered against real alerts, or the error it fails with.',
+			why: 'You’d otherwise write all three without feedback and debug them in CI.'
 		},
 		{
-			title: 'Rule tests are snapshots, not forms',
-			body: 'Every field of an alert is machine-made — the check, the severity, the line and column nobody can predict without running. So you run the rule and accept the alerts it produced, and the suite tells you when a later edit changes them.',
-			why: 'The edit that silently stops a rule from matching is the one no one writes a test for.'
+			title: 'Rule tests are snapshots',
+			body: 'Every field of an alert is machine-made (the check, the severity, the line and column nobody can predict without running). So you run the rule and accept the alerts it produced, and the suite tells you when a later edit changes them.',
+			why: 'No one writes a test for the edit that stops a rule from matching.'
 		}
 	];
 </script>
@@ -61,12 +61,12 @@
 		<div class="max-w-3xl">
 			<h2 class="text-base font-semibold text-lime-600 dark:text-lime-400">Not a rule editor</h2>
 			<p class="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-				A text editor opens these files. It can't tell you what they do.
+				A text editor opens these files but can't tell you what they do.
 			</p>
 			<p class="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
-				A mature Vale setup is an editorial system — rule logic, exceptions, package dependencies,
-				scopes, ignore patterns, dictionaries. Vale CMS edits every part of it, and for each part it
-				shows what you can't learn from reading the file.
+				A mature Vale setup is an editorial system (rule logic, exceptions, package dependencies,
+				scopes, ignore patterns, dictionaries). Vale CMS edits every part of it, and for each part
+				it shows what you can't learn from reading the file.
 			</p>
 		</div>
 

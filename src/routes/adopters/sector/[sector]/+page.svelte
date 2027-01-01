@@ -48,7 +48,7 @@
 </script>
 
 <MetaTags
-	title="{data.name} — Vale adopters"
+	title="{data.name} | Vale adopters"
 	{description}
 	canonical={url}
 	openGraph={{
@@ -196,7 +196,7 @@
 		id="growth"
 		eyebrow="Over time"
 		title="When the sector arrived"
-		lede="The date each team's config first landed in its repo, counted from commits."
+		lede="The date each team's config was first committed to its repo."
 	>
 		<AdoptionCurve sector={data.name} />
 	</Section>

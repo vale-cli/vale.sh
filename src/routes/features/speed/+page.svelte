@@ -180,18 +180,18 @@
 		},
 		{
 			when: 'In CI',
-			body: 'A single binary to fetch and a machine-readable report to publish—no toolchain to provision on the runner first.',
+			body: 'A single binary to fetch and a machine-readable report to publish, with no toolchain to provision on the runner first.',
 			href: 'https://github.com/vale-cli/vale-action',
 			cta: 'GitHub Actions'
 		}
 	];
 
 	const description =
-		"Vale checks about 470 documentation pages a second—GitLab's 2,826-page repository, 31.3 MB against 82 rules, in about 6 seconds.";
+		"Vale checks about 470 documentation pages a second (GitLab's 2,826-page repository, 31.3 MB against 82 rules, in about 6 seconds).";
 </script>
 
 <MetaTags
-	title="Built for speed — Vale"
+	title="Built for speed | Vale"
 	{description}
 	canonical="https://vale.sh/features/speed"
 	openGraph={{
@@ -223,7 +223,7 @@
 		</div>
 		<p class="mt-3 text-xs leading-relaxed text-muted-foreground/70">
 			Pages per second of wall clock over the whole corpus. Files run several at a time, so this is
-			throughput, not the time a single page takes.
+			throughput and doesn't give the time one page takes.
 		</p>
 
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
@@ -321,7 +321,7 @@
 
 	<Section
 		title="Check it yourself"
-		lede="Every figure here comes from a public repository and an unmodified configuration. These are the exact commands for the project selected above—and then run it on your own docs, which is the number that actually matters."
+		lede="Every figure here comes from a public repository and an unmodified configuration. These are the exact commands for the project selected above. Then run it on your own docs to get the number that applies to you."
 	>
 		<div
 			class="overflow-x-auto rounded-2xl border border-border bg-card p-5 font-mono text-[13px] leading-relaxed sm:p-6"
@@ -337,7 +337,7 @@
 				{command}
 			</div>
 			<div class="mt-3 whitespace-pre text-muted-foreground/60">
-				# Then try it on your own docs, which is the number that matters.
+				# Then try it on your own docs.
 			</div>
 		</div>
 

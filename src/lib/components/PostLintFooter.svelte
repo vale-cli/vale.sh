@@ -38,12 +38,12 @@
 					<Check class="h-3.5 w-3.5 text-lime-500" />
 					<span
 						>Linted by <a class="font-medium hover:underline" href="https://vale.sh">Vale</a>
-						{report.vale} in {post.ms}&hairsp;ms — no errors</span
+						{report.vale} in {post.ms}&hairsp;ms, with no errors</span
 					>
 				{:else}
 					<span
 						>Linted by <a class="font-medium hover:underline" href="https://vale.sh">Vale</a>
-						{report.vale} in {post.ms}&hairsp;ms — {post.errors}
+						{report.vale} in {post.ms}&hairsp;ms, with {post.errors}
 						{post.errors === 1 ? 'error' : 'errors'}</span
 					>
 				{/if}

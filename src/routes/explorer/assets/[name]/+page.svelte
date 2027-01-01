@@ -14,12 +14,12 @@
 </script>
 
 <MetaTags
-	title="{asset.name} — Vale Asset Explorer"
+	title="{asset.name} | Vale Asset Explorer"
 	description={asset.description}
 	canonical="https://vale.sh/explorer/assets/{asset.name}"
 	openGraph={{
 		url: `https://vale.sh/explorer/assets/${asset.name}`,
-		title: `${asset.name} — a Vale ${asset.kind}`,
+		title: `${asset.name}, a Vale ${asset.kind}`,
 		description: asset.description
 	}}
 />

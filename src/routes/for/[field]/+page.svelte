@@ -21,7 +21,7 @@
 </script>
 
 <MetaTags
-	title="{field.title} — Vale"
+	title="{field.title} | Vale"
 	description={field.lede}
 	canonical="https://vale.sh/for/{field.id}"
 	openGraph={{

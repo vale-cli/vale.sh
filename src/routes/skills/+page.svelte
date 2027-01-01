@@ -13,7 +13,7 @@
 </script>
 
 <MetaTags
-	title="Agent skills — Vale"
+	title="Agent skills | Vale"
 	{description}
 	canonical="https://vale.sh/skills"
 	openGraph={{ url: 'https://vale.sh/skills', title: 'Agent skills', description }}
@@ -35,8 +35,8 @@
 	<div class="mx-auto mt-10 max-w-3xl rounded-2xl border border-border bg-card p-6">
 		<h2 class="text-sm font-semibold">Get started</h2>
 		<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-			In Claude Code, install the plugin&mdash;the second command restarts the session, which is
-			what registers the linting hook alongside the skills:
+			In Claude Code, install the plugin. The second command restarts the session, which is what
+			registers the linting hook alongside the skills:
 		</p>
 		<CodeBlock html={data.installHtml} code={data.install} class="mt-3" />
 		<p class="mt-3 text-sm leading-relaxed text-muted-foreground">

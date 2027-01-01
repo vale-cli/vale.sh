@@ -39,7 +39,7 @@
 										href={onFirefox && item.firefox ? item.firefox : item.href}
 										target={item.href.startsWith('/') ? undefined : '_blank'}
 										rel={item.href.startsWith('/') ? undefined : 'noreferrer'}
-										title="{item.name} — {item.detail}"
+										title="{item.name} ({item.detail})"
 										class="group inline-flex items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
 									>
 										<BrandIcon

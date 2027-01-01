@@ -170,7 +170,7 @@
 </script>
 
 <MetaTags
-	title="Brand assets — Vale"
+	title="Brand assets | Vale"
 	{description}
 	canonical="https://vale.sh/brand"
 	openGraph={{

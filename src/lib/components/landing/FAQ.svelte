@@ -9,8 +9,8 @@
 			Private, open source, and customizable.
 		</h2>
 		<p class="mx-auto mt-6 max-w-xl text-pretty text-lg/8 text-neutral-500">
-			Vale runs entirely <b>offline</b>&mdash;ensuring that your content is never sent to a remote
-			server for processing or training purposes.
+			Vale runs entirely <b>offline</b>, ensuring that your content is never sent to a remote server
+			for processing or training purposes.
 		</p>
 	</div>
 	<div class="flex flex-row py-6 sm:items-center sm:justify-center">

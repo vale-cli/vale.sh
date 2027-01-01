@@ -120,12 +120,12 @@
 </script>
 
 <MetaTags
-	title="{pkg.name} — Vale Package Explorer"
+	title="{pkg.name} | Vale Package Explorer"
 	description={pkg.description}
 	canonical="https://vale.sh/explorer/{pkg.name}"
 	openGraph={{
 		url: `https://vale.sh/explorer/${pkg.name}`,
-		title: `${pkg.name} — a Vale package`,
+		title: `${pkg.name}, a Vale package`,
 		description: pkg.description
 	}}
 />
@@ -364,7 +364,7 @@
 
 		{#if pkg.rules.length === 0}
 			<p class="mt-4 rounded-lg border border-border bg-muted/30 p-6 text-sm text-muted-foreground">
-				This package ships configuration rather than rules — it sets up Vale for a particular format
+				This package ships configuration rather than rules. It sets up Vale for a particular format
 				or workflow.
 			</p>
 		{:else}

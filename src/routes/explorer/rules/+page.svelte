@@ -63,7 +63,7 @@
 			Rules beyond prose
 		</h1>
 		<p class="mx-auto mt-4 text-pretty text-lg leading-8 text-muted-foreground">
-			Vale reads the markup, not only the sentences. Each rule here is modeled on ones docs teams
+			Vale reads the markup as well as the sentences. Each rule here is modeled on ones docs teams
 			wrote for themselves. Edit the rule or the sample, and Vale runs again in your browser.
 		</p>
 	</div>

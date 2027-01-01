@@ -109,7 +109,7 @@ export const tiers: Tier[] = [
 		features: [
 			'A feature, file format, or integration your team needs',
 			'Tooling for running Vale with coding agents',
-			'Credited to your company when it ships'
+			'Credited to your company when it’s released'
 		],
 		links: [{ label: contact.label, href: contact.href }]
 	}
@@ -133,7 +133,7 @@ export const partner = [
 	},
 	{
 		term: 'Bugs are public',
-		detail: 'A real bug becomes a public issue, and the fix ships to everyone.'
+		detail: 'A confirmed bug becomes a public issue, and everyone gets the fix.'
 	},
 	{
 		term: 'Vale CMS',
@@ -149,7 +149,7 @@ export const faq = [
 	},
 	{
 		q: 'Does sponsoring buy features?',
-		a: "Not exclusive ones. Partners get a say in the roadmap, and a Custom sponsorship can fund a specific feature, but everything ships to everyone and the roadmap stays the maintainer's."
+		a: 'Not exclusive ones. Partners get a say in the roadmap, and a Custom sponsorship can fund a specific feature, but every feature is released to everyone, and the maintainer decides the roadmap.'
 	},
 	{
 		q: 'Is there an SLA?',

@@ -15,7 +15,7 @@
 
 	const passes = [
 		{ what: 'The text being linted', how: 'in memory while it’s linted, then dropped' },
-		{ what: 'Your rules, to compile', how: 'same — nothing is written down' }
+		{ what: 'Your rules, to compile', how: 'same, and nothing is written down' }
 	];
 </script>
 

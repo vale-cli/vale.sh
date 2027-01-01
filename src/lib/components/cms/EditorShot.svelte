@@ -165,7 +165,7 @@
 				<span style="color: var(--e-str)">RB?</span>
 				<span style="color: var(--e-faint)">→</span>
 				<span style="color: var(--e-str)">VBN</span>
-				<span style="color: var(--e-comment)">— exactly what the engine runs</span>
+				<span style="color: var(--e-comment)">(exactly what the engine runs)</span>
 			</div>
 		</div>
 

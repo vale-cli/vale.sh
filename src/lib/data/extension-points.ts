@@ -39,7 +39,7 @@ const longParagraph =
 export const extensionPoints: ExtensionPoint[] = [
 	{
 		id: 'sequence',
-		claim: 'Matches grammar, not characters',
+		claim: 'Matches grammar',
 		yaml: `extends: sequence
 message: "Use 'meetup' instead of 'meet up'."
 level: error
@@ -96,13 +96,13 @@ formula: |
 condition: "> 8"`,
 		sample: [{ text: longParagraph }],
 		alert: { level: 'warning', message: 'Grade level (31.41) is above 8.' },
-		note: 'Counted, not matched—words, sentences, and syllables across the document.'
+		note: 'Counts words, sentences, and syllables across the document.'
 	},
 	{
 		id: 'script',
 		claim: 'Drop down to real code',
 		yaml: `extends: script
-message: "This paragraph runs long—consider splitting it."
+message: "This paragraph runs long, so consider splitting it."
 level: suggestion
 scope: raw
 script: |
@@ -115,7 +115,7 @@ script: |
     }
   }`,
 		sample: [{ text: longParagraph }],
-		alert: { level: 'suggestion', message: 'This paragraph runs long—consider splitting it.' },
+		alert: { level: 'suggestion', message: 'This paragraph runs long, so consider splitting it.' },
 		note: 'Tengo, compiled once when the rule loads and cloned per block.'
 	}
 ];

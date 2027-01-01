@@ -272,7 +272,7 @@
 </script>
 
 <MetaTags
-	title="Library — Vale"
+	title="Library | Vale"
 	{description}
 	canonical="https://vale.sh/library"
 	openGraph={{ url: 'https://vale.sh/library', title: 'The Vale library', description }}

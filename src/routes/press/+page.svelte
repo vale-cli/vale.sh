@@ -343,7 +343,7 @@
 </script>
 
 <MetaTags
-	title="Press — Vale"
+	title="Press | Vale"
 	{description}
 	canonical="https://vale.sh/press"
 	openGraph={{

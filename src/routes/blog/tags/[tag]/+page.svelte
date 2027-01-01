@@ -6,7 +6,7 @@
 	let { data } = $props();
 
 	const url = $derived(`https://vale.sh/blog/tags/${data.tag.slug}`);
-	const title = $derived(`${data.tag.label} — The Vale blog`);
+	const title = $derived(`${data.tag.label} | The Vale blog`);
 </script>
 
 <MetaTags

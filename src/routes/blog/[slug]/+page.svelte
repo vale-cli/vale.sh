@@ -37,7 +37,7 @@
 </script>
 
 <MetaTags
-	title={`${data.meta.title} — Vale`}
+	title={`${data.meta.title} | Vale`}
 	description={data.meta.description}
 	robots={data.meta.draft ? 'noindex,nofollow' : 'index,follow'}
 	canonical={url}

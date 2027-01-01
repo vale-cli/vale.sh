@@ -134,7 +134,7 @@
 		{ value: 'heading', label: 'heading', note: 'Any heading, at any level.' },
 		{ value: 'heading.h2', label: 'heading.h2', note: 'Only second-level headings.' },
 		{ value: 'list', label: 'list', note: 'List items, at any nesting depth.' },
-		{ value: 'table', label: 'table', note: 'The whole table—header row included.' },
+		{ value: 'table', label: 'table', note: 'The whole table, header row included.' },
 		{
 			value: 'table.cell',
 			label: 'table.cell',
@@ -310,11 +310,11 @@
 	];
 
 	const description =
-		'Vale parses Markdown, AsciiDoc, reStructuredText, MDX, MyST, Quarto, Typst, HTML, XML, DITA, Org, and QDoc with real parsers—so rules can target headings, lists, or table cells, and skip code and URLs entirely.';
+		'Vale parses Markdown, AsciiDoc, reStructuredText, MDX, MyST, Quarto, Typst, HTML, XML, DITA, Org, and QDoc with real parsers, so rules can target headings, lists, or table cells, and skip code and URLs entirely.';
 </script>
 
 <MetaTags
-	title="Scopes — Vale"
+	title="Scopes | Vale"
 	{description}
 	canonical="https://vale.sh/features/markup"
 	openGraph={{
@@ -469,7 +469,7 @@
 
 		<div class="mt-8 flex flex-col gap-4 rounded-xl border border-border bg-muted p-5">
 			<p class="text-sm leading-relaxed text-foreground/85">
-				A selector matches when every part of it appears in the block's scope, in any order—so
+				A selector matches when every part of it appears in the block's scope, in any order, so
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">md.list</code> and
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">list.md</code> select the
 				same thing. Combine parts with
@@ -479,11 +479,12 @@
 				thing.
 			</p>
 			<p class="text-sm leading-relaxed text-foreground/85">
-				Inline spans—<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">link</code>,
+				Inline spans (<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">link</code
+				>,
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">strong</code>,
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">emphasis</code>,
-				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">code</code>—are scopes of
-				their own, offered alongside the surrounding text rather than nested inside it. A rule
+				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">code</code>) are scopes
+				of their own, offered alongside the surrounding text rather than nested inside it. A rule
 				scoped to
 				<code class="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">link</code> sees only link
 				text; every other rule pays nothing for the privilege.
@@ -698,7 +699,7 @@
 			{/each}
 		</div>
 		<p class="mt-6 text-sm leading-relaxed text-foreground/85">
-			Source files are handled too—see <a
+			Source files are handled too. See <a
 				href="/features/code"
 				class="font-medium text-foreground underline decoration-lime-500 decoration-2 underline-offset-4"
 				>code</a

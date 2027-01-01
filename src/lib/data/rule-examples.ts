@@ -15,7 +15,7 @@ export const ruleExamples: RuleExample[] = [
 	{
 		id: 'existence',
 		summary: 'Flag anything that matches',
-		body: 'The workhorse. A list of tokens—literal or regular expressions—that should not appear.',
+		body: 'The workhorse. A list of tokens (literal or regular expressions) that should not appear.',
 		yaml: `extends: existence
 message: "Consider removing '%s'"
 level: warning
@@ -44,7 +44,7 @@ swap:
 	{
 		id: 'capitalization',
 		summary: 'Enforce a heading style',
-		body: 'Title case, sentence case, or a pattern of your own—with AP or Chicago rules for title case, and an exception list.',
+		body: 'Title case, sentence case, or a pattern of your own, with AP or Chicago rules for title case, and an exception list.',
 		yaml: `extends: capitalization
 message: "'%s' should be in sentence case"
 level: warning
@@ -58,7 +58,7 @@ exceptions:
 	{
 		id: 'occurrence',
 		summary: 'Count, then complain',
-		body: 'How many times a pattern may appear in a scope. Sentence-level limits are where this earns its keep.',
+		body: 'How many times a pattern may appear in a scope. It’s most useful for sentence-level limits.',
 		yaml: `extends: occurrence
 message: 'More than 3 commas!'
 level: error
@@ -98,7 +98,7 @@ either:
 	{
 		id: 'conditional',
 		summary: 'If this, then that',
-		body: 'The existence of one pattern requires the existence of another—the standard way to enforce that an acronym is defined before it is used.',
+		body: 'The existence of one pattern requires the existence of another, the standard way to enforce that an acronym is defined before it is used.',
 		yaml: `extends: conditional
 message: "'%s' has no definition"
 level: error
@@ -115,7 +115,7 @@ exceptions:
 	{
 		id: 'sequence',
 		summary: 'Match on grammar',
-		body: 'Patterns over part-of-speech tags, not just words. This is how you catch a construction rather than a phrase.',
+		body: 'Patterns over part-of-speech tags as well as words, which is how you catch a construction that a list of phrases can’t.',
 		yaml: `extends: sequence
 message: |
   The infinitive '%[4]s' after 'be' requires 'to'.
@@ -144,7 +144,7 @@ ignore:
 	{
 		id: 'readability',
 		summary: 'Score the whole document',
-		body: 'Five named metrics—Flesch-Kincaid, Gunning Fog, Coleman-Liau, SMOG, and Automated Readability—averaged across the ones you list, with a grade-level ceiling.',
+		body: 'Five named metrics (Flesch-Kincaid, Gunning Fog, Coleman-Liau, SMOG, and Automated Readability) averaged across the ones you list, with a grade-level ceiling.',
 		yaml: `extends: readability
 message: "Grade level (%s) too high!"
 level: warning
@@ -157,7 +157,7 @@ metrics:
 	{
 		id: 'metric',
 		summary: 'Write your own formula',
-		body: 'Document-level counts—words, sentences, syllables, paragraphs—combined however you like, with a condition to test.',
+		body: 'Document-level counts (words, sentences, syllables, paragraphs) combined however you like, with a condition to test.',
 		yaml: `extends: metric
 message: 'Keep the grade level (%s) below 8.'
 formula: |
@@ -169,7 +169,7 @@ condition: '> 8.0'`,
 	{
 		id: 'script',
 		summary: 'Drop down to code',
-		body: 'When a rule needs real logic, write it in Tengo. The script is compiled once and cloned per block, so it stays cheap.',
+		body: 'When a rule needs real logic, write it in Tengo. The script is compiled once and cloned per block, so it adds little time.',
 		yaml: `extends: script
 message: 'Consider a new section heading here.'
 link: https://tengolang.com

@@ -314,7 +314,7 @@
 </script>
 
 <MetaTags
-	title="Config Generator — Vale"
+	title="Config Generator | Vale"
 	description="Pick what you write, technical, creative, or scientific, and get a ready-to-use Vale configuration for it."
 	canonical="https://vale.sh/generator"
 	openGraph={{

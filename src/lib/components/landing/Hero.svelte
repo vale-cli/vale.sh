@@ -55,7 +55,7 @@
 				A command-line tool that brings code-like linting to your writing. Enforce a consistent
 				editorial style across
 				<strong class="font-medium text-foreground">every doc</strong>, in
-				<strong class="font-medium text-foreground">any format</strong>—entirely
+				<strong class="font-medium text-foreground">any format</strong>, entirely
 				<strong class="font-medium text-foreground">offline</strong>.
 			</p>
 

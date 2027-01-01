@@ -80,7 +80,8 @@
 		>
 			Same three flags on all three words. <span style="color: var(--a-bad)"
 				>Struck-through forms are never generated</span
-			> — the affix conditions exclude them, and the spell-checker will flag every one as a misspelling.
+			>, because the affix conditions exclude them, and the spell-checker will flag every one as a
+			misspelling.
 		</div>
 	</div>
 </div>

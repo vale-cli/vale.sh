@@ -5,19 +5,19 @@
 			n: '01',
 			label: 'Author',
 			title: 'Open your repo',
-			body: 'Connect GitHub or GitLab, or open a local folder. Your content stays the source of truth — none of it is stored on our servers.'
+			body: 'Connect GitHub or GitLab, or open a local folder. Your content stays the source of truth, and none of it is stored on our servers.'
 		},
 		{
 			n: '02',
 			label: 'Preview',
 			title: 'Lint as you type',
-			body: 'The real Vale engine runs on every keystroke and shows each alert with its severity and the rule that reported it. The same output your CI will produce.'
+			body: 'Vale’s engine runs on every keystroke and shows each alert with its severity and the rule that reported it, which is the same output your CI will produce.'
 		},
 		{
 			n: '03',
 			label: 'Validate',
 			title: 'Prove it loads',
-			body: 'Before anything ships, the engine confirms the config parses, references resolve, and every rule compiles. No broken style guides.'
+			body: 'Before you commit, the engine confirms the config parses, references resolve, and every rule compiles.'
 		},
 		{
 			n: '04',
@@ -33,7 +33,7 @@
 		<div class="max-w-2xl">
 			<h2 class="text-base font-semibold text-lime-600 dark:text-lime-400">The loop</h2>
 			<p class="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-				Author, preview, and commit — without leaving the browser
+				Author, preview, and commit without leaving the browser
 			</p>
 		</div>
 
@@ -83,12 +83,12 @@
 		<div class="mt-12 grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
 			<div>
 				<h3 class="text-balance text-xl font-semibold tracking-tight sm:text-2xl">
-					The dangerous edit is the one to a rule that already works
+					Edits to a working rule get the least review
 				</h3>
 				<p class="mt-3 text-pretty leading-7 text-muted-foreground">
-					A new rule gets read carefully. A one-word change to a rule that has been fine for a year
-					gets waved through — and it’s the one that quietly starts flagging a word inside another
-					word, in files nobody re-reads.
+					A new rule gets a careful review. A one-word change to a rule that has worked for a year
+					usually doesn’t, and that change can start flagging a word inside another word, in files
+					nobody re-reads.
 				</p>
 				<p class="mt-3 text-pretty leading-7 text-muted-foreground">
 					Each edit is run against a corpus with the rule before and after the change, and you see

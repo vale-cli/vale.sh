@@ -218,7 +218,7 @@
 				<h3>Your document has structure.<br />Your rules should too.</h3>
 				<p>
 					Apply different checks to headings, lists, and table cells. Vale parses the markup first,
-					so code blocks and link URLs stay out of the way.
+					so code blocks and link URLs are skipped.
 				</p>
 				{@render more(markup.slug, 'Explore markup and scopes')}
 			</div>
@@ -259,7 +259,7 @@
 				<h3>The comments count, too.</h3>
 				<p>
 					Extract comments with tree-sitter grammars, then check the Markdown inside them. A comment
-					marker inside a string stays code.
+					marker inside a string isn't read as a comment.
 				</p>
 				{@render example(codeTabs, codeTab, (id) => (codeTab = id), 'Language')}
 				<div class="format-list">
@@ -289,7 +289,7 @@
 			<div>
 				{@render label(speed, '04')}
 				<h3>Built for the whole repository.</h3>
-				<p>One Go binary. Parallel checks. No separate runtime.</p>
+				<p>One Go binary that runs checks in parallel, without a separate runtime.</p>
 				{@render more(speed.slug, 'See the benchmark')}
 			</div>
 			<div class="benchmark">

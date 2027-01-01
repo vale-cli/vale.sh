@@ -43,7 +43,7 @@
 </script>
 
 <MetaTags
-	title="Blog — Vale"
+	title="Blog | Vale"
 	{description}
 	canonical="https://vale.sh/blog"
 	openGraph={{
@@ -97,7 +97,7 @@
 			Notes from building Vale<span class="text-lime-500">.</span>
 		</h1>
 		<p class="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
-			Written here, linted here — every post ships with Vale's own report on it. Subscribe with
+			Written here and linted here. Every post comes with Vale's own report on it. Subscribe with
 			<a
 				class="underline decoration-dotted underline-offset-4 hover:text-foreground"
 				href="/blog/rss.xml">RSS</a

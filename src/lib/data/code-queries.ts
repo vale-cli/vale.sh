@@ -19,7 +19,7 @@ export const languages: {
 		label: 'Go',
 		file: 'store.go',
 		query: '(comment) @comment',
-		note: 'One query covers line and block comments alike—the grammar already knows the difference.',
+		note: 'One query covers line and block comments alike, since the grammar already knows the difference.',
 		lines: [
 			{ v: 'package store' },
 			{ v: '' },
@@ -39,7 +39,7 @@ export const languages: {
 		query: `((function_definition
   body: (block . (expression_statement (string) @docstring)))
  (#offset! @docstring 0 3 0 -3))`,
-		note: 'Docstrings are string literals, not comments. Only a grammar can tell one apart from a string that happens to sit at the top of a function.',
+		note: 'Python’s grammar reads a docstring as a string literal, and only a grammar can tell it apart from another string at the top of a function.',
 		lines: [
 			{ v: 'def get(id):' },
 			{ v: '    """Return the record for id.', prose: true },

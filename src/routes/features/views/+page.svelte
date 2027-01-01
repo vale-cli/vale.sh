@@ -106,11 +106,11 @@
 	];
 
 	const description =
-		'A Vale View names where the prose is in a file that isn’t a document—an OpenAPI description, a notebook cell, a commit body, a docstring—so it can be linted, and a rule can target any one part by name.';
+		'A Vale View names where the prose is in a file that isn’t a document (an OpenAPI description, a notebook cell, a commit body, a docstring) so it can be linted, and a rule can target any one part by name.';
 </script>
 
 <MetaTags
-	title="Views — Vale"
+	title="Views | Vale"
 	{description}
 	canonical="https://vale.sh/features/views"
 	openGraph={{

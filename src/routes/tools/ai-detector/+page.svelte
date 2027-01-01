@@ -235,7 +235,7 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 		},
 		{
 			q: 'How is this different from other AI detectors?',
-			a: 'Most return a probability that text is AI-generated, produced by a model you can’t inspect. This one shows you the exact phrases it found and why each was flagged, so you can check every result yourself and fix the ones that matter. It’s built for editing your own drafts, not for grading someone else’s.'
+			a: 'Most return a probability that text is AI-generated, produced by a model you can’t inspect. This one shows you the exact phrases it found and why each was flagged, so you can check every result yourself and fix the ones that matter. It’s built for editing your own drafts and isn’t meant for grading someone else’s.'
 		},
 		{
 			q: 'How do I make AI-assisted writing sound less like AI?',
@@ -427,8 +427,8 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			It checks your text against {data.rules} of those patterns and shows you each match. The patterns
 			come from
 			<a href={data.homepage} target="_blank" rel="noreferrer">ai-tells</a>, an open-source
-			collection maintained in public, so you can read exactly what’s being checked. Beside them run
-			the nine rules of
+			collection maintained in public, so you can read what’s being checked. Beside them run the
+			nine rules of
 			<a href="https://github.com/jdkato/Modelese" target="_blank" rel="noreferrer">Modelese</a>,
 			each found by comparing what people and models wrote in answer to the same questions.
 		</p>
@@ -485,7 +485,7 @@ In conclusion, great documentation is a journey, not a destination. I hope this 
 			Detectors that return “87% AI” are guessing from statistics you can’t see, and they are wrong
 			often enough that students have been falsely accused of cheating. A list of specific phrases
 			is something you can verify and act on. If the goal is better writing, the fix is the same
-			either way. Replace the stock phrase with what you actually mean.
+			either way. Replace the stock phrase with what you mean.
 		</p>
 
 		<h2>The habits in GitHub and arXiv</h2>

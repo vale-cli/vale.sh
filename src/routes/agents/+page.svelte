@@ -64,7 +64,7 @@
 		},
 		{
 			title: 'It reads the markup',
-			body: 'Markdown, MDX, AsciiDoc, reStructuredText, and more are parsed, not pattern-matched, so a rule about prose leaves code blocks and URLs alone and can be aimed at headings, tables, or links.'
+			body: 'Markdown, MDX, AsciiDoc, reStructuredText, and more are parsed, so a rule about prose leaves code blocks and URLs alone and can be aimed at headings, tables, or links.'
 		},
 		{
 			title: 'Rules your team can review',
@@ -134,7 +134,7 @@
 </script>
 
 <MetaTags
-	title="Agent tools — Vale"
+	title="Agent tools | Vale"
 	{description}
 	canonical="https://vale.sh/agents"
 	openGraph={{
@@ -287,7 +287,7 @@
 						The hook walks up from the edited file to the nearest
 						<InlineCode>.vale.ini</InlineCode> and runs Vale from there. A section like
 						<InlineCode>[docs/**/*.md]</InlineCode> then matches wherever the session started. A configuration
-						that fails to load is reported, not passed over.
+						that fails to load is reported.
 					</p>
 				</div>
 			</div>
@@ -492,7 +492,7 @@
 					<InlineCode>/vale:from-guide</InlineCode> reads your written guide and sorts each statement
 					by whether a package already covers it, it needs a rule or a vocabulary entry, or it can’t
 					be checked. Each new rule links to its section and takes its tests from the guide’s own do
-					and don’t examples. “Be warm” is reported as needing a person, not approximated.
+					and don’t examples. “Be warm” is reported as needing a person.
 				</p>
 				<p>
 					<span class="font-medium text-foreground">From rules to a guide.</span>

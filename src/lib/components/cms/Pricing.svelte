@@ -18,7 +18,7 @@
 			annual: '$0',
 			unit: '',
 			note: 'free forever',
-			who: 'A real linting tool, in the browser, with no account.',
+			who: 'A linting tool in the browser that doesn’t need an account.',
 			// Do not add the BYOK AI assistant to this list. It is gated off in the
 			// product and the CMS terms say it is switched off.
 			//
@@ -28,7 +28,7 @@
 			// the funnel.
 			features: [
 				'Open your own folders and zips',
-				'Live linting against the real engine',
+				'Live linting with Vale’s engine',
 				'Browse the full sample project, read-only'
 			],
 			cta: 'Open it, no signup',
@@ -44,8 +44,8 @@
 			note: '$180 billed yearly · 21% off',
 			who: 'The full editor and your own repositories, for one person.',
 			features: [
-				'Full editor — rules, vocab, dictionaries, filters, views, templates',
-				'Edit and ship GitHub or GitLab repos — commit, open pull requests',
+				'Full editor (rules, vocab, dictionaries, filters, views, templates)',
+				'Edit GitHub or GitLab repos (commit, open pull requests)',
 				'Discord support'
 			],
 			cta: 'Start free trial',
@@ -68,7 +68,7 @@
 				'Everything in Pro, for every address at your domain',
 				'No seats to assign, reassign, or run out of',
 				'Covers the accounts your CI and agents run as',
-				'Priority support — private Discord channel'
+				'Priority support (private Discord channel)'
 			],
 			cta: 'Start free trial',
 			featured: false,
@@ -190,9 +190,8 @@
 		</div>
 
 		<p class="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
-			Pro and Site unlock the same product. Site buys coverage for a whole domain instead of one
-			person — every colleague and every automated account, on one invoice, with no seat to run out
-			of.
+			Pro and Site unlock the same product. Site covers a whole domain instead of one person, which
+			means every colleague and every automated account on one invoice, without seats.
 		</p>
 	</div>
 </section>

@@ -93,9 +93,9 @@ $ vale --no-global src/posts/<post>.md
 `Ease`, `SentenceLength`, `ParagraphLength`, and `LongWords` report a measure
 outside the corpus's range, and say which way to move it.
 
-The voice wins over the packaged styles. When `ai-tells` or `Modelese`
-reports a phrase the corpus uses, switch that rule off in the posts section
-of `.vale.ini`. Leave the phrase as it is.
+The voice wins over the packaged styles. When `ai-tells`, `AiTells`, or
+`Modelese` reports a phrase the corpus uses, switch that rule off in the
+posts section of `.vale.ini`. Leave the phrase as it is.
 
 The four measures are generated. After the corpus changes, write them again
 with the `voice` skill from the Vale plugin (`voice.sh rules`).

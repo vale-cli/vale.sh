@@ -40,13 +40,13 @@
 		{
 			source: 'Mintlify guides',
 			title: 'Style and tone',
-			body: 'Their principles for clear technical writing, and the linters and style guides that hold the line.',
+			body: 'Their principles for clear technical writing, and the linters and style guides that enforce them.',
 			href: 'https://www.mintlify.com/guides/writing-style-tips'
 		},
 		{
 			source: 'Mintlify guides',
 			title: 'Maintenance',
-			body: 'Keeping docs current by automating the checks—style, formatting, metadata—on every pull request.',
+			body: 'Keeping docs current by automating the checks (style, formatting, metadata) on every pull request.',
 			href: 'https://www.mintlify.com/guides/maintenance'
 		},
 		{
@@ -61,7 +61,7 @@
 </script>
 
 <MetaTags
-	title="Mintlify — Vale sponsors"
+	title="Mintlify | Vale sponsors"
 	{description}
 	canonical="https://vale.sh/sponsors/mintlify"
 	openGraph={{
@@ -114,7 +114,7 @@
 		lede="Mintlify runs two CI checks, one for broken links and one for prose. The prose one is Vale."
 	>
 		<p class="leading-7 text-muted-foreground">
-			Flip on the Grammar linter add-on and it runs on your pull requests — as a Warning that notes
+			Flip on the Grammar linter add-on and it runs on your pull requests, as a Warning that notes
 			what it found, or as Blocking when the prose has to be right before the merge.
 		</p>
 

@@ -22,7 +22,7 @@ export const categories: GalleryCategory[] = [
 	{
 		id: 'build',
 		title: 'Markup that breaks the build',
-		summary: 'Caught on the author’s machine, not in a failed deploy.'
+		summary: 'Caught on the author’s machine, before a deploy fails.'
 	},
 	{
 		id: 'links',
@@ -42,7 +42,7 @@ export const categories: GalleryCategory[] = [
 	{
 		id: 'structure',
 		title: 'Page structure',
-		summary: 'The shape of a page, not its sentences.'
+		summary: 'The structure of a page.'
 	},
 	{
 		id: 'leaks',

@@ -21,7 +21,7 @@
 </script>
 
 <MetaTags
-	title="Browser extension privacy policy — Vale"
+	title="Browser extension privacy policy | Vale"
 	{description}
 	canonical="https://vale.sh/privacy/extension"
 	openGraph={{
