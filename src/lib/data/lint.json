@@ -98,6 +98,18 @@
 			"minutes": 6,
 			"ms": 212
 		},
+		"forms": {
+			"errors": 0,
+			"words": 975,
+			"sentences": 61,
+			"paragraphs": 36,
+			"grade": 7.2,
+			"ease": 72.1,
+			"smog": 10.1,
+			"complex": 8,
+			"minutes": 5,
+			"ms": 446
+		},
 		"journals": {
 			"errors": 0,
 			"words": 1404,
