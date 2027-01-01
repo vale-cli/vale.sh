@@ -1,4 +1,17 @@
 {
+	"v3.34.0": {
+		"highlights": [
+			"**Security.** This release fixes [GHSA-22h5-vj7m-4pmc](https://github.com/vale-cli/vale/security/advisories/GHSA-22h5-vj7m-4pmc), which affects XML documents in v3.33.2 and earlier. It only applies when you lint an XML file written by someone you don't trust. Vale now reads an [XML](https://docs.vale.sh/formats/xml) document with only the declarations written in it, and doesn't open a DTD or an entity file that its `<!DOCTYPE>` names.",
+			"**Word forms.** In an [`existence`](https://docs.vale.sh/checks/existence) or [`substitution`](https://docs.vale.sh/checks/substitution) rule, `use/*` matches every form the dictionary gives the word: use, used, uses, and using. One entry replaces a list of endings or a regular expression.",
+			"**[`vale fix`](https://docs.vale.sh/topics/actions) shows a fix before it writes one.** `vale fix docs` lists each fix as `safe` or `ask`. `--apply` makes the safe ones, which keep your words and change only case, punctuation, spacing, or formatting. `--apply --all` makes the others too. In v3.33, `--apply` made every fix with one replacement.",
+			"**Shorter [vocabulary](https://docs.vale.sh/keys/vocabularies) options.** In `vocab.yml`, write `kubectl: nosuggest` or `GitHub: [ignorecase, nosuggest]`. The map form still works, and Vale warns about a key it doesn't know.",
+			"**reStructuredText code blocks.** A `code-block` with options, or with a language such as `html+jinja`, is read as code, and a `contents` directive isn't linted. Alerts below them land on their own lines.",
+			"**A run that keeps going.** A rule with a key written twice loads with the later value, and a page whose front matter can't be read has its body linted. Vale warns about each, and `--no-skip` makes them errors.",
+			"**Fewer false alerts.** `$sentence` accepts either case after a heading's section or version number (`5.1 Seed commands`, `2.0 release notes`) and after a component that opens it. [Spelling](https://docs.vale.sh/checks/spelling) skips an acronym's plural, such as `PINs`, and an emoji's name, such as `:warning:`.",
+			"**Alerts on the right line.** In Markdown, a wrapped line that opens with a number such as `0.5` no longer moves the alerts after it, a link's alert is placed at its definition, and an alert in a raw HTML list stays on its own line.",
+			"**Control characters are written out.** Text from a document is printed with its control characters escaped, as `\\x1b` is for an escape, so a terminal or a build log shows them."
+		]
+	},
 	"v3.33.2": {
 		"highlights": [
 			"**Security.** This release fixes [GHSA-2rjx-pr55-38x5](https://github.com/vale-cli/vale/security/advisories/GHSA-2rjx-pr55-38x5), which affects `vale sync` in v3.33.1 and earlier. It only applies when you run `vale sync` in a repository whose Vale configuration was written by someone you don't trust, so few projects are affected and there are no reports of it happening.",

@@ -71,6 +71,8 @@ prefix: '^[a-z]\.\s'
 
 In this example, `^[a-z]\.\s` is used to ignore the common prefix.
 
+With `$sentence`, a heading's list number needs no prefix: the word after `1.` or `1.2.` is capitalized. After a number without the closing dot, a section's or a version's, the next word is right with either case: `5.1 Seed commands` and `2.0 release notes` both pass (Vale v3.34.0 or later).
+
 ## [message](capitalization.md#message)
 
 `capitalization` can have one or two `%s` format specifiers in its message. This allows us to do either of the following:

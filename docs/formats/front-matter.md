@@ -82,6 +82,8 @@ rest of the content
 {% endtab %}
 {% endtabs %}
 
+Front matter that can't be read, such as YAML with a bracket left open, gets a warning with its line. Its fields aren't linted, and the rest of the page is. [`--no-skip`](../topics/cli.md#options) makes it an error (Vale v3.34.0 or later).
+
 Each field is assigned its own scope, allowing you to write rules that target specific ones:
 
 ```yaml

@@ -61,6 +61,9 @@ Vale comes with a set of built-in filters, as described in the table below:
 | `[A-Z]{1}[a-z]+[A-Z]+\w+` | Mixed-cased words (such as “MongoDB”).              |
 | `[^a-zA-Z_']`             | Words containing non-word tokens (such as numbers). |
 | `[A-Z]+$`                 | Upper-cased words.                                  |
+| `^[A-Z]{2,}s$`            | An acronym's plural, such as “PINs” (v3.34.0).      |
+
+An emoji's name between colons, such as `:warning:`, is skipped with or without the built-in filters (Vale v3.34.0 or later).
 
 You can also choose define you own filters either with or without the built-in ones enabled:
 
